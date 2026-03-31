@@ -1,0 +1,368 @@
+<!-- ═══ MODALS ═══ -->
+
+<!-- Merchant Detail Modal -->
+<div
+  class="modal-overlay"
+  id="modal-merchant"
+  [class.open]="modalService.isOpen('modal-merchant')"
+  (click)="closeModal('modal-merchant')"
+>
+  <div class="modal" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <span class="modal-title" id="modal-merchant-title">Merchant Profile</span>
+      <button class="modal-close" (click)="closeModal('modal-merchant')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div
+        style="
+          display: flex;
+          align-items: center;
+          gap: 16px;
+          margin-bottom: 20px;
+          padding-bottom: 16px;
+          border-bottom: 1px solid var(--sand-200);
+        "
+      >
+        <div
+          class="m-av"
+          id="modal-merchant-av"
+          style="width: 48px; height: 48px; font-size: 14px"
+        ></div>
+        <div>
+          <div
+            style="font-family: var(--font-brand); font-size: 15px; font-weight: 700"
+            id="modal-merchant-name"
+          ></div>
+          <div style="font-size: 12px; color: var(--orange-600)" id="modal-merchant-sub"></div>
+        </div>
+        <span class="pill" id="modal-merchant-status" style="margin-left: auto"></span>
+      </div>
+      <div class="form-grid">
+        <div>
+          <div class="stat-label">MTD Collections</div>
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 16px;
+              font-weight: 700;
+              color: var(--orange-400);
+            "
+            id="modal-merchant-amt"
+          ></div>
+        </div>
+        <div>
+          <div class="stat-label">Primary Channel</div>
+          <div
+            style="font-size: 13px; font-weight: 500; margin-top: 4px"
+            id="modal-merchant-channel"
+          ></div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" (click)="closeModal('modal-merchant')">Close</button>
+      <button
+        class="btn btn-primary"
+        (click)="
+          closeModal('modal-merchant');
+          navigate('profiles');
+          showToast('Full merchant profile opened', 'success')
+        "
+      >
+        View Full Profile
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- New Collection Modal -->
+<div
+  class="modal-overlay"
+  id="modal-new-collection"
+  [class.open]="modalService.isOpen('modal-new-collection')"
+  (click)="closeModal('modal-new-collection')"
+>
+  <div class="modal" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <span class="modal-title">Record New Collection</span>
+      <button class="modal-close" (click)="closeModal('modal-new-collection')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label">Merchant</label
+          ><select class="form-select">
+            <option>Select merchant…</option>
+            <option>Kabo Mosimanegape</option>
+            <option>Tshepho Nkwe Funeral</option>
+            <option>Letlhogonolo Baaitse</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Policy Number</label
+          ><input class="form-input" placeholder="e.g. BL-009841" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Amount (BWP)</label
+          ><input class="form-input" type="number" placeholder="0.00" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Channel</label
+          ><select class="form-select">
+            <option>Orange Money</option>
+            <option>MyZaka</option>
+            <option>Bank EFT</option>
+            <option>Cash</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Collection Date</label
+          ><input class="form-input" type="date" value="2026-03-28" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Reference</label
+          ><input class="form-input" placeholder="Optional ref" />
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" (click)="closeModal('modal-new-collection')">Cancel</button>
+      <button
+        class="btn btn-primary"
+        (click)="
+          closeModal('modal-new-collection');
+          showToast('Collection recorded and policy updated', 'success')
+        "
+      >
+        Record Collection
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- New Merchant Modal -->
+<div
+  class="modal-overlay"
+  id="modal-new-merchant"
+  [class.open]="modalService.isOpen('modal-new-merchant')"
+  (click)="closeModal('modal-new-merchant')"
+>
+  <div class="modal" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <span class="modal-title">Register New Merchant</span>
+      <button class="modal-close" (click)="closeModal('modal-new-merchant')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label">Full Name / Company</label
+          ><input class="form-input" placeholder="Legal name" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Merchant Type</label
+          ><select class="form-select">
+            <option>Agent</option>
+            <option>Broker</option>
+            <option>Aggregator</option>
+            <option>Retail Partner</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">ID / Company Reg No.</label
+          ><input class="form-input" placeholder="Omang / CIPA number" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Mobile Number</label
+          ><input class="form-input" placeholder="+267 7X XXX XXX" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Region / District</label
+          ><select class="form-select">
+            <option>Gaborone</option>
+            <option>Francistown</option>
+            <option>Maun</option>
+            <option>Lobatse</option>
+            <option>Serowe</option>
+            <option>Palapye</option>
+            <option>Kanye</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Preferred Channel</label
+          ><select class="form-select">
+            <option>Orange Money</option>
+            <option>MyZaka</option>
+            <option>Bank EFT</option>
+            <option>Cash</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" (click)="closeModal('modal-new-merchant')">Cancel</button>
+      <button
+        class="btn btn-primary"
+        (click)="
+          closeModal('modal-new-merchant');
+          showToast('Merchant registered — KYC initiated', 'success')
+        "
+      >
+        Register &amp; Start KYC
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Allocate Modal -->
+<div
+  class="modal-overlay"
+  id="modal-allocate"
+  [class.open]="modalService.isOpen('modal-allocate')"
+  (click)="closeModal('modal-allocate')"
+>
+  <div class="modal" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <span class="modal-title">Allocate Collection</span>
+      <button class="modal-close" (click)="closeModal('modal-allocate')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group" style="margin-bottom: 12px">
+        <label class="form-label">Policy Number</label
+        ><input class="form-input" placeholder="Search policy…" />
+      </div>
+      <div class="form-group" style="margin-bottom: 12px">
+        <label class="form-label">Allocation Type</label
+        ><select class="form-select">
+          <option>Full Payment</option>
+          <option>Partial Payment</option>
+          <option>Suspense</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Notes</label
+        ><textarea
+          class="form-input"
+          rows="3"
+          placeholder="Reason for manual allocation…"
+          style="resize: none"
+        ></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" (click)="closeModal('modal-allocate')">Cancel</button>
+      <button
+        class="btn btn-primary"
+        (click)="
+          closeModal('modal-allocate'); showToast('Collection allocated successfully', 'success')
+        "
+      >
+        Confirm Allocation
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Channel Config Modal -->
+<div
+  class="modal-overlay"
+  id="modal-channel"
+  [class.open]="modalService.isOpen('modal-channel')"
+  (click)="closeModal('modal-channel')"
+>
+  <div class="modal" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <span class="modal-title">Configure Payment Channel</span>
+      <button class="modal-close" (click)="closeModal('modal-channel')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label">Channel Name</label
+          ><input class="form-input" placeholder="e.g. Smega Mobile" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Provider</label
+          ><input class="form-input" placeholder="Provider name" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">API Endpoint</label
+          ><input class="form-input" placeholder="https://api.provider.bw/v1" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Settlement Type</label
+          ><select class="form-select">
+            <option>Real-time</option>
+            <option>T+1</option>
+            <option>T+2</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" (click)="closeModal('modal-channel')">Cancel</button>
+      <button
+        class="btn btn-primary"
+        (click)="closeModal('modal-channel'); showToast('Channel configured and tested', 'success')"
+      >
+        Save Channel
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Float Funding Modal -->
+<div
+  class="modal-overlay"
+  id="modal-float"
+  [class.open]="modalService.isOpen('modal-float')"
+  (click)="closeModal('modal-float')"
+>
+  <div class="modal" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <span class="modal-title">Fund Merchant Float</span>
+      <button class="modal-close" (click)="closeModal('modal-float')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label">Merchant</label
+          ><select class="form-select">
+            <option>Select merchant…</option>
+            <option>Dineo Mabusa Agency</option>
+            <option>Thato Sebego Agency</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Amount (BWP)</label
+          ><input class="form-input" type="number" placeholder="0.00" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Funding Source</label
+          ><select class="form-select">
+            <option>BotswanaLife Main Account</option>
+            <option>Commission Netting</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Effective Date</label
+          ><input class="form-input" type="date" value="2026-03-28" />
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" (click)="closeModal('modal-float')">Cancel</button>
+      <button
+        class="btn btn-primary"
+        (click)="
+          closeModal('modal-float');
+          showToast('Float funded — merchant notified via SMS', 'success')
+        "
+      >
+        Fund Float
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>

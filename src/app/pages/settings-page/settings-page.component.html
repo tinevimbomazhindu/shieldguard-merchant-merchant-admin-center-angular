@@ -1,0 +1,842 @@
+<div class="view active" id="view-settings">
+  <div class="page-header">
+    <div>
+      <div class="page-title">System Settings</div>
+      <div class="page-sub">
+        Configuration, notification preferences, user access and system health
+      </div>
+    </div>
+    <div class="header-btns">
+      <button class="btn btn-outline" (click)="showToast('Settings reset to defaults', 'warning')">
+        Reset Defaults
+      </button>
+      <button
+        class="btn btn-primary"
+        (click)="showToast('All settings saved successfully', 'success')"
+      >
+        Save Changes
+      </button>
+    </div>
+  </div>
+  <div class="mon-layout">
+    <div class="mon-subnav">
+      <span class="mon-subnav-label">Settings</span>
+      <a class="msn-item active" id="ssn-general" (click)="switchSettings('general')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <circle cx="6.5" cy="6.5" r="2" stroke="currentColor" stroke-width="1.2" />
+          <path
+            d="M6.5 1v1.5M6.5 10v1.5M1 6.5h1.5M10 6.5h1.5M2.2 2.2l1 1M9.8 9.8l1 1M2.2 10.8l1-1M9.8 3.2l1-1"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+        </svg>
+        General
+      </a>
+      <a class="msn-item" id="ssn-notifications" (click)="switchSettings('notifications')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <path
+            d="M6.5 1.5a4 4 0 00-4 4v3l-1 1h10l-1-1v-3a4 4 0 00-4-4z"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linejoin="round"
+          />
+          <path d="M5.5 10.5a1 1 0 002 0" stroke="currentColor" stroke-width="1.2" />
+        </svg>
+        Notifications
+      </a>
+      <a class="msn-item" id="ssn-users" (click)="switchSettings('users')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <circle cx="6.5" cy="4.5" r="2.5" stroke="currentColor" stroke-width="1.2" />
+          <path
+            d="M1.5 11.5c0-2.485 2.239-4.5 5-4.5s5 2.015 5 4.5"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+        </svg>
+        Users &amp; Access
+      </a>
+      <div class="msn-divider"></div>
+      <span class="mon-subnav-label">Risk</span>
+      <a class="msn-item" id="ssn-thresholds" (click)="switchSettings('thresholds')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <path
+            d="M2 10L4.5 6.5l2.5 2 3-4"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        Thresholds &amp; Limits
+      </a>
+      <a class="msn-item" id="ssn-auditconfig" (click)="switchSettings('auditconfig')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <rect
+            x="1.5"
+            y="1.5"
+            width="10"
+            height="10"
+            rx="1.2"
+            stroke="currentColor"
+            stroke-width="1.2"
+          />
+          <path
+            d="M4 6.5l1.8 1.8 3.2-3.2"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        Audit Configuration
+      </a>
+      <div class="msn-divider"></div>
+      <a class="msn-item" id="ssn-health" (click)="switchSettings('health')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <circle cx="6.5" cy="6.5" r="5.5" stroke="currentColor" stroke-width="1.2" />
+          <path
+            d="M4 6.5l1.5 1.5 3-3"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        System Health
+      </a>
+    </div>
+    <div class="mon-content">
+      <!-- GENERAL -->
+      <div class="monsub active" id="setsub-general">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+            "
+          >
+            General Configuration
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="card">
+            <div class="card-head"><span class="card-title">Organisation Settings</span></div>
+            <div class="form-group" style="margin-bottom: 12px">
+              <label class="form-label">Organisation Name</label
+              ><input class="form-input" value="BotswanaLife Insurance" />
+            </div>
+            <div class="form-group" style="margin-bottom: 12px">
+              <label class="form-label">Default Currency</label
+              ><select class="form-select">
+                <option>BWP — Botswana Pula</option>
+                <option>ZAR — South African Rand</option>
+                <option>USD — US Dollar</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom: 12px">
+              <label class="form-label">Settlement Cutoff Time</label
+              ><input class="form-input" type="time" value="16:00" />
+            </div>
+            <div class="form-group" style="margin-bottom: 12px">
+              <label class="form-label">Date Format</label
+              ><select class="form-select">
+                <option>DD MMM YYYY (28 Mar 2026)</option>
+                <option>YYYY-MM-DD (2026-03-28)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Timezone</label
+              ><select class="form-select">
+                <option>Africa/Gaborone (CAT, UTC+2)</option>
+              </select>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><span class="card-title">Operational Settings</span></div>
+            <div class="form-group" style="margin-bottom: 12px">
+              <label class="form-label">Low Float Threshold (BWP)</label
+              ><input class="form-input" type="number" value="500" />
+            </div>
+            <div class="form-group" style="margin-bottom: 12px">
+              <label class="form-label">Zero Float Threshold (BWP)</label
+              ><input class="form-input" type="number" value="0" />
+            </div>
+            <div class="form-group" style="margin-bottom: 12px">
+              <label class="form-label">KYC Reminder Lead Time (days)</label
+              ><input class="form-input" type="number" value="30" />
+            </div>
+            <div class="form-group" style="margin-bottom: 12px">
+              <label class="form-label">Commission Payout Day (EOM)</label
+              ><select class="form-select">
+                <option>Last day of month (31 March etc.)</option>
+                <option>28th of month</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Auto-suspend on AML flag</label
+              ><select class="form-select">
+                <option>Immediate (current)</option>
+                <option>After officer review</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NOTIFICATIONS -->
+      <div class="monsub" id="setsub-notifications">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+            "
+          >
+            Notification Preferences
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Configure how and when alerts are sent to compliance officers and administrators
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="card">
+            <div class="card-head"><span class="card-title">Alert Channels</span></div>
+            <div style="display: flex; flex-direction: column; gap: 0">
+              <div class="ch-health">
+                <span class="chh-name">Fraud Alerts — SMS</span>
+                <div class="chh-bar-wrap"></div>
+                <span class="pill pill-active" style="font-size: 9px"
+                  ><span class="pill-dot"></span>Enabled</span
+                ><button
+                  class="btn btn-outline"
+                  style="font-size: 10px; padding: 3px 8px; margin-left: 8px"
+                  (click)="showToast('SMS fraud alerts toggled', 'warning')"
+                >
+                  Toggle
+                </button>
+              </div>
+              <div class="ch-health">
+                <span class="chh-name">Fraud Alerts — Email</span>
+                <div class="chh-bar-wrap"></div>
+                <span class="pill pill-active" style="font-size: 9px"
+                  ><span class="pill-dot"></span>Enabled</span
+                ><button
+                  class="btn btn-outline"
+                  style="font-size: 10px; padding: 3px 8px; margin-left: 8px"
+                  (click)="showToast('Email fraud alerts toggled', 'warning')"
+                >
+                  Toggle
+                </button>
+              </div>
+              <div class="ch-health">
+                <span class="chh-name">Recon Exceptions — Email</span>
+                <div class="chh-bar-wrap"></div>
+                <span class="pill pill-active" style="font-size: 9px"
+                  ><span class="pill-dot"></span>Enabled</span
+                ><button
+                  class="btn btn-outline"
+                  style="font-size: 10px; padding: 3px 8px; margin-left: 8px"
+                  (click)="showToast('Toggled', 'warning')"
+                >
+                  Toggle
+                </button>
+              </div>
+              <div class="ch-health">
+                <span class="chh-name">Settlement Confirmations</span>
+                <div class="chh-bar-wrap"></div>
+                <span class="pill pill-active" style="font-size: 9px"
+                  ><span class="pill-dot"></span>Enabled</span
+                ><button
+                  class="btn btn-outline"
+                  style="font-size: 10px; padding: 3px 8px; margin-left: 8px"
+                  (click)="showToast('Toggled', 'warning')"
+                >
+                  Toggle
+                </button>
+              </div>
+              <div class="ch-health">
+                <span class="chh-name">Low Float — WhatsApp</span>
+                <div class="chh-bar-wrap"></div>
+                <span class="pill pill-active" style="font-size: 9px"
+                  ><span class="pill-dot"></span>Enabled</span
+                ><button
+                  class="btn btn-outline"
+                  style="font-size: 10px; padding: 3px 8px; margin-left: 8px"
+                  (click)="showToast('Toggled', 'warning')"
+                >
+                  Toggle
+                </button>
+              </div>
+              <div class="ch-health">
+                <span class="chh-name">Daily Summary — Email</span>
+                <div class="chh-bar-wrap"></div>
+                <span
+                  class="pill"
+                  style="background: var(--blue-bg); color: var(--blue-dark); font-size: 9px"
+                  >Email only</span
+                ><button
+                  class="btn btn-outline"
+                  style="font-size: 10px; padding: 3px 8px; margin-left: 8px"
+                  (click)="showToast('Configured', 'success')"
+                >
+                  Config
+                </button>
+              </div>
+              <div class="ch-health">
+                <span class="chh-name">AML Alerts — All channels</span>
+                <div class="chh-bar-wrap"></div>
+                <span class="pill pill-active" style="font-size: 9px"
+                  ><span class="pill-dot"></span>Enabled</span
+                ><button
+                  class="btn btn-outline"
+                  style="font-size: 10px; padding: 3px 8px; margin-left: 8px"
+                  (click)="showToast('AML alert channels configured', 'warning')"
+                >
+                  Config
+                </button>
+              </div>
+              <div class="ch-health">
+                <span class="chh-name">NBFIRA Deadline Reminders</span>
+                <div class="chh-bar-wrap"></div>
+                <span class="pill pill-active" style="font-size: 9px"
+                  ><span class="pill-dot"></span>Enabled</span
+                ><button
+                  class="btn btn-outline"
+                  style="font-size: 10px; padding: 3px 8px; margin-left: 8px"
+                  (click)="showToast('Configured', 'success')"
+                >
+                  Config
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><span class="card-title">Notification Recipients</span></div>
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>User</th>
+                  <th>Role</th>
+                  <th>Alert Types</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="font-size: 12px">Ama Kgosi</td>
+                  <td style="font-size: 11px">Admin / Compliance</td>
+                  <td style="font-size: 11px">All alerts</td>
+                </tr>
+                <tr>
+                  <td style="font-size: 12px">Tiro Molefe</td>
+                  <td style="font-size: 11px">Compliance Officer</td>
+                  <td style="font-size: 11px">KYC, AML, Recon</td>
+                </tr>
+                <tr>
+                  <td style="font-size: 12px">System</td>
+                  <td style="font-size: 11px">Automated</td>
+                  <td style="font-size: 11px">Daily summary, auto-alerts</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- USERS & ACCESS -->
+      <div class="monsub" id="setsub-users">
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+          "
+        >
+          <div>
+            <div
+              style="
+                font-family: var(--font-brand);
+                font-size: 14px;
+                font-weight: 600;
+                color: var(--orange-900);
+              "
+            >
+              Users &amp; Access Control
+            </div>
+            <div style="font-size: 11px; color: var(--orange-600)">
+              Manage system users, roles and permissions
+            </div>
+          </div>
+          <button
+            class="btn btn-primary"
+            (click)="showToast('New user invitation form opened', 'success')"
+          >
+            + Invite User
+          </button>
+        </div>
+        <div class="card">
+          <div class="card-head"><span class="card-title">Active Users</span></div>
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>User</th>
+                <th>Role</th>
+                <th>Permissions</th>
+                <th>Last Login</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr (click)="showToast('User profile opened for Ama Kgosi', 'success')">
+                <td>
+                  <div class="merchant-cell">
+                    <div class="m-av" style="width: 28px; height: 28px; font-size: 10px">AK</div>
+                    <div>
+                      <div class="m-name">Ama Kgosi</div>
+                      <div class="m-type">ama.kgosi@botswanalife.co.bw</div>
+                    </div>
+                  </div>
+                </td>
+                <td style="font-size: 11px">Admin</td>
+                <td style="font-size: 11px">Full access</td>
+                <td style="font-size: 11px; color: var(--orange-600)">Today 08:30</td>
+                <td>
+                  <span class="pill pill-active" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Active</span
+                  >
+                </td>
+                <td>
+                  <button
+                    class="btn btn-outline"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="
+                      $event.stopPropagation(); showToast('User settings opened for Ama', 'success')
+                    "
+                  >
+                    Edit
+                  </button>
+                </td>
+              </tr>
+              <tr (click)="showToast('User profile opened for Tiro Molefe', 'success')">
+                <td>
+                  <div class="merchant-cell">
+                    <div
+                      class="m-av"
+                      style="
+                        width: 28px;
+                        height: 28px;
+                        font-size: 10px;
+                        background: var(--blue-bg);
+                        color: var(--blue-dark);
+                      "
+                    >
+                      TM
+                    </div>
+                    <div>
+                      <div class="m-name">Tiro Molefe</div>
+                      <div class="m-type">tiro.molefe@botswanalife.co.bw</div>
+                    </div>
+                  </div>
+                </td>
+                <td style="font-size: 11px">Compliance</td>
+                <td style="font-size: 11px">KYC, AML, Recon</td>
+                <td style="font-size: 11px; color: var(--orange-600)">Today 09:00</td>
+                <td>
+                  <span class="pill pill-active" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Active</span
+                  >
+                </td>
+                <td>
+                  <button
+                    class="btn btn-outline"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="
+                      $event.stopPropagation();
+                      showToast('User settings opened for Tiro', 'success')
+                    "
+                  >
+                    Edit
+                  </button>
+                </td>
+              </tr>
+              <tr (click)="showToast('System account settings opened', 'success')">
+                <td>
+                  <div class="merchant-cell">
+                    <div
+                      class="m-av"
+                      style="
+                        width: 28px;
+                        height: 28px;
+                        font-size: 10px;
+                        background: var(--sand-100);
+                        color: var(--orange-700);
+                      "
+                    >
+                      SY
+                    </div>
+                    <div>
+                      <div class="m-name">System / Automation</div>
+                      <div class="m-type">Automated process account</div>
+                    </div>
+                  </div>
+                </td>
+                <td style="font-size: 11px">System</td>
+                <td style="font-size: 11px">API write, auto-alerts</td>
+                <td style="font-size: 11px; color: var(--orange-600)">Always active</td>
+                <td>
+                  <span class="pill pill-active" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Active</span
+                  >
+                </td>
+                <td>
+                  <button
+                    class="btn btn-outline"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="
+                      $event.stopPropagation(); showToast('System account viewed', 'success')
+                    "
+                  >
+                    View
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- THRESHOLDS -->
+      <div class="monsub" id="setsub-thresholds">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+            "
+          >
+            Risk Thresholds &amp; Limits
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Configure the thresholds that trigger alerts, AML rules and suspension actions
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="card">
+            <div class="card-head"><span class="card-title">AML &amp; Fraud Thresholds</span></div>
+            <div class="form-group" style="margin-bottom: 12px">
+              <label class="form-label">AML Reporting Threshold (BWP)</label
+              ><input class="form-input" type="number" value="10000" />
+              <div style="font-size: 10px; color: var(--orange-600); margin-top: 4px">
+                FIA Act threshold — transactions above this require reporting
+              </div>
+            </div>
+            <div class="form-group" style="margin-bottom: 12px">
+              <label class="form-label">Structuring Detection — Txns in Window</label
+              ><input class="form-input" type="number" value="10" />
+            </div>
+            <div class="form-group" style="margin-bottom: 12px">
+              <label class="form-label">Structuring Detection — Window (minutes)</label
+              ><input class="form-input" type="number" value="60" />
+            </div>
+            <div class="form-group" style="margin-bottom: 12px">
+              <label class="form-label">Velocity Alert — Txns/minute threshold</label
+              ><input class="form-input" type="number" value="50" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Watchlist Match Threshold (%)</label
+              ><input class="form-input" type="number" value="85" />
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Float &amp; Commission Limits</span>
+            </div>
+            <div class="form-group" style="margin-bottom: 12px">
+              <label class="form-label">Low Float Alert (BWP)</label
+              ><input class="form-input" type="number" value="500" />
+            </div>
+            <div class="form-group" style="margin-bottom: 12px">
+              <label class="form-label">Auto Top-up Trigger (BWP)</label
+              ><input class="form-input" type="number" value="200" />
+            </div>
+            <div class="form-group" style="margin-bottom: 12px">
+              <label class="form-label">Max Commission Rate (%)</label
+              ><input class="form-input" type="number" value="5.5" />
+            </div>
+            <div class="form-group" style="margin-bottom: 12px">
+              <label class="form-label">Commission Budget Ceiling (% of collections)</label
+              ><input class="form-input" type="number" value="4.0" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Dispute SLA (business days)</label
+              ><input class="form-input" type="number" value="5" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AUDIT CONFIG -->
+      <div class="monsub" id="setsub-auditconfig">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+            "
+          >
+            Audit Log Configuration
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Configure what gets logged, retention periods and export formats
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="card">
+            <div class="card-head"><span class="card-title">Audit Event Types</span></div>
+            <div class="onb-checklist">
+              <div class="onb-check-item">
+                <div class="oci-icon oci-done">✓</div>
+                <div>
+                  <div class="oci-label">All KYC decisions (approve, reject, hold)</div>
+                  <div class="oci-sub">Logged with officer ID and timestamp</div>
+                </div>
+              </div>
+              <div class="onb-check-item">
+                <div class="oci-icon oci-done">✓</div>
+                <div>
+                  <div class="oci-label">All AML alerts and escalations</div>
+                  <div class="oci-sub">Including false positive dismissals</div>
+                </div>
+              </div>
+              <div class="onb-check-item">
+                <div class="oci-icon oci-done">✓</div>
+                <div>
+                  <div class="oci-label">Merchant suspensions and reactivations</div>
+                  <div class="oci-sub">Dual-officer sign-off logged</div>
+                </div>
+              </div>
+              <div class="onb-check-item">
+                <div class="oci-icon oci-done">✓</div>
+                <div>
+                  <div class="oci-label">Commission disputes and resolutions</div>
+                  <div class="oci-sub">All outcomes logged for NBFIRA review</div>
+                </div>
+              </div>
+              <div class="onb-check-item">
+                <div class="oci-icon oci-done">✓</div>
+                <div>
+                  <div class="oci-label">STR filings and regulatory submissions</div>
+                  <div class="oci-sub">With filing reference numbers</div>
+                </div>
+              </div>
+              <div class="onb-check-item">
+                <div class="oci-icon oci-done">✓</div>
+                <div>
+                  <div class="oci-label">Settings changes and user management</div>
+                  <div class="oci-sub">All admin actions tracked</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><span class="card-title">Retention &amp; Export</span></div>
+            <div class="form-group" style="margin-bottom: 12px">
+              <label class="form-label">Audit Log Retention (years)</label
+              ><select class="form-select">
+                <option>7 years (NBFIRA requirement)</option>
+                <option>10 years</option>
+                <option>Indefinite</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom: 12px">
+              <label class="form-label">Export Format</label
+              ><select class="form-select">
+                <option>PDF (tamper-evident)</option>
+                <option>XLSX</option>
+                <option>JSON</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom: 12px">
+              <label class="form-label">Auto-export Schedule</label
+              ><select class="form-select">
+                <option>Monthly (1st of each month)</option>
+                <option>Weekly</option>
+                <option>Manual only</option>
+              </select>
+            </div>
+            <div style="margin-top: 14px; display: flex; gap: 8px">
+              <button
+                class="btn btn-outline"
+                style="font-size: 11px"
+                (click)="showToast('Full audit log exported — tamper-evident PDF', 'success')"
+              >
+                Export Full Log
+              </button>
+              <button
+                class="btn btn-outline"
+                style="font-size: 11px"
+                (click)="navigate('kyc'); switchKyc('audit')"
+              >
+                View Audit Trail
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SYSTEM HEALTH -->
+      <div class="monsub" id="setsub-health">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+            "
+          >
+            System Health
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Database, application and integration health status
+          </div>
+        </div>
+        <div class="rmetric-strip">
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Application</div>
+            <div class="rmetric-val" style="color: var(--teal)">v4.2.1</div>
+            <div class="rmetric-sub">March 2026 release</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Database</div>
+            <div class="rmetric-val" style="font-size: 12px; color: var(--teal)">Online</div>
+            <div class="rmetric-sub">Last backup 03:00</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">AML Rules Engine</div>
+            <div class="rmetric-val" style="font-size: 12px; color: var(--teal)">v2.4</div>
+            <div class="rmetric-sub">8 rules active</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">FNB Gateway</div>
+            <div class="rmetric-val" style="color: var(--amber)">Degraded</div>
+            <div class="rmetric-sub warn">18.4s latency</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Maintenance Planned</div>
+            <div class="rmetric-val" style="font-size: 12px; color: var(--teal)">None</div>
+            <div class="rmetric-sub">Next: TBD</div>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="card">
+            <div class="card-head"><span class="card-title">System Information</span></div>
+            <div class="mini-row">
+              <span class="mini-k">Application version</span
+              ><span class="mini-v">v4.2.1 — March 2026</span>
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">Database</span
+              ><span class="mini-v" style="color: var(--teal)"
+                >Online · Last backup 03:00 today</span
+              >
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">AML rules engine</span
+              ><span class="mini-v" style="color: var(--teal)">v2.4 · 8 rules active</span>
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">Watchlist last updated</span
+              ><span class="mini-v" style="color: var(--teal)">06:00 today · OFAC + INTERPOL</span>
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">PIMS policy sync</span
+              ><span class="mini-v" style="color: var(--teal)">Real-time · No lag</span>
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">Session timeout</span><span class="mini-v">8 hours</span>
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">Support contact</span
+              ><span class="mini-v">it@botswanalife.co.bw</span>
+            </div>
+            <div style="margin-top: 14px; display: flex; gap: 8px">
+              <button
+                class="btn btn-outline"
+                style="font-size: 11px"
+                (click)="showToast('System health check initiated — results in 30s', 'success')"
+              >
+                Run Health Check
+              </button>
+              <button
+                class="btn btn-outline"
+                style="font-size: 11px"
+                (click)="showToast('System diagnostics report generated', 'success')"
+              >
+                Diagnostics
+              </button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><span class="card-title">Recent System Events</span></div>
+            <div class="run-timeline">
+              <div class="run-item">
+                <div class="run-dot ok"></div>
+                <div class="run-info">
+                  <div class="run-name">AML rules engine — v2.4 patch deployed</div>
+                  <div class="run-meta">Tier-upgrade lag fix · Regression tested · No issues</div>
+                </div>
+                <div class="run-right" style="font-size: 10px; color: var(--orange-600)">
+                  26 Mar
+                </div>
+              </div>
+              <div class="run-item">
+                <div class="run-dot ok"></div>
+                <div class="run-info">
+                  <div class="run-name">Watchlist database updated</div>
+                  <div class="run-meta">OFAC + INTERPOL + FIA lists refreshed</div>
+                </div>
+                <div class="run-right" style="font-size: 10px; color: var(--orange-600)">
+                  06:00 today
+                </div>
+              </div>
+              <div class="run-item">
+                <div class="run-dot warn"></div>
+                <div class="run-info">
+                  <div class="run-name">FNB EFT gateway degraded</div>
+                  <div class="run-meta">
+                    Latency 18.4s vs 5s SLA · ABSA failover active · INC-0328-002
+                  </div>
+                </div>
+                <div class="run-right" style="font-size: 10px; color: var(--amber)">
+                  12:41 today
+                </div>
+              </div>
+              <div class="run-item">
+                <div class="run-dot ok"></div>
+                <div class="run-info">
+                  <div class="run-name">Daily database backup complete</div>
+                  <div class="run-meta">Full backup to offsite · Verified integrity</div>
+                </div>
+                <div class="run-right" style="font-size: 10px; color: var(--orange-600)">
+                  03:00 today
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

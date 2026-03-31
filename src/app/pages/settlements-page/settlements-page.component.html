@@ -1,0 +1,1911 @@
+<div class="view active" id="view-settlements">
+  <div class="page-header">
+    <div>
+      <div class="page-title">Settlements Center</div>
+      <div class="page-sub">
+        28 March 2026 &nbsp;·&nbsp; BWP 38.9M settled today &nbsp;·&nbsp; Next batch due 16:00
+        &nbsp;·&nbsp; 4 failed settlements
+      </div>
+    </div>
+    <div class="header-btns">
+      <button class="btn btn-outline" (click)="switchStl('history')">History</button>
+      <button
+        class="btn btn-primary"
+        (click)="showToast('Full settlement run initiated for 28 March 2026', 'success')"
+      >
+        Run Settlement
+      </button>
+    </div>
+  </div>
+
+  <div class="stl-layout">
+    <!-- Sub-navigation -->
+    <div class="stl-subnav">
+      <span class="stl-subnav-label">Settlements</span>
+      <a class="ssn-item active" id="ssn-overview" (click)="switchStl('overview')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <rect x=".5" y=".5" width="5" height="5" rx="1" fill="currentColor" />
+          <rect x="7.5" y=".5" width="5" height="5" rx="1" fill="currentColor" opacity=".5" />
+          <rect x=".5" y="7.5" width="5" height="5" rx="1" fill="currentColor" opacity=".5" />
+          <rect x="7.5" y="7.5" width="5" height="5" rx="1" fill="currentColor" opacity=".5" />
+        </svg>
+        Overview
+      </a>
+      <div class="ssn-divider"></div>
+      <span class="stl-subnav-label">Batch Processing</span>
+      <a class="ssn-item" id="ssn-pending" (click)="switchStl('pending')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <circle cx="6.5" cy="6.5" r="5.5" stroke="currentColor" stroke-width="1.2" />
+          <path
+            d="M6.5 4v2.5L8 8"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+        </svg>
+        Pending Approval
+        <span class="ssn-badge">2</span>
+      </a>
+      <a class="ssn-item" id="ssn-processing" (click)="switchStl('processing')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <path
+            d="M2.5 6.5A4 4 0 0110.5 6.5"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+          <path
+            d="M10.5 6.5l-1.5-2M10.5 6.5l-2-1"
+            stroke="currentColor"
+            stroke-width="1.1"
+            stroke-linecap="round"
+          />
+        </svg>
+        Processing
+        <span class="ssn-badge">1</span>
+      </a>
+      <a class="ssn-item" id="ssn-confirmed" (click)="switchStl('confirmed')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <circle cx="6.5" cy="6.5" r="5.5" stroke="currentColor" stroke-width="1.2" />
+          <path
+            d="M4 6.5l1.8 1.8 3.2-3.2"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        Confirmed Today
+        <span class="ssn-badge">3</span>
+      </a>
+      <a class="ssn-item" id="ssn-failed" (click)="switchStl('failed')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <circle cx="6.5" cy="6.5" r="5.5" stroke="currentColor" stroke-width="1.2" />
+          <path
+            d="M4.5 4.5l4 4M8.5 4.5l-4 4"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+        </svg>
+        Failed / Returns
+        <span class="ssn-badge">4</span>
+      </a>
+      <div class="ssn-divider"></div>
+      <span class="stl-subnav-label">Finance</span>
+      <a class="ssn-item" id="ssn-netting" (click)="switchStl('netting')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <path
+            d="M2 4h9M2 7h9M2 10h6"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+        </svg>
+        Commission Netting
+      </a>
+      <a class="ssn-item" id="ssn-waterfall" (click)="switchStl('waterfall')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <path
+            d="M2 3h2v2H2zM5.5 5h2v3h-2zM9 6h2v4H9z"
+            stroke="currentColor"
+            stroke-width="1.1"
+            fill="none"
+          />
+        </svg>
+        Settlement Waterfall
+      </a>
+      <div class="ssn-divider"></div>
+      <span class="stl-subnav-label">Analysis</span>
+      <a class="ssn-item" id="ssn-sla" (click)="switchStl('sla')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <circle cx="6.5" cy="6.5" r="5.5" stroke="currentColor" stroke-width="1.2" />
+          <path
+            d="M6.5 3.5V6.5l2 2"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+        </svg>
+        SLA &amp; Timing
+      </a>
+      <a class="ssn-item" id="ssn-history" (click)="switchStl('history')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <rect
+            x="1.5"
+            y="1.5"
+            width="10"
+            height="10"
+            rx="1.2"
+            stroke="currentColor"
+            stroke-width="1.2"
+          />
+          <path d="M4 6h5M4 4h3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+        </svg>
+        Settlement History
+      </a>
+      <a class="ssn-item" id="ssn-analytics" (click)="switchStl('analytics')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <path
+            d="M2 10L4.5 6.5l2.5 2 3-4"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        Analytics
+      </a>
+    </div>
+
+    <!-- Sub-pages -->
+    <div class="stl-content">
+      <!-- OVERVIEW -->
+      <div class="ssub active" id="ssub-overview">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Settlement Overview — 28 March 2026
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Daily settlement cycle status — T+0 mobile money, T+1 bank EFT, debit orders
+          </div>
+        </div>
+
+        <div class="rmetric-strip">
+          <div class="rmetric c-teal" (click)="switchStl('confirmed')">
+            <div class="rmetric-lbl">Settled Today</div>
+            <div class="rmetric-val" style="color: var(--teal)">BWP 38.9M</div>
+            <div class="rmetric-sub">924 merchants</div>
+          </div>
+          <div class="rmetric c-amber" (click)="switchStl('pending')">
+            <div class="rmetric-lbl">Pending Approval</div>
+            <div class="rmetric-val" style="color: var(--amber)">BWP 3.2M</div>
+            <div class="rmetric-sub warn">2 batches — due 16:00</div>
+          </div>
+          <div class="rmetric c-blue" (click)="switchStl('processing')">
+            <div class="rmetric-lbl">Processing Now</div>
+            <div class="rmetric-val" style="color: var(--blue)">BWP 18.2M</div>
+            <div class="rmetric-sub">Batch #01 in transit</div>
+          </div>
+          <div class="rmetric c-red" (click)="switchStl('failed')">
+            <div class="rmetric-lbl">Failed / Returns</div>
+            <div class="rmetric-val" style="color: var(--red)">4</div>
+            <div class="rmetric-sub neg">BWP 12,400 to resubmit</div>
+          </div>
+          <div class="rmetric c-orange">
+            <div class="rmetric-lbl">SLA Performance</div>
+            <div class="rmetric-val" style="color: var(--orange-400)">78%</div>
+            <div class="rmetric-sub">Same-day target: ≥75%</div>
+          </div>
+        </div>
+
+        <div class="two-col" style="margin-bottom: 16px">
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Today's Settlement Timeline</span
+              ><button class="card-action" (click)="switchStl('processing')">Batch detail →</button>
+            </div>
+            <div class="run-timeline">
+              <div class="run-item">
+                <div class="run-dot run"></div>
+                <div class="run-info">
+                  <div class="run-name">Batch #STL-0328-01 — Processing</div>
+                  <div class="run-meta">
+                    312 brokers · BWP 18.2M · ABSA Botswana · Started 14:00
+                  </div>
+                </div>
+                <div class="run-right">
+                  <div class="run-rate" style="color: var(--blue)">In transit</div>
+                </div>
+              </div>
+              <div class="run-item">
+                <div class="run-dot ok"></div>
+                <div class="run-info">
+                  <div class="run-name">Batch #STL-0328-03 — Confirmed</div>
+                  <div class="run-meta">142 aggregators · BWP 4.9M · FNB · Confirmed 13:58</div>
+                </div>
+                <div class="run-right">
+                  <div class="run-rate" style="color: var(--teal)">✓ Done</div>
+                  <div style="font-size: 10px; color: var(--orange-600)">BWP 4.9M confirmed</div>
+                </div>
+              </div>
+              <div class="run-item">
+                <div class="run-dot ok"></div>
+                <div class="run-info">
+                  <div class="run-name">Mobile Money (T+0) — Orange Money</div>
+                  <div class="run-meta">14,281 transactions · BWP 16.0M · Settled real-time</div>
+                </div>
+                <div class="run-right">
+                  <div class="run-rate" style="color: var(--teal)">✓ Done</div>
+                  <div style="font-size: 10px; color: var(--orange-600)">Real-time</div>
+                </div>
+              </div>
+              <div class="run-item">
+                <div class="run-dot ok"></div>
+                <div class="run-info">
+                  <div class="run-name">Mobile Money (T+0) — MyZaka</div>
+                  <div class="run-meta">9,421 transactions · BWP 10.5M · Settled real-time</div>
+                </div>
+                <div class="run-right">
+                  <div class="run-rate" style="color: var(--teal)">✓ Done</div>
+                  <div style="font-size: 10px; color: var(--orange-600)">Real-time</div>
+                </div>
+              </div>
+              <div class="run-item">
+                <div class="run-dot pend" style="background: var(--amber)"></div>
+                <div class="run-info">
+                  <div class="run-name">Batch #STL-0328-02 — Pending Approval</div>
+                  <div class="run-meta">748 agents · BWP 1.4M · FNB · Scheduled 16:00</div>
+                </div>
+                <div class="run-right">
+                  <div class="run-rate" style="color: var(--amber)">Awaiting sign-off</div>
+                </div>
+              </div>
+              <div class="run-item">
+                <div class="run-dot err"></div>
+                <div class="run-info">
+                  <div class="run-name">Batch #STL-0328-04 — Failed</div>
+                  <div class="run-meta">4 agents · BWP 12,400 · Bank returns</div>
+                </div>
+                <div class="run-right">
+                  <div class="run-rate" style="color: var(--red)">Resubmit</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Settlement by Channel — Today</span>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 0">
+              <div class="ch-recon-item">
+                <span class="cr-name" style="color: var(--orange-400)">Orange Money (T+0)</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 38%; background: var(--orange-400)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--orange-400)">BWP 16.0M</span>
+                <span class="pill pill-active" style="font-size: 9px; margin-left: 8px"
+                  ><span class="pill-dot"></span>Settled</span
+                >
+              </div>
+              <div class="ch-recon-item">
+                <span class="cr-name" style="color: var(--teal)">MyZaka (T+0)</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 25%; background: var(--teal)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--teal)">BWP 10.5M</span>
+                <span class="pill pill-active" style="font-size: 9px; margin-left: 8px"
+                  ><span class="pill-dot"></span>Settled</span
+                >
+              </div>
+              <div class="ch-recon-item">
+                <span class="cr-name" style="color: var(--blue)">Bank EFT (T+1)</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 22%; background: var(--blue)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--blue)">BWP 9.3M</span>
+                <span class="pill pill-pending" style="font-size: 9px; margin-left: 8px"
+                  ><span class="pill-dot"></span>Partial</span
+                >
+              </div>
+              <div class="ch-recon-item">
+                <span class="cr-name" style="color: var(--amber)">Cash (same-day)</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 15%; background: var(--amber)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--amber)">BWP 6.3M</span>
+                <span class="pill pill-pending" style="font-size: 9px; margin-left: 8px"
+                  ><span class="pill-dot"></span>Pending</span
+                >
+              </div>
+            </div>
+            <div style="margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--sand-200)">
+              <div class="mini-row">
+                <span class="mini-k">Total settled confirmed</span
+                ><span class="mini-v" style="color: var(--teal)">BWP 38.7M</span>
+              </div>
+              <div class="mini-row">
+                <span class="mini-k">Pending bank confirmation</span
+                ><span class="mini-v" style="color: var(--amber)">BWP 200K</span>
+              </div>
+              <div class="mini-row">
+                <span class="mini-k">Failed — resubmit required</span
+                ><span class="mini-v" style="color: var(--red)">BWP 12,400</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick batch status strip -->
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px">
+          <div
+            class="stat-card"
+            style="cursor: pointer; border-left: 3px solid var(--blue)"
+            (click)="switchStl('processing')"
+          >
+            <div class="stat-label">Batch #01 — Brokers</div>
+            <div
+              style="
+                font-family: var(--font-brand);
+                font-size: 18px;
+                font-weight: 700;
+                color: var(--blue);
+              "
+            >
+              BWP 18.2M
+            </div>
+            <div style="font-size: 11px; color: var(--blue); margin-top: 4px">
+              Processing · ABSA
+            </div>
+          </div>
+          <div
+            class="stat-card"
+            style="cursor: pointer; border-left: 3px solid var(--amber)"
+            (click)="switchStl('pending')"
+          >
+            <div class="stat-label">Batch #02 — Agents</div>
+            <div
+              style="
+                font-family: var(--font-brand);
+                font-size: 18px;
+                font-weight: 700;
+                color: var(--amber);
+              "
+            >
+              BWP 1.4M
+            </div>
+            <div style="font-size: 11px; color: var(--amber); margin-top: 4px">
+              Pending approval · 16:00
+            </div>
+          </div>
+          <div
+            class="stat-card"
+            style="cursor: pointer; border-left: 3px solid var(--teal)"
+            (click)="switchStl('confirmed')"
+          >
+            <div class="stat-label">Batch #03 — Aggregators</div>
+            <div
+              style="
+                font-family: var(--font-brand);
+                font-size: 18px;
+                font-weight: 700;
+                color: var(--teal);
+              "
+            >
+              BWP 4.9M
+            </div>
+            <div style="font-size: 11px; color: var(--teal); margin-top: 4px">Confirmed · FNB</div>
+          </div>
+          <div
+            class="stat-card"
+            style="cursor: pointer; border-left: 3px solid var(--red)"
+            (click)="switchStl('failed')"
+          >
+            <div class="stat-label">Batch #04 — Failed agents</div>
+            <div
+              style="
+                font-family: var(--font-brand);
+                font-size: 18px;
+                font-weight: 700;
+                color: var(--red);
+              "
+            >
+              BWP 12,400
+            </div>
+            <div style="font-size: 11px; color: var(--red); margin-top: 4px">
+              4 bank returns · Resubmit
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PENDING APPROVAL -->
+      <div class="ssub" id="ssub-pending">
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+          "
+        >
+          <div>
+            <div
+              style="
+                font-family: var(--font-brand);
+                font-size: 14px;
+                font-weight: 600;
+                color: var(--orange-900);
+                margin-bottom: 2px;
+              "
+            >
+              Pending Approval — 2 batches
+            </div>
+            <div style="font-size: 11px; color: var(--orange-600)">
+              Settlement batches awaiting officer sign-off before submission to clearing
+            </div>
+          </div>
+          <div style="display: flex; gap: 8px">
+            <button
+              class="btn btn-outline"
+              (click)="showToast('Both batches rejected — back to queue', 'error')"
+            >
+              Reject All
+            </button>
+            <button
+              class="btn btn-primary"
+              (click)="showToast('Both batches approved and submitted to clearing', 'success')"
+            >
+              Approve All
+            </button>
+          </div>
+        </div>
+
+        <div
+          class="batch-card bc-pending"
+          (click)="switchStl('netting'); showToast('Batch #02 detail opened', 'warning')"
+        >
+          <div class="batch-header">
+            <div class="batch-id">#STL-2026-0328-02</div>
+            <span class="pill pill-pending" style="font-size: 9px"
+              ><span class="pill-dot"></span>Pending Approval</span
+            >
+            <span class="risk-badge rb-med" style="margin-left: auto">Due 16:00 today</span>
+          </div>
+          <div class="batch-meta-row">
+            <div class="bm-item">
+              <div class="bm-lbl">Tier</div>
+              <div class="bm-val">Agents (748)</div>
+            </div>
+            <div class="bm-item">
+              <div class="bm-lbl">Gross Amount</div>
+              <div class="bm-val">BWP 1,843,200</div>
+            </div>
+            <div class="bm-item">
+              <div class="bm-lbl">Less Commissions</div>
+              <div class="bm-val" style="color: var(--amber)">-BWP 38,707</div>
+            </div>
+            <div class="bm-item">
+              <div class="bm-lbl">Net Payable</div>
+              <div class="bm-val" style="color: var(--teal)">BWP 1,804,493</div>
+            </div>
+            <div class="bm-item">
+              <div class="bm-lbl">Clearing Bank</div>
+              <div class="bm-val">FNB Botswana</div>
+            </div>
+          </div>
+          <div class="batch-actions">
+            <button
+              class="btn btn-outline"
+              style="font-size: 11px"
+              (click)="
+                $event.stopPropagation(); showToast('Batch #02 detail report opened', 'success')
+              "
+            >
+              View Detail
+            </button>
+            <button
+              class="btn btn-outline"
+              style="font-size: 11px"
+              (click)="
+                $event.stopPropagation();
+                showToast('Batch #02 rejected — back to review queue', 'error')
+              "
+            >
+              Reject
+            </button>
+            <button
+              class="btn btn-primary"
+              style="font-size: 11px"
+              (click)="
+                $event.stopPropagation();
+                showToast('Batch #02 approved — submitted to FNB Botswana', 'success')
+              "
+            >
+              Approve &amp; Submit
+            </button>
+          </div>
+        </div>
+
+        <div
+          class="batch-card bc-pending"
+          (click)="showToast('Batch #05 detail opened', 'warning')"
+        >
+          <div class="batch-header">
+            <div class="batch-id">#STL-2026-0328-05</div>
+            <span class="pill pill-pending" style="font-size: 9px"
+              ><span class="pill-dot"></span>Pending Approval</span
+            >
+            <span class="risk-badge rb-low" style="margin-left: auto">Due EOD today</span>
+          </div>
+          <div class="batch-meta-row">
+            <div class="bm-item">
+              <div class="bm-lbl">Tier</div>
+              <div class="bm-val">Partners (82)</div>
+            </div>
+            <div class="bm-item">
+              <div class="bm-lbl">Gross Amount</div>
+              <div class="bm-val">BWP 5,900,000</div>
+            </div>
+            <div class="bm-item">
+              <div class="bm-lbl">Less Commissions</div>
+              <div class="bm-val" style="color: var(--amber)">-BWP 289,400</div>
+            </div>
+            <div class="bm-item">
+              <div class="bm-lbl">Net Payable</div>
+              <div class="bm-val" style="color: var(--teal)">BWP 5,610,600</div>
+            </div>
+            <div class="bm-item">
+              <div class="bm-lbl">Clearing Bank</div>
+              <div class="bm-val">ABSA Botswana</div>
+            </div>
+          </div>
+          <div class="batch-actions">
+            <button
+              class="btn btn-outline"
+              style="font-size: 11px"
+              (click)="$event.stopPropagation(); showToast('Batch #05 detail opened', 'success')"
+            >
+              View Detail
+            </button>
+            <button
+              class="btn btn-outline"
+              style="font-size: 11px"
+              (click)="$event.stopPropagation(); showToast('Batch #05 rejected', 'error')"
+            >
+              Reject
+            </button>
+            <button
+              class="btn btn-primary"
+              style="font-size: 11px"
+              (click)="
+                $event.stopPropagation();
+                showToast('Batch #05 approved — submitted to ABSA', 'success')
+              "
+            >
+              Approve &amp; Submit
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROCESSING -->
+      <div class="ssub" id="ssub-processing">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Processing — 1 batch in transit
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Batches submitted to clearing and awaiting bank confirmation
+          </div>
+        </div>
+
+        <div class="rmetric-strip">
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">In Transit</div>
+            <div class="rmetric-val" style="color: var(--blue)">BWP 18.2M</div>
+            <div class="rmetric-sub">1 batch · 312 merchants</div>
+          </div>
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">Submitted At</div>
+            <div class="rmetric-val" style="font-size: 14px; color: var(--blue)">14:00</div>
+            <div class="rmetric-sub">Today — ABSA cutoff 14:30</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">Expected Confirm</div>
+            <div class="rmetric-val" style="font-size: 14px; color: var(--amber)">~16:30</div>
+            <div class="rmetric-sub warn">ABSA processing time</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Confirmation Rate (30d)</div>
+            <div class="rmetric-val" style="color: var(--teal)">99.5%</div>
+            <div class="rmetric-sub">ABSA history</div>
+          </div>
+          <div class="rmetric c-orange">
+            <div class="rmetric-lbl">Merchants</div>
+            <div class="rmetric-val" style="color: var(--orange-400)">312</div>
+            <div class="rmetric-sub">Broker tier</div>
+          </div>
+        </div>
+
+        <div class="batch-card bc-approved">
+          <div class="batch-header">
+            <div class="batch-id">#STL-2026-0328-01</div>
+            <span
+              class="pill"
+              style="font-size: 9px; background: var(--blue-bg); color: var(--blue-dark)"
+              ><span class="pill-dot" style="background: var(--blue)"></span>Processing</span
+            >
+            <span class="risk-badge rb-low" style="margin-left: auto"
+              >Est. confirmation ~16:30</span
+            >
+          </div>
+          <div class="batch-meta-row">
+            <div class="bm-item">
+              <div class="bm-lbl">Merchants</div>
+              <div class="bm-val">312 brokers</div>
+            </div>
+            <div class="bm-item">
+              <div class="bm-lbl">Gross Amount</div>
+              <div class="bm-val">BWP 18,541,600</div>
+            </div>
+            <div class="bm-item">
+              <div class="bm-lbl">Less: Commissions</div>
+              <div class="bm-val" style="color: var(--amber)">-BWP 388,200</div>
+            </div>
+            <div class="bm-item">
+              <div class="bm-lbl">Net Submitted</div>
+              <div class="bm-val" style="color: var(--blue)">BWP 18,153,400</div>
+            </div>
+            <div class="bm-item">
+              <div class="bm-lbl">Clearing Bank</div>
+              <div class="bm-val">ABSA Botswana</div>
+            </div>
+          </div>
+          <div style="margin-top: 10px">
+            <div class="progress-row" style="margin-bottom: 0">
+              <div class="progress-label">
+                <span>Processing progress</span
+                ><span style="color: var(--blue); font-weight: 600">68% complete</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill blue" style="width: 68%"></div>
+              </div>
+            </div>
+          </div>
+          <div class="batch-actions">
+            <button
+              class="btn btn-outline"
+              style="font-size: 11px"
+              (click)="showToast('ABSA transaction reference: ABSA-TXN-2026032814001', 'success')"
+            >
+              Bank Reference
+            </button>
+            <button
+              class="btn btn-outline"
+              style="font-size: 11px"
+              (click)="showToast('Batch detail exported', 'success')"
+            >
+              Export Detail
+            </button>
+            <button
+              class="btn btn-danger"
+              style="font-size: 11px"
+              (click)="
+                showToast('Recall request sent to ABSA — requires bank confirmation', 'error')
+              "
+            >
+              Recall (emergency)
+            </button>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 16px">
+          <div class="card-head">
+            <span class="card-title">Batch Merchant Breakdown — #STL-0328-01</span>
+          </div>
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Merchant</th>
+                <th>Gross Settlement</th>
+                <th>Commission Deducted</th>
+                <th>Net Payable</th>
+                <th>Bank</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr (click)="showToast('Settlement record opened for Kabo', 'warning')">
+                <td>
+                  <div class="merchant-cell">
+                    <div class="m-av" style="background: #fff5ec; color: #e07a0a">KM</div>
+                    <div>
+                      <div class="m-name">Kabo Mosimanegape</div>
+                      <div class="m-type">BL-M-00124</div>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="amt">BWP 482,400</span></td>
+                <td style="font-size: 12px; color: var(--amber)">-BWP 16,884</td>
+                <td><span class="amt" style="color: var(--teal)">BWP 465,516</span></td>
+                <td style="font-size: 11px">ABSA ****4421</td>
+              </tr>
+              <tr (click)="showToast('Settlement record opened for Bonolo', 'warning')">
+                <td>
+                  <div class="merchant-cell">
+                    <div class="m-av" style="background: #e6f1fb; color: #185fa5">BK</div>
+                    <div>
+                      <div class="m-name">Bonolo Kgari Insurance</div>
+                      <div class="m-type">BL-M-00501</div>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="amt">BWP 391,800</span></td>
+                <td style="font-size: 12px; color: var(--amber)">-BWP 13,713</td>
+                <td><span class="amt" style="color: var(--teal)">BWP 378,087</span></td>
+                <td style="font-size: 11px">FNB ****8812</td>
+              </tr>
+              <tr (click)="showToast('Settlement record opened', 'warning')">
+                <td>
+                  <div class="merchant-cell">
+                    <div class="m-av" style="background: var(--teal-bg); color: var(--teal-dark)">
+                      MO
+                    </div>
+                    <div>
+                      <div class="m-name">Moabi &amp; Associates</div>
+                      <div class="m-type">BL-M-00289</div>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="amt">BWP 312,200</span></td>
+                <td style="font-size: 12px; color: var(--amber)">-BWP 10,927</td>
+                <td><span class="amt" style="color: var(--teal)">BWP 301,273</span></td>
+                <td style="font-size: 11px">Stanbic ****2241</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- CONFIRMED -->
+      <div class="ssub" id="ssub-confirmed">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Confirmed Today — 3 batches
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Settlements confirmed and funds credited to merchant bank accounts
+          </div>
+        </div>
+        <div class="rmetric-strip">
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Confirmed Today</div>
+            <div class="rmetric-val" style="color: var(--teal)">BWP 38.7M</div>
+            <div class="rmetric-sub">3 batches confirmed</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Merchants Paid</div>
+            <div class="rmetric-val" style="color: var(--teal)">924</div>
+            <div class="rmetric-sub">Of 1,284 active</div>
+          </div>
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">Mobile Money (T+0)</div>
+            <div class="rmetric-val" style="color: var(--blue)">BWP 26.5M</div>
+            <div class="rmetric-sub">Real-time settled</div>
+          </div>
+          <div class="rmetric c-orange">
+            <div class="rmetric-lbl">Bank EFT Confirmed</div>
+            <div class="rmetric-val" style="color: var(--orange-400)">BWP 4.9M</div>
+            <div class="rmetric-sub">Batch #03 only</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">Bank EFT Pending</div>
+            <div class="rmetric-val" style="color: var(--amber)">BWP 7.3M</div>
+            <div class="rmetric-sub warn">Batches #01, #02</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Confirmed Settlement Batches</span
+            ><button
+              class="card-action"
+              (click)="showToast('Confirmation receipts exported', 'success')"
+            >
+              Export receipts →
+            </button>
+          </div>
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Batch ID</th>
+                <th>Merchants</th>
+                <th>Submitted</th>
+                <th>Confirmed</th>
+                <th>Net Settled</th>
+                <th>Bank ACK</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr (click)="showToast('Batch #03 detail opened', 'warning')">
+                <td style="font-size: 11px; font-family: var(--font-brand)">#STL-0328-03</td>
+                <td style="font-size: 12px">142 aggregators</td>
+                <td style="font-size: 11px; color: var(--orange-600)">12:00</td>
+                <td style="font-size: 11px; color: var(--teal)">13:58 ✓</td>
+                <td><span class="amt" style="color: var(--teal)">BWP 4,902,700</span></td>
+                <td style="font-size: 11px; font-family: var(--font-brand)">
+                  FNB-ACK-202603281358
+                </td>
+                <td>
+                  <button
+                    class="btn btn-outline"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="$event.stopPropagation(); showToast('Receipt downloaded', 'success')"
+                  >
+                    Receipt
+                  </button>
+                </td>
+              </tr>
+              <tr (click)="showToast('Mobile Money settlement detail opened', 'warning')">
+                <td style="font-size: 11px; font-family: var(--font-brand)">OM-T0-0328</td>
+                <td style="font-size: 12px">14,281 txns</td>
+                <td style="font-size: 11px; color: var(--orange-600)">Real-time</td>
+                <td style="font-size: 11px; color: var(--teal)">Real-time ✓</td>
+                <td><span class="amt" style="color: var(--teal)">BWP 16,012,800</span></td>
+                <td style="font-size: 11px; font-family: var(--font-brand)">OM-BATCH-0328</td>
+                <td>
+                  <button
+                    class="btn btn-outline"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="$event.stopPropagation(); showToast('Receipt downloaded', 'success')"
+                  >
+                    Receipt
+                  </button>
+                </td>
+              </tr>
+              <tr (click)="showToast('MyZaka settlement detail opened', 'warning')">
+                <td style="font-size: 11px; font-family: var(--font-brand)">MZ-T0-0328</td>
+                <td style="font-size: 12px">9,421 txns</td>
+                <td style="font-size: 11px; color: var(--orange-600)">Real-time</td>
+                <td style="font-size: 11px; color: var(--teal)">Real-time ✓</td>
+                <td><span class="amt" style="color: var(--teal)">BWP 10,524,600</span></td>
+                <td style="font-size: 11px; font-family: var(--font-brand)">FNB-MZ-BATCH-0328</td>
+                <td>
+                  <button
+                    class="btn btn-outline"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="$event.stopPropagation(); showToast('Receipt downloaded', 'success')"
+                  >
+                    Receipt
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- FAILED / RETURNS -->
+      <div class="ssub" id="ssub-failed">
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+          "
+        >
+          <div>
+            <div
+              style="
+                font-family: var(--font-brand);
+                font-size: 14px;
+                font-weight: 600;
+                color: var(--orange-900);
+                margin-bottom: 2px;
+              "
+            >
+              Failed Settlements &amp; Bank Returns — 4
+            </div>
+            <div style="font-size: 11px; color: var(--orange-600)">
+              Settlements rejected by the bank or returned after submission
+            </div>
+          </div>
+          <button
+            class="btn btn-primary"
+            (click)="showToast('All 4 failed settlements resubmitted', 'success')"
+          >
+            Resubmit All 4
+          </button>
+        </div>
+        <div
+          class="info-box"
+          style="
+            background: var(--red-bg);
+            border-color: rgba(226, 75, 74, 0.25);
+            color: var(--red-dark);
+          "
+        >
+          <strong>4 settlements failed.</strong> Total of BWP 12,400 has not been paid to merchants.
+          Review the return codes and resubmit or escalate.
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Failed Settlement Records</span
+            ><button
+              class="card-action"
+              (click)="showToast('Failed settlements exported', 'success')"
+            >
+              Export →
+            </button>
+          </div>
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Ref</th>
+                <th>Merchant</th>
+                <th>Amount</th>
+                <th>Bank</th>
+                <th>Return Code</th>
+                <th>Reason</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr (click)="showToast('Failed settlement detail opened', 'warning')">
+                <td style="font-size: 11px; font-family: var(--font-brand)">#STL-F-001</td>
+                <td>
+                  <div class="merchant-cell">
+                    <div class="m-av" style="background: var(--red-bg); color: var(--red-dark)">
+                      DM
+                    </div>
+                    <div>
+                      <div class="m-name">Dineo Mabusa Agency</div>
+                      <div class="m-type">BL-M-00156</div>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="amt" style="color: var(--red)">BWP 3,200</span></td>
+                <td style="font-size: 11px">FNB Botswana</td>
+                <td style="font-size: 11px; font-family: var(--font-brand); color: var(--red)">
+                  R01
+                </td>
+                <td style="font-size: 11px; color: var(--red)">Account closed</td>
+                <td>
+                  <button
+                    class="btn btn-outline"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="
+                      $event.stopPropagation();
+                      navigate('wallet');
+                      showToast('Bank details update requested', 'warning')
+                    "
+                  >
+                    Update Bank
+                  </button>
+                </td>
+              </tr>
+              <tr (click)="showToast('Failed settlement detail opened', 'warning')">
+                <td style="font-size: 11px; font-family: var(--font-brand)">#STL-F-002</td>
+                <td>
+                  <div class="merchant-cell">
+                    <div class="m-av" style="background: #faeeda; color: #854f0b">SR</div>
+                    <div>
+                      <div class="m-name">Segametsi Retail Hub</div>
+                      <div class="m-type">BL-M-00318</div>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="amt" style="color: var(--amber)">BWP 4,800</span></td>
+                <td style="font-size: 11px">ABSA Botswana</td>
+                <td style="font-size: 11px; font-family: var(--font-brand); color: var(--amber)">
+                  R04
+                </td>
+                <td style="font-size: 11px; color: var(--amber)">Incorrect account number</td>
+                <td>
+                  <button
+                    class="btn btn-primary"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="
+                      $event.stopPropagation();
+                      showToast(
+                        'Segametsi settlement resubmitted with corrected account',
+                        'success'
+                      )
+                    "
+                  >
+                    Correct &amp; Resubmit
+                  </button>
+                </td>
+              </tr>
+              <tr (click)="showToast('Failed settlement detail opened', 'warning')">
+                <td style="font-size: 11px; font-family: var(--font-brand)">#STL-F-003</td>
+                <td>
+                  <div class="merchant-cell">
+                    <div class="m-av" style="background: var(--sand-100); color: var(--orange-700)">
+                      SL
+                    </div>
+                    <div>
+                      <div class="m-name">Selemo Life Agency</div>
+                      <div class="m-type">BL-M-00412</div>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="amt" style="color: var(--amber)">BWP 2,400</span></td>
+                <td style="font-size: 11px">Stanbic Bank</td>
+                <td style="font-size: 11px; font-family: var(--font-brand); color: var(--amber)">
+                  R09
+                </td>
+                <td style="font-size: 11px; color: var(--amber)">Account frozen</td>
+                <td>
+                  <button
+                    class="btn btn-outline"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="
+                      $event.stopPropagation();
+                      showToast('Selemo notified — account freeze investigation', 'warning')
+                    "
+                  >
+                    Investigate
+                  </button>
+                </td>
+              </tr>
+              <tr (click)="showToast('Failed settlement detail opened', 'warning')">
+                <td style="font-size: 11px; font-family: var(--font-brand)">#STL-F-004</td>
+                <td>
+                  <div class="merchant-cell">
+                    <div
+                      class="m-av"
+                      style="background: var(--orange-50); color: var(--orange-500)"
+                    >
+                      UK
+                    </div>
+                    <div>
+                      <div class="m-name">Unknown Agent #7</div>
+                      <div class="m-type">BL-M-00621</div>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="amt" style="color: var(--red)">BWP 2,000</span></td>
+                <td style="font-size: 11px">BancABC</td>
+                <td style="font-size: 11px; font-family: var(--font-brand); color: var(--red)">
+                  R06
+                </td>
+                <td style="font-size: 11px; color: var(--red)">No mandate/authority</td>
+                <td>
+                  <button
+                    class="btn btn-danger"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="
+                      $event.stopPropagation();
+                      showToast('Settlement voided — funds returned to suspense', 'error')
+                    "
+                  >
+                    Void &amp; Suspense
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- COMMISSION NETTING -->
+      <div class="ssub" id="ssub-netting">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Commission Netting
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Commissions are deducted from gross collections before settlement — reducing payout and
+            admin overhead
+          </div>
+        </div>
+        <div class="rmetric-strip">
+          <div class="rmetric c-orange">
+            <div class="rmetric-lbl">Gross Collections (MTD)</div>
+            <div class="rmetric-val" style="color: var(--orange-400)">BWP 42.1M</div>
+            <div class="rmetric-sub">Before netting</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">Commissions Netted</div>
+            <div class="rmetric-val" style="color: var(--amber)">BWP 1.26M</div>
+            <div class="rmetric-sub warn">3.0% avg rate</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Net Settled to Merchants</div>
+            <div class="rmetric-val" style="color: var(--teal)">BWP 40.8M</div>
+            <div class="rmetric-sub">After netting</div>
+          </div>
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">Float Advances Netted</div>
+            <div class="rmetric-val" style="color: var(--blue)">BWP 380K</div>
+            <div class="rmetric-sub">Recovered from settlements</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Net to BotswanaLife</div>
+            <div class="rmetric-val" style="color: var(--teal)">BWP 40.4M</div>
+            <div class="rmetric-sub">After all deductions</div>
+          </div>
+        </div>
+        <div class="two-col" style="margin-bottom: 16px">
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Netting by Tier — March 2026</span>
+            </div>
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>Tier</th>
+                  <th>Gross</th>
+                  <th>Commission</th>
+                  <th>Rate</th>
+                  <th>Net Payable</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr (click)="switchStl('waterfall')">
+                  <td><span class="tier-tag tier-agg">Aggregators</span></td>
+                  <td><span class="amt">BWP 20.2M</span></td>
+                  <td style="font-size: 12px; color: var(--amber)">-BWP 788K</td>
+                  <td style="font-size: 12px; color: var(--orange-400)">3.9%</td>
+                  <td><span class="amt" style="color: var(--teal)">BWP 19.4M</span></td>
+                </tr>
+                <tr (click)="switchStl('waterfall')">
+                  <td><span class="tier-tag tier-broker">Brokers</span></td>
+                  <td><span class="amt">BWP 12.6M</span></td>
+                  <td style="font-size: 12px; color: var(--amber)">-BWP 388K</td>
+                  <td style="font-size: 12px; color: var(--orange-400)">3.1%</td>
+                  <td><span class="amt" style="color: var(--teal)">BWP 12.2M</span></td>
+                </tr>
+                <tr (click)="switchStl('waterfall')">
+                  <td><span class="tier-tag tier-partner">Partners</span></td>
+                  <td><span class="amt">BWP 5.9M</span></td>
+                  <td style="font-size: 12px; color: var(--amber)">-BWP 289K</td>
+                  <td style="font-size: 12px; color: var(--orange-400)">4.9%</td>
+                  <td><span class="amt" style="color: var(--teal)">BWP 5.6M</span></td>
+                </tr>
+                <tr (click)="switchStl('waterfall')">
+                  <td><span class="tier-tag tier-agent">Agents</span></td>
+                  <td><span class="amt">BWP 3.4M</span></td>
+                  <td style="font-size: 12px; color: var(--amber)">-BWP 72K</td>
+                  <td style="font-size: 12px; color: var(--orange-400)">2.1%</td>
+                  <td><span class="amt" style="color: var(--teal)">BWP 3.3M</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Netting vs Manual Payout Split</span>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 0">
+              <div class="ch-recon-item">
+                <span class="cr-name">Commission netting (default)</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 82%; background: var(--teal)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--teal)">82%</span>
+              </div>
+              <div class="ch-recon-item">
+                <span class="cr-name">Separate manual payout</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 18%; background: var(--orange-400)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--orange-400)">18%</span>
+              </div>
+            </div>
+            <div style="margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--sand-200)">
+              <div class="mini-row">
+                <span class="mini-k">Netting saves per batch</span
+                ><span class="mini-v" style="color: var(--teal)">~BWP 4.20 EFT fee</span>
+              </div>
+              <div class="mini-row">
+                <span class="mini-k">Annual netting savings (est.)</span
+                ><span class="mini-v" style="color: var(--teal)">BWP 24,000</span>
+              </div>
+              <div class="mini-row">
+                <span class="mini-k">Merchants on manual payout</span
+                ><span class="mini-v" style="color: var(--orange-400)">231</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SETTLEMENT WATERFALL -->
+      <div class="ssub" id="ssub-waterfall">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Settlement Waterfall — March 2026
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Gross collections → all deductions → net amount settled to insurer account
+          </div>
+        </div>
+        <div class="card" style="margin-bottom: 16px">
+          <div class="card-head">
+            <span class="card-title">Monthly Settlement Waterfall</span
+            ><button
+              class="card-action"
+              (click)="showToast('Waterfall report downloaded', 'success')"
+            >
+              Download PDF →
+            </button>
+          </div>
+          <div class="waterfall-row">
+            <div class="wf-label" style="font-weight: 600; color: var(--orange-900)">
+              Gross premium collections (MTD)
+            </div>
+            <div></div>
+            <div class="wf-credit">BWP 42,100,000</div>
+          </div>
+          <div class="waterfall-row">
+            <div class="wf-indent">Less: Agent commissions (2.1% avg)</div>
+            <div></div>
+            <div class="wf-debit">-BWP 72,100</div>
+          </div>
+          <div class="waterfall-row">
+            <div class="wf-indent">Less: Broker commissions (3.1% avg)</div>
+            <div></div>
+            <div class="wf-debit">-BWP 388,200</div>
+          </div>
+          <div class="waterfall-row">
+            <div class="wf-indent">Less: Aggregator commissions (3.9% avg)</div>
+            <div></div>
+            <div class="wf-debit">-BWP 788,200</div>
+          </div>
+          <div class="waterfall-row">
+            <div class="wf-indent">Less: Partner commissions (4.9% avg)</div>
+            <div></div>
+            <div class="wf-debit">-BWP 289,400</div>
+          </div>
+          <div class="waterfall-row" style="background: var(--sand-50)">
+            <div class="wf-label" style="font-weight: 600">Subtotal after commissions</div>
+            <div></div>
+            <div class="wf-net">BWP 40,562,100</div>
+          </div>
+          <div class="waterfall-row">
+            <div class="wf-indent">Less: Float advance recoveries</div>
+            <div></div>
+            <div class="wf-debit">-BWP 380,000</div>
+          </div>
+          <div class="waterfall-row">
+            <div class="wf-indent">Less: Suspense holdback</div>
+            <div></div>
+            <div class="wf-debit">-BWP 82,400</div>
+          </div>
+          <div class="waterfall-row">
+            <div class="wf-indent">Less: Bank EFT settlement fees</div>
+            <div></div>
+            <div class="wf-debit">-BWP 17,228</div>
+          </div>
+          <div class="waterfall-row">
+            <div class="wf-indent">Less: Mobile money gateway fees</div>
+            <div></div>
+            <div class="wf-debit">-BWP 214,750</div>
+          </div>
+          <div class="waterfall-row">
+            <div class="wf-indent">Less: Failed settlement holdback</div>
+            <div></div>
+            <div class="wf-debit">-BWP 12,400</div>
+          </div>
+          <div class="waterfall-row wf-total-row">
+            <div
+              class="wf-label"
+              style="font-weight: 700; color: var(--orange-900); font-size: 13px"
+            >
+              Net amount settled to BotswanaLife
+            </div>
+            <div></div>
+            <div class="wf-net" style="color: var(--teal); font-size: 16px">BWP 39,855,322</div>
+          </div>
+          <div style="padding: 12px; font-size: 11px; color: var(--orange-600)">
+            Effective net settlement rate:
+            <strong style="color: var(--orange-900)">94.7%</strong> of gross collections · Industry
+            benchmark: 92–96%
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <div class="card-head"><span class="card-title">Deduction Summary</span></div>
+            <div style="display: flex; flex-direction: column; gap: 0">
+              <div class="ch-recon-item">
+                <span class="cr-name">All commissions</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 73%; background: var(--amber)"></div>
+                </div>
+                <span style="font-size: 11px; color: var(--amber); font-weight: 600"
+                  >BWP 1.54M</span
+                >
+              </div>
+              <div class="ch-recon-item">
+                <span class="cr-name">Float recoveries</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 18%; background: var(--orange-400)"></div>
+                </div>
+                <span style="font-size: 11px; color: var(--orange-400); font-weight: 600"
+                  >BWP 380K</span
+                >
+              </div>
+              <div class="ch-recon-item">
+                <span class="cr-name">Gateway &amp; bank fees</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 11%; background: var(--blue)"></div>
+                </div>
+                <span style="font-size: 11px; color: var(--blue); font-weight: 600">BWP 232K</span>
+              </div>
+              <div class="ch-recon-item">
+                <span class="cr-name">Suspense &amp; failed</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 5%; background: var(--red)"></div>
+                </div>
+                <span style="font-size: 11px; color: var(--red); font-weight: 600">BWP 95K</span>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><span class="card-title">YTD Waterfall Comparison</span></div>
+            <div class="mini-row">
+              <span class="mini-k">Jan 2026 net rate</span><span class="mini-v">94.1%</span>
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">Feb 2026 net rate</span><span class="mini-v">94.4%</span>
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">Mar 2026 net rate (MTD)</span
+              ><span class="mini-v" style="color: var(--teal)">94.7% ↑</span>
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">Industry benchmark range</span><span class="mini-v">92–96%</span>
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">YTD gross collected</span><span class="mini-v">BWP 117.8M</span>
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">YTD net settled</span
+              ><span class="mini-v" style="color: var(--teal)">BWP 111.5M</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLA & TIMING -->
+      <div class="ssub" id="ssub-sla">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Settlement SLA &amp; Timing
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Processing time performance against T+0 (mobile) and T+1 (bank) settlement targets
+          </div>
+        </div>
+        <div class="rmetric-strip">
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">T+0 Rate (mobile)</div>
+            <div class="rmetric-val" style="color: var(--teal)">100%</div>
+            <div class="rmetric-sub">All mobile money real-time</div>
+          </div>
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">T+1 Rate (EFT)</div>
+            <div class="rmetric-val" style="color: var(--blue)">96.2%</div>
+            <div class="rmetric-sub">BISS same-day batches</div>
+          </div>
+          <div class="rmetric c-orange">
+            <div class="rmetric-lbl">Same-day (overall)</div>
+            <div class="rmetric-val" style="color: var(--orange-400)">78%</div>
+            <div class="rmetric-sub">Target: ≥75% ✓</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">T+2 or later</div>
+            <div class="rmetric-val" style="color: var(--amber)">3%</div>
+            <div class="rmetric-sub warn">Delayed batches</div>
+          </div>
+          <div class="rmetric c-red">
+            <div class="rmetric-lbl">SLA Breaches (MTD)</div>
+            <div class="rmetric-val" style="color: var(--red)">2</div>
+            <div class="rmetric-sub neg">Late confirmations</div>
+          </div>
+        </div>
+        <div class="two-col" style="margin-bottom: 16px">
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Settlement Time Distribution</span>
+            </div>
+            <div class="progress-row">
+              <div class="progress-label">
+                <span>Real-time T+0 (mobile money)</span
+                ><span style="color: var(--teal); font-weight: 600">63%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill teal" style="width: 63%"></div>
+              </div>
+            </div>
+            <div class="progress-row">
+              <div class="progress-label">
+                <span>Same-day T+0 (bank batches)</span
+                ><span style="color: var(--blue); font-weight: 600">15%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill blue" style="width: 15%"></div>
+              </div>
+            </div>
+            <div class="progress-row">
+              <div class="progress-label">
+                <span>Next day T+1 (bank EFT)</span
+                ><span style="color: var(--orange-400); font-weight: 600">19%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width: 19%; background: var(--orange-400)"></div>
+              </div>
+            </div>
+            <div class="progress-row" style="margin-bottom: 0">
+              <div class="progress-label">
+                <span>T+2 or later (delayed)</span
+                ><span style="color: var(--amber); font-weight: 600">3%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width: 3%; background: var(--amber)"></div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><span class="card-title">Bank Batch Cutoff Times</span></div>
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>Bank</th>
+                  <th>Submission Cutoff</th>
+                  <th>Confirm by</th>
+                  <th>SLA Rate</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="font-size: 12px; font-weight: 500">ABSA Botswana</td>
+                  <td style="font-size: 11px">14:30</td>
+                  <td style="font-size: 11px">~16:30 same day</td>
+                  <td style="font-size: 12px; color: var(--teal); font-weight: 600">99.1%</td>
+                </tr>
+                <tr>
+                  <td style="font-size: 12px; font-weight: 500">FNB Botswana</td>
+                  <td style="font-size: 11px">13:00</td>
+                  <td style="font-size: 11px">~15:00 same day</td>
+                  <td style="font-size: 12px; color: var(--orange-400); font-weight: 600">96.8%</td>
+                </tr>
+                <tr>
+                  <td style="font-size: 12px; font-weight: 500">Stanbic Bank</td>
+                  <td style="font-size: 11px">14:00</td>
+                  <td style="font-size: 11px">~16:00 same day</td>
+                  <td style="font-size: 12px; color: var(--teal); font-weight: 600">97.4%</td>
+                </tr>
+                <tr>
+                  <td style="font-size: 12px; font-weight: 500">BancABC</td>
+                  <td style="font-size: 11px">13:30</td>
+                  <td style="font-size: 11px">~15:30 same day</td>
+                  <td style="font-size: 12px; color: var(--teal); font-weight: 600">98.2%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- HISTORY -->
+      <div class="ssub" id="ssub-history">
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+          "
+        >
+          <div>
+            <div
+              style="
+                font-family: var(--font-brand);
+                font-size: 14px;
+                font-weight: 600;
+                color: var(--orange-900);
+                margin-bottom: 2px;
+              "
+            >
+              Settlement History — Last 30 Days
+            </div>
+            <div style="font-size: 11px; color: var(--orange-600)">
+              Complete audit log of all settlement batches submitted and confirmed
+            </div>
+          </div>
+          <button
+            class="btn btn-outline"
+            (click)="showToast('Settlement history exported to PDF', 'success')"
+          >
+            Export History
+          </button>
+        </div>
+        <div style="display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap">
+          <span class="tag active" (click)="filterTag($any($event.currentTarget))"
+            >All batches</span
+          >
+          <span class="tag" (click)="filterTag($any($event.currentTarget))">Confirmed</span>
+          <span class="tag" (click)="filterTag($any($event.currentTarget))">Failed</span>
+          <span class="tag" (click)="filterTag($any($event.currentTarget))">Bank EFT only</span>
+          <span class="tag" (click)="filterTag($any($event.currentTarget))">Mobile Money only</span>
+        </div>
+        <div class="card">
+          <div class="card-head"><span class="card-title">Batch History Log</span></div>
+          <div style="overflow-x: auto">
+            <table class="tbl" style="min-width: 780px">
+              <thead>
+                <tr>
+                  <th>Batch ID</th>
+                  <th>Date</th>
+                  <th>Tier</th>
+                  <th>Merchants</th>
+                  <th>Gross</th>
+                  <th>Net Settled</th>
+                  <th>Bank</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr (click)="showToast('Batch detail opened', 'warning')">
+                  <td style="font-size: 11px; font-family: var(--font-brand)">#STL-0328-03</td>
+                  <td style="font-size: 11px; color: var(--orange-600)">28 Mar 12:00</td>
+                  <td><span class="tier-tag tier-agg">Agg.</span></td>
+                  <td style="font-size: 12px; text-align: center">142</td>
+                  <td><span class="amt">BWP 5.0M</span></td>
+                  <td><span class="amt" style="color: var(--teal)">BWP 4.9M</span></td>
+                  <td style="font-size: 11px">FNB</td>
+                  <td>
+                    <span class="pill pill-active" style="font-size: 9px"
+                      ><span class="pill-dot"></span>Confirmed</span
+                    >
+                  </td>
+                  <td>
+                    <button
+                      class="btn btn-outline"
+                      style="font-size: 10px; padding: 4px 8px"
+                      (click)="$event.stopPropagation(); showToast('Receipt downloaded', 'success')"
+                    >
+                      Receipt
+                    </button>
+                  </td>
+                </tr>
+                <tr (click)="showToast('Batch detail opened', 'warning')">
+                  <td style="font-size: 11px; font-family: var(--font-brand)">#STL-0327-01</td>
+                  <td style="font-size: 11px; color: var(--orange-600)">27 Mar 14:00</td>
+                  <td><span class="tier-tag tier-broker">Broker</span></td>
+                  <td style="font-size: 12px; text-align: center">312</td>
+                  <td><span class="amt">BWP 18.1M</span></td>
+                  <td><span class="amt" style="color: var(--teal)">BWP 17.7M</span></td>
+                  <td style="font-size: 11px">ABSA</td>
+                  <td>
+                    <span class="pill pill-active" style="font-size: 9px"
+                      ><span class="pill-dot"></span>Confirmed</span
+                    >
+                  </td>
+                  <td>
+                    <button
+                      class="btn btn-outline"
+                      style="font-size: 10px; padding: 4px 8px"
+                      (click)="$event.stopPropagation(); showToast('Receipt downloaded', 'success')"
+                    >
+                      Receipt
+                    </button>
+                  </td>
+                </tr>
+                <tr (click)="showToast('Batch detail opened', 'warning')">
+                  <td style="font-size: 11px; font-family: var(--font-brand)">#STL-0327-02</td>
+                  <td style="font-size: 11px; color: var(--orange-600)">27 Mar 16:00</td>
+                  <td><span class="tier-tag tier-agent">Agent</span></td>
+                  <td style="font-size: 12px; text-align: center">748</td>
+                  <td><span class="amt">BWP 1.8M</span></td>
+                  <td><span class="amt" style="color: var(--teal)">BWP 1.7M</span></td>
+                  <td style="font-size: 11px">FNB</td>
+                  <td>
+                    <span class="pill pill-active" style="font-size: 9px"
+                      ><span class="pill-dot"></span>Confirmed</span
+                    >
+                  </td>
+                  <td>
+                    <button
+                      class="btn btn-outline"
+                      style="font-size: 10px; padding: 4px 8px"
+                      (click)="$event.stopPropagation(); showToast('Receipt downloaded', 'success')"
+                    >
+                      Receipt
+                    </button>
+                  </td>
+                </tr>
+                <tr (click)="showToast('Failed batch detail opened', 'warning')">
+                  <td style="font-size: 11px; font-family: var(--font-brand)">#STL-0325-04</td>
+                  <td style="font-size: 11px; color: var(--orange-600)">25 Mar 15:00</td>
+                  <td><span class="tier-tag tier-agent">Agent</span></td>
+                  <td style="font-size: 12px; text-align: center">6</td>
+                  <td><span class="amt">BWP 14,400</span></td>
+                  <td><span class="amt" style="color: var(--red)">BWP 0</span></td>
+                  <td style="font-size: 11px">BancABC</td>
+                  <td>
+                    <span class="pill pill-suspended" style="font-size: 9px"
+                      ><span class="pill-dot"></span>Failed</span
+                    >
+                  </td>
+                  <td>
+                    <button
+                      class="btn btn-primary"
+                      style="font-size: 10px; padding: 4px 8px"
+                      (click)="
+                        $event.stopPropagation();
+                        showToast('Batch resubmitted to BancABC', 'success')
+                      "
+                    >
+                      Resubmit
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ANALYTICS -->
+      <div class="ssub" id="ssub-analytics">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Settlement Analytics — 2026
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Settlement volume trends, success rates and net settlement performance
+          </div>
+        </div>
+        <div class="rmetric-strip">
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">YTD Settled</div>
+            <div class="rmetric-val" style="color: var(--teal)">BWP 111.5M</div>
+            <div class="rmetric-sub">Q1 2026</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">YTD Net Rate</div>
+            <div class="rmetric-val" style="color: var(--teal)">94.5%</div>
+            <div class="rmetric-sub">↑ vs 93.8% last year</div>
+          </div>
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">Settlement Batches</div>
+            <div class="rmetric-val" style="color: var(--blue)">84</div>
+            <div class="rmetric-sub">YTD total batches</div>
+          </div>
+          <div class="rmetric c-red">
+            <div class="rmetric-lbl">Failed Batches (YTD)</div>
+            <div class="rmetric-val" style="color: var(--red)">6</div>
+            <div class="rmetric-sub neg">7.1% failure rate</div>
+          </div>
+          <div class="rmetric c-orange">
+            <div class="rmetric-lbl">Fastest Batch (YTD)</div>
+            <div class="rmetric-val" style="color: var(--orange-400)">1h 12m</div>
+            <div class="rmetric-sub">ABSA — Feb 2026</div>
+          </div>
+        </div>
+        <div class="two-col" style="margin-bottom: 16px">
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Monthly Settlement Trend — 2026</span>
+            </div>
+            <div
+              style="
+                display: flex;
+                align-items: flex-end;
+                gap: 6px;
+                height: 80px;
+                margin-bottom: 6px;
+              "
+            >
+              <div
+                style="
+                  flex: 1;
+                  display: flex;
+                  flex-direction: column;
+                  align-items: center;
+                  gap: 4px;
+                "
+              >
+                <div
+                  style="
+                    width: 100%;
+                    border-radius: 3px 3px 0 0;
+                    background: var(--orange-200);
+                    height: 74%;
+                  "
+                ></div>
+                <span
+                  style="font-size: 9px; color: var(--orange-600); font-family: var(--font-brand)"
+                  >Jan</span
+                >
+              </div>
+              <div
+                style="
+                  flex: 1;
+                  display: flex;
+                  flex-direction: column;
+                  align-items: center;
+                  gap: 4px;
+                "
+              >
+                <div
+                  style="
+                    width: 100%;
+                    border-radius: 3px 3px 0 0;
+                    background: var(--orange-400);
+                    opacity: 0.8;
+                    height: 83%;
+                  "
+                ></div>
+                <span
+                  style="font-size: 9px; color: var(--orange-600); font-family: var(--font-brand)"
+                  >Feb</span
+                >
+              </div>
+              <div
+                style="
+                  flex: 1;
+                  display: flex;
+                  flex-direction: column;
+                  align-items: center;
+                  gap: 4px;
+                "
+              >
+                <div
+                  style="
+                    width: 100%;
+                    border-radius: 3px 3px 0 0;
+                    background: var(--teal);
+                    height: 100%;
+                  "
+                ></div>
+                <span
+                  style="
+                    font-size: 9px;
+                    color: var(--teal);
+                    font-weight: 600;
+                    font-family: var(--font-brand);
+                  "
+                  >Mar</span
+                >
+              </div>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px">
+              <div>
+                <div class="stat-label">Jan net settled</div>
+                <div style="font-family: var(--font-brand); font-size: 14px; font-weight: 700">
+                  BWP 34.8M
+                </div>
+              </div>
+              <div>
+                <div class="stat-label">Feb net settled</div>
+                <div style="font-family: var(--font-brand); font-size: 14px; font-weight: 700">
+                  BWP 36.6M
+                </div>
+              </div>
+              <div>
+                <div class="stat-label">Mar net (MTD)</div>
+                <div
+                  style="
+                    font-family: var(--font-brand);
+                    font-size: 14px;
+                    font-weight: 700;
+                    color: var(--teal);
+                  "
+                >
+                  BWP 39.9M
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><span class="card-title">Failure Analysis — MTD</span></div>
+            <div style="display: flex; flex-direction: column; gap: 0">
+              <div class="ch-recon-item">
+                <span class="cr-name">Account closed (R01)</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 50%; background: var(--red)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--red)">2</span>
+              </div>
+              <div class="ch-recon-item">
+                <span class="cr-name">Wrong account (R04)</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 25%; background: var(--amber)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--amber)">1</span>
+              </div>
+              <div class="ch-recon-item">
+                <span class="cr-name">No mandate (R06)</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 25%; background: var(--orange-400)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--orange-400)">1</span>
+              </div>
+            </div>
+            <div style="margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--sand-200)">
+              <div class="mini-row">
+                <span class="mini-k">Most common failure cause</span
+                ><span class="mini-v">Account closed (50%)</span>
+              </div>
+              <div class="mini-row">
+                <span class="mini-k">Avg resolution time</span
+                ><span class="mini-v" style="color: var(--teal)">1.4 days</span>
+              </div>
+              <div class="mini-row">
+                <span class="mini-k">Recovery rate (resubmitted)</span
+                ><span class="mini-v" style="color: var(--teal)">87.5%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- /stl-content -->
+  </div>
+  <!-- /stl-layout -->
+</div>

@@ -1,0 +1,3681 @@
+<div class="view active" id="view-kyc">
+  <div class="page-header">
+    <div>
+      <div class="page-title">Compliance &amp; Risk Center</div>
+      <div class="page-sub">
+        28 March 2026 &nbsp;·&nbsp; 94.7% KYC compliant &nbsp;·&nbsp; 3 critical items &nbsp;·&nbsp;
+        Q1 2026 NBFIRA submission due 31 March
+      </div>
+    </div>
+    <div class="header-btns">
+      <button class="btn btn-outline" (click)="switchKyc('regulatory')">Regulatory Calendar</button>
+      <button
+        class="btn btn-primary"
+        (click)="showToast('Bulk KYC refresh initiated — results in ~15 min', 'success')"
+      >
+        Run Bulk KYC Check
+      </button>
+    </div>
+  </div>
+
+  <div class="kyc-layout">
+    <!-- Sub-navigation -->
+    <div class="kyc-subnav">
+      <span class="kyc-subnav-label">Compliance</span>
+      <a class="ksn-item active" id="ksn-overview" (click)="switchKyc('overview')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <rect x=".5" y=".5" width="5" height="5" rx="1" fill="currentColor" />
+          <rect x="7.5" y=".5" width="5" height="5" rx="1" fill="currentColor" opacity=".5" />
+          <rect x=".5" y="7.5" width="5" height="5" rx="1" fill="currentColor" opacity=".5" />
+          <rect x="7.5" y="7.5" width="5" height="5" rx="1" fill="currentColor" opacity=".5" />
+        </svg>
+        Overview
+      </a>
+      <a class="ksn-item" id="ksn-compdash" (click)="switchKyc('compdash')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <path
+            d="M2 10L4.5 6.5l2.5 2 3-4"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        Compliance Dashboard
+      </a>
+      <div class="ksn-divider"></div>
+      <span class="kyc-subnav-label">KYC Verification</span>
+      <a class="ksn-item" id="ksn-pending" (click)="switchKyc('pending')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <circle cx="6.5" cy="6.5" r="5.5" stroke="currentColor" stroke-width="1.2" />
+          <path
+            d="M6.5 4v2.5L8 8"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+        </svg>
+        Pending Reviews
+        <span class="ksn-badge">42</span>
+      </a>
+      <a class="ksn-item" id="ksn-documents" (click)="switchKyc('documents')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <rect
+            x="1.5"
+            y="1"
+            width="8"
+            height="11"
+            rx="1.2"
+            stroke="currentColor"
+            stroke-width="1.2"
+          />
+          <path
+            d="M3.5 4.5h4M3.5 6.5h4M3.5 8.5h2"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+        </svg>
+        Document Checklist
+      </a>
+      <a class="ksn-item" id="ksn-review" (click)="switchKyc('review')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <path
+            d="M1.5 6.5A5 5 0 0111.5 6.5"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+          <circle cx="6.5" cy="6.5" r="2" stroke="currentColor" stroke-width="1.2" />
+        </svg>
+        Review Workflow
+      </a>
+      <div class="ksn-divider"></div>
+      <span class="kyc-subnav-label">AML</span>
+      <a class="ksn-item" id="ksn-aml" (click)="switchKyc('aml')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <path
+            d="M6.5 1.5L2 4v4c0 3 2.5 4.5 4.5 4.5S11 11 11 8V4L6.5 1.5z"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M4.5 6.5l1.5 1.5 2.5-2.5"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        AML Detection
+      </a>
+      <a class="ksn-item" id="ksn-watchlist" (click)="switchKyc('watchlist')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <circle cx="6.5" cy="5.5" r="3" stroke="currentColor" stroke-width="1.2" />
+          <path
+            d="M1.5 11.5c0-2.485 2.239-4.5 5-4.5s5 2.015 5 4.5"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+        </svg>
+        Watchlist Screening
+      </a>
+      <a class="ksn-item" id="ksn-transactions" (click)="switchKyc('transactions')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <rect
+            x="1"
+            y="3.5"
+            width="11"
+            height="7"
+            rx="1.2"
+            stroke="currentColor"
+            stroke-width="1.2"
+          />
+          <path d="M1 6.5h11" stroke="currentColor" stroke-width="1.2" />
+        </svg>
+        Transaction Analysis
+      </a>
+      <div class="ksn-divider"></div>
+      <span class="kyc-subnav-label">Regulatory</span>
+      <a class="ksn-item" id="ksn-regulatory" (click)="switchKyc('regulatory')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <rect
+            x="1"
+            y="2"
+            width="11"
+            height="10"
+            rx="1.2"
+            stroke="currentColor"
+            stroke-width="1.2"
+          />
+          <path
+            d="M1 5.5h11M4 2v3.5M9 2v3.5"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+        </svg>
+        Regulatory Calendar
+      </a>
+      <a class="ksn-item" id="ksn-submissions" (click)="switchKyc('submissions')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <rect
+            x="1.5"
+            y="1"
+            width="10"
+            height="11"
+            rx="1.2"
+            stroke="currentColor"
+            stroke-width="1.2"
+          />
+          <path
+            d="M4 5h5M4 7h5M4 9h3"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+          <path
+            d="M6.5 2.5V5M5 3.5l1.5-1.5L8 3.5"
+            stroke="currentColor"
+            stroke-width="1.1"
+            stroke-linecap="round"
+          />
+        </svg>
+        Regulatory Submissions
+      </a>
+      <div class="ksn-divider"></div>
+      <span class="kyc-subnav-label">Risk &amp; Governance</span>
+      <a class="ksn-item" id="ksn-riskframework" (click)="switchKyc('riskframework')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <path
+            d="M6.5 1.5L2 4v4c0 3 2.5 4.5 4.5 4.5S11 11 11 8V4L6.5 1.5z"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linejoin="round"
+          />
+        </svg>
+        Risk Framework
+      </a>
+      <a class="ksn-item" id="ksn-incidents" (click)="switchKyc('incidents')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <path
+            d="M6.5 1.5L1.5 10.5h10L6.5 1.5z"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M6.5 5.5v2.5M6.5 9.5v.5"
+            stroke="currentColor"
+            stroke-width="1.3"
+            stroke-linecap="round"
+          />
+        </svg>
+        Incident Register
+        <span class="ksn-badge">3</span>
+      </a>
+      <a class="ksn-item" id="ksn-policies" (click)="switchKyc('policies')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <rect
+            x="1.5"
+            y="1"
+            width="8"
+            height="11"
+            rx="1.2"
+            stroke="currentColor"
+            stroke-width="1.2"
+          />
+          <path
+            d="M3.5 4h5M3.5 6h5M3.5 8h3"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+        </svg>
+        Policy Library
+      </a>
+      <a class="ksn-item" id="ksn-audit" (click)="switchKyc('audit')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <rect
+            x="1.5"
+            y="1.5"
+            width="10"
+            height="10"
+            rx="1.2"
+            stroke="currentColor"
+            stroke-width="1.2"
+          />
+          <path
+            d="M4 6.5l1.8 1.8 3.2-3.2"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        Audit Trail
+      </a>
+    </div>
+
+    <!-- Sub-pages -->
+    <div class="kyc-content">
+      <!-- OVERVIEW -->
+      <div class="ksub active" id="ksub-overview">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            KYC &amp; Compliance Overview
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Live compliance posture across all 1,284 active merchants — NBFIRA supervised
+          </div>
+        </div>
+
+        <div class="rmetric-strip">
+          <div class="rmetric c-teal" (click)="switchKyc('pending')">
+            <div class="rmetric-lbl">KYC Compliant</div>
+            <div class="rmetric-val" style="color: var(--teal)">94.7%</div>
+            <div class="rmetric-sub">1,215 / 1,284 merchants</div>
+          </div>
+          <div class="rmetric c-amber" (click)="switchKyc('pending')">
+            <div class="rmetric-lbl">Pending Verification</div>
+            <div class="rmetric-val" style="color: var(--amber)">42</div>
+            <div class="rmetric-sub warn">3 critically overdue</div>
+          </div>
+          <div class="rmetric c-red" (click)="switchKyc('aml')">
+            <div class="rmetric-lbl">AML Alerts (MTD)</div>
+            <div class="rmetric-val" style="color: var(--red)">7</div>
+            <div class="rmetric-sub neg">2 escalated to NBFIRA</div>
+          </div>
+          <div class="rmetric c-blue" (click)="switchKyc('watchlist')">
+            <div class="rmetric-lbl">Watchlist Hits</div>
+            <div class="rmetric-val" style="color: var(--blue)">2</div>
+            <div class="rmetric-sub">Active investigation</div>
+          </div>
+          <div class="rmetric c-orange" (click)="switchKyc('regulatory')">
+            <div class="rmetric-lbl">Regulatory Items Due</div>
+            <div class="rmetric-val" style="color: var(--orange-400)">3</div>
+            <div class="rmetric-sub warn">1 overdue — NBFIRA Q1</div>
+          </div>
+        </div>
+
+        <div class="two-col" style="margin-bottom: 16px">
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Verification Completion Rates</span
+              ><button class="card-action" (click)="switchKyc('pending')">View pending →</button>
+            </div>
+            <div class="progress-row">
+              <div class="progress-label">
+                <span>Identity Verification (Omang/Passport)</span
+                ><span style="color: var(--teal); font-weight: 600">98%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill teal" style="width: 98%"></div>
+              </div>
+            </div>
+            <div class="progress-row">
+              <div class="progress-label">
+                <span>Address Verification</span
+                ><span style="color: var(--teal); font-weight: 600">91%</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" style="width: 91%"></div></div>
+            </div>
+            <div class="progress-row">
+              <div class="progress-label">
+                <span>Bank Account Linked &amp; Verified</span
+                ><span style="color: var(--blue); font-weight: 600">87%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill blue" style="width: 87%"></div>
+              </div>
+            </div>
+            <div class="progress-row">
+              <div class="progress-label">
+                <span>Biometric Capture (PIMS)</span
+                ><span style="color: var(--amber); font-weight: 600">74%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width: 74%; background: var(--amber)"></div>
+              </div>
+            </div>
+            <div class="progress-row">
+              <div class="progress-label">
+                <span>Company Registration (CIPA)</span
+                ><span style="color: var(--orange-400); font-weight: 600">68%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width: 68%; background: var(--orange-400)"></div>
+              </div>
+            </div>
+            <div class="progress-row" style="margin-bottom: 0">
+              <div class="progress-label">
+                <span>PAYE / Tax Clearance</span
+                ><span style="color: var(--red); font-weight: 600">52%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width: 52%; background: var(--red)"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><span class="card-title">Compliance Health by Tier</span></div>
+            <div style="display: flex; flex-direction: column; gap: 0">
+              <div class="ch-recon-item">
+                <span class="cr-name">Brokers (312)</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 99%; background: var(--teal)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--teal)">99%</span>
+              </div>
+              <div class="ch-recon-item">
+                <span class="cr-name">Aggregators (142)</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 97%; background: var(--teal)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--teal)">97%</span>
+              </div>
+              <div class="ch-recon-item">
+                <span class="cr-name">Partners (82)</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 93%; background: var(--orange-400)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--orange-400)">93%</span>
+              </div>
+              <div class="ch-recon-item">
+                <span class="cr-name">Agents (748)</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 91%; background: var(--amber)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--amber)">91%</span>
+              </div>
+            </div>
+            <div style="margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--sand-200)">
+              <div class="mini-row">
+                <span class="mini-k">Fully compliant merchants</span
+                ><span class="mini-v" style="color: var(--teal)">1,215</span>
+              </div>
+              <div class="mini-row">
+                <span class="mini-k">Missing 1 document</span
+                ><span class="mini-v" style="color: var(--amber)">39</span>
+              </div>
+              <div class="mini-row">
+                <span class="mini-k">Missing 2+ documents</span
+                ><span class="mini-v" style="color: var(--red)">30</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Recent KYC Activity</span
+            ><button class="card-action" (click)="switchKyc('audit')">Full audit trail →</button>
+          </div>
+          <div class="cap-feed">
+            <div class="cap-feed-item" (click)="switchKyc('pending')">
+              <div class="cap-dot ok"></div>
+              <div class="cap-feed-info">
+                <div class="cap-feed-name">Kabo Mosimanegape — KYC renewed</div>
+                <div class="cap-feed-meta">
+                  Annual KYC refresh completed · All 6 documents verified
+                </div>
+              </div>
+              <div class="cap-feed-right"><div class="cap-feed-ch">Today 09:14</div></div>
+            </div>
+            <div class="cap-feed-item" (click)="switchKyc('aml')">
+              <div class="cap-dot err"></div>
+              <div class="cap-feed-info">
+                <div class="cap-feed-name">Dineo Mabusa Agency — AML alert raised</div>
+                <div class="cap-feed-meta">Structuring pattern detected — escalated to NBFIRA</div>
+              </div>
+              <div class="cap-feed-right"><div class="cap-feed-ch">Today 08:40</div></div>
+            </div>
+            <div class="cap-feed-item" (click)="switchKyc('pending')">
+              <div class="cap-dot ok"></div>
+              <div class="cap-feed-info">
+                <div class="cap-feed-name">Mpho Tlhagale Funeral Services — docs submitted</div>
+                <div class="cap-feed-meta">New merchant · Omang + CIPA certificate uploaded</div>
+              </div>
+              <div class="cap-feed-right"><div class="cap-feed-ch">Today 08:12</div></div>
+            </div>
+            <div class="cap-feed-item" (click)="switchKyc('watchlist')">
+              <div class="cap-dot warn"></div>
+              <div class="cap-feed-info">
+                <div class="cap-feed-name">Unnamed Cash Collector #4 — watchlist hit</div>
+                <div class="cap-feed-meta">
+                  Match on INTERPOL commercial crime list — under review
+                </div>
+              </div>
+              <div class="cap-feed-right"><div class="cap-feed-ch">Yesterday 17:30</div></div>
+            </div>
+            <div class="cap-feed-item" (click)="switchKyc('regulatory')">
+              <div class="cap-dot warn"></div>
+              <div class="cap-feed-info">
+                <div class="cap-feed-name">NBFIRA Q1 2026 return — due in 3 days</div>
+                <div class="cap-feed-meta">
+                  Suspicious Transaction Report submission deadline: 31 March
+                </div>
+              </div>
+              <div class="cap-feed-right"><div class="cap-feed-ch">Reminder</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PENDING REVIEWS -->
+      <div class="ksub" id="ksub-pending">
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+          "
+        >
+          <div>
+            <div
+              style="
+                font-family: var(--font-brand);
+                font-size: 14px;
+                font-weight: 600;
+                color: var(--orange-900);
+                margin-bottom: 2px;
+              "
+            >
+              Pending KYC Reviews — 42 open
+            </div>
+            <div style="font-size: 11px; color: var(--orange-600)">
+              Merchants awaiting identity, document and compliance verification
+            </div>
+          </div>
+          <div style="display: flex; gap: 8px">
+            <button
+              class="btn btn-outline"
+              (click)="showToast('Pending KYC list exported', 'success')"
+            >
+              Export
+            </button>
+            <button
+              class="btn btn-primary"
+              (click)="showToast('Bulk KYC check run on all 42 pending merchants', 'success')"
+            >
+              Bulk Check All
+            </button>
+          </div>
+        </div>
+
+        <div class="rmetric-strip">
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">New Applications</div>
+            <div class="rmetric-val" style="color: var(--amber)">12</div>
+            <div class="rmetric-sub warn">Docs not yet submitted</div>
+          </div>
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">Docs Submitted</div>
+            <div class="rmetric-val" style="color: var(--blue)">18</div>
+            <div class="rmetric-sub">Awaiting officer review</div>
+          </div>
+          <div class="rmetric c-orange">
+            <div class="rmetric-lbl">Under Review</div>
+            <div class="rmetric-val" style="color: var(--orange-400)">9</div>
+            <div class="rmetric-sub">Assigned to officers</div>
+          </div>
+          <div class="rmetric c-red">
+            <div class="rmetric-lbl">Overdue (&gt;5 days)</div>
+            <div class="rmetric-val" style="color: var(--red)">3</div>
+            <div class="rmetric-sub neg">SLA breached</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Approved This Week</div>
+            <div class="rmetric-val" style="color: var(--teal)">14</div>
+            <div class="rmetric-sub">↑ +4 vs last week</div>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap">
+          <span class="tag active" (click)="filterTag($any($event.currentTarget))">All (42)</span>
+          <span class="tag" (click)="filterTag($any($event.currentTarget))">New (12)</span>
+          <span class="tag" (click)="filterTag($any($event.currentTarget))"
+            >Docs Submitted (18)</span
+          >
+          <span class="tag" (click)="filterTag($any($event.currentTarget))">Under Review (9)</span>
+          <span class="tag" (click)="filterTag($any($event.currentTarget))">Overdue (3)</span>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><span class="card-title">Pending Review Queue</span></div>
+          <div style="overflow-x: auto">
+            <table class="tbl" style="min-width: 740px">
+              <thead>
+                <tr>
+                  <th>Merchant</th>
+                  <th>Type</th>
+                  <th>Region</th>
+                  <th>Submitted</th>
+                  <th>Assigned To</th>
+                  <th>Docs</th>
+                  <th>KYC Stage</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr (click)="switchKyc('review')">
+                  <td>
+                    <div class="merchant-cell">
+                      <div class="m-av" style="background: #e1f5ee; color: #0f6e56">MT</div>
+                      <div>
+                        <div class="m-name">Mpho Tlhagale Funeral Svcs</div>
+                        <div class="m-type">Funeral Parlour · Palapye</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="tier-tag tier-agg">Aggregator</span></td>
+                  <td style="font-size: 11px">Central</td>
+                  <td style="font-size: 11px; color: var(--orange-600)">38 min ago</td>
+                  <td style="font-size: 11px">Unassigned</td>
+                  <td style="font-size: 11px; text-align: center">3/6</td>
+                  <td>
+                    <span class="pill pill-pending" style="font-size: 9px"
+                      ><span class="pill-dot"></span>Docs Submitted</span
+                    >
+                  </td>
+                  <td>
+                    <button
+                      class="btn btn-primary"
+                      style="font-size: 10px; padding: 4px 8px"
+                      (click)="
+                        $event.stopPropagation();
+                        switchKyc('review');
+                        showToast('Review opened for Mpho Tlhagale', 'success')
+                      "
+                    >
+                      Review
+                    </button>
+                  </td>
+                </tr>
+                <tr (click)="switchKyc('review')">
+                  <td>
+                    <div class="merchant-cell">
+                      <div class="m-av" style="background: #e6f1fb; color: #185fa5">BK</div>
+                      <div>
+                        <div class="m-name">Bonolo Kgari Insurance</div>
+                        <div class="m-type">Broker · Gaborone</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="tier-tag tier-broker">Broker</span></td>
+                  <td style="font-size: 11px">South-East</td>
+                  <td style="font-size: 11px; color: var(--orange-600)">2 hours ago</td>
+                  <td style="font-size: 11px">T. Molefe</td>
+                  <td style="font-size: 11px; text-align: center">5/6</td>
+                  <td>
+                    <span
+                      class="pill"
+                      style="background: var(--blue-bg); color: var(--blue-dark); font-size: 9px"
+                      ><span class="pill-dot" style="background: var(--blue)"></span>Under
+                      Review</span
+                    >
+                  </td>
+                  <td>
+                    <button
+                      class="btn btn-outline"
+                      style="font-size: 10px; padding: 4px 8px"
+                      (click)="
+                        $event.stopPropagation();
+                        showToast('KYC approval sent for Bonolo Kgari', 'success')
+                      "
+                    >
+                      Approve
+                    </button>
+                  </td>
+                </tr>
+                <tr (click)="switchKyc('review')">
+                  <td>
+                    <div class="merchant-cell">
+                      <div class="m-av" style="background: #faeeda; color: #854f0b">TS</div>
+                      <div>
+                        <div class="m-name">Thato Sebego Agency</div>
+                        <div class="m-type">Agent · Kanye</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="tier-tag tier-agent">Agent</span></td>
+                  <td style="font-size: 11px">Southern</td>
+                  <td style="font-size: 11px; color: var(--orange-600)">Yesterday</td>
+                  <td style="font-size: 11px">Unassigned</td>
+                  <td style="font-size: 11px; text-align: center">4/6</td>
+                  <td>
+                    <span class="pill pill-pending" style="font-size: 9px"
+                      ><span class="pill-dot"></span>Docs Submitted</span
+                    >
+                  </td>
+                  <td>
+                    <button
+                      class="btn btn-primary"
+                      style="font-size: 10px; padding: 4px 8px"
+                      (click)="
+                        $event.stopPropagation();
+                        switchKyc('review');
+                        showToast('Review opened for Thato Sebego', 'success')
+                      "
+                    >
+                      Review
+                    </button>
+                  </td>
+                </tr>
+                <tr (click)="switchKyc('review')">
+                  <td>
+                    <div class="merchant-cell">
+                      <div class="m-av" style="background: #fcebeb; color: #a32d2d">NM</div>
+                      <div>
+                        <div class="m-name">Neo Moyo Collections</div>
+                        <div class="m-type">Agent · Francistown</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="tier-tag tier-agent">Agent</span></td>
+                  <td style="font-size: 11px">North-East</td>
+                  <td style="font-size: 11px; color: var(--red)">6 days ago !</td>
+                  <td style="font-size: 11px">A. Kgosi</td>
+                  <td style="font-size: 11px; text-align: center; color: var(--red)">2/6</td>
+                  <td>
+                    <span class="pill pill-suspended" style="font-size: 9px"
+                      ><span class="pill-dot"></span>Overdue</span
+                    >
+                  </td>
+                  <td>
+                    <button
+                      class="btn btn-danger"
+                      style="font-size: 10px; padding: 4px 8px"
+                      (click)="
+                        $event.stopPropagation();
+                        showToast('Escalation notice sent to Neo Moyo', 'error')
+                      "
+                    >
+                      Escalate
+                    </button>
+                  </td>
+                </tr>
+                <tr (click)="switchKyc('review')">
+                  <td>
+                    <div class="merchant-cell">
+                      <div
+                        class="m-av"
+                        style="background: var(--sand-100); color: var(--orange-700)"
+                      >
+                        SR
+                      </div>
+                      <div>
+                        <div class="m-name">Segametsi Retail Hub</div>
+                        <div class="m-type">Partner · Lobatse</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="tier-tag tier-partner">Partner</span></td>
+                  <td style="font-size: 11px">Southern</td>
+                  <td style="font-size: 11px; color: var(--orange-600)">3 days ago</td>
+                  <td style="font-size: 11px">T. Molefe</td>
+                  <td style="font-size: 11px; text-align: center">4/6</td>
+                  <td>
+                    <span class="pill pill-pending" style="font-size: 9px"
+                      ><span class="pill-dot"></span>Under Review</span
+                    >
+                  </td>
+                  <td>
+                    <button
+                      class="btn btn-outline"
+                      style="font-size: 10px; padding: 4px 8px"
+                      (click)="
+                        $event.stopPropagation(); showToast('Reminder sent to Segametsi', 'success')
+                      "
+                    >
+                      Remind
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- DOCUMENT CHECKLIST -->
+      <div class="ksub" id="ksub-documents">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Document Checklist
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Required KYC documents per merchant type — track completeness across the network
+          </div>
+        </div>
+
+        <div class="two-col" style="margin-bottom: 16px">
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Individual Agent — Document Requirements</span>
+            </div>
+            <div class="doc-item">
+              <div class="doc-icon di-ok">🪪</div>
+              <div class="doc-name">National ID (Omang) or Passport</div>
+              <span class="doc-status ds-ok">✓ Received</span>
+            </div>
+            <div class="doc-item">
+              <div class="doc-icon di-ok">📋</div>
+              <div class="doc-name">Proof of Address (utility bill / bank stmt)</div>
+              <span class="doc-status ds-ok">✓ Received</span>
+            </div>
+            <div class="doc-item">
+              <div class="doc-icon di-ok">🏦</div>
+              <div class="doc-name">Bank Account Details &amp; Proof</div>
+              <span class="doc-status ds-ok">✓ Received</span>
+            </div>
+            <div class="doc-item">
+              <div class="doc-icon di-pend">📸</div>
+              <div class="doc-name">Biometric Photo (PIMS standard)</div>
+              <span class="doc-status ds-pend">⏳ Pending</span>
+            </div>
+            <div class="doc-item">
+              <div class="doc-icon di-miss">📜</div>
+              <div class="doc-name">Tax Clearance Certificate (BURS)</div>
+              <span class="doc-status ds-miss">✕ Missing</span>
+            </div>
+            <div class="doc-item">
+              <div class="doc-icon di-ok">✍️</div>
+              <div class="doc-name">Signed Agent Agreement</div>
+              <span class="doc-status ds-ok">✓ Received</span>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Corporate / Aggregator — Document Requirements</span>
+            </div>
+            <div class="doc-item">
+              <div class="doc-icon di-ok">🏢</div>
+              <div class="doc-name">Certificate of Incorporation (CIPA)</div>
+              <span class="doc-status ds-ok">✓ Received</span>
+            </div>
+            <div class="doc-item">
+              <div class="doc-icon di-ok">📋</div>
+              <div class="doc-name">Company Registration Certificate</div>
+              <span class="doc-status ds-ok">✓ Received</span>
+            </div>
+            <div class="doc-item">
+              <div class="doc-icon di-ok">🪪</div>
+              <div class="doc-name">Directors' IDs (all directors)</div>
+              <span class="doc-status ds-ok">✓ Received</span>
+            </div>
+            <div class="doc-item">
+              <div class="doc-icon di-ok">🏦</div>
+              <div class="doc-name">Business Bank Account Proof</div>
+              <span class="doc-status ds-ok">✓ Received</span>
+            </div>
+            <div class="doc-item">
+              <div class="doc-icon di-pend">📜</div>
+              <div class="doc-name">BURS Tax Clearance</div>
+              <span class="doc-status ds-pend">⏳ In progress</span>
+            </div>
+            <div class="doc-item">
+              <div class="doc-icon di-pend">📄</div>
+              <div class="doc-name">Beneficial Ownership Declaration</div>
+              <span class="doc-status ds-pend">⏳ Submitted — verifying</span>
+            </div>
+            <div class="doc-item">
+              <div class="doc-icon di-miss">🛡️</div>
+              <div class="doc-name">NBFIRA Intermediary Licence</div>
+              <span class="doc-status ds-miss">✕ Missing — critical</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Network-Wide Document Completeness</span
+            ><button
+              class="card-action"
+              (click)="showToast('Document gap report exported', 'success')"
+            >
+              Export gap report →
+            </button>
+          </div>
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Document Type</th>
+                <th>Received</th>
+                <th>Pending</th>
+                <th>Missing</th>
+                <th>Completeness</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="font-size: 12px; font-weight: 500">National ID / Passport</td>
+                <td style="font-size: 12px; color: var(--teal); font-weight: 600">1,259</td>
+                <td style="font-size: 12px; color: var(--amber)">18</td>
+                <td style="font-size: 12px; color: var(--red)">7</td>
+                <td>
+                  <div style="display: flex; align-items: center; gap: 8px">
+                    <div
+                      style="
+                        flex: 1;
+                        height: 5px;
+                        background: var(--sand-100);
+                        border-radius: 3px;
+                        overflow: hidden;
+                      "
+                    >
+                      <div
+                        style="
+                          width: 98%;
+                          height: 100%;
+                          background: var(--teal);
+                          border-radius: 3px;
+                        "
+                      ></div>
+                    </div>
+                    <span
+                      style="
+                        font-size: 10px;
+                        font-family: var(--font-brand);
+                        font-weight: 600;
+                        color: var(--teal);
+                      "
+                      >98%</span
+                    >
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td style="font-size: 12px; font-weight: 500">Bank Account Proof</td>
+                <td style="font-size: 12px; color: var(--teal); font-weight: 600">1,117</td>
+                <td style="font-size: 12px; color: var(--amber)">89</td>
+                <td style="font-size: 12px; color: var(--red)">78</td>
+                <td>
+                  <div style="display: flex; align-items: center; gap: 8px">
+                    <div
+                      style="
+                        flex: 1;
+                        height: 5px;
+                        background: var(--sand-100);
+                        border-radius: 3px;
+                        overflow: hidden;
+                      "
+                    >
+                      <div
+                        style="
+                          width: 87%;
+                          height: 100%;
+                          background: var(--blue);
+                          border-radius: 3px;
+                        "
+                      ></div>
+                    </div>
+                    <span
+                      style="
+                        font-size: 10px;
+                        font-family: var(--font-brand);
+                        font-weight: 600;
+                        color: var(--blue);
+                      "
+                      >87%</span
+                    >
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td style="font-size: 12px; font-weight: 500">BURS Tax Clearance</td>
+                <td style="font-size: 12px; color: var(--teal); font-weight: 600">668</td>
+                <td style="font-size: 12px; color: var(--amber)">142</td>
+                <td style="font-size: 12px; color: var(--red)">474</td>
+                <td>
+                  <div style="display: flex; align-items: center; gap: 8px">
+                    <div
+                      style="
+                        flex: 1;
+                        height: 5px;
+                        background: var(--sand-100);
+                        border-radius: 3px;
+                        overflow: hidden;
+                      "
+                    >
+                      <div
+                        style="width: 52%; height: 100%; background: var(--red); border-radius: 3px"
+                      ></div>
+                    </div>
+                    <span
+                      style="
+                        font-size: 10px;
+                        font-family: var(--font-brand);
+                        font-weight: 600;
+                        color: var(--red);
+                      "
+                      >52%</span
+                    >
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td style="font-size: 12px; font-weight: 500">Biometric Photo (PIMS)</td>
+                <td style="font-size: 12px; color: var(--teal); font-weight: 600">950</td>
+                <td style="font-size: 12px; color: var(--amber)">201</td>
+                <td style="font-size: 12px; color: var(--red)">133</td>
+                <td>
+                  <div style="display: flex; align-items: center; gap: 8px">
+                    <div
+                      style="
+                        flex: 1;
+                        height: 5px;
+                        background: var(--sand-100);
+                        border-radius: 3px;
+                        overflow: hidden;
+                      "
+                    >
+                      <div
+                        style="
+                          width: 74%;
+                          height: 100%;
+                          background: var(--amber);
+                          border-radius: 3px;
+                        "
+                      ></div>
+                    </div>
+                    <span
+                      style="
+                        font-size: 10px;
+                        font-family: var(--font-brand);
+                        font-weight: 600;
+                        color: var(--amber);
+                      "
+                      >74%</span
+                    >
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td style="font-size: 12px; font-weight: 500">NBFIRA Intermediary Licence</td>
+                <td style="font-size: 12px; color: var(--teal); font-weight: 600">392</td>
+                <td style="font-size: 12px; color: var(--amber)">88</td>
+                <td style="font-size: 12px; color: var(--red)">58</td>
+                <td>
+                  <div style="display: flex; align-items: center; gap: 8px">
+                    <div
+                      style="
+                        flex: 1;
+                        height: 5px;
+                        background: var(--sand-100);
+                        border-radius: 3px;
+                        overflow: hidden;
+                      "
+                    >
+                      <div
+                        style="
+                          width: 73%;
+                          height: 100%;
+                          background: var(--orange-400);
+                          border-radius: 3px;
+                        "
+                      ></div>
+                    </div>
+                    <span
+                      style="
+                        font-size: 10px;
+                        font-family: var(--font-brand);
+                        font-weight: 600;
+                        color: var(--orange-400);
+                      "
+                      >73%</span
+                    >
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- REVIEW WORKFLOW -->
+      <div class="ksub" id="ksub-review">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            KYC Review Workflow — Mpho Tlhagale Funeral Services
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Step-by-step verification for new merchant application · BL-M-PENDING-1482
+          </div>
+        </div>
+
+        <div class="two-col" style="margin-bottom: 16px">
+          <div class="card">
+            <div class="card-head"><span class="card-title">Verification Steps</span></div>
+            <div class="kyc-step">
+              <div class="kyc-step-num ks-done">1</div>
+              <div class="kyc-step-body">
+                <div class="kyc-step-title">Application received &amp; logged</div>
+                <div class="kyc-step-detail">Submitted via Merchant Portal · 28 Mar 08:12</div>
+              </div>
+              <div class="kyc-step-right">
+                <span class="pill pill-active" style="font-size: 9px"
+                  ><span class="pill-dot"></span>Done</span
+                >
+              </div>
+            </div>
+            <div class="kyc-step">
+              <div class="kyc-step-num ks-done">2</div>
+              <div class="kyc-step-body">
+                <div class="kyc-step-title">Document upload confirmed</div>
+                <div class="kyc-step-detail">
+                  Omang + CIPA cert received · 3 of 6 docs submitted
+                </div>
+              </div>
+              <div class="kyc-step-right">
+                <span class="pill pill-active" style="font-size: 9px"
+                  ><span class="pill-dot"></span>Done</span
+                >
+              </div>
+            </div>
+            <div class="kyc-step">
+              <div class="kyc-step-num ks-active">3</div>
+              <div class="kyc-step-body">
+                <div class="kyc-step-title">Identity verification (Omang check)</div>
+                <div class="kyc-step-detail">Validating against BDC / PIMS national register</div>
+              </div>
+              <div class="kyc-step-right">
+                <span
+                  class="pill"
+                  style="background: var(--blue-bg); color: var(--blue-dark); font-size: 9px"
+                  ><span class="pill-dot" style="background: var(--blue)"></span>In progress</span
+                >
+              </div>
+            </div>
+            <div class="kyc-step">
+              <div class="kyc-step-num ks-pending">4</div>
+              <div class="kyc-step-body">
+                <div class="kyc-step-title">Business verification (CIPA check)</div>
+                <div class="kyc-step-detail">
+                  Company reg + directors check against CIPA database
+                </div>
+              </div>
+              <div class="kyc-step-right">
+                <span class="pill pill-pending" style="font-size: 9px"
+                  ><span class="pill-dot"></span>Pending</span
+                >
+              </div>
+            </div>
+            <div class="kyc-step">
+              <div class="kyc-step-num ks-pending">5</div>
+              <div class="kyc-step-body">
+                <div class="kyc-step-title">AML &amp; Sanctions screening</div>
+                <div class="kyc-step-detail">
+                  Screening against OFAC, UN, INTERPOL &amp; local lists
+                </div>
+              </div>
+              <div class="kyc-step-right">
+                <span class="pill pill-pending" style="font-size: 9px"
+                  ><span class="pill-dot"></span>Pending</span
+                >
+              </div>
+            </div>
+            <div class="kyc-step">
+              <div class="kyc-step-num ks-pending">6</div>
+              <div class="kyc-step-body">
+                <div class="kyc-step-title">Officer review &amp; approval</div>
+                <div class="kyc-step-detail">Final sign-off by Compliance Officer</div>
+              </div>
+              <div class="kyc-step-right">
+                <span class="pill pill-pending" style="font-size: 9px"
+                  ><span class="pill-dot"></span>Pending</span
+                >
+              </div>
+            </div>
+            <div style="display: flex; gap: 8px; margin-top: 14px">
+              <button
+                class="btn btn-outline"
+                (click)="showToast('Additional documents requested from Mpho Tlhagale', 'warning')"
+              >
+                Request more docs
+              </button>
+              <button
+                class="btn btn-danger"
+                (click)="showToast('Application rejected — merchant notified', 'error')"
+              >
+                Reject
+              </button>
+              <button
+                class="btn btn-primary"
+                (click)="showToast('KYC approved — merchant activated', 'success')"
+              >
+                Approve &amp; Activate
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Submitted Documents</span
+              ><button
+                class="card-action"
+                (click)="showToast('Document request sent to merchant', 'success')"
+              >
+                Request missing →
+              </button>
+            </div>
+            <div class="doc-item">
+              <div class="doc-icon di-ok">🪪</div>
+              <div class="doc-name">
+                Omang — Mpho Tlhagale
+                <div style="font-size: 10px; color: var(--orange-600)">Uploaded 28 Mar 08:12</div>
+              </div>
+              <button
+                class="btn btn-outline"
+                style="font-size: 10px; padding: 4px 8px"
+                (click)="showToast('Document preview opened', 'success')"
+              >
+                View
+              </button>
+            </div>
+            <div class="doc-item">
+              <div class="doc-icon di-ok">🏢</div>
+              <div class="doc-name">
+                CIPA Certificate
+                <div style="font-size: 10px; color: var(--orange-600)">Uploaded 28 Mar 08:12</div>
+              </div>
+              <button
+                class="btn btn-outline"
+                style="font-size: 10px; padding: 4px 8px"
+                (click)="showToast('Document preview opened', 'success')"
+              >
+                View
+              </button>
+            </div>
+            <div class="doc-item">
+              <div class="doc-icon di-ok">✍️</div>
+              <div class="doc-name">
+                Signed Merchant Agreement
+                <div style="font-size: 10px; color: var(--orange-600)">Uploaded 28 Mar 08:14</div>
+              </div>
+              <button
+                class="btn btn-outline"
+                style="font-size: 10px; padding: 4px 8px"
+                (click)="showToast('Document preview opened', 'success')"
+              >
+                View
+              </button>
+            </div>
+            <div class="doc-item">
+              <div class="doc-icon di-miss">🏦</div>
+              <div class="doc-name">
+                Bank Account Proof
+                <div style="font-size: 10px; color: var(--red)">Not submitted — required</div>
+              </div>
+              <button
+                class="btn btn-primary"
+                style="font-size: 10px; padding: 4px 8px"
+                (click)="showToast('Reminder sent to merchant', 'success')"
+              >
+                Remind
+              </button>
+            </div>
+            <div class="doc-item">
+              <div class="doc-icon di-miss">📜</div>
+              <div class="doc-name">
+                BURS Tax Clearance
+                <div style="font-size: 10px; color: var(--red)">Not submitted — required</div>
+              </div>
+              <button
+                class="btn btn-primary"
+                style="font-size: 10px; padding: 4px 8px"
+                (click)="showToast('Reminder sent to merchant', 'success')"
+              >
+                Remind
+              </button>
+            </div>
+            <div class="doc-item">
+              <div class="doc-icon di-miss">🛡️</div>
+              <div class="doc-name">
+                NBFIRA Intermediary Licence
+                <div style="font-size: 10px; color: var(--red)">Not submitted — critical</div>
+              </div>
+              <button
+                class="btn btn-danger"
+                style="font-size: 10px; padding: 4px 8px"
+                (click)="showToast('Escalated — cannot activate without licence', 'error')"
+              >
+                Escalate
+              </button>
+            </div>
+
+            <div style="margin-top: 14px">
+              <div class="form-group">
+                <label class="form-label">Officer Notes</label
+                ><textarea
+                  class="form-input"
+                  rows="3"
+                  placeholder="Add review notes visible to compliance team…"
+                  style="resize: none"
+                ></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AML MONITORING -->
+      <div class="ksub" id="ksub-aml">
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+          "
+        >
+          <div>
+            <div
+              style="
+                font-family: var(--font-brand);
+                font-size: 14px;
+                font-weight: 600;
+                color: var(--orange-900);
+                margin-bottom: 2px;
+              "
+            >
+              AML Monitoring — 7 alerts this month
+            </div>
+            <div style="font-size: 11px; color: var(--orange-600)">
+              Anti-Money Laundering surveillance across all merchant collections — FATF-aligned
+            </div>
+          </div>
+          <button
+            class="btn btn-danger"
+            (click)="showToast('Manual AML scan initiated across all active merchants', 'error')"
+          >
+            Run AML Scan
+          </button>
+        </div>
+
+        <div class="rmetric-strip">
+          <div class="rmetric c-red">
+            <div class="rmetric-lbl">Critical Alerts</div>
+            <div class="rmetric-val" style="color: var(--red)">2</div>
+            <div class="rmetric-sub neg">Escalated to NBFIRA</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">High Alerts</div>
+            <div class="rmetric-val" style="color: var(--amber)">3</div>
+            <div class="rmetric-sub warn">Under investigation</div>
+          </div>
+          <div class="rmetric c-orange">
+            <div class="rmetric-lbl">Medium Alerts</div>
+            <div class="rmetric-val" style="color: var(--orange-400)">2</div>
+            <div class="rmetric-sub">Monitoring ongoing</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Alerts Closed (MTD)</div>
+            <div class="rmetric-val" style="color: var(--teal)">18</div>
+            <div class="rmetric-sub">No further action</div>
+          </div>
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">STR Filed (MTD)</div>
+            <div class="rmetric-val" style="color: var(--blue)">2</div>
+            <div class="rmetric-sub">Suspicious Transaction Reports</div>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 16px">
+          <div
+            class="aml-alert critical"
+            (click)="showToast('Critical AML case #AML-047 opened — escalation log', 'error')"
+          >
+            <div class="aml-alert-icon aa-crit">!</div>
+            <div class="aml-alert-body">
+              <div class="aml-alert-title">Structuring pattern — Dineo Mabusa Agency</div>
+              <div class="aml-alert-detail">
+                47 micro-transactions of BWP 950–1,050 within a 2-hour window. Possible structuring
+                to avoid BWP 10,000 AML threshold. Account suspended. STR filed with NBFIRA.
+              </div>
+              <div class="aml-alert-time">
+                Raised today 08:40 · Case #AML-047 · Assigned: A. Kgosi
+              </div>
+            </div>
+            <div class="aml-alert-right">
+              <span class="risk-badge rb-high">Critical</span>
+              <button
+                class="btn btn-danger"
+                style="font-size: 10px; padding: 4px 8px; margin-top: 4px"
+                (click)="
+                  $event.stopPropagation(); showToast('NBFIRA case update submitted', 'error')
+                "
+              >
+                Update NBFIRA
+              </button>
+            </div>
+          </div>
+
+          <div
+            class="aml-alert critical"
+            (click)="showToast('Critical AML case #AML-041 opened', 'error')"
+          >
+            <div class="aml-alert-icon aa-crit">!</div>
+            <div class="aml-alert-body">
+              <div class="aml-alert-title">Unexplained cash surge — Unnamed Cash Collector #4</div>
+              <div class="aml-alert-detail">
+                BWP 84,200 in cash collections over 3 days from a single agent with no policy
+                records to match. No known policyholder relationship. STR filed.
+              </div>
+              <div class="aml-alert-time">Raised 26 Mar · Case #AML-041 · Assigned: T. Molefe</div>
+            </div>
+            <div class="aml-alert-right">
+              <span class="risk-badge rb-high">Critical</span>
+              <button
+                class="btn btn-danger"
+                style="font-size: 10px; padding: 4px 8px; margin-top: 4px"
+                (click)="$event.stopPropagation(); showToast('Case escalation updated', 'error')"
+              >
+                Update
+              </button>
+            </div>
+          </div>
+
+          <div class="aml-alert high" (click)="showToast('AML case #AML-044 opened', 'warning')">
+            <div class="aml-alert-icon aa-high">!</div>
+            <div class="aml-alert-body">
+              <div class="aml-alert-title">Unusual collection timing — Segametsi Retail Hub</div>
+              <div class="aml-alert-detail">
+                Collections at 02:14 AM on 3 consecutive nights totalling BWP 28,400. No
+                corresponding policy activity in hours surrounding the transactions.
+              </div>
+              <div class="aml-alert-time">Raised yesterday · Case #AML-044 · Unassigned</div>
+            </div>
+            <div class="aml-alert-right">
+              <span class="risk-badge rb-med">High</span>
+              <button
+                class="btn btn-outline"
+                style="font-size: 10px; padding: 4px 8px; margin-top: 4px"
+                (click)="
+                  $event.stopPropagation(); showToast('Alert assigned to T. Molefe', 'success')
+                "
+              >
+                Assign
+              </button>
+            </div>
+          </div>
+
+          <div class="aml-alert medium" (click)="showToast('AML case #AML-040 opened', 'warning')">
+            <div class="aml-alert-icon aa-med">i</div>
+            <div class="aml-alert-body">
+              <div class="aml-alert-title">Third-party payment — Kabo Mosimanegape</div>
+              <div class="aml-alert-detail">
+                BWP 12,400 received from a mobile number not registered to any known policyholder.
+                Low risk — monitoring for pattern.
+              </div>
+              <div class="aml-alert-time">Raised 25 Mar · Case #AML-040 · Monitoring</div>
+            </div>
+            <div class="aml-alert-right">
+              <span class="risk-badge rb-low">Medium</span>
+              <button
+                class="btn btn-outline"
+                style="font-size: 10px; padding: 4px 8px; margin-top: 4px"
+                (click)="
+                  $event.stopPropagation(); showToast('Alert closed — no further action', 'success')
+                "
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><span class="card-title">AML Detection Rules Active</span></div>
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Rule</th>
+                <th>Threshold</th>
+                <th>Triggers (MTD)</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="font-size: 12px; font-weight: 500">Large Cash Transaction</td>
+                <td style="font-size: 11px">&gt; BWP 10,000 single cash</td>
+                <td style="font-size: 12px; text-align: center; color: var(--amber)">14</td>
+                <td>
+                  <span class="pill pill-active" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Active</span
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td style="font-size: 12px; font-weight: 500">Structuring (smurfing)</td>
+                <td style="font-size: 11px">10+ txns just below BWP 10K</td>
+                <td style="font-size: 12px; text-align: center; color: var(--red)">1</td>
+                <td>
+                  <span class="pill pill-active" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Active</span
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td style="font-size: 12px; font-weight: 500">Unusual Timing</td>
+                <td style="font-size: 11px">Collections between 00:00–05:00</td>
+                <td style="font-size: 12px; text-align: center; color: var(--amber)">3</td>
+                <td>
+                  <span class="pill pill-active" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Active</span
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td style="font-size: 12px; font-weight: 500">Velocity Check</td>
+                <td style="font-size: 11px">&gt; 30 txns/hour per agent</td>
+                <td style="font-size: 12px; text-align: center; color: var(--orange-400)">2</td>
+                <td>
+                  <span class="pill pill-active" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Active</span
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td style="font-size: 12px; font-weight: 500">Third-party Payment</td>
+                <td style="font-size: 11px">Payer ≠ policyholder</td>
+                <td style="font-size: 12px; text-align: center; color: var(--orange-600)">8</td>
+                <td>
+                  <span class="pill pill-active" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Active</span
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td style="font-size: 12px; font-weight: 500">Dormant Policy Revival</td>
+                <td style="font-size: 11px">6+ months lapsed then paid</td>
+                <td style="font-size: 12px; text-align: center; color: var(--orange-600)">5</td>
+                <td>
+                  <span class="pill pill-active" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Active</span
+                  >
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- WATCHLIST & SCREENING -->
+      <div class="ksub" id="ksub-watchlist">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Watchlist &amp; Sanctions Screening
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Screen merchants against OFAC, UN Security Council, INTERPOL and local NBFIRA/FIA lists
+          </div>
+        </div>
+
+        <div class="rmetric-strip">
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Last Screening Run</div>
+            <div class="rmetric-val" style="font-size: 14px; color: var(--teal)">Today 06:00</div>
+            <div class="rmetric-sub">1,284 merchants screened</div>
+          </div>
+          <div class="rmetric c-red">
+            <div class="rmetric-lbl">Confirmed Hits</div>
+            <div class="rmetric-val" style="color: var(--red)">2</div>
+            <div class="rmetric-sub neg">Active investigations</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">Possible Matches</div>
+            <div class="rmetric-val" style="color: var(--amber)">4</div>
+            <div class="rmetric-sub warn">Name similarity &gt;80%</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Clear (no match)</div>
+            <div class="rmetric-val" style="color: var(--teal)">1,278</div>
+            <div class="rmetric-sub">99.5% clear</div>
+          </div>
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">Lists Screened</div>
+            <div class="rmetric-val" style="color: var(--blue)">8</div>
+            <div class="rmetric-sub">OFAC, UN, INTERPOL + 5 local</div>
+          </div>
+        </div>
+
+        <div class="two-col" style="margin-bottom: 16px">
+          <div class="card">
+            <div class="card-head"><span class="card-title">Confirmed Watchlist Hits</span></div>
+            <div
+              class="risk-item"
+              style="cursor: pointer"
+              (click)="showToast('Watchlist hit detail opened for Dineo Mabusa', 'error')"
+            >
+              <div style="flex: 1">
+                <div style="font-size: 12px; font-weight: 600; color: var(--red)">
+                  Dineo Mabusa Agency
+                </div>
+                <div style="font-size: 10.5px; color: var(--orange-700); margin-top: 2px">
+                  Match: FIA Botswana Financial Crime List · Score: 97%
+                </div>
+                <div style="font-size: 10px; color: var(--orange-600); margin-top: 1px">
+                  Account suspended · STR filed 28 Mar 2026
+                </div>
+              </div>
+              <span class="risk-badge rb-high">Confirmed</span>
+            </div>
+            <div
+              class="risk-item"
+              style="cursor: pointer"
+              (click)="showToast('Watchlist hit detail opened for Cash Collector #4', 'error')"
+            >
+              <div style="flex: 1">
+                <div style="font-size: 12px; font-weight: 600; color: var(--red)">
+                  Unnamed Cash Collector #4
+                </div>
+                <div style="font-size: 10.5px; color: var(--orange-700); margin-top: 2px">
+                  Match: INTERPOL Commercial Crime List · Score: 91%
+                </div>
+                <div style="font-size: 10px; color: var(--orange-600); margin-top: 1px">
+                  Under investigation · Collections frozen 26 Mar 2026
+                </div>
+              </div>
+              <span class="risk-badge rb-high">Confirmed</span>
+            </div>
+            <div style="margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--sand-200)">
+              <div
+                style="
+                  font-size: 10.5px;
+                  font-weight: 600;
+                  color: var(--orange-800);
+                  margin-bottom: 8px;
+                  font-family: var(--font-brand);
+                "
+              >
+                POSSIBLE MATCHES — REQUIRE REVIEW
+              </div>
+              <div
+                class="risk-item"
+                style="cursor: pointer"
+                (click)="showToast('Possible match review opened for Boitumelo Sechele', 'warning')"
+              >
+                <span class="risk-name">Boitumelo Sechele Agency</span
+                ><span class="risk-badge rb-med">82% match</span>
+              </div>
+              <div
+                class="risk-item"
+                style="cursor: pointer"
+                (click)="showToast('Possible match review opened for T. Mogae', 'warning')"
+              >
+                <span class="risk-name">T. Mogae &amp; Associates</span
+                ><span class="risk-badge rb-med">78% match</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Screening Lists Active</span
+              ><button
+                class="card-action"
+                (click)="showToast('List configuration opened', 'warning')"
+              >
+                Configure →
+              </button>
+            </div>
+            <div class="risk-item">
+              <span class="risk-name">OFAC Specially Designated Nationals</span
+              ><span class="risk-badge rb-low">Active · Updated daily</span>
+            </div>
+            <div class="risk-item">
+              <span class="risk-name">UN Security Council Sanctions</span
+              ><span class="risk-badge rb-low">Active · Updated daily</span>
+            </div>
+            <div class="risk-item">
+              <span class="risk-name">INTERPOL Red &amp; Orange Notices</span
+              ><span class="risk-badge rb-low">Active · Updated weekly</span>
+            </div>
+            <div class="risk-item">
+              <span class="risk-name">FATF High-Risk Jurisdictions</span
+              ><span class="risk-badge rb-low">Active · Quarterly</span>
+            </div>
+            <div class="risk-item">
+              <span class="risk-name">FIA Botswana Financial Crime List</span
+              ><span class="risk-badge rb-low">Active · Updated daily</span>
+            </div>
+            <div class="risk-item">
+              <span class="risk-name">NBFIRA Suspended Intermediaries</span
+              ><span class="risk-badge rb-low">Active · Updated daily</span>
+            </div>
+            <div class="risk-item">
+              <span class="risk-name">Politically Exposed Persons (PEP)</span
+              ><span class="risk-badge rb-med">Active · Manual update</span>
+            </div>
+            <div class="risk-item">
+              <span class="risk-name">Internal BotswanaLife Blacklist</span
+              ><span class="risk-badge rb-low">Active · Real-time</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TRANSACTION MONITORING -->
+      <div class="ksub" id="ksub-transactions">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Transaction Monitoring
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Behavioural analytics and anomaly detection across all premium collection activity
+          </div>
+        </div>
+
+        <div class="rmetric-strip">
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Transactions Screened</div>
+            <div class="rmetric-val">36,734</div>
+            <div class="rmetric-sub">Today</div>
+          </div>
+          <div class="rmetric c-orange">
+            <div class="rmetric-lbl">Anomalies Flagged</div>
+            <div class="rmetric-val" style="color: var(--orange-400)">12</div>
+            <div class="rmetric-sub warn">Awaiting review</div>
+          </div>
+          <div class="rmetric c-red">
+            <div class="rmetric-lbl">Threshold Breaches</div>
+            <div class="rmetric-val" style="color: var(--red)">3</div>
+            <div class="rmetric-sub neg">Above BWP 10,000 cash</div>
+          </div>
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">Velocity Alerts</div>
+            <div class="rmetric-val" style="color: var(--blue)">2</div>
+            <div class="rmetric-sub">&gt;30 txns/hour</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">After-Hours Txns</div>
+            <div class="rmetric-val" style="color: var(--amber)">8</div>
+            <div class="rmetric-sub warn">Between 22:00–06:00</div>
+          </div>
+        </div>
+
+        <div class="two-col" style="margin-bottom: 16px">
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Anomaly Feed — Today</span
+              ><button
+                class="card-action"
+                (click)="showToast('Anomaly report exported', 'success')"
+              >
+                Export →
+              </button>
+            </div>
+            <div class="cap-feed">
+              <div class="cap-feed-item" (click)="switchKyc('aml')">
+                <div class="cap-dot err"></div>
+                <div class="cap-feed-info">
+                  <div class="cap-feed-name">Structuring — Dineo Mabusa Agency</div>
+                  <div class="cap-feed-meta">
+                    47 txns of ~BWP 1,000 in 2 hours · Cash channel · Rule: Structuring
+                  </div>
+                </div>
+                <div class="cap-feed-right">
+                  <div class="cap-feed-ch" style="color: var(--red)">Critical · 08:40</div>
+                </div>
+              </div>
+              <div
+                class="cap-feed-item"
+                (click)="showToast('Velocity alert detail opened', 'warning')"
+              >
+                <div class="cap-dot err"></div>
+                <div class="cap-feed-info">
+                  <div class="cap-feed-name">Velocity breach — Kabo Mosimanegape</div>
+                  <div class="cap-feed-meta">
+                    38 txns in 45 minutes · Orange Money · Rule: Velocity
+                  </div>
+                </div>
+                <div class="cap-feed-right">
+                  <div class="cap-feed-ch" style="color: var(--amber)">High · 09:12</div>
+                </div>
+              </div>
+              <div
+                class="cap-feed-item"
+                (click)="showToast('After-hours alert detail opened', 'warning')"
+              >
+                <div class="cap-dot warn"></div>
+                <div class="cap-feed-info">
+                  <div class="cap-feed-name">After-hours — Segametsi Retail Hub</div>
+                  <div class="cap-feed-meta">BWP 9,800 cash at 02:14 · 3rd consecutive night</div>
+                </div>
+                <div class="cap-feed-right">
+                  <div class="cap-feed-ch" style="color: var(--amber)">High · 02:14</div>
+                </div>
+              </div>
+              <div
+                class="cap-feed-item"
+                (click)="showToast('Threshold alert detail opened', 'warning')"
+              >
+                <div class="cap-dot warn"></div>
+                <div class="cap-feed-info">
+                  <div class="cap-feed-name">Cash threshold — Rural Agent Kanye</div>
+                  <div class="cap-feed-meta">
+                    BWP 14,200 single cash transaction · Rule: Large Cash
+                  </div>
+                </div>
+                <div class="cap-feed-right">
+                  <div class="cap-feed-ch" style="color: var(--orange-400)">Medium · 11:30</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Merchant Risk Scoring</span
+              ><button class="card-action" (click)="navigate('fraud')">Full risk view →</button>
+            </div>
+            <div class="risk-item" style="cursor: pointer" (click)="switchKyc('aml')">
+              <div style="flex: 1">
+                <div style="font-size: 12px; color: var(--orange-800)">Dineo Mabusa Agency</div>
+                <div style="font-size: 10px; color: var(--orange-600)">
+                  Structuring + watchlist hit
+                </div>
+              </div>
+              <span class="risk-badge rb-high">84 / 100</span>
+            </div>
+            <div class="risk-item" style="cursor: pointer" (click)="switchKyc('aml')">
+              <div style="flex: 1">
+                <div style="font-size: 12px; color: var(--orange-800)">
+                  Unnamed Cash Collector #4
+                </div>
+                <div style="font-size: 10px; color: var(--orange-600)">
+                  Unmatched cash + INTERPOL hit
+                </div>
+              </div>
+              <span class="risk-badge rb-high">79 / 100</span>
+            </div>
+            <div class="risk-item">
+              <div style="flex: 1">
+                <div style="font-size: 12px; color: var(--orange-800)">Segametsi Retail Hub</div>
+                <div style="font-size: 10px; color: var(--orange-600)">
+                  After-hours pattern + KYC incomplete
+                </div>
+              </div>
+              <span class="risk-badge rb-med">52 / 100</span>
+            </div>
+            <div class="risk-item">
+              <div style="flex: 1">
+                <div style="font-size: 12px; color: var(--orange-800)">Rural Agent — Kanye</div>
+                <div style="font-size: 10px; color: var(--orange-600)">
+                  Large cash single transaction
+                </div>
+              </div>
+              <span class="risk-badge rb-med">38 / 100</span>
+            </div>
+            <div class="risk-item">
+              <div style="flex: 1">
+                <div style="font-size: 12px; color: var(--orange-800)">Kabo Mosimanegape</div>
+                <div style="font-size: 10px; color: var(--orange-600)">
+                  Velocity flag — isolated
+                </div>
+              </div>
+              <span class="risk-badge rb-low">12 / 100</span>
+            </div>
+            <div class="risk-item">
+              <div style="flex: 1">
+                <div style="font-size: 12px; color: var(--orange-800)">Tshepho Nkwe Funeral</div>
+                <div style="font-size: 10px; color: var(--orange-600)">No anomalies detected</div>
+              </div>
+              <span class="risk-badge rb-low">6 / 100</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- REGULATORY FILINGS -->
+      <div class="ksub" id="ksub-regulatory">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Regulatory Filings &amp; Deadlines
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            NBFIRA, FIA and BURS submission calendar — supervised by BotswanaLife Compliance
+          </div>
+        </div>
+
+        <div class="rmetric-strip">
+          <div class="rmetric c-red">
+            <div class="rmetric-lbl">Overdue Filings</div>
+            <div class="rmetric-val" style="color: var(--red)">1</div>
+            <div class="rmetric-sub neg">NBFIRA Q4 STR — late</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">Due This Week</div>
+            <div class="rmetric-val" style="color: var(--amber)">2</div>
+            <div class="rmetric-sub warn">31 March deadline</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Submitted YTD</div>
+            <div class="rmetric-val" style="color: var(--teal)">8</div>
+            <div class="rmetric-sub">All on time</div>
+          </div>
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">Next Quarterly Due</div>
+            <div class="rmetric-val" style="font-size: 14px; color: var(--blue)">30 June</div>
+            <div class="rmetric-sub">Q2 2026 STR</div>
+          </div>
+          <div class="rmetric c-orange">
+            <div class="rmetric-lbl">Annual Filings</div>
+            <div class="rmetric-val" style="color: var(--orange-400)">2</div>
+            <div class="rmetric-sub warn">Due 31 Dec 2026</div>
+          </div>
+        </div>
+
+        <div class="two-col" style="margin-bottom: 16px">
+          <div class="card">
+            <div class="card-head"><span class="card-title">Upcoming Deadlines</span></div>
+            <div class="reg-item">
+              <div class="reg-date-box rdb-urgent">
+                <div class="reg-day">28</div>
+                <div class="reg-mon">Mar</div>
+              </div>
+              <div class="reg-body">
+                <div class="reg-name">NBFIRA Q4 2025 STR — OVERDUE</div>
+                <div class="reg-desc">
+                  Suspicious Transaction Report · Overdue by 28 days · Penalty risk
+                </div>
+              </div>
+              <div class="reg-right">
+                <button
+                  class="btn btn-danger"
+                  style="font-size: 10px; padding: 4px 8px"
+                  (click)="showToast('STR submission opened in NBFIRA portal', 'error')"
+                >
+                  File Now
+                </button>
+              </div>
+            </div>
+            <div class="reg-item">
+              <div class="reg-date-box rdb-soon">
+                <div class="reg-day">31</div>
+                <div class="reg-mon">Mar</div>
+              </div>
+              <div class="reg-body">
+                <div class="reg-name">NBFIRA Q1 2026 Merchant Activity Report</div>
+                <div class="reg-desc">Quarterly collection activity summary · 3 days remaining</div>
+              </div>
+              <div class="reg-right">
+                <button
+                  class="btn btn-primary"
+                  style="font-size: 10px; padding: 4px 8px"
+                  (click)="showToast('Q1 report draft opened', 'success')"
+                >
+                  Prepare
+                </button>
+              </div>
+            </div>
+            <div class="reg-item">
+              <div class="reg-date-box rdb-soon">
+                <div class="reg-day">31</div>
+                <div class="reg-mon">Mar</div>
+              </div>
+              <div class="reg-body">
+                <div class="reg-name">FIA Annual Compliance Certificate</div>
+                <div class="reg-desc">
+                  Financial Intelligence Agency certificate renewal · 3 days remaining
+                </div>
+              </div>
+              <div class="reg-right">
+                <button
+                  class="btn btn-outline"
+                  style="font-size: 10px; padding: 4px 8px"
+                  (click)="showToast('FIA certificate renewal form opened', 'warning')"
+                >
+                  Renew
+                </button>
+              </div>
+            </div>
+            <div class="reg-item">
+              <div class="reg-date-box rdb-ok">
+                <div class="reg-day">30</div>
+                <div class="reg-mon">Jun</div>
+              </div>
+              <div class="reg-body">
+                <div class="reg-name">NBFIRA Q2 2026 STR</div>
+                <div class="reg-desc">Suspicious Transaction Report — Q2 · 94 days remaining</div>
+              </div>
+              <div class="reg-right"><span class="risk-badge rb-low">On track</span></div>
+            </div>
+            <div class="reg-item">
+              <div class="reg-date-box rdb-ok">
+                <div class="reg-day">31</div>
+                <div class="reg-mon">Dec</div>
+              </div>
+              <div class="reg-body">
+                <div class="reg-name">BURS Annual Tax Compliance Statement</div>
+                <div class="reg-desc">
+                  Annual compliance summary — all licensed merchants · 278 days
+                </div>
+              </div>
+              <div class="reg-right"><span class="risk-badge rb-low">On track</span></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Filed Submissions — 2026</span
+              ><button
+                class="card-action"
+                (click)="showToast('Filing history exported', 'success')"
+              >
+                Export →
+              </button>
+            </div>
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>Filing</th>
+                  <th>Period</th>
+                  <th>Submitted</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr (click)="showToast('STR Q3 detail opened', 'success')">
+                  <td style="font-size: 12px; font-weight: 500">NBFIRA STR Q3 2025</td>
+                  <td style="font-size: 11px">Jul–Sep 2025</td>
+                  <td style="font-size: 11px; color: var(--orange-600)">15 Oct 2025</td>
+                  <td>
+                    <span class="pill pill-active" style="font-size: 9px"
+                      ><span class="pill-dot"></span>Accepted</span
+                    >
+                  </td>
+                </tr>
+                <tr (click)="showToast('Merchant Activity Q3 detail opened', 'success')">
+                  <td style="font-size: 12px; font-weight: 500">NBFIRA Activity Q3 2025</td>
+                  <td style="font-size: 11px">Jul–Sep 2025</td>
+                  <td style="font-size: 11px; color: var(--orange-600)">30 Oct 2025</td>
+                  <td>
+                    <span class="pill pill-active" style="font-size: 9px"
+                      ><span class="pill-dot"></span>Accepted</span
+                    >
+                  </td>
+                </tr>
+                <tr (click)="showToast('FIA cert detail opened', 'success')">
+                  <td style="font-size: 12px; font-weight: 500">FIA Compliance Cert 2025</td>
+                  <td style="font-size: 11px">Full year 2025</td>
+                  <td style="font-size: 11px; color: var(--orange-600)">28 Feb 2026</td>
+                  <td>
+                    <span class="pill pill-active" style="font-size: 9px"
+                      ><span class="pill-dot"></span>Accepted</span
+                    >
+                  </td>
+                </tr>
+                <tr (click)="showToast('BURS return detail opened', 'success')">
+                  <td style="font-size: 12px; font-weight: 500">BURS PAYE Return Q1 2026</td>
+                  <td style="font-size: 11px">Jan–Mar 2026</td>
+                  <td style="font-size: 11px; color: var(--orange-600)">20 Mar 2026</td>
+                  <td>
+                    <span class="pill pill-active" style="font-size: 9px"
+                      ><span class="pill-dot"></span>Accepted</span
+                    >
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- AUDIT TRAIL -->
+      <div class="ksub" id="ksub-audit">
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+          "
+        >
+          <div>
+            <div
+              style="
+                font-family: var(--font-brand);
+                font-size: 14px;
+                font-weight: 600;
+                color: var(--orange-900);
+                margin-bottom: 2px;
+              "
+            >
+              Compliance Audit Trail
+            </div>
+            <div style="font-size: 11px; color: var(--orange-600)">
+              Immutable log of all KYC decisions, AML actions and compliance officer activities
+            </div>
+          </div>
+          <button
+            class="btn btn-outline"
+            (click)="showToast('Full audit trail exported to PDF', 'success')"
+          >
+            Export Audit Log
+          </button>
+        </div>
+
+        <div style="display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap">
+          <span class="tag active" (click)="filterTag($any($event.currentTarget))">All events</span>
+          <span class="tag" (click)="filterTag($any($event.currentTarget))">KYC decisions</span>
+          <span class="tag" (click)="filterTag($any($event.currentTarget))">AML actions</span>
+          <span class="tag" (click)="filterTag($any($event.currentTarget))"
+            >Regulatory filings</span
+          >
+          <span class="tag" (click)="filterTag($any($event.currentTarget))">Approvals</span>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><span class="card-title">Audit Log — Last 48 Hours</span></div>
+          <div style="overflow-x: auto">
+            <table class="tbl" style="min-width: 720px">
+              <thead>
+                <tr>
+                  <th>Timestamp</th>
+                  <th>Officer</th>
+                  <th>Action</th>
+                  <th>Merchant / Entity</th>
+                  <th>Details</th>
+                  <th>Outcome</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr (click)="showToast('Audit entry detail opened', 'warning')">
+                  <td style="font-size: 11px; color: var(--orange-600)">28 Mar 09:14</td>
+                  <td style="font-size: 11px">System</td>
+                  <td>
+                    <span class="exc-type-tag et-timing" style="font-size: 10px">KYC Renewal</span>
+                  </td>
+                  <td style="font-size: 12px">Kabo Mosimanegape</td>
+                  <td style="font-size: 11px; color: var(--orange-700)">
+                    Annual KYC refresh — all 6 documents re-verified
+                  </td>
+                  <td>
+                    <span class="pill pill-active" style="font-size: 9px"
+                      ><span class="pill-dot"></span>Approved</span
+                    >
+                  </td>
+                </tr>
+                <tr (click)="showToast('Audit entry detail opened', 'warning')">
+                  <td style="font-size: 11px; color: var(--orange-600)">28 Mar 08:40</td>
+                  <td style="font-size: 11px">A. Kgosi</td>
+                  <td>
+                    <span class="exc-type-tag et-missing" style="font-size: 10px"
+                      >AML Escalation</span
+                    >
+                  </td>
+                  <td style="font-size: 12px">Dineo Mabusa Agency</td>
+                  <td style="font-size: 11px; color: var(--orange-700)">
+                    Structuring alert — account suspended, STR filed with NBFIRA
+                  </td>
+                  <td>
+                    <span class="pill pill-suspended" style="font-size: 9px"
+                      ><span class="pill-dot"></span>Suspended</span
+                    >
+                  </td>
+                </tr>
+                <tr (click)="showToast('Audit entry detail opened', 'warning')">
+                  <td style="font-size: 11px; color: var(--orange-600)">28 Mar 08:12</td>
+                  <td style="font-size: 11px">System</td>
+                  <td>
+                    <span class="exc-type-tag et-unalloc" style="font-size: 10px"
+                      >New Application</span
+                    >
+                  </td>
+                  <td style="font-size: 12px">Mpho Tlhagale Funeral Svcs</td>
+                  <td style="font-size: 11px; color: var(--orange-700)">
+                    New merchant application received — 3 of 6 docs uploaded
+                  </td>
+                  <td>
+                    <span class="pill pill-pending" style="font-size: 9px"
+                      ><span class="pill-dot"></span>In Review</span
+                    >
+                  </td>
+                </tr>
+                <tr (click)="showToast('Audit entry detail opened', 'warning')">
+                  <td style="font-size: 11px; color: var(--orange-600)">27 Mar 17:30</td>
+                  <td style="font-size: 11px">System</td>
+                  <td>
+                    <span class="exc-type-tag et-missing" style="font-size: 10px"
+                      >Watchlist Hit</span
+                    >
+                  </td>
+                  <td style="font-size: 12px">Unnamed Cash Collector #4</td>
+                  <td style="font-size: 11px; color: var(--orange-700)">
+                    INTERPOL match detected — account frozen, assigned to T. Molefe
+                  </td>
+                  <td>
+                    <span class="pill pill-suspended" style="font-size: 9px"
+                      ><span class="pill-dot"></span>Frozen</span
+                    >
+                  </td>
+                </tr>
+                <tr (click)="showToast('Audit entry detail opened', 'warning')">
+                  <td style="font-size: 11px; color: var(--orange-600)">27 Mar 14:22</td>
+                  <td style="font-size: 11px">T. Molefe</td>
+                  <td>
+                    <span class="exc-type-tag et-timing" style="font-size: 10px">KYC Approved</span>
+                  </td>
+                  <td style="font-size: 12px">Bonolo Kgari Insurance</td>
+                  <td style="font-size: 11px; color: var(--orange-700)">
+                    All 6 documents verified — merchant activated with Broker tier
+                  </td>
+                  <td>
+                    <span class="pill pill-active" style="font-size: 9px"
+                      ><span class="pill-dot"></span>Approved</span
+                    >
+                  </td>
+                </tr>
+                <tr (click)="showToast('Audit entry detail opened', 'warning')">
+                  <td style="font-size: 11px; color: var(--orange-600)">27 Mar 11:00</td>
+                  <td style="font-size: 11px">A. Kgosi</td>
+                  <td>
+                    <span class="exc-type-tag et-short" style="font-size: 10px">Doc Requested</span>
+                  </td>
+                  <td style="font-size: 12px">Segametsi Retail Hub</td>
+                  <td style="font-size: 11px; color: var(--orange-700)">
+                    NBFIRA licence and tax clearance requested — deadline 3 April
+                  </td>
+                  <td>
+                    <span class="pill pill-pending" style="font-size: 9px"
+                      ><span class="pill-dot"></span>Pending</span
+                    >
+                  </td>
+                </tr>
+                <tr (click)="showToast('Audit entry detail opened', 'warning')">
+                  <td style="font-size: 11px; color: var(--orange-600)">27 Mar 09:30</td>
+                  <td style="font-size: 11px">System</td>
+                  <td>
+                    <span class="exc-type-tag et-dup" style="font-size: 10px">Screening Run</span>
+                  </td>
+                  <td style="font-size: 12px">All 1,284 merchants</td>
+                  <td style="font-size: 11px; color: var(--orange-700)">
+                    Daily automated watchlist screen — 2 confirmed hits, 4 possible
+                  </td>
+                  <td>
+                    <span class="pill pill-active" style="font-size: 9px"
+                      ><span class="pill-dot"></span>Complete</span
+                    >
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- COMPLIANCE DASHBOARD -->
+      <div class="ksub" id="ksub-compdash">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Compliance Dashboard — March 2026
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Consolidated compliance scorecard across all four regulatory bodies — NBFIRA, FIA, BURS,
+            CIPA
+          </div>
+        </div>
+
+        <div class="rmetric-strip">
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Overall Compliance Score</div>
+            <div class="rmetric-val" style="color: var(--teal)">91.4%</div>
+            <div class="rmetric-sub">↑ +1.2% vs Feb</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">KYC Compliant Merchants</div>
+            <div class="rmetric-val" style="color: var(--teal)">94.7%</div>
+            <div class="rmetric-sub">1,215 / 1,284</div>
+          </div>
+          <div class="rmetric c-red">
+            <div class="rmetric-lbl">Open Incidents</div>
+            <div class="rmetric-val" style="color: var(--red)">3</div>
+            <div class="rmetric-sub neg">2 critical</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">Regulatory Items Due</div>
+            <div class="rmetric-val" style="color: var(--amber)">3</div>
+            <div class="rmetric-sub warn">1 in 3 days</div>
+          </div>
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">Compliance Officers</div>
+            <div class="rmetric-val" style="color: var(--blue)">2</div>
+            <div class="rmetric-sub">A. Kgosi, T. Molefe</div>
+          </div>
+        </div>
+
+        <!-- Four regulator scorecards -->
+        <div
+          style="
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin-bottom: 16px;
+          "
+        >
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title" style="color: var(--orange-400)">NBFIRA</span>
+              <span
+                style="
+                  font-size: 10px;
+                  background: var(--orange-50);
+                  color: var(--orange-500);
+                  padding: 3px 8px;
+                  border-radius: 8px;
+                  font-family: var(--font-brand);
+                  font-weight: 600;
+                "
+                >Non-Bank Financial Inst. Reg. Auth.</span
+              >
+            </div>
+            <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 12px">
+              <div
+                style="
+                  font-family: var(--font-brand);
+                  font-size: 36px;
+                  font-weight: 700;
+                  color: var(--teal);
+                "
+              >
+                88%
+              </div>
+              <div style="flex: 1">
+                <div class="progress-row">
+                  <div class="progress-label">
+                    <span>Licence renewals current</span><span style="color: var(--teal)">96%</span>
+                  </div>
+                  <div class="progress-track">
+                    <div class="progress-fill teal" style="width: 96%"></div>
+                  </div>
+                </div>
+                <div class="progress-row">
+                  <div class="progress-label">
+                    <span>STR submissions (MTD)</span><span style="color: var(--teal)">100%</span>
+                  </div>
+                  <div class="progress-track">
+                    <div class="progress-fill teal" style="width: 100%"></div>
+                  </div>
+                </div>
+                <div class="progress-row" style="margin-bottom: 0">
+                  <div class="progress-label">
+                    <span>Q1 2026 return filed</span
+                    ><span style="color: var(--amber)">Pending</span>
+                  </div>
+                  <div class="progress-track">
+                    <div class="progress-fill" style="width: 65%; background: var(--amber)"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">Next deadline</span
+              ><span class="mini-v" style="color: var(--amber)">Q1 Return — 31 March 2026</span>
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">Assigned officer</span><span class="mini-v">A. Kgosi</span>
+            </div>
+            <button
+              class="btn btn-primary"
+              style="font-size: 11px; margin-top: 10px; width: 100%"
+              (click)="switchKyc('submissions')"
+            >
+              View Q1 Submission →
+            </button>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title" style="color: var(--teal)">FIA</span>
+              <span
+                style="
+                  font-size: 10px;
+                  background: var(--teal-bg);
+                  color: var(--teal-dark);
+                  padding: 3px 8px;
+                  border-radius: 8px;
+                  font-family: var(--font-brand);
+                  font-weight: 600;
+                "
+                >Financial Intelligence Agency</span
+              >
+            </div>
+            <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 12px">
+              <div
+                style="
+                  font-family: var(--font-brand);
+                  font-size: 36px;
+                  font-weight: 700;
+                  color: var(--teal);
+                "
+              >
+                95%
+              </div>
+              <div style="flex: 1">
+                <div class="progress-row">
+                  <div class="progress-label">
+                    <span>AML programme current</span><span style="color: var(--teal)">100%</span>
+                  </div>
+                  <div class="progress-track">
+                    <div class="progress-fill teal" style="width: 100%"></div>
+                  </div>
+                </div>
+                <div class="progress-row">
+                  <div class="progress-label">
+                    <span>STR filings on time</span><span style="color: var(--teal)">100%</span>
+                  </div>
+                  <div class="progress-track">
+                    <div class="progress-fill teal" style="width: 100%"></div>
+                  </div>
+                </div>
+                <div class="progress-row" style="margin-bottom: 0">
+                  <div class="progress-label">
+                    <span>Beneficial ownership reg.</span
+                    ><span style="color: var(--amber)">78%</span>
+                  </div>
+                  <div class="progress-track">
+                    <div class="progress-fill" style="width: 78%; background: var(--amber)"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">STRs filed this month</span
+              ><span class="mini-v" style="color: var(--teal)">2 (AML-046, AML-047)</span>
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">Next deadline</span
+              ><span class="mini-v">Annual AML review — 30 June 2026</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title" style="color: var(--blue)">BURS</span>
+              <span
+                style="
+                  font-size: 10px;
+                  background: var(--blue-bg);
+                  color: var(--blue-dark);
+                  padding: 3px 8px;
+                  border-radius: 8px;
+                  font-family: var(--font-brand);
+                  font-weight: 600;
+                "
+                >Botswana Unified Revenue Service</span
+              >
+            </div>
+            <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 12px">
+              <div
+                style="
+                  font-family: var(--font-brand);
+                  font-size: 36px;
+                  font-weight: 700;
+                  color: var(--blue);
+                "
+              >
+                92%
+              </div>
+              <div style="flex: 1">
+                <div class="progress-row">
+                  <div class="progress-label">
+                    <span>Tax clearances on file</span><span style="color: var(--teal)">92%</span>
+                  </div>
+                  <div class="progress-track">
+                    <div class="progress-fill blue" style="width: 92%"></div>
+                  </div>
+                </div>
+                <div class="progress-row">
+                  <div class="progress-label">
+                    <span>VAT registrations</span><span style="color: var(--teal)">98%</span>
+                  </div>
+                  <div class="progress-track">
+                    <div class="progress-fill blue" style="width: 98%"></div>
+                  </div>
+                </div>
+                <div class="progress-row" style="margin-bottom: 0">
+                  <div class="progress-label">
+                    <span>Withholding tax filings</span><span style="color: var(--amber)">84%</span>
+                  </div>
+                  <div class="progress-track">
+                    <div class="progress-fill" style="width: 84%; background: var(--amber)"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">Expired tax clearances</span
+              ><span class="mini-v" style="color: var(--amber)"
+                >78 merchants — renewal reminders sent</span
+              >
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">Next deadline</span
+              ><span class="mini-v">Quarterly PAYE — 15 April 2026</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title" style="color: var(--amber)">CIPA</span>
+              <span
+                style="
+                  font-size: 10px;
+                  background: var(--amber-bg);
+                  color: var(--amber);
+                  padding: 3px 8px;
+                  border-radius: 8px;
+                  font-family: var(--font-brand);
+                  font-weight: 600;
+                "
+                >Companies &amp; Intellectual Property Authority</span
+              >
+            </div>
+            <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 12px">
+              <div
+                style="
+                  font-family: var(--font-brand);
+                  font-size: 36px;
+                  font-weight: 700;
+                  color: var(--amber);
+                "
+              >
+                98%
+              </div>
+              <div style="flex: 1">
+                <div class="progress-row">
+                  <div class="progress-label">
+                    <span>Company registrations</span><span style="color: var(--teal)">100%</span>
+                  </div>
+                  <div class="progress-track">
+                    <div class="progress-fill teal" style="width: 100%"></div>
+                  </div>
+                </div>
+                <div class="progress-row">
+                  <div class="progress-label">
+                    <span>Annual returns filed</span><span style="color: var(--teal)">98%</span>
+                  </div>
+                  <div class="progress-track">
+                    <div class="progress-fill teal" style="width: 98%"></div>
+                  </div>
+                </div>
+                <div class="progress-row" style="margin-bottom: 0">
+                  <div class="progress-label">
+                    <span>Director changes filed</span><span style="color: var(--red)">89%</span>
+                  </div>
+                  <div class="progress-track">
+                    <div
+                      class="progress-fill"
+                      style="width: 89%; background: var(--orange-400)"
+                    ></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">Annual returns overdue</span
+              ><span class="mini-v" style="color: var(--red)">27 merchants — escalating</span>
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">Next deadline</span
+              ><span class="mini-v">Annual returns — 30 April 2026</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Officer workload -->
+        <div class="card">
+          <div class="card-head"><span class="card-title">Compliance Officer Workload</span></div>
+          <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px">
+            <div>
+              <div
+                style="
+                  font-size: 12px;
+                  font-weight: 600;
+                  color: var(--orange-900);
+                  margin-bottom: 8px;
+                "
+              >
+                A. Kgosi — Senior Compliance Officer
+              </div>
+              <div class="mini-row">
+                <span class="mini-k">Open KYC reviews</span><span class="mini-v">18</span>
+              </div>
+              <div class="mini-row">
+                <span class="mini-k">AML investigations</span
+                ><span class="mini-v" style="color: var(--red)">2 (Dineo, Segametsi)</span>
+              </div>
+              <div class="mini-row">
+                <span class="mini-k">Regulatory submissions due</span
+                ><span class="mini-v" style="color: var(--amber)">NBFIRA Q1 — 31 Mar</span>
+              </div>
+              <div class="mini-row">
+                <span class="mini-k">KYC approvals this month</span
+                ><span class="mini-v" style="color: var(--teal)">34 completed</span>
+              </div>
+            </div>
+            <div>
+              <div
+                style="
+                  font-size: 12px;
+                  font-weight: 600;
+                  color: var(--orange-900);
+                  margin-bottom: 8px;
+                "
+              >
+                T. Molefe — Compliance Officer
+              </div>
+              <div class="mini-row">
+                <span class="mini-k">Open KYC reviews</span><span class="mini-v">24</span>
+              </div>
+              <div class="mini-row">
+                <span class="mini-k">AML investigations</span
+                ><span class="mini-v" style="color: var(--amber)">1 (Cash Collector #4)</span>
+              </div>
+              <div class="mini-row">
+                <span class="mini-k">Commission disputes assigned</span
+                ><span class="mini-v">2</span>
+              </div>
+              <div class="mini-row">
+                <span class="mini-k">KYC approvals this month</span
+                ><span class="mini-v" style="color: var(--teal)">28 completed</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- REGULATORY SUBMISSIONS -->
+      <div class="ksub" id="ksub-submissions">
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+          "
+        >
+          <div>
+            <div
+              style="
+                font-family: var(--font-brand);
+                font-size: 14px;
+                font-weight: 600;
+                color: var(--orange-900);
+                margin-bottom: 2px;
+              "
+            >
+              Regulatory Submissions — Q1 2026
+            </div>
+            <div style="font-size: 11px; color: var(--orange-600)">
+              All mandatory filings with NBFIRA, FIA, BURS and CIPA — status and deadlines
+            </div>
+          </div>
+          <div style="display: flex; gap: 8px">
+            <button
+              class="btn btn-outline"
+              (click)="showToast('Submissions register exported', 'success')"
+            >
+              Export Register
+            </button>
+            <button
+              class="btn btn-primary"
+              (click)="showToast('NBFIRA Q1 return submission package opened', 'success')"
+            >
+              Submit NBFIRA Q1 Return →
+            </button>
+          </div>
+        </div>
+
+        <div class="rmetric-strip">
+          <div class="rmetric c-red">
+            <div class="rmetric-lbl">Overdue / Critical</div>
+            <div class="rmetric-val" style="color: var(--red)">1</div>
+            <div class="rmetric-sub neg">NBFIRA Q1 — 31 Mar</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">Due This Month</div>
+            <div class="rmetric-val" style="color: var(--amber)">2</div>
+            <div class="rmetric-sub warn">BURS PAYE + FIA report</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Submitted on Time (YTD)</div>
+            <div class="rmetric-val" style="color: var(--teal)">11</div>
+            <div class="rmetric-sub">100% on-time rate</div>
+          </div>
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">Next Deadline</div>
+            <div class="rmetric-val" style="font-size: 13px; color: var(--blue)">31 March</div>
+            <div class="rmetric-sub">NBFIRA Q1 Return</div>
+          </div>
+          <div class="rmetric c-orange">
+            <div class="rmetric-lbl">STRs Filed (MTD)</div>
+            <div class="rmetric-val" style="color: var(--orange-400)">2</div>
+            <div class="rmetric-sub">AML-046 + AML-047</div>
+          </div>
+        </div>
+
+        <!-- NBFIRA Q1 submission detail -->
+        <div
+          class="case-banner"
+          style="
+            background: var(--red-bg);
+            border-color: rgba(226, 75, 74, 0.3);
+            margin-bottom: 16px;
+          "
+          (click)="showToast('NBFIRA Q1 return preparation form opened', 'success')"
+        >
+          <div class="cb-icon cbi-crit">!</div>
+          <div class="cb-body">
+            <div class="cb-title" style="color: var(--red-dark)">
+              ACTION REQUIRED — NBFIRA Q1 2026 Suspicious Transaction Report Return
+            </div>
+            <div class="cb-detail" style="color: var(--red-dark)">
+              Mandatory quarterly submission covering January–March 2026. Must include all STRs
+              filed, AML screening results, and merchant compliance status. Submission deadline:
+              <strong>31 March 2026 (3 days)</strong>. Penalty for late filing: BWP 50,000 per week.
+            </div>
+            <div class="cb-time" style="color: var(--red-dark)">
+              Assigned: A. Kgosi · 65% prepared · Last updated: 27 Mar
+            </div>
+          </div>
+          <div
+            style="
+              flex-shrink: 0;
+              display: flex;
+              flex-direction: column;
+              gap: 6px;
+              align-items: flex-end;
+            "
+          >
+            <span class="sla-badge sla-warn">3 days</span>
+            <button
+              class="btn btn-danger"
+              style="font-size: 10px; padding: 4px 10px"
+              (click)="
+                $event.stopPropagation();
+                showToast('NBFIRA Q1 submission package opened for review', 'success')
+              "
+            >
+              Prepare Now →
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Submission Register — FY 2026</span
+            ><button
+              class="card-action"
+              (click)="showToast('Submission register exported', 'success')"
+            >
+              Export →
+            </button>
+          </div>
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Body</th>
+                <th>Report</th>
+                <th>Period</th>
+                <th>Deadline</th>
+                <th>Prepared By</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr
+                (click)="showToast('NBFIRA Q1 return opened', 'success')"
+                style="background: rgba(252, 235, 235, 0.2)"
+              >
+                <td>
+                  <span
+                    class="rate-badge rb-base"
+                    style="background: var(--orange-50); color: var(--orange-500)"
+                    >NBFIRA</span
+                  >
+                </td>
+                <td style="font-size: 12px; font-weight: 500">STR Quarterly Return</td>
+                <td style="font-size: 11px">Q1 2026 (Jan–Mar)</td>
+                <td style="font-size: 11px; color: var(--red); font-weight: 600">31 Mar 2026</td>
+                <td style="font-size: 11px">A. Kgosi</td>
+                <td>
+                  <span class="pill pill-pending" style="font-size: 9px"
+                    ><span class="pill-dot"></span>65% prepared</span
+                  >
+                </td>
+                <td>
+                  <button
+                    class="btn btn-danger"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="
+                      $event.stopPropagation();
+                      showToast('NBFIRA Q1 submission finalised', 'success')
+                    "
+                  >
+                    Finalise
+                  </button>
+                </td>
+              </tr>
+              <tr (click)="showToast('BURS PAYE detail opened', 'success')">
+                <td>
+                  <span
+                    class="rate-badge rb-escalator"
+                    style="background: var(--blue-bg); color: var(--blue-dark)"
+                    >BURS</span
+                  >
+                </td>
+                <td style="font-size: 12px; font-weight: 500">Quarterly PAYE Return</td>
+                <td style="font-size: 11px">Q1 2026</td>
+                <td style="font-size: 11px; color: var(--amber); font-weight: 600">15 Apr 2026</td>
+                <td style="font-size: 11px">T. Molefe</td>
+                <td>
+                  <span class="pill pill-pending" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Not started</span
+                  >
+                </td>
+                <td>
+                  <button
+                    class="btn btn-outline"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="
+                      $event.stopPropagation(); showToast('BURS PAYE template opened', 'success')
+                    "
+                  >
+                    Start
+                  </button>
+                </td>
+              </tr>
+              <tr (click)="showToast('FIA annual report detail opened', 'success')">
+                <td>
+                  <span
+                    class="rate-badge rb-bonus"
+                    style="background: var(--teal-bg); color: var(--teal-dark)"
+                    >FIA</span
+                  >
+                </td>
+                <td style="font-size: 12px; font-weight: 500">Annual AML Compliance Report</td>
+                <td style="font-size: 11px">FY 2025</td>
+                <td style="font-size: 11px; color: var(--teal)">30 Jun 2026</td>
+                <td style="font-size: 11px">A. Kgosi</td>
+                <td>
+                  <span class="pill pill-pending" style="font-size: 9px"
+                    ><span class="pill-dot"></span>20% prepared</span
+                  >
+                </td>
+                <td>
+                  <button
+                    class="btn btn-outline"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="
+                      $event.stopPropagation(); showToast('FIA AML report draft opened', 'success')
+                    "
+                  >
+                    Edit
+                  </button>
+                </td>
+              </tr>
+              <tr (click)="showToast('CIPA annual returns detail opened', 'success')">
+                <td>
+                  <span
+                    class="rate-badge rb-base"
+                    style="background: var(--amber-bg); color: var(--amber)"
+                    >CIPA</span
+                  >
+                </td>
+                <td style="font-size: 12px; font-weight: 500">
+                  Annual Returns — 27 Corporate Merchants
+                </td>
+                <td style="font-size: 11px">FY 2025</td>
+                <td style="font-size: 11px; color: var(--teal)">30 Apr 2026</td>
+                <td style="font-size: 11px">T. Molefe</td>
+                <td>
+                  <span class="pill pill-pending" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Collating</span
+                  >
+                </td>
+                <td>
+                  <button
+                    class="btn btn-outline"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="
+                      $event.stopPropagation(); showToast('CIPA returns list opened', 'success')
+                    "
+                  >
+                    Review
+                  </button>
+                </td>
+              </tr>
+              <tr (click)="showToast('NBFIRA Q4 2025 detail opened', 'success')">
+                <td>
+                  <span
+                    class="rate-badge rb-base"
+                    style="background: var(--orange-50); color: var(--orange-500)"
+                    >NBFIRA</span
+                  >
+                </td>
+                <td style="font-size: 12px; font-weight: 500">STR Quarterly Return</td>
+                <td style="font-size: 11px">Q4 2025 (Oct–Dec)</td>
+                <td style="font-size: 11px">31 Jan 2026</td>
+                <td style="font-size: 11px">A. Kgosi</td>
+                <td>
+                  <span class="pill pill-active" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Submitted on time</span
+                  >
+                </td>
+                <td>
+                  <button
+                    class="btn btn-outline"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="
+                      $event.stopPropagation();
+                      showToast('Q4 2025 submission record opened', 'success')
+                    "
+                  >
+                    View
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- RISK FRAMEWORK -->
+      <div class="ksub" id="ksub-riskframework">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Risk Framework — BotswanaLife Merchant Collections
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Risk appetite, risk register, control matrix and residual risk assessment — FY 2026
+          </div>
+        </div>
+
+        <!-- Risk appetite statement -->
+        <div
+          class="info-box"
+          style="background: var(--orange-50); border-color: var(--orange-200); margin-bottom: 16px"
+        >
+          <strong>Risk Appetite Statement:</strong> BotswanaLife accepts low-to-medium operational
+          and financial risk in merchant collections, with zero tolerance for AML/sanctions
+          violations, regulatory non-compliance, and data breaches. All KYC exceptions require
+          escalation within 5 business days.
+        </div>
+
+        <div class="two-col" style="margin-bottom: 16px">
+          <div class="card">
+            <div class="card-head"><span class="card-title">Risk Register — Top 8 Risks</span></div>
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Risk</th>
+                  <th>Category</th>
+                  <th>Likelihood</th>
+                  <th>Impact</th>
+                  <th>Residual</th>
+                  <th>Owner</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr (click)="switchKyc('incidents')">
+                  <td style="font-size: 11px; text-align: center">1</td>
+                  <td style="font-size: 12px; font-weight: 500">AML / Structuring</td>
+                  <td style="font-size: 11px">Financial Crime</td>
+                  <td><span class="risk-badge rb-high" style="font-size: 9px">High</span></td>
+                  <td><span class="risk-badge rb-high" style="font-size: 9px">Critical</span></td>
+                  <td>
+                    <span
+                      class="risk-badge rb-high"
+                      style="background: var(--red); color: #fff; font-size: 9px"
+                      >Critical</span
+                    >
+                  </td>
+                  <td style="font-size: 11px">A. Kgosi</td>
+                </tr>
+                <tr (click)="switchKyc('incidents')">
+                  <td style="font-size: 11px; text-align: center">2</td>
+                  <td style="font-size: 12px; font-weight: 500">Sanctions Breach</td>
+                  <td style="font-size: 11px">Regulatory</td>
+                  <td><span class="risk-badge rb-med" style="font-size: 9px">Med</span></td>
+                  <td><span class="risk-badge rb-high" style="font-size: 9px">Critical</span></td>
+                  <td>
+                    <span
+                      class="risk-badge rb-high"
+                      style="background: var(--red); color: #fff; font-size: 9px"
+                      >Critical</span
+                    >
+                  </td>
+                  <td style="font-size: 11px">A. Kgosi</td>
+                </tr>
+                <tr (click)="showToast('KYC non-compliance risk detail opened', 'warning')">
+                  <td style="font-size: 11px; text-align: center">3</td>
+                  <td style="font-size: 12px; font-weight: 500">KYC Non-compliance</td>
+                  <td style="font-size: 11px">Regulatory</td>
+                  <td><span class="risk-badge rb-high" style="font-size: 9px">High</span></td>
+                  <td><span class="risk-badge rb-med" style="font-size: 9px">High</span></td>
+                  <td><span class="risk-badge rb-med" style="font-size: 9px">Medium</span></td>
+                  <td style="font-size: 11px">T. Molefe</td>
+                </tr>
+                <tr (click)="showToast('Channel failure risk detail opened', 'warning')">
+                  <td style="font-size: 11px; text-align: center">4</td>
+                  <td style="font-size: 12px; font-weight: 500">Payment Channel Failure</td>
+                  <td style="font-size: 11px">Operational</td>
+                  <td><span class="risk-badge rb-med" style="font-size: 9px">Med</span></td>
+                  <td><span class="risk-badge rb-med" style="font-size: 9px">High</span></td>
+                  <td><span class="risk-badge rb-low" style="font-size: 9px">Low</span></td>
+                  <td style="font-size: 11px">IT / Ops</td>
+                </tr>
+                <tr (click)="showToast('Commission error risk detail opened', 'warning')">
+                  <td style="font-size: 11px; text-align: center">5</td>
+                  <td style="font-size: 12px; font-weight: 500">Commission Calculation Error</td>
+                  <td style="font-size: 11px">Financial</td>
+                  <td><span class="risk-badge rb-low" style="font-size: 9px">Low</span></td>
+                  <td><span class="risk-badge rb-med" style="font-size: 9px">Medium</span></td>
+                  <td><span class="risk-badge rb-low" style="font-size: 9px">Low</span></td>
+                  <td style="font-size: 11px">Collections</td>
+                </tr>
+                <tr (click)="showToast('Data breach risk detail opened', 'warning')">
+                  <td style="font-size: 11px; text-align: center">6</td>
+                  <td style="font-size: 12px; font-weight: 500">Policyholder Data Breach</td>
+                  <td style="font-size: 11px">Cyber / Privacy</td>
+                  <td><span class="risk-badge rb-low" style="font-size: 9px">Low</span></td>
+                  <td><span class="risk-badge rb-high" style="font-size: 9px">Critical</span></td>
+                  <td><span class="risk-badge rb-med" style="font-size: 9px">Medium</span></td>
+                  <td style="font-size: 11px">IT Security</td>
+                </tr>
+                <tr (click)="showToast('Float liquidity risk detail opened', 'warning')">
+                  <td style="font-size: 11px; text-align: center">7</td>
+                  <td style="font-size: 12px; font-weight: 500">Merchant Float Shortfall</td>
+                  <td style="font-size: 11px">Liquidity</td>
+                  <td><span class="risk-badge rb-med" style="font-size: 9px">Med</span></td>
+                  <td><span class="risk-badge rb-low" style="font-size: 9px">Medium</span></td>
+                  <td><span class="risk-badge rb-low" style="font-size: 9px">Low</span></td>
+                  <td style="font-size: 11px">Wallet Team</td>
+                </tr>
+                <tr (click)="showToast('Regulatory change risk detail opened', 'warning')">
+                  <td style="font-size: 11px; text-align: center">8</td>
+                  <td style="font-size: 12px; font-weight: 500">Regulatory Change (NBFIRA)</td>
+                  <td style="font-size: 11px">Regulatory</td>
+                  <td><span class="risk-badge rb-low" style="font-size: 9px">Low</span></td>
+                  <td><span class="risk-badge rb-med" style="font-size: 9px">High</span></td>
+                  <td><span class="risk-badge rb-low" style="font-size: 9px">Low</span></td>
+                  <td style="font-size: 11px">Legal / Compliance</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card">
+            <div class="card-head"><span class="card-title">Key Controls Matrix</span></div>
+            <div class="onb-checklist">
+              <div class="onb-check-item">
+                <div class="oci-icon oci-done">✓</div>
+                <div>
+                  <div class="oci-label">KYC verification before merchant activation</div>
+                  <div class="oci-sub">All 6 required documents checked — 94.7% compliant</div>
+                </div>
+              </div>
+              <div class="onb-check-item">
+                <div class="oci-icon oci-done">✓</div>
+                <div>
+                  <div class="oci-label">
+                    Daily automated watchlist screening (OFAC, INTERPOL, FIA)
+                  </div>
+                  <div class="oci-sub">
+                    1,284 merchants screened daily — 2 hits active investigation
+                  </div>
+                </div>
+              </div>
+              <div class="onb-check-item">
+                <div class="oci-icon oci-done">✓</div>
+                <div>
+                  <div class="oci-label">Real-time AML rule engine — 8 active detection rules</div>
+                  <div class="oci-sub">RULE-AML-003 triggered today — Dineo case AML-047</div>
+                </div>
+              </div>
+              <div class="onb-check-item">
+                <div class="oci-icon oci-done">✓</div>
+                <div>
+                  <div class="oci-label">STR filing within 24 hours of detection</div>
+                  <div class="oci-sub">2 STRs filed this month — 100% on-time rate</div>
+                </div>
+              </div>
+              <div class="onb-check-item">
+                <div class="oci-icon oci-done">✓</div>
+                <div>
+                  <div class="oci-label">Dual-officer sign-off for merchant suspension</div>
+                  <div class="oci-sub">Segregation of duties — no single-officer suspension</div>
+                </div>
+              </div>
+              <div class="onb-check-item">
+                <div class="oci-icon oci-active">→</div>
+                <div>
+                  <div class="oci-label">Quarterly KYC refresh for all high-risk merchants</div>
+                  <div class="oci-sub">Q1 2026 refresh: 41 of 47 high-risk merchants done</div>
+                </div>
+              </div>
+              <div class="onb-check-item">
+                <div class="oci-icon oci-wait">!</div>
+                <div>
+                  <div class="oci-label">Annual NBFIRA licence review for all aggregators</div>
+                  <div class="oci-sub">8 licences due for renewal — renewal notices sent</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INCIDENT REGISTER -->
+      <div class="ksub" id="ksub-incidents">
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+          "
+        >
+          <div>
+            <div
+              style="
+                font-family: var(--font-brand);
+                font-size: 14px;
+                font-weight: 600;
+                color: var(--orange-900);
+                margin-bottom: 2px;
+              "
+            >
+              Compliance Incident Register — March 2026
+            </div>
+            <div style="font-size: 11px; color: var(--orange-600)">
+              All open compliance, AML, and KYC incidents requiring investigation or regulatory
+              notification
+            </div>
+          </div>
+          <div style="display: flex; gap: 8px">
+            <button
+              class="btn btn-outline"
+              (click)="showToast('Incident register exported', 'success')"
+            >
+              Export Register
+            </button>
+            <button
+              class="btn btn-primary"
+              (click)="showToast('New compliance incident form opened', 'success')"
+            >
+              + Log Incident
+            </button>
+          </div>
+        </div>
+
+        <div class="rmetric-strip">
+          <div class="rmetric c-red">
+            <div class="rmetric-lbl">Open Incidents</div>
+            <div class="rmetric-val" style="color: var(--red)">3</div>
+            <div class="rmetric-sub neg">2 critical</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Resolved (MTD)</div>
+            <div class="rmetric-val" style="color: var(--teal)">7</div>
+            <div class="rmetric-sub">Avg 2.4 days to close</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">NBFIRA Notified</div>
+            <div class="rmetric-val" style="color: var(--amber)">2</div>
+            <div class="rmetric-sub warn">AML-046, AML-047</div>
+          </div>
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">Linked to KYC Blocks</div>
+            <div class="rmetric-val" style="color: var(--blue)">1</div>
+            <div class="rmetric-sub">Segametsi</div>
+          </div>
+          <div class="rmetric c-orange">
+            <div class="rmetric-lbl">Incident SLA Target</div>
+            <div class="rmetric-val" style="color: var(--orange-400)">5 days</div>
+            <div class="rmetric-sub">All current within SLA</div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px">
+          <!-- Incident 1: Dineo -->
+          <div
+            class="app-card"
+            style="border-left: 3px solid var(--red)"
+            (click)="navigate('fraud'); switchFraud('dineo')"
+          >
+            <div class="app-card-header">
+              <div
+                class="m-av"
+                style="
+                  background: var(--red-bg);
+                  color: var(--red-dark);
+                  width: 36px;
+                  height: 36px;
+                  font-size: 10px;
+                "
+              >
+                DM
+              </div>
+              <div style="flex: 1">
+                <div class="m-name">INC-2026-0328-001 — Dineo Mabusa Agency — AML Structuring</div>
+                <div class="m-type">
+                  BL-M-00156 · CRITICAL · STR filed · Account suspended · NBFIRA notified
+                </div>
+              </div>
+              <span class="sla-badge sla-warn">Day 1</span>
+              <span
+                class="risk-badge rb-high"
+                style="background: var(--red); color: #fff; margin-left: 8px"
+                >CRITICAL</span
+              >
+            </div>
+            <div class="app-card-meta">
+              <div class="acm-item">
+                <div class="acm-lbl">Incident Type</div>
+                <div class="acm-val" style="color: var(--red)">AML — Structuring (FIA §28)</div>
+              </div>
+              <div class="acm-item">
+                <div class="acm-lbl">Detected</div>
+                <div class="acm-val">28 Mar 2026 08:40</div>
+              </div>
+              <div class="acm-item">
+                <div class="acm-lbl">Officer</div>
+                <div class="acm-val">A. Kgosi</div>
+              </div>
+              <div class="acm-item">
+                <div class="acm-lbl">BWP at Risk</div>
+                <div class="acm-val" style="color: var(--red)">BWP 47,000 (frozen)</div>
+              </div>
+            </div>
+            <div style="margin-top: 8px; display: flex; gap: 8px">
+              <button
+                class="btn btn-outline"
+                style="font-size: 11px"
+                (click)="$event.stopPropagation(); navigate('fraud'); switchFraud('dineo')"
+              >
+                Full Case File →
+              </button>
+              <button
+                class="btn btn-danger"
+                style="font-size: 11px"
+                (click)="
+                  $event.stopPropagation();
+                  showToast('Blacklist initiated — requires board approval', 'error')
+                "
+              >
+                Blacklist
+              </button>
+            </div>
+          </div>
+
+          <!-- Incident 2: Cash Collector #4 -->
+          <div
+            class="app-card"
+            style="border-left: 3px solid #e07a0a"
+            (click)="navigate('fraud'); switchFraud('cash4')"
+          >
+            <div class="app-card-header">
+              <div
+                class="m-av"
+                style="
+                  background: var(--red-bg);
+                  color: #854f0b;
+                  width: 36px;
+                  height: 36px;
+                  font-size: 10px;
+                "
+              >
+                CC
+              </div>
+              <div style="flex: 1">
+                <div class="m-name">
+                  INC-2026-0326-002 — Unnamed Cash Collector #4 — INTERPOL Watchlist
+                </div>
+                <div class="m-type">
+                  BL-M-00499 · HIGH · Account suspended · Manual ID verification in progress
+                </div>
+              </div>
+              <span class="sla-badge sla-warn">Day 3</span>
+              <span class="risk-badge rb-high" style="margin-left: 8px">HIGH</span>
+            </div>
+            <div class="app-card-meta">
+              <div class="acm-item">
+                <div class="acm-lbl">Incident Type</div>
+                <div class="acm-val" style="color: #e07a0a">Sanctions — INTERPOL Red Notice</div>
+              </div>
+              <div class="acm-item">
+                <div class="acm-lbl">Detected</div>
+                <div class="acm-val">26 Mar 2026 08:44</div>
+              </div>
+              <div class="acm-item">
+                <div class="acm-lbl">Officer</div>
+                <div class="acm-val">T. Molefe</div>
+              </div>
+              <div class="acm-item">
+                <div class="acm-lbl">BWP Frozen</div>
+                <div class="acm-val" style="color: var(--red)">BWP 84,000</div>
+              </div>
+            </div>
+            <div style="margin-top: 8px; display: flex; gap: 8px">
+              <button
+                class="btn btn-outline"
+                style="font-size: 11px"
+                (click)="$event.stopPropagation(); navigate('fraud'); switchFraud('cash4')"
+              >
+                Full Case File →
+              </button>
+            </div>
+          </div>
+
+          <!-- Incident 3: Segametsi -->
+          <div
+            class="app-card"
+            style="border-left: 3px solid var(--amber)"
+            (click)="navigate('fraud'); switchFraud('segametsi-fr')"
+          >
+            <div class="app-card-header">
+              <div
+                class="m-av"
+                style="
+                  background: #faeeda;
+                  color: #854f0b;
+                  width: 36px;
+                  height: 36px;
+                  font-size: 10px;
+                "
+              >
+                SR
+              </div>
+              <div style="flex: 1">
+                <div class="m-name">
+                  INC-2026-0325-003 — Segametsi Retail Hub — KYC Block + After-hours Pattern
+                </div>
+                <div class="m-type">
+                  BL-M-00318 · MEDIUM · KYC incomplete · Commission withheld · Pattern monitoring
+                </div>
+              </div>
+              <span class="sla-badge sla-ok">Day 3</span>
+              <span class="risk-badge rb-med" style="margin-left: 8px">MEDIUM</span>
+            </div>
+            <div class="app-card-meta">
+              <div class="acm-item">
+                <div class="acm-lbl">Incident Type</div>
+                <div class="acm-val" style="color: var(--amber)">
+                  KYC non-compliance + behavioural flag
+                </div>
+              </div>
+              <div class="acm-item">
+                <div class="acm-lbl">Detected</div>
+                <div class="acm-val">25 Mar 2026</div>
+              </div>
+              <div class="acm-item">
+                <div class="acm-lbl">Officer</div>
+                <div class="acm-val">A. Kgosi</div>
+              </div>
+              <div class="acm-item">
+                <div class="acm-lbl">Commission on hold</div>
+                <div class="acm-val" style="color: var(--amber)">BWP 8,933</div>
+              </div>
+            </div>
+            <div style="margin-top: 8px; display: flex; gap: 8px">
+              <button
+                class="btn btn-outline"
+                style="font-size: 11px"
+                (click)="$event.stopPropagation(); switchKyc('pending')"
+              >
+                KYC View →
+              </button>
+              <button
+                class="btn btn-outline"
+                style="font-size: 11px"
+                (click)="$event.stopPropagation(); navigate('fraud'); switchFraud('segametsi-fr')"
+              >
+                Risk Alert →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- POLICY LIBRARY -->
+      <div class="ksub" id="ksub-policies">
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+          "
+        >
+          <div>
+            <div
+              style="
+                font-family: var(--font-brand);
+                font-size: 14px;
+                font-weight: 600;
+                color: var(--orange-900);
+                margin-bottom: 2px;
+              "
+            >
+              Policy &amp; Procedure Library
+            </div>
+            <div style="font-size: 11px; color: var(--orange-600)">
+              All active compliance policies, procedures and frameworks — version controlled
+            </div>
+          </div>
+          <button
+            class="btn btn-outline"
+            (click)="showToast('Policy library exported as PDF pack', 'success')"
+          >
+            Export All Policies
+          </button>
+        </div>
+
+        <div class="rmetric-strip" style="grid-template-columns: repeat(4, 1fr)">
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Active Policies</div>
+            <div class="rmetric-val" style="color: var(--teal)">12</div>
+            <div class="rmetric-sub">All current versions</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">Due for Review</div>
+            <div class="rmetric-val" style="color: var(--amber)">2</div>
+            <div class="rmetric-sub warn">AML + Data Protection</div>
+          </div>
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">Last Full Review</div>
+            <div class="rmetric-val" style="font-size: 13px; color: var(--blue)">Jan 2026</div>
+            <div class="rmetric-sub">Annual cycle</div>
+          </div>
+          <div class="rmetric c-orange">
+            <div class="rmetric-lbl">Next Review Due</div>
+            <div class="rmetric-val" style="font-size: 13px; color: var(--orange-400)">
+              Jan 2027
+            </div>
+            <div class="rmetric-sub">Or after regulatory change</div>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <div class="card-head"><span class="card-title">Core Compliance Policies</span></div>
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>Policy</th>
+                  <th>Version</th>
+                  <th>Owner</th>
+                  <th>Last Reviewed</th>
+                  <th>Status</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr (click)="showToast('AML Policy v3.1 opened', 'success')">
+                  <td style="font-size: 12px; font-weight: 500">
+                    AML &amp; Counter-Terrorism Financing Policy
+                  </td>
+                  <td style="font-size: 11px; font-family: var(--font-brand)">v3.1</td>
+                  <td style="font-size: 11px">A. Kgosi</td>
+                  <td style="font-size: 11px; color: var(--amber)">Jan 2025</td>
+                  <td>
+                    <span class="pill pill-pending" style="font-size: 9px"
+                      ><span class="pill-dot"></span>Review due</span
+                    >
+                  </td>
+                  <td>
+                    <button
+                      class="btn btn-outline"
+                      style="font-size: 10px; padding: 4px 8px"
+                      (click)="
+                        $event.stopPropagation();
+                        showToast('AML Policy opened for review', 'success')
+                      "
+                    >
+                      Review
+                    </button>
+                  </td>
+                </tr>
+                <tr (click)="showToast('KYC Policy v2.4 opened', 'success')">
+                  <td style="font-size: 12px; font-weight: 500">
+                    KYC &amp; Customer Due Diligence Policy
+                  </td>
+                  <td style="font-size: 11px; font-family: var(--font-brand)">v2.4</td>
+                  <td style="font-size: 11px">T. Molefe</td>
+                  <td style="font-size: 11px; color: var(--teal)">Jan 2026</td>
+                  <td>
+                    <span class="pill pill-active" style="font-size: 9px"
+                      ><span class="pill-dot"></span>Current</span
+                    >
+                  </td>
+                  <td>
+                    <button
+                      class="btn btn-outline"
+                      style="font-size: 10px; padding: 4px 8px"
+                      (click)="
+                        $event.stopPropagation(); showToast('KYC Policy v2.4 opened', 'success')
+                      "
+                    >
+                      View
+                    </button>
+                  </td>
+                </tr>
+                <tr (click)="showToast('Data Protection Policy v1.8 opened', 'success')">
+                  <td style="font-size: 12px; font-weight: 500">
+                    Data Protection &amp; Privacy Policy
+                  </td>
+                  <td style="font-size: 11px; font-family: var(--font-brand)">v1.8</td>
+                  <td style="font-size: 11px">Legal</td>
+                  <td style="font-size: 11px; color: var(--amber)">Dec 2024</td>
+                  <td>
+                    <span class="pill pill-pending" style="font-size: 9px"
+                      ><span class="pill-dot"></span>Review due</span
+                    >
+                  </td>
+                  <td>
+                    <button
+                      class="btn btn-outline"
+                      style="font-size: 10px; padding: 4px 8px"
+                      (click)="
+                        $event.stopPropagation();
+                        showToast('Data Protection Policy opened for review', 'success')
+                      "
+                    >
+                      Review
+                    </button>
+                  </td>
+                </tr>
+                <tr (click)="showToast('Complaints Procedure v1.2 opened', 'success')">
+                  <td style="font-size: 12px; font-weight: 500">Merchant Complaints Procedure</td>
+                  <td style="font-size: 11px; font-family: var(--font-brand)">v1.2</td>
+                  <td style="font-size: 11px">T. Molefe</td>
+                  <td style="font-size: 11px; color: var(--teal)">Jan 2026</td>
+                  <td>
+                    <span class="pill pill-active" style="font-size: 9px"
+                      ><span class="pill-dot"></span>Current</span
+                    >
+                  </td>
+                  <td>
+                    <button
+                      class="btn btn-outline"
+                      style="font-size: 10px; padding: 4px 8px"
+                      (click)="
+                        $event.stopPropagation();
+                        showToast('Complaints Procedure opened', 'success')
+                      "
+                    >
+                      View
+                    </button>
+                  </td>
+                </tr>
+                <tr (click)="showToast('Sanctions Policy v2.0 opened', 'success')">
+                  <td style="font-size: 12px; font-weight: 500">
+                    Sanctions &amp; Watchlist Screening Policy
+                  </td>
+                  <td style="font-size: 11px; font-family: var(--font-brand)">v2.0</td>
+                  <td style="font-size: 11px">A. Kgosi</td>
+                  <td style="font-size: 11px; color: var(--teal)">Jan 2026</td>
+                  <td>
+                    <span class="pill pill-active" style="font-size: 9px"
+                      ><span class="pill-dot"></span>Current</span
+                    >
+                  </td>
+                  <td>
+                    <button
+                      class="btn btn-outline"
+                      style="font-size: 10px; padding: 4px 8px"
+                      (click)="
+                        $event.stopPropagation();
+                        showToast('Sanctions Policy v2.0 opened', 'success')
+                      "
+                    >
+                      View
+                    </button>
+                  </td>
+                </tr>
+                <tr (click)="showToast('Commission Policy v1.5 opened', 'success')">
+                  <td style="font-size: 12px; font-weight: 500">
+                    Merchant Commission &amp; Incentive Policy
+                  </td>
+                  <td style="font-size: 11px; font-family: var(--font-brand)">v1.5</td>
+                  <td style="font-size: 11px">Collections</td>
+                  <td style="font-size: 11px; color: var(--teal)">Jan 2026</td>
+                  <td>
+                    <span class="pill pill-active" style="font-size: 9px"
+                      ><span class="pill-dot"></span>Current</span
+                    >
+                  </td>
+                  <td>
+                    <button
+                      class="btn btn-outline"
+                      style="font-size: 10px; padding: 4px 8px"
+                      (click)="
+                        $event.stopPropagation(); showToast('Commission Policy opened', 'success')
+                      "
+                    >
+                      View
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card">
+            <div class="card-head"><span class="card-title">Policy Review Schedule</span></div>
+            <div class="run-timeline">
+              <div class="run-item">
+                <div class="run-dot warn"></div>
+                <div class="run-info">
+                  <div class="run-name">AML Policy — Annual Review Overdue</div>
+                  <div class="run-meta">
+                    Last reviewed Jan 2025 · Due Jan 2026 · A. Kgosi assigned
+                  </div>
+                </div>
+                <div class="run-right" style="font-size: 10px; color: var(--red)">Overdue</div>
+              </div>
+              <div class="run-item">
+                <div class="run-dot warn"></div>
+                <div class="run-info">
+                  <div class="run-name">Data Protection Policy — Review Overdue</div>
+                  <div class="run-meta">
+                    Last reviewed Dec 2024 · BDPA amendments require update
+                  </div>
+                </div>
+                <div class="run-right" style="font-size: 10px; color: var(--red)">Overdue</div>
+              </div>
+              <div class="run-item">
+                <div class="run-dot" style="background: var(--orange-400)"></div>
+                <div class="run-info">
+                  <div class="run-name">All policies — Annual Review Cycle</div>
+                  <div class="run-meta">
+                    Next full review January 2027 · Pre-review checklist sent in Q4
+                  </div>
+                </div>
+                <div class="run-right" style="font-size: 10px; color: var(--orange-600)">
+                  Jan 2027
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- /ksub-policies -->
+    </div>
+    <!-- /kyc-content -->
+  </div>
+  <!-- /kyc-layout -->
+</div>

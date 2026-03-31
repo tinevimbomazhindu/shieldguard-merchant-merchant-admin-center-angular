@@ -1,0 +1,297 @@
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="nav-section">
+    <span class="nav-section-label">Overview</span>
+    <a
+      class="nav-item"
+      id="nav-dashboard"
+      routerLink="/dashboard"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+    >
+      <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
+        <rect x="1" y="1" width="5.5" height="5.5" rx="1.3" fill="currentColor" />
+        <rect x="8.5" y="1" width="5.5" height="5.5" rx="1.3" fill="currentColor" opacity=".5" />
+        <rect x="1" y="8.5" width="5.5" height="5.5" rx="1.3" fill="currentColor" opacity=".5" />
+        <rect x="8.5" y="8.5" width="5.5" height="5.5" rx="1.3" fill="currentColor" opacity=".5" />
+      </svg>
+      Dashboard
+    </a>
+  </div>
+  <div class="nav-divider"></div>
+  <div class="nav-section">
+    <span class="nav-section-label">Merchants</span>
+    <a class="nav-item" id="nav-onboarding" routerLink="/onboarding" routerLinkActive="active">
+      <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
+        <circle cx="5.5" cy="5" r="2.8" stroke="currentColor" stroke-width="1.3" />
+        <path
+          d="M1 13c0-2.485 2.015-4.5 4.5-4.5S10 10.515 10 13"
+          stroke="currentColor"
+          stroke-width="1.3"
+          stroke-linecap="round"
+        />
+        <path
+          d="M10.5 7l1.4 1.4 2.5-2.5"
+          stroke="currentColor"
+          stroke-width="1.3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+      Onboarding
+      <span class="nav-badge">12</span>
+    </a>
+    <a class="nav-item" id="nav-profiles" routerLink="/profiles" routerLinkActive="active">
+      <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
+        <rect
+          x="1"
+          y="2.5"
+          width="13"
+          height="10"
+          rx="1.8"
+          stroke="currentColor"
+          stroke-width="1.3"
+        />
+        <path
+          d="M4.5 7.5h6M4.5 10h4"
+          stroke="currentColor"
+          stroke-width="1.3"
+          stroke-linecap="round"
+        />
+      </svg>
+      Merchant Profiles
+    </a>
+    <a class="nav-item" id="nav-kyc" routerLink="/kyc" routerLinkActive="active">
+      <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
+        <path
+          d="M7.5 1l1.9 3.8L14 5.7l-3.25 3.17.77 4.13-4.02-2.1-4.02 2.1.77-4.13L1 5.7l4.6-.9L7.5 1z"
+          stroke="currentColor"
+          stroke-width="1.3"
+          stroke-linejoin="round"
+        />
+      </svg>
+      KYC &amp; Compliance
+      <span class="nav-badge">3</span>
+    </a>
+    <a class="nav-item" id="nav-tiering" routerLink="/tiering" routerLinkActive="active">
+      <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
+        <path
+          d="M7.5 1.5l2.5 3 3.5.5-2.5 2.5.6 3.5-3.1-1.6-3.1 1.6.6-3.5L3 5l3.5-.5 1-3z"
+          stroke="currentColor"
+          stroke-width="1.3"
+          stroke-linejoin="round"
+        />
+      </svg>
+      Merchant Tiering
+    </a>
+  </div>
+  <div class="nav-divider"></div>
+  <div class="nav-section">
+    <span class="nav-section-label">Collections</span>
+    <a class="nav-item" id="nav-monitor" routerLink="/monitor" routerLinkActive="active">
+      <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
+        <circle cx="7.5" cy="7.5" r="6" stroke="currentColor" stroke-width="1.3" />
+        <path
+          d="M7.5 4.5v3.5l1.8 1.8"
+          stroke="currentColor"
+          stroke-width="1.3"
+          stroke-linecap="round"
+        />
+      </svg>
+      Real-time Monitor
+    </a>
+    <a class="nav-item" id="nav-capture" routerLink="/capture" routerLinkActive="active">
+      <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
+        <path
+          d="M2 11.5L5 7.5l3 2.5 4-5.5"
+          stroke="currentColor"
+          stroke-width="1.3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M12 4.5h2v2"
+          stroke="currentColor"
+          stroke-width="1.3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+      Premium Capture
+    </a>
+    <a class="nav-item" id="nav-channels" routerLink="/channels" routerLinkActive="active">
+      <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
+        <rect
+          x="1"
+          y="3.5"
+          width="13"
+          height="8.5"
+          rx="1.5"
+          stroke="currentColor"
+          stroke-width="1.3"
+        />
+        <path d="M1 6.5h13" stroke="currentColor" stroke-width="1.3" />
+        <path d="M4.5 9.5h2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+      </svg>
+      Payment Channels
+    </a>
+    <a class="nav-item" id="nav-recon" routerLink="/recon" routerLinkActive="active">
+      <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
+        <path
+          d="M2 4h11M4 8h7M6 12h3"
+          stroke="currentColor"
+          stroke-width="1.3"
+          stroke-linecap="round"
+        />
+      </svg>
+      Reconciliation
+      <span class="nav-badge">7</span>
+    </a>
+    <a class="nav-item" id="nav-bulk" routerLink="/bulk" routerLinkActive="active">
+      <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
+        <rect
+          x="2"
+          y="1.5"
+          width="11"
+          height="12"
+          rx="1.5"
+          stroke="currentColor"
+          stroke-width="1.3"
+        />
+        <path d="M5 6h5M5 9h3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+      </svg>
+      Bulk Upload
+    </a>
+  </div>
+  <div class="nav-divider"></div>
+  <div class="nav-section">
+    <span class="nav-section-label">Finance</span>
+    <a class="nav-item" id="nav-commissions" routerLink="/commissions" routerLinkActive="active">
+      <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
+        <circle cx="7.5" cy="7.5" r="6" stroke="currentColor" stroke-width="1.3" />
+        <path
+          d="M7.5 4.5v1.2m0 3.6V11M5.5 8.5c0-.83.9-1.5 2-1.5s2 .67 2 1.5-2 1.5-2 1.5-2 .67-2 1.5.9 1.5 2 1.5 2-.67 2-1.5"
+          stroke="currentColor"
+          stroke-width="1.3"
+          stroke-linecap="round"
+        />
+      </svg>
+      Commissions
+    </a>
+    <a class="nav-item" id="nav-wallet" routerLink="/wallet" routerLinkActive="active">
+      <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
+        <rect
+          x="1.5"
+          y="2.5"
+          width="12"
+          height="10"
+          rx="1.5"
+          stroke="currentColor"
+          stroke-width="1.3"
+        />
+        <path
+          d="M5.5 2.5V1.5m4 1V1.5M1.5 6.5h12"
+          stroke="currentColor"
+          stroke-width="1.3"
+          stroke-linecap="round"
+        />
+      </svg>
+      Wallet &amp; Float
+    </a>
+    <a class="nav-item" id="nav-settlements" routerLink="/settlements" routerLinkActive="active">
+      <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
+        <path
+          d="M3 10.5V6L7.5 3l4.5 3v4.5"
+          stroke="currentColor"
+          stroke-width="1.3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <rect
+          x="5.5"
+          y="7.5"
+          width="4"
+          height="5"
+          rx=".5"
+          stroke="currentColor"
+          stroke-width="1.3"
+        />
+      </svg>
+      Settlements
+    </a>
+  </div>
+  <div class="nav-divider"></div>
+  <div class="nav-section">
+    <span class="nav-section-label">Risk &amp; System</span>
+    <a class="nav-item" id="nav-fraud" routerLink="/fraud" routerLinkActive="active">
+      <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
+        <path
+          d="M7.5 1.5L2 4v4c0 3.314 2.5 6 5.5 6s5.5-2.686 5.5-6V4L7.5 1.5z"
+          stroke="currentColor"
+          stroke-width="1.3"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M5.5 7.5l1.5 1.5 2.5-2.5"
+          stroke="currentColor"
+          stroke-width="1.3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+      Fraud &amp; Risk
+    </a>
+    <a class="nav-item" id="nav-complaints" routerLink="/complaints" routerLinkActive="active">
+      <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
+        <path
+          d="M1.5 2.5h12v8.5H9L6.5 13.5V11H1.5V2.5z"
+          stroke="currentColor"
+          stroke-width="1.3"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M4.5 6h6M4.5 8h4"
+          stroke="currentColor"
+          stroke-width="1.3"
+          stroke-linecap="round"
+        />
+      </svg>
+      Complaints &amp; Queries
+      <span class="nav-badge">8</span>
+    </a>
+    <a class="nav-item" id="nav-reports" routerLink="/reports" routerLinkActive="active">
+      <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
+        <path
+          d="M2 11L5 7.5l3 2L11 5"
+          stroke="currentColor"
+          stroke-width="1.3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+      Reports &amp; Analytics
+    </a>
+    <a class="nav-item" id="nav-api" routerLink="/api" routerLinkActive="active">
+      <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
+        <circle cx="3" cy="7.5" r="1.3" fill="currentColor" />
+        <circle cx="7.5" cy="7.5" r="1.3" fill="currentColor" />
+        <circle cx="12" cy="7.5" r="1.3" fill="currentColor" />
+      </svg>
+      API &amp; Integrations
+    </a>
+    <a class="nav-item" id="nav-settings" routerLink="/settings" routerLinkActive="active">
+      <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
+        <circle cx="7.5" cy="7.5" r="2.5" stroke="currentColor" stroke-width="1.3" />
+        <path
+          d="M7.5 1v2M7.5 12v2M1 7.5h2M12 7.5h2M2.9 2.9l1.4 1.4M10.7 10.7l1.4 1.4M2.9 12.1l1.4-1.4M10.7 4.3l1.4-1.4"
+          stroke="currentColor"
+          stroke-width="1.3"
+          stroke-linecap="round"
+        />
+      </svg>
+      Settings
+    </a>
+  </div>
+</nav>
+
+<!-- MAIN CONTENT -->

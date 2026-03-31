@@ -1,0 +1,1421 @@
+<div class="view active" id="view-dashboard">
+  <div class="page-header">
+    <div>
+      <div class="page-title">Collections Dashboard</div>
+      <div class="page-sub">
+        Saturday, 28 March 2026 &nbsp;·&nbsp; Gaborone Head Office &nbsp;·&nbsp; Fiscal Year 2026
+      </div>
+    </div>
+    <div class="header-btns">
+      <button class="btn btn-outline" (click)="setSection('alerts')">Alerts (5)</button>
+      <button class="btn btn-primary" (click)="openModal('modal-new-collection')">
+        + New Collection
+      </button>
+    </div>
+  </div>
+
+  <div class="mon-layout">
+    <div class="mon-subnav">
+      <span class="mon-subnav-label">Dashboard</span>
+      <a
+        class="msn-item"
+        id="dsn-overview"
+        [class.active]="isSection('overview')"
+        (click)="setSection('overview')"
+      >
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <rect x=".5" y=".5" width="5" height="5" rx="1" fill="currentColor" />
+          <rect x="7.5" y=".5" width="5" height="5" rx="1" fill="currentColor" opacity=".5" />
+          <rect x=".5" y="7.5" width="5" height="5" rx="1" fill="currentColor" opacity=".5" />
+          <rect x="7.5" y="7.5" width="5" height="5" rx="1" fill="currentColor" opacity=".5" />
+        </svg>
+        Overview
+      </a>
+      <div class="msn-divider"></div>
+      <span class="mon-subnav-label">Collections</span>
+      <a
+        class="msn-item"
+        id="dsn-performance"
+        [class.active]="isSection('performance')"
+        (click)="setSection('performance')"
+      >
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <path
+            d="M2 10L4.5 6.5l2.5 2 3-4"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        Performance
+      </a>
+      <a
+        class="msn-item"
+        id="dsn-channels"
+        [class.active]="isSection('channels')"
+        (click)="setSection('channels')"
+      >
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <circle cx="3" cy="6.5" r="1.5" stroke="currentColor" stroke-width="1.1" />
+          <circle cx="10" cy="6.5" r="1.5" stroke="currentColor" stroke-width="1.1" />
+          <path d="M4.5 6.5h4" stroke="currentColor" stroke-width="1.1" />
+        </svg>
+        Channel Split
+      </a>
+      <a
+        class="msn-item"
+        id="dsn-merchants"
+        [class.active]="isSection('merchants')"
+        (click)="setSection('merchants')"
+      >
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <circle cx="6.5" cy="4.5" r="2.5" stroke="currentColor" stroke-width="1.2" />
+          <path
+            d="M1.5 11.5c0-2.485 2.239-4.5 5-4.5s5 2.015 5 4.5"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+        </svg>
+        Merchants
+      </a>
+      <div class="msn-divider"></div>
+      <span class="mon-subnav-label">Operations</span>
+      <a
+        class="msn-item"
+        id="dsn-compliance"
+        [class.active]="isSection('compliance')"
+        (click)="setSection('compliance')"
+      >
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <path
+            d="M6.5 1.5L2 4v4c0 3 2.5 4.5 4.5 4.5S11 11 11 8V4L6.5 1.5z"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linejoin="round"
+          />
+        </svg>
+        Compliance &amp; Risk
+        <span class="msn-badge msn-err">3</span>
+      </a>
+      <a
+        class="msn-item"
+        id="dsn-alerts"
+        [class.active]="isSection('alerts')"
+        (click)="setSection('alerts')"
+      >
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <path
+            d="M6.5 1.5L1.5 10.5h10z"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M6.5 5.5v2.5M6.5 9.5v.4"
+            stroke="currentColor"
+            stroke-width="1.3"
+            stroke-linecap="round"
+          />
+        </svg>
+        Alerts &amp; Exceptions
+        <span class="msn-badge msn-err">5</span>
+      </a>
+      <a
+        class="msn-item"
+        id="dsn-activity"
+        [class.active]="isSection('activity')"
+        (click)="setSection('activity')"
+      >
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <circle cx="6.5" cy="6.5" r="5.5" stroke="currentColor" stroke-width="1.2" />
+          <path
+            d="M6.5 4v2.5L8 8"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+        </svg>
+        Recent Activity
+      </a>
+      <div class="msn-divider"></div>
+      <span class="mon-subnav-label">Finance</span>
+      <a
+        class="msn-item"
+        id="dsn-settlements"
+        [class.active]="isSection('settlements')"
+        (click)="setSection('settlements')"
+      >
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <rect
+            x="1"
+            y="3.5"
+            width="11"
+            height="7"
+            rx="1.2"
+            stroke="currentColor"
+            stroke-width="1.2"
+          />
+          <path d="M1 6.5h11" stroke="currentColor" stroke-width="1.2" />
+        </svg>
+        Settlements
+      </a>
+      <a
+        class="msn-item"
+        id="dsn-commissions"
+        [class.active]="isSection('commissions')"
+        (click)="setSection('commissions')"
+      >
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <circle cx="6.5" cy="6.5" r="5.5" stroke="currentColor" stroke-width="1.2" />
+          <path
+            d="M6.5 4v1M6.5 8v1M4.5 7.5c0-.83.9-1.5 2-1.5s2 .67 2 1.5-2 1.5-2 1.5-2 .67-2 1.5"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+        </svg>
+        Commissions
+      </a>
+    </div>
+
+    <div class="mon-content">
+      <!-- OVERVIEW -->
+      <div class="monsub" id="dashsub-overview" [class.active]="isSection('overview')">
+        <div class="kpi-grid">
+          <div class="kpi orange" (click)="navigate('capture')">
+            <div class="kpi-lbl">Total Collected (MTD)</div>
+            <div class="kpi-val">BWP 42.1M</div>
+            <div class="kpi-trend">↑ +8.4% vs last month</div>
+          </div>
+          <div class="kpi teal" (click)="navigate('profiles')">
+            <div class="kpi-lbl">Active Merchants</div>
+            <div class="kpi-val">1,284</div>
+            <div class="kpi-trend">↑ +23 onboarded this week</div>
+          </div>
+          <div class="kpi blue" (click)="navigate('capture')">
+            <div class="kpi-lbl">Policies Serviced</div>
+            <div class="kpi-val">38,912</div>
+            <div class="kpi-trend">96.2% allocation rate</div>
+          </div>
+          <div class="kpi red" (click)="navigate('recon')">
+            <div class="kpi-lbl">Recon Exceptions</div>
+            <div class="kpi-val">47</div>
+            <div class="kpi-trend neg">↑ +12 pending review</div>
+          </div>
+        </div>
+        <div class="content-row">
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Top Merchants · March 2026</span
+              ><button class="card-action" (click)="navigate('profiles')">View all →</button>
+            </div>
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>Merchant</th>
+                  <th>Tier</th>
+                  <th>Collections MTD</th>
+                  <th>Channel</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr (click)="openProfile('kabo')">
+                  <td>
+                    <div class="merchant-cell">
+                      <div class="m-av" style="background: #fff5ec; color: #e07a0a">KM</div>
+                      <div>
+                        <div class="m-name">Kabo Mosimanegape</div>
+                        <div class="m-type">Broker · Gaborone</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="tier-tag tier-broker">Broker</span></td>
+                  <td><span class="amt">BWP 482,400</span></td>
+                  <td style="font-size: 11px">Orange Money</td>
+                  <td>
+                    <span class="pill pill-active"><span class="pill-dot"></span>Active</span>
+                  </td>
+                </tr>
+                <tr (click)="openProfile('tshepho')">
+                  <td>
+                    <div class="merchant-cell">
+                      <div class="m-av" style="background: #e1f5ee; color: #0f6e56">TN</div>
+                      <div>
+                        <div class="m-name">Tshepho Nkwe Funeral</div>
+                        <div class="m-type">Aggregator · Francistown</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="tier-tag tier-agg">Aggregator</span></td>
+                  <td><span class="amt">BWP 391,200</span></td>
+                  <td style="font-size: 11px">Cash + MyZaka</td>
+                  <td>
+                    <span class="pill pill-active"><span class="pill-dot"></span>Active</span>
+                  </td>
+                </tr>
+                <tr (click)="openProfile('letlhogonolo')">
+                  <td>
+                    <div class="merchant-cell">
+                      <div class="m-av" style="background: #e6f1fb; color: #185fa5">LB</div>
+                      <div>
+                        <div class="m-name">Letlhogonolo Baaitse</div>
+                        <div class="m-type">Agent → Broker · Maun</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="tier-tag tier-agent">Agent</span></td>
+                  <td><span class="amt">BWP 274,800</span></td>
+                  <td style="font-size: 11px">Orange Money</td>
+                  <td>
+                    <span class="pill pill-active"><span class="pill-dot"></span>Active</span>
+                  </td>
+                </tr>
+                <tr (click)="openProfile('segametsi')">
+                  <td>
+                    <div class="merchant-cell">
+                      <div class="m-av" style="background: #faeeda; color: #854f0b">SR</div>
+                      <div>
+                        <div class="m-name">Segametsi Retail Hub</div>
+                        <div class="m-type">Partner · Lobatse</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="tier-tag tier-partner">Partner</span></td>
+                  <td><span class="amt">BWP 198,500</span></td>
+                  <td style="font-size: 11px">Bank EFT</td>
+                  <td>
+                    <span class="pill pill-pending"><span class="pill-dot"></span>Pending KYC</span>
+                  </td>
+                </tr>
+                <tr (click)="openFraud('dineo')">
+                  <td>
+                    <div class="merchant-cell">
+                      <div class="m-av" style="background: #fcebeb; color: #a32d2d">DM</div>
+                      <div>
+                        <div class="m-name">Dineo Mabusa Agency</div>
+                        <div class="m-type">Agent · Serowe</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="tier-tag tier-agent">Agent</span></td>
+                  <td><span class="amt" style="color: var(--red)">BWP 0 (frozen)</span></td>
+                  <td style="font-size: 11px">Cash</td>
+                  <td>
+                    <span class="pill pill-suspended"><span class="pill-dot"></span>Suspended</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Channel Split — MTD</span
+              ><button class="card-action" (click)="navigate('channels')">Details →</button>
+            </div>
+            <div class="channels">
+              <div>
+                <div class="ch-hd">
+                  <span class="ch-name">Orange Money</span><span class="ch-pct">38%</span>
+                </div>
+                <div class="ch-track">
+                  <div class="ch-fill fill-orange" style="width: 38%"></div>
+                </div>
+                <div class="ch-amt">BWP 16.0M &nbsp;·&nbsp; 14,281 txns</div>
+              </div>
+              <div>
+                <div class="ch-hd">
+                  <span class="ch-name">MyZaka</span><span class="ch-pct">25%</span>
+                </div>
+                <div class="ch-track"><div class="ch-fill fill-teal" style="width: 25%"></div></div>
+                <div class="ch-amt">BWP 10.5M &nbsp;·&nbsp; 9,421 txns</div>
+              </div>
+              <div>
+                <div class="ch-hd">
+                  <span class="ch-name">Bank EFT / Debit Orders</span
+                  ><span class="ch-pct">22%</span>
+                </div>
+                <div class="ch-track"><div class="ch-fill fill-blue" style="width: 22%"></div></div>
+                <div class="ch-amt">BWP 9.3M &nbsp;·&nbsp; 4,102 txns</div>
+              </div>
+              <div>
+                <div class="ch-hd">
+                  <span class="ch-name">Cash Collection</span><span class="ch-pct">15%</span>
+                </div>
+                <div class="ch-track"><div class="ch-fill fill-sand" style="width: 15%"></div></div>
+                <div class="ch-amt">BWP 6.3M &nbsp;·&nbsp; 8,930 txns</div>
+              </div>
+            </div>
+            <div class="live-total-row">
+              <div class="lt-label">Today Live Total</div>
+              <div>
+                <span class="lt-val">BWP 4,218,390</span
+                ><span class="lt-trend">↑ +2.1% vs yesterday</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="bottom-row">
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Recent Activity</span
+              ><button class="card-action" (click)="setSection('activity')">All events →</button>
+            </div>
+            <div class="activity">
+              <div class="act-item" (click)="navigate('capture')">
+                <div class="act-icon ic-green">✓</div>
+                <div>
+                  <div class="act-text">
+                    <strong>BWP 12,450</strong> collected by Kabo Mosimanegape via Orange Money ·
+                    Policy #BL-009841
+                  </div>
+                  <div class="act-time">2 min ago</div>
+                </div>
+              </div>
+              <div class="act-item" (click)="navigate('recon')">
+                <div class="act-icon ic-orange">!</div>
+                <div>
+                  <div class="act-text">
+                    Recon exception — <strong>Serowe branch</strong> · BWP 3,200 unmatched
+                  </div>
+                  <div class="act-time">14 min ago</div>
+                </div>
+              </div>
+              <div class="act-item" (click)="navigate('onboarding')">
+                <div class="act-icon ic-blue">+</div>
+                <div>
+                  <div class="act-text">
+                    New merchant: <strong>Mpho Tlhagale Funeral Services</strong> · KYC submitted
+                  </div>
+                  <div class="act-time">38 min ago</div>
+                </div>
+              </div>
+              <div class="act-item" (click)="navigate('fraud')">
+                <div class="act-icon ic-red">✕</div>
+                <div>
+                  <div class="act-text">
+                    Fraud alert: <strong>Dineo Mabusa</strong> — structuring · Account suspended
+                  </div>
+                  <div class="act-time">2 hrs ago</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><span class="card-title">7-Day Trend</span></div>
+            <div class="bar-chart">
+              <div class="bar" style="height: 52%" title="Mon BWP 3.1M"></div>
+              <div class="bar" style="height: 67%" title="Tue BWP 3.9M"></div>
+              <div class="bar dim" style="height: 44%" title="Wed BWP 2.6M"></div>
+              <div class="bar" style="height: 78%" title="Thu BWP 4.6M"></div>
+              <div class="bar" style="height: 60%" title="Fri BWP 3.5M"></div>
+              <div class="bar" style="height: 89%" title="Sat BWP 5.2M"></div>
+              <div class="bar" style="height: 100%" title="Today BWP 5.9M"></div>
+            </div>
+            <div class="bar-labels">
+              <span class="bar-lbl">Mon</span><span class="bar-lbl">Tue</span
+              ><span class="bar-lbl">Wed</span><span class="bar-lbl">Thu</span
+              ><span class="bar-lbl">Fri</span><span class="bar-lbl">Sat</span
+              ><span class="bar-lbl">Today</span>
+            </div>
+            <div style="margin-top: 12px">
+              <div class="mini-row">
+                <span class="mini-k">Weekly total</span><span class="mini-v">BWP 28.8M</span>
+              </div>
+              <div class="mini-row">
+                <span class="mini-k">MTD</span><span class="mini-v">BWP 42.1M</span>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Compliance Snapshot</span
+              ><button class="card-action" (click)="setSection('compliance')">Details →</button>
+            </div>
+            <div class="comp-kpis">
+              <div class="comp-kpi" (click)="navigate('kyc')">
+                <div class="comp-val" style="color: var(--teal)">94.7%</div>
+                <div class="comp-lbl">KYC OK</div>
+              </div>
+              <div class="comp-kpi" (click)="navigate('fraud')">
+                <div class="comp-val" style="color: var(--red)">3</div>
+                <div class="comp-lbl">Fraud Alerts</div>
+              </div>
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">Watchlist hits</span><span class="mini-v">2</span>
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">Suspended merchants</span
+              ><span class="mini-v" style="color: var(--red)">2</span>
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">NBFIRA return due</span
+              ><span class="mini-v" style="color: var(--amber)">31 March · 3 days</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PERFORMANCE -->
+      <div class="monsub" id="dashsub-performance" [class.active]="isSection('performance')">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+            "
+          >
+            Collection Performance — March 2026
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Volume, trend and target tracking across the network
+          </div>
+        </div>
+        <div class="rmetric-strip">
+          <div class="rmetric c-orange">
+            <div class="rmetric-lbl">MTD Collections</div>
+            <div class="rmetric-val" style="color: var(--orange-400)">BWP 42.1M</div>
+            <div class="rmetric-sub">↑ +8.4% vs Feb</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Full Month Target</div>
+            <div class="rmetric-val" style="color: var(--teal)">BWP 45M</div>
+            <div class="rmetric-sub">93.6% achieved</div>
+          </div>
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">Daily Avg</div>
+            <div class="rmetric-val" style="color: var(--blue)">BWP 1.50M</div>
+            <div class="rmetric-sub">28 days so far</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Policies Serviced</div>
+            <div class="rmetric-val" style="color: var(--teal)">38,912</div>
+            <div class="rmetric-sub">96.2% allocation rate</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">Collection Rate (YTD)</div>
+            <div class="rmetric-val" style="color: var(--teal)">BWP 113.8M</div>
+            <div class="rmetric-sub">Jan–Mar 2026</div>
+          </div>
+        </div>
+        <div class="two-col" style="margin-bottom: 16px">
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Monthly Trend — Jan to Mar 2026</span>
+            </div>
+            <div
+              style="
+                display: flex;
+                align-items: flex-end;
+                gap: 6px;
+                height: 80px;
+                margin-bottom: 6px;
+              "
+            >
+              <div
+                style="
+                  flex: 1;
+                  display: flex;
+                  flex-direction: column;
+                  align-items: center;
+                  gap: 4px;
+                "
+              >
+                <div
+                  style="
+                    width: 100%;
+                    border-radius: 3px 3px 0 0;
+                    background: var(--orange-200);
+                    height: 78%;
+                  "
+                ></div>
+                <span
+                  style="font-size: 9px; color: var(--orange-600); font-family: var(--font-brand)"
+                  >Jan</span
+                >
+              </div>
+              <div
+                style="
+                  flex: 1;
+                  display: flex;
+                  flex-direction: column;
+                  align-items: center;
+                  gap: 4px;
+                "
+              >
+                <div
+                  style="
+                    width: 100%;
+                    border-radius: 3px 3px 0 0;
+                    background: var(--orange-400);
+                    opacity: 0.8;
+                    height: 86%;
+                  "
+                ></div>
+                <span
+                  style="font-size: 9px; color: var(--orange-600); font-family: var(--font-brand)"
+                  >Feb</span
+                >
+              </div>
+              <div
+                style="
+                  flex: 1;
+                  display: flex;
+                  flex-direction: column;
+                  align-items: center;
+                  gap: 4px;
+                "
+              >
+                <div
+                  style="
+                    width: 100%;
+                    border-radius: 3px 3px 0 0;
+                    background: var(--teal);
+                    height: 100%;
+                  "
+                ></div>
+                <span
+                  style="
+                    font-size: 9px;
+                    color: var(--teal);
+                    font-weight: 600;
+                    font-family: var(--font-brand);
+                  "
+                  >Mar</span
+                >
+              </div>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px">
+              <div>
+                <div class="stat-label">January</div>
+                <div style="font-family: var(--font-brand); font-size: 14px; font-weight: 700">
+                  BWP 36.2M
+                </div>
+              </div>
+              <div>
+                <div class="stat-label">February</div>
+                <div style="font-family: var(--font-brand); font-size: 14px; font-weight: 700">
+                  BWP 35.5M
+                </div>
+              </div>
+              <div>
+                <div class="stat-label">March (MTD)</div>
+                <div
+                  style="
+                    font-family: var(--font-brand);
+                    font-size: 14px;
+                    font-weight: 700;
+                    color: var(--teal);
+                  "
+                >
+                  BWP 42.1M
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><span class="card-title">Target Progress — March</span></div>
+            <div class="progress-row">
+              <div class="progress-label">
+                <span>Collections vs Target</span
+                ><span style="color: var(--teal); font-weight: 600">93.6%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill teal" style="width: 93.6%"></div>
+              </div>
+            </div>
+            <div class="progress-row">
+              <div class="progress-label">
+                <span>Policies allocated</span
+                ><span style="color: var(--teal); font-weight: 600">96.2%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill teal" style="width: 96.2%"></div>
+              </div>
+            </div>
+            <div class="progress-row">
+              <div class="progress-label">
+                <span>Merchant activity (collecting)</span
+                ><span style="color: var(--teal); font-weight: 600">65.6%</span>
+              </div>
+              <div class="progress-track">
+                <div
+                  class="progress-fill"
+                  style="width: 65.6%; background: var(--orange-400)"
+                ></div>
+              </div>
+            </div>
+            <div class="progress-row" style="margin-bottom: 0">
+              <div class="progress-label">
+                <span>Success rate (txns)</span
+                ><span style="color: var(--teal); font-weight: 600">98.8%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill teal" style="width: 98.8%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHANNEL SPLIT -->
+      <div class="monsub" id="dashsub-channels" [class.active]="isSection('channels')">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+            "
+          >
+            Channel Split — March 2026
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Collections by payment channel — value, volume and health
+          </div>
+        </div>
+        <div class="rmetric-strip">
+          <div class="rmetric c-orange">
+            <div class="rmetric-lbl">Orange Money</div>
+            <div class="rmetric-val" style="color: var(--orange-400)">38%</div>
+            <div class="rmetric-sub">BWP 16.0M · 14,281 txns</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">MyZaka</div>
+            <div class="rmetric-val" style="color: var(--teal)">25%</div>
+            <div class="rmetric-sub">BWP 10.5M · 9,421 txns</div>
+          </div>
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">Bank EFT / Debit</div>
+            <div class="rmetric-val" style="color: var(--blue)">22%</div>
+            <div class="rmetric-sub">BWP 9.3M · 4,102 txns</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">Cash</div>
+            <div class="rmetric-val" style="color: var(--amber)">15%</div>
+            <div class="rmetric-sub">BWP 6.3M · 8,930 txns</div>
+          </div>
+          <div class="rmetric c-orange">
+            <div class="rmetric-lbl">USSD</div>
+            <div class="rmetric-val" style="color: var(--orange-400)">Trace</div>
+            <div class="rmetric-sub">BWP 0.3M · Rural access</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Channel Health Now</span
+            ><button class="card-action" (click)="navigate('channels')">
+              Full channel center →
+            </button>
+          </div>
+          <div class="ch-health">
+            <div class="live-dot" style="flex-shrink: 0"></div>
+            <span class="chh-name">Orange Money</span>
+            <div class="chh-bar-wrap">
+              <div class="chh-bar" style="width: 99.1%; background: var(--teal)"></div>
+            </div>
+            <span class="chh-pct" style="color: var(--teal)">99.1%</span
+            ><span class="chh-status"
+              ><span class="pill pill-active" style="font-size: 9px"
+                ><span class="pill-dot"></span>Live</span
+              ></span
+            >
+          </div>
+          <div class="ch-health">
+            <div class="live-dot" style="flex-shrink: 0"></div>
+            <span class="chh-name">MyZaka</span>
+            <div class="chh-bar-wrap">
+              <div class="chh-bar" style="width: 98.7%; background: var(--teal)"></div>
+            </div>
+            <span class="chh-pct" style="color: var(--teal)">98.7%</span
+            ><span class="chh-status"
+              ><span class="pill pill-active" style="font-size: 9px"
+                ><span class="pill-dot"></span>Live</span
+              ></span
+            >
+          </div>
+          <div class="ch-health">
+            <div class="live-dot live-dot-amber" style="flex-shrink: 0"></div>
+            <span class="chh-name">Bank EFT</span>
+            <div class="chh-bar-wrap">
+              <div class="chh-bar" style="width: 94%; background: var(--amber)"></div>
+            </div>
+            <span class="chh-pct" style="color: var(--amber)">94.2%</span
+            ><span class="chh-status"
+              ><span class="pill pill-pending" style="font-size: 9px"
+                ><span class="pill-dot"></span>Degraded</span
+              ></span
+            >
+          </div>
+          <div class="ch-health">
+            <div class="live-dot" style="flex-shrink: 0"></div>
+            <span class="chh-name">Cash</span>
+            <div class="chh-bar-wrap">
+              <div class="chh-bar" style="width: 93%; background: var(--orange-400)"></div>
+            </div>
+            <span class="chh-pct" style="color: var(--orange-400)">93.2%</span
+            ><span class="chh-status"
+              ><span class="pill pill-active" style="font-size: 9px"
+                ><span class="pill-dot"></span>Active</span
+              ></span
+            >
+          </div>
+        </div>
+      </div>
+
+      <!-- MERCHANTS -->
+      <div class="monsub" id="dashsub-merchants" [class.active]="isSection('merchants')">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+            "
+          >
+            Merchant Summary
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Network overview — tier distribution, activity and status
+          </div>
+        </div>
+        <div class="rmetric-strip">
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Total Merchants</div>
+            <div class="rmetric-val" style="color: var(--teal)">1,284</div>
+            <div class="rmetric-sub">All tiers</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Active Today</div>
+            <div class="rmetric-val" style="color: var(--teal)">842</div>
+            <div class="rmetric-sub">65.6% of network</div>
+          </div>
+          <div class="rmetric c-orange">
+            <div class="rmetric-lbl">Onboarding</div>
+            <div class="rmetric-val" style="color: var(--orange-400)">12</div>
+            <div class="rmetric-sub">In pipeline</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">KYC Pending</div>
+            <div class="rmetric-val" style="color: var(--amber)">42</div>
+            <div class="rmetric-sub warn">3 overdue</div>
+          </div>
+          <div class="rmetric c-red">
+            <div class="rmetric-lbl">Suspended</div>
+            <div class="rmetric-val" style="color: var(--red)">2</div>
+            <div class="rmetric-sub neg">Dineo + Collector #4</div>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Tier Distribution</span
+              ><button class="card-action" (click)="navigate('tiering')">Tiering center →</button>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 0">
+              <div class="ch-recon-item">
+                <span class="cr-name" style="color: var(--orange-500)">Agents (748)</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 58.3%; background: var(--orange-400)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--orange-400)">58.3%</span>
+              </div>
+              <div class="ch-recon-item">
+                <span class="cr-name" style="color: var(--blue-dark)">Brokers (312)</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 24.3%; background: var(--blue)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--blue)">24.3%</span>
+              </div>
+              <div class="ch-recon-item">
+                <span class="cr-name" style="color: var(--teal-dark)">Aggregators (142)</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 11.1%; background: var(--teal)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--teal)">11.1%</span>
+              </div>
+              <div class="ch-recon-item">
+                <span class="cr-name" style="color: var(--amber)">Partners (82)</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 6.4%; background: var(--amber)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--amber)">6.4%</span>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Upgrades Pending</span
+              ><button class="card-action" (click)="openTier('upgrades')">Review →</button>
+            </div>
+            <div class="run-timeline">
+              <div class="run-item">
+                <div class="run-dot" style="background: var(--orange-400)"></div>
+                <div class="run-info">
+                  <div class="run-name">Letlhogonolo Baaitse — Agent → Broker</div>
+                  <div class="run-meta">4 months above threshold · Effective 1 April 2026</div>
+                </div>
+                <div class="run-right" style="font-size: 10px; color: var(--orange-600)">
+                  Pending
+                </div>
+              </div>
+              <div class="run-item">
+                <div class="run-dot" style="background: var(--teal)"></div>
+                <div class="run-info">
+                  <div class="run-name">Mpho Tlhagale — Agent → Aggregator</div>
+                  <div class="run-meta">Conditional on KYC completion</div>
+                </div>
+                <div class="run-right" style="font-size: 10px; color: var(--orange-600)">
+                  Conditional
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COMPLIANCE -->
+      <div class="monsub" id="dashsub-compliance" [class.active]="isSection('compliance')">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+            "
+          >
+            Compliance &amp; Risk Snapshot
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Live compliance posture — KYC, AML, regulatory and fraud
+          </div>
+        </div>
+        <div class="rmetric-strip">
+          <div class="rmetric c-teal" (click)="navigate('kyc')">
+            <div class="rmetric-lbl">KYC Compliant</div>
+            <div class="rmetric-val" style="color: var(--teal)">94.7%</div>
+            <div class="rmetric-sub">1,215 / 1,284</div>
+          </div>
+          <div class="rmetric c-red" (click)="openFraud('alerts')">
+            <div class="rmetric-lbl">Fraud Alerts</div>
+            <div class="rmetric-val" style="color: var(--red)">5</div>
+            <div class="rmetric-sub neg">2 critical</div>
+          </div>
+          <div class="rmetric c-red" (click)="openFraud('watchlist')">
+            <div class="rmetric-lbl">Watchlist Hits</div>
+            <div class="rmetric-val" style="color: var(--red)">2</div>
+            <div class="rmetric-sub neg">BWP 131K frozen</div>
+          </div>
+          <div class="rmetric c-amber" (click)="openKyc('submissions')">
+            <div class="rmetric-lbl">Regulatory Due</div>
+            <div class="rmetric-val" style="color: var(--amber)">1</div>
+            <div class="rmetric-sub warn">NBFIRA Q1 — 3 days</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Recon Match Rate</div>
+            <div class="rmetric-val" style="color: var(--teal)">98.3%</div>
+            <div class="rmetric-sub">Today</div>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="card">
+            <div class="card-head"><span class="card-title">Open Issues</span></div>
+            <div class="cap-feed">
+              <div class="cap-feed-item" (click)="openFraud('dineo')">
+                <div class="cap-dot err"></div>
+                <div class="cap-feed-info">
+                  <div class="cap-feed-name" style="color: var(--red)">
+                    CRITICAL — Dineo Mabusa — AML Structuring
+                  </div>
+                  <div class="cap-feed-meta">STR filed · BWP 47K frozen · AML-047</div>
+                </div>
+                <div style="font-size: 10px; color: var(--red)">Today</div>
+              </div>
+              <div class="cap-feed-item" (click)="openFraud('cash4')">
+                <div class="cap-dot err"></div>
+                <div class="cap-feed-info">
+                  <div class="cap-feed-name" style="color: #854f0b">
+                    HIGH — Cash Collector #4 — INTERPOL
+                  </div>
+                  <div class="cap-feed-meta">BWP 84K frozen · AML-046</div>
+                </div>
+                <div style="font-size: 10px; color: #854f0b">26 Mar</div>
+              </div>
+              <div class="cap-feed-item" (click)="openKyc('submissions')">
+                <div class="cap-dot warn"></div>
+                <div class="cap-feed-info">
+                  <div class="cap-feed-name">NBFIRA Q1 Return — Due 31 March</div>
+                  <div class="cap-feed-meta">65% prepared · 3 days remaining</div>
+                </div>
+                <div style="font-size: 10px; color: var(--amber)">3 days</div>
+              </div>
+              <div class="cap-feed-item" (click)="openKyc('incidents')">
+                <div class="cap-dot warn"></div>
+                <div class="cap-feed-info">
+                  <div class="cap-feed-name">Segametsi Retail Hub — KYC + After-hours</div>
+                  <div class="cap-feed-meta">Commission withheld · Pattern monitoring</div>
+                </div>
+                <div style="font-size: 10px; color: var(--orange-600)">3 days</div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Compliance Scores by Regulator</span>
+            </div>
+            <div class="progress-row">
+              <div class="progress-label">
+                <span>NBFIRA (licences + STRs)</span
+                ><span style="color: var(--orange-400); font-weight: 600">88%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width: 88%; background: var(--orange-400)"></div>
+              </div>
+            </div>
+            <div class="progress-row">
+              <div class="progress-label">
+                <span>FIA (AML programme)</span
+                ><span style="color: var(--teal); font-weight: 600">95%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill teal" style="width: 95%"></div>
+              </div>
+            </div>
+            <div class="progress-row">
+              <div class="progress-label">
+                <span>BURS (tax clearances)</span
+                ><span style="color: var(--blue); font-weight: 600">92%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill blue" style="width: 92%"></div>
+              </div>
+            </div>
+            <div class="progress-row" style="margin-bottom: 0">
+              <div class="progress-label">
+                <span>CIPA (registrations)</span
+                ><span style="color: var(--teal); font-weight: 600">98%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill teal" style="width: 98%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ALERTS & EXCEPTIONS -->
+      <div class="monsub" id="dashsub-alerts" [class.active]="isSection('alerts')">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+            "
+          >
+            Alerts &amp; Exceptions
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            All open alerts requiring action across fraud, compliance, recon and channels
+          </div>
+        </div>
+        <div class="rmetric-strip">
+          <div class="rmetric c-red">
+            <div class="rmetric-lbl">Fraud Alerts</div>
+            <div class="rmetric-val" style="color: var(--red)">5</div>
+            <div class="rmetric-sub neg">2 critical</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">Recon Exceptions</div>
+            <div class="rmetric-val" style="color: var(--amber)">8</div>
+            <div class="rmetric-sub warn">Unmatched / failed</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">Channel Incidents</div>
+            <div class="rmetric-val" style="color: var(--amber)">1</div>
+            <div class="rmetric-sub warn">FNB EFT degraded</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">KYC Overdue</div>
+            <div class="rmetric-val" style="color: var(--amber)">3</div>
+            <div class="rmetric-sub warn">Escalation due</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Resolved Today</div>
+            <div class="rmetric-val" style="color: var(--teal)">11</div>
+            <div class="rmetric-sub">False positives + resolved</div>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <div class="case-banner cb-critical" (click)="openFraud('dineo')">
+            <div class="cb-icon cbi-crit">!</div>
+            <div class="cb-body">
+              <div class="cb-title" style="color: var(--red-dark)">
+                CRITICAL — AML-047 — Dineo Mabusa — Structuring
+              </div>
+              <div class="cb-detail" style="color: var(--red-dark)">
+                47 micro-txns · Account suspended · BWP 47K frozen · STR filed
+              </div>
+            </div>
+            <button
+              class="btn btn-danger"
+              style="font-size: 10px; padding: 4px 10px; flex-shrink: 0"
+              (click)="openFraud('dineo', $event)"
+            >
+              Case →
+            </button>
+          </div>
+          <div
+            class="case-banner"
+            style="background: #fff4e9; border-color: rgba(224, 122, 10, 0.25)"
+            (click)="openFraud('cash4')"
+          >
+            <div class="cb-icon cbi-high">!</div>
+            <div class="cb-body">
+              <div class="cb-title" style="color: #854f0b">
+                HIGH — AML-046 — INTERPOL Watchlist — Collector #4
+              </div>
+              <div class="cb-detail" style="color: #854f0b">
+                BWP 84K frozen · Verifying identity
+              </div>
+            </div>
+            <button
+              class="btn btn-outline"
+              style="font-size: 10px; padding: 4px 10px; flex-shrink: 0"
+              (click)="openFraud('cash4', $event)"
+            >
+              Case →
+            </button>
+          </div>
+          <div class="case-banner cb-medium" (click)="openRecon('exceptions')">
+            <div class="cb-icon cbi-med">!</div>
+            <div class="cb-body">
+              <div class="cb-title" style="color: var(--amber)">
+                8 Recon Exceptions — Unmatched / Failed
+              </div>
+              <div class="cb-detail" style="color: var(--amber)">
+                5 unmatched cash · 3 failed retries · BWP 22,400 in limbo
+              </div>
+            </div>
+            <button
+              class="btn btn-outline"
+              style="font-size: 10px; padding: 4px 10px; flex-shrink: 0"
+              (click)="openRecon('exceptions', $event)"
+            >
+              Exceptions →
+            </button>
+          </div>
+          <div class="case-banner cb-medium" (click)="openChannels('incidents')">
+            <div class="cb-icon cbi-med">!</div>
+            <div class="cb-body">
+              <div class="cb-title" style="color: var(--amber)">
+                Bank EFT (FNB) — Degraded · 18.4s latency
+              </div>
+              <div class="cb-detail" style="color: var(--amber)">
+                38 txns delayed · Failover to ABSA active
+              </div>
+            </div>
+            <button
+              class="btn btn-outline"
+              style="font-size: 10px; padding: 4px 10px; flex-shrink: 0"
+              (click)="openChannels('incidents', $event)"
+            >
+              Incident →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACTIVITY -->
+      <div class="monsub" id="dashsub-activity" [class.active]="isSection('activity')">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+            "
+          >
+            Recent Activity — Today
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            All system events across collections, compliance and merchant changes
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Activity Feed</span
+            ><button class="card-action" (click)="openMonitor('feed')">Live feed →</button>
+          </div>
+          <div class="run-timeline">
+            <div class="run-item">
+              <div class="run-dot ok"></div>
+              <div class="run-info">
+                <div class="run-name">Kabo Mosimanegape — BWP 12,450 collected</div>
+                <div class="run-meta">Orange Money · Policy #BL-009841 · Posted successfully</div>
+              </div>
+              <div class="run-right" style="font-size: 10px; color: var(--orange-600)">14:32</div>
+            </div>
+            <div class="run-item">
+              <div class="run-dot warn"></div>
+              <div class="run-info">
+                <div class="run-name">Recon exception — Serowe branch</div>
+                <div class="run-meta">
+                  BWP 3,200 unmatched · Policy #BL-004412 · Cash collection
+                </div>
+              </div>
+              <div class="run-right" style="font-size: 10px; color: var(--orange-600)">14:19</div>
+            </div>
+            <div class="run-item">
+              <div class="run-dot" style="background: var(--blue)"></div>
+              <div class="run-info">
+                <div class="run-name">Mpho Tlhagale Funeral Services — KYC submitted</div>
+                <div class="run-meta">
+                  New merchant · Aggregator candidate · 3 of 6 docs uploaded
+                </div>
+              </div>
+              <div class="run-right" style="font-size: 10px; color: var(--orange-600)">13:55</div>
+            </div>
+            <div class="run-item">
+              <div class="run-dot ok"></div>
+              <div class="run-info">
+                <div class="run-name">Commission payout — BWP 24,120 disbursed</div>
+                <div class="run-meta">18 agents · Commission netting + EFT · March batch</div>
+              </div>
+              <div class="run-right" style="font-size: 10px; color: var(--orange-600)">12:00</div>
+            </div>
+            <div class="run-item">
+              <div class="run-dot err"></div>
+              <div class="run-info">
+                <div class="run-name">CRITICAL — Dineo Mabusa — Structuring confirmed</div>
+                <div class="run-meta">
+                  RULE-AML-003 triggered · Account suspended · STR #AML-047 filed
+                </div>
+              </div>
+              <div class="run-right" style="font-size: 10px; color: var(--red)">08:40</div>
+            </div>
+            <div class="run-item">
+              <div class="run-dot err"></div>
+              <div class="run-info">
+                <div class="run-name">NBFIRA STR-047 acknowledged</div>
+                <div class="run-meta">NBFIRA ref: NBFIRA/STR/2026/0328/047</div>
+              </div>
+              <div class="run-right" style="font-size: 10px; color: var(--orange-600)">09:44</div>
+            </div>
+            <div class="run-item">
+              <div class="run-dot ok"></div>
+              <div class="run-info">
+                <div class="run-name">Kabo Mosimanegape — Annual KYC renewed</div>
+                <div class="run-meta">All 6 documents re-verified · A. Kgosi signed off</div>
+              </div>
+              <div class="run-right" style="font-size: 10px; color: var(--orange-600)">09:14</div>
+            </div>
+            <div class="run-item">
+              <div class="run-dot" style="background: var(--blue)"></div>
+              <div class="run-info">
+                <div class="run-name">Daily risk rescore completed</div>
+                <div class="run-meta">
+                  1,284 merchants · 4 high-risk confirmed · No new escalations
+                </div>
+              </div>
+              <div class="run-right" style="font-size: 10px; color: var(--orange-600)">06:00</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SETTLEMENTS SUMMARY -->
+      <div class="monsub" id="dashsub-settlements" [class.active]="isSection('settlements')">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+            "
+          >
+            Settlement Summary
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Next batch payout, netting status and settlement pipeline
+          </div>
+        </div>
+        <div class="rmetric-strip">
+          <div class="rmetric c-orange">
+            <div class="rmetric-lbl">Gross Collections (MTD)</div>
+            <div class="rmetric-val" style="color: var(--orange-400)">BWP 42.1M</div>
+            <div class="rmetric-sub">Before deductions</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">Deductions (MTD)</div>
+            <div class="rmetric-val" style="color: var(--amber)">BWP 2.2M</div>
+            <div class="rmetric-sub">Commissions + fees</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Net Settled (MTD)</div>
+            <div class="rmetric-val" style="color: var(--teal)">BWP 39.9M</div>
+            <div class="rmetric-sub">To BotswanaLife</div>
+          </div>
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">Pending Settlement</div>
+            <div class="rmetric-val" style="color: var(--blue)">BWP 4.2M</div>
+            <div class="rmetric-sub">Today's collections</div>
+          </div>
+          <div class="rmetric c-orange">
+            <div class="rmetric-lbl">Next Batch</div>
+            <div class="rmetric-val" style="font-size: 13px; color: var(--orange-400)">
+              Today 16:00
+            </div>
+            <div class="rmetric-sub">EOM batch 31 Mar</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Settlement Pipeline</span
+            ><button class="card-action" (click)="navigate('settlements')">
+              Full settlements center →
+            </button>
+          </div>
+          <div class="run-timeline">
+            <div class="run-item">
+              <div class="run-dot ok"></div>
+              <div class="run-info">
+                <div class="run-name">Daily netting — 12:00 today</div>
+                <div class="run-meta">921 merchants · BWP 980,400 commission netted</div>
+              </div>
+              <div class="run-right" style="font-size: 10px; color: var(--teal)">Done</div>
+            </div>
+            <div class="run-item">
+              <div class="run-dot" style="background: var(--orange-400)"></div>
+              <div class="run-info">
+                <div class="run-name">Settlement batch — 16:00 today</div>
+                <div class="run-meta">BWP 4.2M today's collections · ABSA clearing</div>
+              </div>
+              <div class="run-right" style="font-size: 10px; color: var(--orange-600)">Pending</div>
+            </div>
+            <div class="run-item">
+              <div class="run-dot" style="background: var(--sand-200)"></div>
+              <div class="run-info">
+                <div class="run-name">EOM batch — 31 March 09:00</div>
+                <div class="run-meta">363 merchant payouts · BWP 557,700 commissions</div>
+              </div>
+              <div class="run-right" style="font-size: 10px; color: var(--orange-600)">3 days</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COMMISSIONS SUMMARY -->
+      <div class="monsub" id="dashsub-commissions" [class.active]="isSection('commissions')">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+            "
+          >
+            Commission Summary
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            MTD commission status — paid, pending and disputes
+          </div>
+        </div>
+        <div class="rmetric-strip">
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Total Commissions (MTD)</div>
+            <div class="rmetric-val" style="color: var(--teal)">BWP 1.54M</div>
+            <div class="rmetric-sub">3.6% of collections</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Paid (MTD)</div>
+            <div class="rmetric-val" style="color: var(--teal)">BWP 980,400</div>
+            <div class="rmetric-sub">921 merchants</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">Pending — 31 Mar</div>
+            <div class="rmetric-val" style="color: var(--amber)">BWP 557,700</div>
+            <div class="rmetric-sub warn">363 merchants</div>
+          </div>
+          <div class="rmetric c-red">
+            <div class="rmetric-lbl">Disputed</div>
+            <div class="rmetric-val" style="color: var(--red)">4</div>
+            <div class="rmetric-sub neg">BWP 18,400 on hold</div>
+          </div>
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">Avg Rate</div>
+            <div class="rmetric-val" style="color: var(--blue)">3.0%</div>
+            <div class="rmetric-sub">Weighted network avg</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Top Earners — MTD</span
+            ><button class="card-action" (click)="navigate('commissions')">
+              Full commissions center →
+            </button>
+          </div>
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Merchant</th>
+                <th>Collections</th>
+                <th>Rate</th>
+                <th>Commission</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr (click)="openCommissions('tshepho-com')">
+                <td>
+                  <div class="merchant-cell">
+                    <div class="m-av" style="background: #e1f5ee; color: #0f6e56">TN</div>
+                    <div><div class="m-name">Tshepho Nkwe Funeral</div></div>
+                  </div>
+                </td>
+                <td><span class="amt">BWP 391,200</span></td>
+                <td style="font-size: 11px">4.2%</td>
+                <td><span class="amt" style="color: var(--teal)">BWP 22,100</span></td>
+                <td>
+                  <span class="pill pill-pending" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Pending</span
+                  >
+                </td>
+              </tr>
+              <tr (click)="openCommissions('kabo-com')">
+                <td>
+                  <div class="merchant-cell">
+                    <div class="m-av" style="background: #fff5ec; color: #e07a0a">KM</div>
+                    <div><div class="m-name">Kabo Mosimanegape</div></div>
+                  </div>
+                </td>
+                <td><span class="amt">BWP 482,400</span></td>
+                <td style="font-size: 11px">3.5%</td>
+                <td><span class="amt" style="color: var(--teal)">BWP 16,884</span></td>
+                <td>
+                  <span class="pill pill-active" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Paid</span
+                  >
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <!-- /mon-content -->
+  </div>
+  <!-- /mon-layout -->
+</div>

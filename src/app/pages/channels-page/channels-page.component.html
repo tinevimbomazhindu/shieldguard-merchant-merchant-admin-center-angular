@@ -1,0 +1,2211 @@
+<div class="view active" id="view-channels">
+  <div class="page-header">
+    <div>
+      <div class="page-title">Payment Channels Center</div>
+      <div class="page-sub">
+        28 March 2026 &nbsp;·&nbsp; 5 active channels &nbsp;·&nbsp; 36,734 transactions today
+        &nbsp;·&nbsp; BWP 4.2M collected
+      </div>
+    </div>
+    <div class="header-btns">
+      <button class="btn btn-outline" (click)="switchChn('incidents')">Incidents</button>
+      <button class="btn btn-primary" (click)="openModal('modal-channel')">
+        + Configure Channel
+      </button>
+    </div>
+  </div>
+
+  <div class="chn-layout">
+    <!-- Sub-navigation -->
+    <div class="chn-subnav">
+      <span class="chn-subnav-label">Channels</span>
+      <a class="csnn-item active" id="csnn-overview" (click)="switchChn('overview')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <rect x=".5" y=".5" width="5" height="5" rx="1" fill="currentColor" />
+          <rect x="7.5" y=".5" width="5" height="5" rx="1" fill="currentColor" opacity=".5" />
+          <rect x=".5" y="7.5" width="5" height="5" rx="1" fill="currentColor" opacity=".5" />
+          <rect x="7.5" y="7.5" width="5" height="5" rx="1" fill="currentColor" opacity=".5" />
+        </svg>
+        Overview
+      </a>
+      <div class="csnn-divider"></div>
+      <span class="chn-subnav-label">Mobile Money</span>
+      <a class="csnn-item" id="csnn-orange" (click)="switchChn('orange')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <rect
+            x="3.5"
+            y="1"
+            width="6"
+            height="11"
+            rx="1.2"
+            stroke="currentColor"
+            stroke-width="1.2"
+          />
+          <circle cx="6.5" cy="9.5" r=".8" fill="currentColor" />
+          <path d="M5 3h3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" />
+        </svg>
+        Orange Money
+      </a>
+      <a class="csnn-item" id="csnn-myzaka" (click)="switchChn('myzaka')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <rect
+            x="3.5"
+            y="1"
+            width="6"
+            height="11"
+            rx="1.2"
+            stroke="currentColor"
+            stroke-width="1.2"
+          />
+          <circle cx="6.5" cy="9.5" r=".8" fill="currentColor" />
+          <path d="M5 3h3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" />
+        </svg>
+        MyZaka
+      </a>
+      <div class="csnn-divider"></div>
+      <span class="chn-subnav-label">Bank &amp; EFT</span>
+      <a class="csnn-item" id="csnn-eft" (click)="switchChn('eft')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <path d="M1.5 5L6.5 2 11.5 5v1h-10V5z" stroke="currentColor" stroke-width="1.1" />
+          <path
+            d="M2.5 6v4.5M5.5 6v4.5M7.5 6v4.5M10.5 6v4.5M1.5 10.5h10"
+            stroke="currentColor"
+            stroke-width="1.1"
+            stroke-linecap="round"
+          />
+        </svg>
+        Bank EFT
+      </a>
+      <a class="csnn-item" id="csnn-debit" (click)="switchChn('debit')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <rect
+            x="1"
+            y="3.5"
+            width="11"
+            height="8"
+            rx="1.5"
+            stroke="currentColor"
+            stroke-width="1.2"
+          />
+          <path d="M1 6.5h11" stroke="currentColor" stroke-width="1.2" />
+          <path d="M3.5 9h2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+        </svg>
+        Debit Orders
+      </a>
+      <div class="csnn-divider"></div>
+      <span class="chn-subnav-label">Other</span>
+      <a class="csnn-item" id="csnn-cash" (click)="switchChn('cash')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <rect
+            x="1"
+            y="3.5"
+            width="11"
+            height="6"
+            rx="1.2"
+            stroke="currentColor"
+            stroke-width="1.2"
+          />
+          <circle cx="6.5" cy="6.5" r="1.8" stroke="currentColor" stroke-width="1.1" />
+        </svg>
+        Cash Collection
+      </a>
+      <a class="csnn-item" id="csnn-ussd" (click)="switchChn('ussd')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <path d="M2 2h9v9H2z" stroke="currentColor" stroke-width="1.2" rx="1.2" />
+          <path d="M4 5h5M4 7h3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" />
+        </svg>
+        USSD / Offline
+      </a>
+      <div class="csnn-divider"></div>
+      <span class="chn-subnav-label">Management</span>
+      <a class="csnn-item" id="csnn-routing" (click)="switchChn('routing')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <circle cx="3" cy="3" r="1.5" stroke="currentColor" stroke-width="1.1" />
+          <circle cx="10" cy="3" r="1.5" stroke="currentColor" stroke-width="1.1" />
+          <circle cx="6.5" cy="10" r="1.5" stroke="currentColor" stroke-width="1.1" />
+          <path d="M4.5 3h4M3.5 4.3L6 8.5M9.5 4.3L7 8.5" stroke="currentColor" stroke-width="1.1" />
+        </svg>
+        Routing Rules
+      </a>
+      <a class="csnn-item" id="csnn-incidents" (click)="switchChn('incidents')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <path
+            d="M6.5 1.5L1.5 10.5h10L6.5 1.5z"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M6.5 5.5v2.5M6.5 9.5v.5"
+            stroke="currentColor"
+            stroke-width="1.3"
+            stroke-linecap="round"
+          />
+        </svg>
+        Incidents &amp; Alerts
+        <span class="csnn-badge">2</span>
+      </a>
+      <a class="csnn-item" id="csnn-fees" (click)="switchChn('fees')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <circle cx="6.5" cy="6.5" r="5.5" stroke="currentColor" stroke-width="1.2" />
+          <path
+            d="M6.5 4v1.2m0 3.6V10M4.5 7.5c0-.83.9-1.5 2-1.5s2 .67 2 1.5-2 1.5-2 1.5-2 .67-2 1.5.9 1.5 2 1.5 2-.67 2-1.5"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+        </svg>
+        Fees &amp; Rates
+      </a>
+    </div>
+
+    <!-- Sub-pages -->
+    <div class="chn-content">
+      <!-- OVERVIEW -->
+      <div class="chsub active" id="chsub-overview">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Channel Performance Overview — Today
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            All active collection channels — real-time transaction flow and health status
+          </div>
+        </div>
+
+        <div class="rmetric-strip">
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Total Collected</div>
+            <div class="rmetric-val" style="color: var(--teal)">BWP 4.2M</div>
+            <div class="rmetric-sub">36,734 transactions</div>
+          </div>
+          <div class="rmetric c-orange">
+            <div class="rmetric-lbl">Orange Money</div>
+            <div class="rmetric-val" style="color: var(--orange-400)">38%</div>
+            <div class="rmetric-sub">BWP 16.0M · 14,281 txns</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">MyZaka</div>
+            <div class="rmetric-val" style="color: var(--teal)">25%</div>
+            <div class="rmetric-sub">BWP 10.5M · 9,421 txns</div>
+          </div>
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">Bank EFT</div>
+            <div class="rmetric-val" style="color: var(--blue)">22%</div>
+            <div class="rmetric-sub">BWP 9.3M · 4,102 txns</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">Cash + USSD</div>
+            <div class="rmetric-val" style="color: var(--amber)">15%</div>
+            <div class="rmetric-sub">BWP 6.3M · 8,930 txns</div>
+          </div>
+        </div>
+
+        <!-- Channel hero cards -->
+        <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px">
+          <div class="channel-hero ch-hero-orange" (click)="switchChn('orange')">
+            <div class="ch-hero-icon chi-orange">📱</div>
+            <div class="ch-hero-body">
+              <div class="ch-hero-name">Orange Money</div>
+              <div class="ch-hero-provider">Orange Botswana · API v2.4 · Real-time settlement</div>
+              <div class="ch-hero-stats">
+                <div class="chs-item">
+                  <div class="chs-lbl">MTD Volume</div>
+                  <div class="chs-val" style="color: var(--orange-400)">BWP 16.0M</div>
+                </div>
+                <div class="chs-item">
+                  <div class="chs-lbl">Transactions</div>
+                  <div class="chs-val">14,281</div>
+                </div>
+                <div class="chs-item">
+                  <div class="chs-lbl">Success Rate</div>
+                  <div class="chs-val" style="color: var(--teal)">99.1%</div>
+                </div>
+                <div class="chs-item">
+                  <div class="chs-lbl">Avg Speed</div>
+                  <div class="chs-val">3.2s</div>
+                </div>
+              </div>
+            </div>
+            <div class="ch-hero-right">
+              <span class="pill pill-active" style="font-size: 9px"
+                ><span class="pill-dot"></span>Live</span
+              >
+              <div class="uptime-strip">
+                <div class="uptime-tick ut-ok"></div>
+                <div class="uptime-tick ut-ok"></div>
+                <div class="uptime-tick ut-ok"></div>
+                <div class="uptime-tick ut-ok"></div>
+                <div class="uptime-tick ut-ok"></div>
+                <div class="uptime-tick ut-ok"></div>
+                <div class="uptime-tick ut-warn"></div>
+                <div class="uptime-tick ut-ok"></div>
+                <div class="uptime-tick ut-ok"></div>
+                <div class="uptime-tick ut-ok"></div>
+                <div class="uptime-tick ut-ok"></div>
+                <div class="uptime-tick ut-ok"></div>
+              </div>
+              <div style="font-size: 9.5px; color: var(--orange-600); text-align: right">
+                99.2% uptime (30d)
+              </div>
+            </div>
+          </div>
+
+          <div class="channel-hero ch-hero-teal" (click)="switchChn('myzaka')">
+            <div class="ch-hero-icon chi-teal">💳</div>
+            <div class="ch-hero-body">
+              <div class="ch-hero-name">MyZaka</div>
+              <div class="ch-hero-provider">
+                First National Bank Botswana · API v3.1 · Real-time settlement
+              </div>
+              <div class="ch-hero-stats">
+                <div class="chs-item">
+                  <div class="chs-lbl">MTD Volume</div>
+                  <div class="chs-val" style="color: var(--teal)">BWP 10.5M</div>
+                </div>
+                <div class="chs-item">
+                  <div class="chs-lbl">Transactions</div>
+                  <div class="chs-val">9,421</div>
+                </div>
+                <div class="chs-item">
+                  <div class="chs-lbl">Success Rate</div>
+                  <div class="chs-val" style="color: var(--teal)">98.7%</div>
+                </div>
+                <div class="chs-item">
+                  <div class="chs-lbl">Avg Speed</div>
+                  <div class="chs-val">2.8s</div>
+                </div>
+              </div>
+            </div>
+            <div class="ch-hero-right">
+              <span class="pill pill-active" style="font-size: 9px"
+                ><span class="pill-dot"></span>Live</span
+              >
+              <div class="uptime-strip">
+                <div class="uptime-tick ut-ok"></div>
+                <div class="uptime-tick ut-ok"></div>
+                <div class="uptime-tick ut-ok"></div>
+                <div class="uptime-tick ut-warn"></div>
+                <div class="uptime-tick ut-ok"></div>
+                <div class="uptime-tick ut-ok"></div>
+                <div class="uptime-tick ut-ok"></div>
+                <div class="uptime-tick ut-ok"></div>
+                <div class="uptime-tick ut-ok"></div>
+                <div class="uptime-tick ut-ok"></div>
+                <div class="uptime-tick ut-ok"></div>
+                <div class="uptime-tick ut-ok"></div>
+              </div>
+              <div style="font-size: 9.5px; color: var(--orange-600); text-align: right">
+                99.0% uptime (30d)
+              </div>
+            </div>
+          </div>
+
+          <div class="channel-hero ch-hero-blue" (click)="switchChn('eft')">
+            <div class="ch-hero-icon chi-blue">🏦</div>
+            <div class="ch-hero-body">
+              <div class="ch-hero-name">Bank EFT</div>
+              <div class="ch-hero-provider">ABSA · FNB · Stanbic · BancABC · T+1 settlement</div>
+              <div class="ch-hero-stats">
+                <div class="chs-item">
+                  <div class="chs-lbl">MTD Volume</div>
+                  <div class="chs-val" style="color: var(--blue)">BWP 9.3M</div>
+                </div>
+                <div class="chs-item">
+                  <div class="chs-lbl">Transactions</div>
+                  <div class="chs-val">4,102</div>
+                </div>
+                <div class="chs-item">
+                  <div class="chs-lbl">Success Rate</div>
+                  <div class="chs-val" style="color: var(--orange-400)">97.4%</div>
+                </div>
+                <div class="chs-item">
+                  <div class="chs-lbl">Settlement</div>
+                  <div class="chs-val">T+1</div>
+                </div>
+              </div>
+            </div>
+            <div class="ch-hero-right">
+              <span class="pill pill-active" style="font-size: 9px"
+                ><span class="pill-dot"></span>Active</span
+              >
+              <div class="uptime-strip">
+                <div class="uptime-tick ut-ok"></div>
+                <div class="uptime-tick ut-ok"></div>
+                <div class="uptime-tick ut-ok"></div>
+                <div class="uptime-tick ut-ok"></div>
+                <div class="uptime-tick ut-ok"></div>
+                <div class="uptime-tick ut-warn"></div>
+                <div class="uptime-tick ut-warn"></div>
+                <div class="uptime-tick ut-ok"></div>
+                <div class="uptime-tick ut-ok"></div>
+                <div class="uptime-tick ut-ok"></div>
+                <div class="uptime-tick ut-ok"></div>
+                <div class="uptime-tick ut-ok"></div>
+              </div>
+              <div style="font-size: 9.5px; color: var(--orange-600); text-align: right">
+                98.1% uptime (30d)
+              </div>
+            </div>
+          </div>
+
+          <div class="channel-hero ch-hero-amber" (click)="switchChn('cash')">
+            <div class="ch-hero-icon chi-amber">💰</div>
+            <div class="ch-hero-body">
+              <div class="ch-hero-name">Cash Collection</div>
+              <div class="ch-hero-provider">Agent Network · Manual capture · Same-day posting</div>
+              <div class="ch-hero-stats">
+                <div class="chs-item">
+                  <div class="chs-lbl">MTD Volume</div>
+                  <div class="chs-val" style="color: var(--amber)">BWP 6.3M</div>
+                </div>
+                <div class="chs-item">
+                  <div class="chs-lbl">Transactions</div>
+                  <div class="chs-val">8,930</div>
+                </div>
+                <div class="chs-item">
+                  <div class="chs-lbl">Success Rate</div>
+                  <div class="chs-val" style="color: var(--amber)">93.2%</div>
+                </div>
+                <div class="chs-item">
+                  <div class="chs-lbl">Agents</div>
+                  <div class="chs-val">412 active</div>
+                </div>
+              </div>
+            </div>
+            <div class="ch-hero-right">
+              <span class="pill pill-active" style="font-size: 9px"
+                ><span class="pill-dot"></span>Active</span
+              >
+              <div class="uptime-strip">
+                <div class="uptime-tick ut-ok"></div>
+                <div class="uptime-tick ut-warn"></div>
+                <div class="uptime-tick ut-ok"></div>
+                <div class="uptime-tick ut-ok"></div>
+                <div class="uptime-tick ut-warn"></div>
+                <div class="uptime-tick ut-ok"></div>
+                <div class="uptime-tick ut-ok"></div>
+                <div class="uptime-tick ut-ok"></div>
+                <div class="uptime-tick ut-warn"></div>
+                <div class="uptime-tick ut-ok"></div>
+                <div class="uptime-tick ut-ok"></div>
+                <div class="uptime-tick ut-ok"></div>
+              </div>
+              <div style="font-size: 9.5px; color: var(--orange-600); text-align: right">
+                Offline-capable
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><span class="card-title">Channel Mix — Last 7 Days</span></div>
+          <div
+            style="
+              display: flex;
+              align-items: flex-end;
+              gap: 0;
+              height: 80px;
+              border-bottom: 1px solid var(--sand-200);
+              margin-bottom: 8px;
+            "
+          >
+            <!-- Stacked bars per day -->
+            <div
+              style="
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-end;
+                gap: 1px;
+                padding: 0 2px;
+              "
+            >
+              <div style="height: 15%; background: var(--sand-200); border-radius: 1px"></div>
+              <div style="height: 22%; background: var(--blue); border-radius: 1px"></div>
+              <div style="height: 25%; background: var(--teal); border-radius: 1px"></div>
+              <div style="height: 38%; background: var(--orange-400); border-radius: 1px"></div>
+            </div>
+            <div
+              style="
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-end;
+                gap: 1px;
+                padding: 0 2px;
+              "
+            >
+              <div style="height: 16%; background: var(--sand-200); border-radius: 1px"></div>
+              <div style="height: 23%; background: var(--blue); border-radius: 1px"></div>
+              <div style="height: 24%; background: var(--teal); border-radius: 1px"></div>
+              <div style="height: 37%; background: var(--orange-400); border-radius: 1px"></div>
+            </div>
+            <div
+              style="
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-end;
+                gap: 1px;
+                padding: 0 2px;
+              "
+            >
+              <div style="height: 14%; background: var(--sand-200); border-radius: 1px"></div>
+              <div style="height: 21%; background: var(--blue); border-radius: 1px"></div>
+              <div style="height: 26%; background: var(--teal); border-radius: 1px"></div>
+              <div style="height: 39%; background: var(--orange-400); border-radius: 1px"></div>
+            </div>
+            <div
+              style="
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-end;
+                gap: 1px;
+                padding: 0 2px;
+              "
+            >
+              <div style="height: 15%; background: var(--sand-200); border-radius: 1px"></div>
+              <div style="height: 22%; background: var(--blue); border-radius: 1px"></div>
+              <div style="height: 25%; background: var(--teal); border-radius: 1px"></div>
+              <div style="height: 38%; background: var(--orange-400); border-radius: 1px"></div>
+            </div>
+            <div
+              style="
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-end;
+                gap: 1px;
+                padding: 0 2px;
+              "
+            >
+              <div style="height: 16%; background: var(--sand-200); border-radius: 1px"></div>
+              <div style="height: 23%; background: var(--blue); border-radius: 1px"></div>
+              <div style="height: 25%; background: var(--teal); border-radius: 1px"></div>
+              <div style="height: 36%; background: var(--orange-400); border-radius: 1px"></div>
+            </div>
+            <div
+              style="
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-end;
+                gap: 1px;
+                padding: 0 2px;
+              "
+            >
+              <div style="height: 15%; background: var(--sand-200); border-radius: 1px"></div>
+              <div style="height: 22%; background: var(--blue); border-radius: 1px"></div>
+              <div style="height: 25%; background: var(--teal); border-radius: 1px"></div>
+              <div style="height: 38%; background: var(--orange-400); border-radius: 1px"></div>
+            </div>
+            <div
+              style="
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-end;
+                gap: 1px;
+                padding: 0 2px;
+              "
+            >
+              <div
+                style="height: 15%; background: var(--sand-200); border-radius: 1px; opacity: 0.5"
+              ></div>
+              <div
+                style="height: 22%; background: var(--blue); border-radius: 1px; opacity: 0.6"
+              ></div>
+              <div
+                style="height: 25%; background: var(--teal); border-radius: 1px; opacity: 0.6"
+              ></div>
+              <div
+                style="height: 38%; background: var(--orange-400); border-radius: 1px; opacity: 0.6"
+              ></div>
+            </div>
+          </div>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 10px">
+            <span style="font-size: 9px; color: var(--orange-600); font-family: var(--font-brand)"
+              >Mon</span
+            ><span style="font-size: 9px; color: var(--orange-600); font-family: var(--font-brand)"
+              >Tue</span
+            ><span style="font-size: 9px; color: var(--orange-600); font-family: var(--font-brand)"
+              >Wed</span
+            ><span style="font-size: 9px; color: var(--orange-600); font-family: var(--font-brand)"
+              >Thu</span
+            ><span style="font-size: 9px; color: var(--orange-600); font-family: var(--font-brand)"
+              >Fri</span
+            ><span style="font-size: 9px; color: var(--orange-600); font-family: var(--font-brand)"
+              >Sat</span
+            ><span
+              style="
+                font-size: 9px;
+                color: var(--teal);
+                font-weight: 600;
+                font-family: var(--font-brand);
+              "
+              >Today</span
+            >
+          </div>
+          <div style="display: flex; gap: 16px; flex-wrap: wrap">
+            <div class="dl-item">
+              <div class="dl-dot" style="background: var(--orange-400)"></div>
+              Orange Money
+            </div>
+            <div class="dl-item">
+              <div class="dl-dot" style="background: var(--teal)"></div>
+              MyZaka
+            </div>
+            <div class="dl-item">
+              <div class="dl-dot" style="background: var(--blue)"></div>
+              Bank EFT
+            </div>
+            <div class="dl-item">
+              <div class="dl-dot" style="background: var(--sand-200)"></div>
+              Cash + USSD
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ORANGE MONEY -->
+      <div class="chsub" id="chsub-orange">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Orange Money — Channel Detail
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Orange Botswana mobile money platform · API v2.4 · Real-time posting
+          </div>
+        </div>
+        <div class="rmetric-strip">
+          <div class="rmetric c-orange">
+            <div class="rmetric-lbl">MTD Volume</div>
+            <div class="rmetric-val" style="color: var(--orange-400)">BWP 16.0M</div>
+            <div class="rmetric-sub">14,281 transactions</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Success Rate</div>
+            <div class="rmetric-val" style="color: var(--teal)">99.1%</div>
+            <div class="rmetric-sub">14,143 successful</div>
+          </div>
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">Avg Response</div>
+            <div class="rmetric-val" style="color: var(--blue)">3.2s</div>
+            <div class="rmetric-sub">P95: 5.8s</div>
+          </div>
+          <div class="rmetric c-red">
+            <div class="rmetric-lbl">Failed / Timeout</div>
+            <div class="rmetric-val" style="color: var(--red)">128</div>
+            <div class="rmetric-sub neg">0.9% failure rate</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">30d Uptime</div>
+            <div class="rmetric-val" style="color: var(--teal)">99.2%</div>
+            <div class="rmetric-sub">1 incident this month</div>
+          </div>
+        </div>
+        <div class="two-col" style="margin-bottom: 16px">
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Gateway Configuration</span
+              ><button
+                class="card-action"
+                (click)="showToast('Orange Money config saved', 'success')"
+              >
+                Save changes →
+              </button>
+            </div>
+            <div class="config-block">
+              <div class="config-block-title">API Connection</div>
+              <div class="config-row">
+                <span class="config-key">API Endpoint</span
+                ><span class="config-val">https://api.orange.co.bw/v2</span>
+              </div>
+              <div class="config-row">
+                <span class="config-key">Merchant Code</span
+                ><span class="config-val">BTLF-OM-2019-441</span>
+              </div>
+              <div class="config-row">
+                <span class="config-key">API Version</span
+                ><span class="config-val">v2.4 (current)</span>
+              </div>
+              <div class="config-row">
+                <span class="config-key">Auth Method</span
+                ><span class="config-val">OAuth 2.0 Bearer Token</span>
+              </div>
+              <div class="config-row">
+                <span class="config-key">SSL Certificate</span
+                ><span class="config-val" style="color: var(--teal)"
+                  >Valid — expires 1 Jan 2027</span
+                >
+              </div>
+            </div>
+            <div class="config-block">
+              <div class="config-block-title">Settlement Settings</div>
+              <div class="config-row">
+                <span class="config-key">Settlement Type</span
+                ><span class="config-val">Real-time (T+0)</span>
+              </div>
+              <div class="config-row">
+                <span class="config-key">Settlement Account</span
+                ><span class="config-val">ABSA ****4421</span>
+              </div>
+              <div class="config-row">
+                <span class="config-key">Cutoff Time</span
+                ><span class="config-val">23:59 daily</span>
+              </div>
+              <div class="config-row">
+                <span class="config-key">Min Transaction</span
+                ><span class="config-val">BWP 10</span>
+              </div>
+              <div class="config-row">
+                <span class="config-key">Max Transaction</span
+                ><span class="config-val">BWP 50,000</span>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Hourly Transaction Volume — Today</span>
+            </div>
+            <div
+              style="
+                display: flex;
+                align-items: flex-end;
+                gap: 3px;
+                height: 72px;
+                margin-bottom: 6px;
+              "
+            >
+              <div
+                style="
+                  flex: 1;
+                  border-radius: 2px 2px 0 0;
+                  background: var(--orange-100);
+                  height: 8%;
+                "
+              ></div>
+              <div
+                style="
+                  flex: 1;
+                  border-radius: 2px 2px 0 0;
+                  background: var(--orange-100);
+                  height: 5%;
+                "
+              ></div>
+              <div
+                style="
+                  flex: 1;
+                  border-radius: 2px 2px 0 0;
+                  background: var(--orange-200);
+                  height: 12%;
+                "
+              ></div>
+              <div
+                style="
+                  flex: 1;
+                  border-radius: 2px 2px 0 0;
+                  background: var(--orange-100);
+                  height: 7%;
+                "
+              ></div>
+              <div
+                style="
+                  flex: 1;
+                  border-radius: 2px 2px 0 0;
+                  background: var(--orange-100);
+                  height: 9%;
+                "
+              ></div>
+              <div
+                style="
+                  flex: 1;
+                  border-radius: 2px 2px 0 0;
+                  background: var(--orange-200);
+                  height: 18%;
+                "
+              ></div>
+              <div
+                style="
+                  flex: 1;
+                  border-radius: 2px 2px 0 0;
+                  background: var(--orange-400);
+                  opacity: 0.6;
+                  height: 42%;
+                "
+              ></div>
+              <div
+                style="
+                  flex: 1;
+                  border-radius: 2px 2px 0 0;
+                  background: var(--orange-400);
+                  opacity: 0.8;
+                  height: 78%;
+                "
+              ></div>
+              <div
+                style="
+                  flex: 1;
+                  border-radius: 2px 2px 0 0;
+                  background: var(--orange-400);
+                  height: 100%;
+                "
+              ></div>
+              <div
+                style="
+                  flex: 1;
+                  border-radius: 2px 2px 0 0;
+                  background: var(--orange-400);
+                  opacity: 0.95;
+                  height: 94%;
+                "
+              ></div>
+              <div
+                style="
+                  flex: 1;
+                  border-radius: 2px 2px 0 0;
+                  background: var(--orange-400);
+                  opacity: 0.88;
+                  height: 87%;
+                "
+              ></div>
+              <div
+                style="
+                  flex: 1;
+                  border-radius: 2px 2px 0 0;
+                  background: var(--orange-400);
+                  opacity: 0.82;
+                  height: 82%;
+                "
+              ></div>
+              <div
+                style="
+                  flex: 1;
+                  border-radius: 2px 2px 0 0;
+                  background: var(--orange-400);
+                  opacity: 0.84;
+                  height: 84%;
+                "
+              ></div>
+              <div
+                style="flex: 1; border-radius: 2px 2px 0 0; background: var(--teal); height: 90%"
+              ></div>
+              <div
+                style="
+                  flex: 1;
+                  border-radius: 2px 2px 0 0;
+                  background: var(--sand-100);
+                  opacity: 0.5;
+                  height: 40%;
+                "
+              ></div>
+            </div>
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                margin-bottom: 10px;
+                font-size: 9px;
+                color: var(--orange-600);
+                font-family: var(--font-brand);
+              "
+            >
+              <span>00</span><span>02</span><span>04</span><span>06</span><span>08</span
+              ><span>10</span><span>12</span><span>14</span><span>Now</span>
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">Peak hour</span
+              ><span class="mini-v" style="color: var(--orange-400)">09:00 — 1,842 txns</span>
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">Transactions today</span><span class="mini-v">14,281</span>
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">Value today</span><span class="mini-v">BWP 16.0M</span>
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">Failed today</span
+              ><span class="mini-v" style="color: var(--red)">128 (0.9%)</span>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Recent Transactions</span
+            ><button
+              class="card-action"
+              (click)="
+                switchCapture('manual'); showToast('Filtered to Orange Money channel', 'success')
+              "
+            >
+              Full transaction log →
+            </button>
+          </div>
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Merchant</th>
+                <th>Policy</th>
+                <th>Amount</th>
+                <th>OM Ref</th>
+                <th>Status</th>
+                <th>Response Time</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr (click)="showToast('Transaction detail opened', 'warning')">
+                <td style="font-size: 11px; color: var(--orange-600)">14:32:11</td>
+                <td style="font-size: 12px">Kabo Mosimanegape</td>
+                <td style="font-size: 11px">#BL-009841</td>
+                <td><span class="amt">BWP 1,250</span></td>
+                <td style="font-size: 11px; font-family: var(--font-brand)">OM-2026032814321</td>
+                <td>
+                  <span class="pill pill-active" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Posted</span
+                  >
+                </td>
+                <td style="font-size: 11px; color: var(--teal)">2.8s</td>
+              </tr>
+              <tr (click)="showToast('Transaction detail opened', 'warning')">
+                <td style="font-size: 11px; color: var(--orange-600)">14:28:04</td>
+                <td style="font-size: 12px">Letlhogonolo Baaitse</td>
+                <td style="font-size: 11px">#BL-003391</td>
+                <td><span class="amt">BWP 2,100</span></td>
+                <td style="font-size: 11px; font-family: var(--font-brand)">OM-2026032814280</td>
+                <td>
+                  <span class="pill pill-active" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Posted</span
+                  >
+                </td>
+                <td style="font-size: 11px; color: var(--teal)">3.1s</td>
+              </tr>
+              <tr (click)="showToast('Transaction detail opened', 'warning')">
+                <td style="font-size: 11px; color: var(--orange-600)">14:19:52</td>
+                <td style="font-size: 12px">Naledi Matshediso</td>
+                <td style="font-size: 11px">#BL-008122</td>
+                <td><span class="amt">BWP 800</span></td>
+                <td style="font-size: 11px; font-family: var(--font-brand)">OM-2026032814199</td>
+                <td>
+                  <span class="pill pill-active" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Posted</span
+                  >
+                </td>
+                <td style="font-size: 11px; color: var(--teal)">2.4s</td>
+              </tr>
+              <tr (click)="showToast('Failed transaction detail opened', 'warning')">
+                <td style="font-size: 11px; color: var(--orange-600)">13:44:28</td>
+                <td style="font-size: 12px">Rural Agent — Kanye</td>
+                <td style="font-size: 11px">#BL-004821</td>
+                <td><span class="amt">BWP 1,100</span></td>
+                <td style="font-size: 11px; font-family: var(--font-brand)">OM-2026032813442</td>
+                <td>
+                  <span class="pill pill-suspended" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Failed</span
+                  >
+                </td>
+                <td style="font-size: 11px; color: var(--red)">Timeout 30s</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- MYZAKA -->
+      <div class="chsub" id="chsub-myzaka">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            MyZaka — Channel Detail
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            FNB Botswana mobile wallet platform · API v3.1 · Real-time settlement
+          </div>
+        </div>
+        <div class="rmetric-strip">
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">MTD Volume</div>
+            <div class="rmetric-val" style="color: var(--teal)">BWP 10.5M</div>
+            <div class="rmetric-sub">9,421 transactions</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Success Rate</div>
+            <div class="rmetric-val" style="color: var(--teal)">98.7%</div>
+            <div class="rmetric-sub">9,296 successful</div>
+          </div>
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">Avg Response</div>
+            <div class="rmetric-val" style="color: var(--blue)">2.8s</div>
+            <div class="rmetric-sub">Fastest channel</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">Batch Delays</div>
+            <div class="rmetric-val" style="color: var(--amber)">3</div>
+            <div class="rmetric-sub warn">Operator delays today</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">30d Uptime</div>
+            <div class="rmetric-val" style="color: var(--teal)">99.0%</div>
+            <div class="rmetric-sub">2 incidents this month</div>
+          </div>
+        </div>
+        <div class="two-col" style="margin-bottom: 16px">
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Gateway Configuration</span
+              ><button class="card-action" (click)="showToast('MyZaka config saved', 'success')">
+                Save changes →
+              </button>
+            </div>
+            <div class="config-block">
+              <div class="config-block-title">API Connection</div>
+              <div class="config-row">
+                <span class="config-key">API Endpoint</span
+                ><span class="config-val">https://api.fnbbotswana.co.bw/myzaka/v3</span>
+              </div>
+              <div class="config-row">
+                <span class="config-key">Merchant Code</span
+                ><span class="config-val">BTLF-MZ-2020-882</span>
+              </div>
+              <div class="config-row">
+                <span class="config-key">API Version</span
+                ><span class="config-val">v3.1 (current)</span>
+              </div>
+              <div class="config-row">
+                <span class="config-key">Auth Method</span
+                ><span class="config-val">API Key + HMAC-SHA256</span>
+              </div>
+              <div class="config-row">
+                <span class="config-key">Callback URL</span
+                ><span class="config-val"
+                  >https://collections.botswanalife.co.bw/myzaka/callback</span
+                >
+              </div>
+            </div>
+            <div class="config-block">
+              <div class="config-block-title">Settlement</div>
+              <div class="config-row">
+                <span class="config-key">Settlement Type</span
+                ><span class="config-val">Real-time (T+0)</span>
+              </div>
+              <div class="config-row">
+                <span class="config-key">Min Transaction</span><span class="config-val">BWP 5</span>
+              </div>
+              <div class="config-row">
+                <span class="config-key">Max Transaction</span
+                ><span class="config-val">BWP 100,000</span>
+              </div>
+              <div class="config-row">
+                <span class="config-key">Daily Limit (per user)</span
+                ><span class="config-val">BWP 200,000</span>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><span class="card-title">Performance Summary</span></div>
+            <div class="mini-row">
+              <span class="mini-k">Total transactions today</span><span class="mini-v">9,421</span>
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">Total value today</span><span class="mini-v">BWP 10.5M</span>
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">Success rate today</span
+              ><span class="mini-v" style="color: var(--teal)">98.7%</span>
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">Failed transactions</span
+              ><span class="mini-v" style="color: var(--red)">122 (1.3%)</span>
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">Batch delays today</span
+              ><span class="mini-v" style="color: var(--amber)">3</span>
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">Avg batch delay duration</span
+              ><span class="mini-v" style="color: var(--amber)">4.2 min</span>
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">Avg response time</span
+              ><span class="mini-v" style="color: var(--teal)">2.8s</span>
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">P99 response time</span><span class="mini-v">8.4s</span>
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">Recon match rate</span
+              ><span class="mini-v" style="color: var(--teal)">98.7%</span>
+            </div>
+            <div style="margin-top: 14px; display: flex; gap: 8px">
+              <button
+                class="btn btn-outline"
+                style="font-size: 11px"
+                (click)="switchChn('incidents'); showToast('MyZaka incident log opened', 'warning')"
+              >
+                View Incidents
+              </button>
+              <button
+                class="btn btn-primary"
+                style="font-size: 11px"
+                (click)="showToast('MyZaka test transaction sent', 'success')"
+              >
+                Test Connection
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BANK EFT -->
+      <div class="chsub" id="chsub-eft">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Bank EFT — Channel Detail
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Multi-bank electronic funds transfer · T+1 settlement · BOTSWANA CLEARING HOUSE (BISS)
+          </div>
+        </div>
+        <div class="rmetric-strip">
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">MTD Volume</div>
+            <div class="rmetric-val" style="color: var(--blue)">BWP 9.3M</div>
+            <div class="rmetric-sub">4,102 transactions</div>
+          </div>
+          <div class="rmetric c-orange">
+            <div class="rmetric-lbl">Success Rate</div>
+            <div class="rmetric-val" style="color: var(--orange-400)">97.4%</div>
+            <div class="rmetric-sub">3,995 matched</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">Pending Settlement</div>
+            <div class="rmetric-val" style="color: var(--amber)">107</div>
+            <div class="rmetric-sub warn">T+1 — not yet settled</div>
+          </div>
+          <div class="rmetric c-red">
+            <div class="rmetric-lbl">Returns / Bounced</div>
+            <div class="rmetric-val" style="color: var(--red)">14</div>
+            <div class="rmetric-sub neg">Bank returns</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Banks Connected</div>
+            <div class="rmetric-val" style="color: var(--teal)">4</div>
+            <div class="rmetric-sub">ABSA, FNB, Stanbic, BancABC</div>
+          </div>
+        </div>
+        <div class="two-col" style="margin-bottom: 16px">
+          <div class="card">
+            <div class="card-head"><span class="card-title">Connected Banks</span></div>
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>Bank</th>
+                  <th>MTD Volume</th>
+                  <th>Transactions</th>
+                  <th>Match Rate</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr (click)="showToast('ABSA detail opened', 'warning')">
+                  <td style="font-size: 12px; font-weight: 500">ABSA Botswana</td>
+                  <td><span class="amt">BWP 3.8M</span></td>
+                  <td style="font-size: 12px; text-align: center">1,641</td>
+                  <td style="font-size: 12px; color: var(--teal); font-weight: 600">98.3%</td>
+                  <td>
+                    <span class="pill pill-active" style="font-size: 9px"
+                      ><span class="pill-dot"></span>Active</span
+                    >
+                  </td>
+                </tr>
+                <tr (click)="showToast('FNB detail opened', 'warning')">
+                  <td style="font-size: 12px; font-weight: 500">FNB Botswana</td>
+                  <td><span class="amt">BWP 2.9M</span></td>
+                  <td style="font-size: 12px; text-align: center">1,212</td>
+                  <td style="font-size: 12px; color: var(--orange-400); font-weight: 600">96.9%</td>
+                  <td>
+                    <span class="pill pill-active" style="font-size: 9px"
+                      ><span class="pill-dot"></span>Active</span
+                    >
+                  </td>
+                </tr>
+                <tr (click)="showToast('Stanbic detail opened', 'warning')">
+                  <td style="font-size: 12px; font-weight: 500">Stanbic Bank BW</td>
+                  <td><span class="amt">BWP 1.6M</span></td>
+                  <td style="font-size: 12px; text-align: center">712</td>
+                  <td style="font-size: 12px; color: var(--orange-400); font-weight: 600">97.5%</td>
+                  <td>
+                    <span class="pill pill-active" style="font-size: 9px"
+                      ><span class="pill-dot"></span>Active</span
+                    >
+                  </td>
+                </tr>
+                <tr (click)="showToast('BancABC detail opened', 'warning')">
+                  <td style="font-size: 12px; font-weight: 500">BancABC</td>
+                  <td><span class="amt">BWP 1.0M</span></td>
+                  <td style="font-size: 12px; text-align: center">537</td>
+                  <td style="font-size: 12px; color: var(--teal); font-weight: 600">98.4%</td>
+                  <td>
+                    <span class="pill pill-active" style="font-size: 9px"
+                      ><span class="pill-dot"></span>Active</span
+                    >
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">EFT Configuration</span
+              ><button class="card-action" (click)="showToast('EFT config saved', 'success')">
+                Save →
+              </button>
+            </div>
+            <div class="config-block">
+              <div class="config-block-title">BISS Clearing Settings</div>
+              <div class="config-row">
+                <span class="config-key">Clearing House</span
+                ><span class="config-val">Bank of Botswana BISS</span>
+              </div>
+              <div class="config-row">
+                <span class="config-key">Participant Code</span
+                ><span class="config-val">BL-BISS-00441</span>
+              </div>
+              <div class="config-row">
+                <span class="config-key">Cutoff Time</span
+                ><span class="config-val">14:30 (BISS cutoff)</span>
+              </div>
+              <div class="config-row">
+                <span class="config-key">Settlement Cycle</span
+                ><span class="config-val">T+1 (next business day)</span>
+              </div>
+              <div class="config-row">
+                <span class="config-key">Return Handling</span
+                ><span class="config-val">Auto-reverse + notify</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DEBIT ORDERS -->
+      <div class="chsub" id="chsub-debit">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Debit Orders — Channel Detail
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Recurring debit order mandates · Employer payroll deductions · Monthly collection
+          </div>
+        </div>
+        <div class="rmetric-strip">
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">Active Mandates</div>
+            <div class="rmetric-val" style="color: var(--blue)">8,412</div>
+            <div class="rmetric-sub">Recurring monthly</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">March Collections</div>
+            <div class="rmetric-val" style="color: var(--teal)">BWP 4.1M</div>
+            <div class="rmetric-sub">8,280 successful</div>
+          </div>
+          <div class="rmetric c-red">
+            <div class="rmetric-lbl">Returns</div>
+            <div class="rmetric-val" style="color: var(--red)">132</div>
+            <div class="rmetric-sub neg">1.6% return rate</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">Insufficient Funds</div>
+            <div class="rmetric-val" style="color: var(--amber)">89</div>
+            <div class="rmetric-sub warn">Retry scheduled</div>
+          </div>
+          <div class="rmetric c-orange">
+            <div class="rmetric-lbl">New Mandates (MTD)</div>
+            <div class="rmetric-val" style="color: var(--orange-400)">148</div>
+            <div class="rmetric-sub">↑ +22% vs Feb</div>
+          </div>
+        </div>
+        <div class="two-col" style="margin-bottom: 16px">
+          <div class="card">
+            <div class="card-head"><span class="card-title">Mandate Summary</span></div>
+            <div class="mini-row">
+              <span class="mini-k">Total active mandates</span><span class="mini-v">8,412</span>
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">Employer payroll deductions</span
+              ><span class="mini-v" style="color: var(--blue)">3,841</span>
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">Individual debit orders</span><span class="mini-v">4,571</span>
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">March run date</span><span class="mini-v">25 March 2026</span>
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">Next run date</span
+              ><span class="mini-v;color:var(--orange-400)">25 April 2026</span>
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">Mandates cancelled MTD</span
+              ><span class="mini-v" style="color: var(--red)">24</span>
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">Mandates added MTD</span
+              ><span class="mini-v" style="color: var(--teal)">+148</span>
+            </div>
+            <div style="margin-top: 14px; display: flex; gap: 8px">
+              <button
+                class="btn btn-outline"
+                style="font-size: 11px"
+                (click)="showToast('Mandate list exported', 'success')"
+              >
+                Export Mandates
+              </button>
+              <button
+                class="btn btn-primary"
+                style="font-size: 11px"
+                (click)="showToast('Retry run initiated for 89 failures', 'success')"
+              >
+                Retry Failed
+              </button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><span class="card-title">Return Code Breakdown</span></div>
+            <div style="display: flex; flex-direction: column; gap: 0">
+              <div class="ch-recon-item">
+                <span class="cr-name">R03 — Insufficient Funds</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 67%; background: var(--amber)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--amber)">89</span>
+              </div>
+              <div class="ch-recon-item">
+                <span class="cr-name">R01 — Account Closed</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 18%; background: var(--red)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--red)">24</span>
+              </div>
+              <div class="ch-recon-item">
+                <span class="cr-name">R06 — No Authority</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 11%; background: var(--orange-400)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--orange-400)">14</span>
+              </div>
+              <div class="ch-recon-item">
+                <span class="cr-name">R09 — Account Frozen</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 4%; background: var(--blue)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--blue)">5</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CASH -->
+      <div class="chsub" id="chsub-cash">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Cash Collection — Channel Detail
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Agent-collected cash premiums — manual capture, same-day reconciliation, offline-capable
+          </div>
+        </div>
+        <div class="rmetric-strip">
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">MTD Volume</div>
+            <div class="rmetric-val" style="color: var(--amber)">BWP 6.3M</div>
+            <div class="rmetric-sub">8,930 transactions</div>
+          </div>
+          <div class="rmetric c-orange">
+            <div class="rmetric-lbl">Active Cash Agents</div>
+            <div class="rmetric-val" style="color: var(--orange-400)">412</div>
+            <div class="rmetric-sub">Collecting today</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">Success Rate</div>
+            <div class="rmetric-val" style="color: var(--amber)">93.2%</div>
+            <div class="rmetric-sub warn">Below 95% target</div>
+          </div>
+          <div class="rmetric c-red">
+            <div class="rmetric-lbl">Unmatched Cash</div>
+            <div class="rmetric-val" style="color: var(--red)">47</div>
+            <div class="rmetric-sub neg">BWP 94,200 in suspense</div>
+          </div>
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">Offline Captures</div>
+            <div class="rmetric-val" style="color: var(--blue)">184</div>
+            <div class="rmetric-sub">Synced on reconnect</div>
+          </div>
+        </div>
+        <div class="two-col" style="margin-bottom: 16px">
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Cash Collection Rules</span
+              ><button class="card-action" (click)="showToast('Cash rules saved', 'success')">
+                Save →
+              </button>
+            </div>
+            <div class="config-block">
+              <div class="config-block-title">Limits &amp; Thresholds</div>
+              <div class="config-row">
+                <span class="config-key">Max single cash collection</span
+                ><span class="config-val">BWP 10,000</span>
+              </div>
+              <div class="config-row">
+                <span class="config-key">AML reporting threshold</span
+                ><span class="config-val">BWP 10,000</span>
+              </div>
+              <div class="config-row">
+                <span class="config-key">Reconciliation deadline</span
+                ><span class="config-val">17:00 same day</span>
+              </div>
+              <div class="config-row">
+                <span class="config-key">Unmatched expiry</span
+                ><span class="config-val">3 days → suspense</span>
+              </div>
+            </div>
+            <div class="config-block">
+              <div class="config-block-title">Offline Mode</div>
+              <div class="config-row">
+                <span class="config-key">Offline capture</span
+                ><span class="config-val" style="color: var(--teal)">Enabled</span>
+              </div>
+              <div class="config-row">
+                <span class="config-key">Max offline queue</span
+                ><span class="config-val">200 transactions</span>
+              </div>
+              <div class="config-row">
+                <span class="config-key">Auto-sync on reconnect</span
+                ><span class="config-val" style="color: var(--teal)">Yes</span>
+              </div>
+              <div class="config-row">
+                <span class="config-key">Offline receipt format</span
+                ><span class="config-val">SMS + paper slip</span>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><span class="card-title">Cash by Region</span></div>
+            <div style="display: flex; flex-direction: column; gap: 0">
+              <div class="ch-recon-item">
+                <span class="cr-name">Gaborone</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 32%; background: var(--orange-400)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--orange-400)">32%</span>
+              </div>
+              <div class="ch-recon-item">
+                <span class="cr-name">Francistown</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 19%; background: var(--teal)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--teal)">19%</span>
+              </div>
+              <div class="ch-recon-item">
+                <span class="cr-name">Serowe &amp; Central</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 16%; background: var(--blue)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--blue)">16%</span>
+              </div>
+              <div class="ch-recon-item">
+                <span class="cr-name">Southern District</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 14%; background: var(--amber)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--amber)">14%</span>
+              </div>
+              <div class="ch-recon-item">
+                <span class="cr-name">Rural / Remote</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 19%; background: var(--sand-200)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--orange-600)">19%</span>
+              </div>
+            </div>
+            <div style="margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--sand-200)">
+              <div class="mini-row">
+                <span class="mini-k">Rural offline captures today</span
+                ><span class="mini-v" style="color: var(--blue)">184</span>
+              </div>
+              <div class="mini-row">
+                <span class="mini-k">Avg cash per transaction</span
+                ><span class="mini-v">BWP 706</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- USSD / OFFLINE -->
+      <div class="chsub" id="chsub-ussd">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            USSD &amp; Offline Collection
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Low-data and no-data collection methods for rural agents and policyholders
+          </div>
+        </div>
+        <div class="rmetric-strip">
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">USSD Sessions</div>
+            <div class="rmetric-val" style="color: var(--blue)">1,284</div>
+            <div class="rmetric-sub">Today</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Completed</div>
+            <div class="rmetric-val" style="color: var(--teal)">1,198</div>
+            <div class="rmetric-sub">93.3% completion</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">Offline Syncs</div>
+            <div class="rmetric-val" style="color: var(--amber)">184</div>
+            <div class="rmetric-sub">Queued &amp; synced</div>
+          </div>
+          <div class="rmetric c-orange">
+            <div class="rmetric-lbl">SMS Receipts Sent</div>
+            <div class="rmetric-val" style="color: var(--orange-400)">9,814</div>
+            <div class="rmetric-sub">Low-data confirmation</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Rural Coverage</div>
+            <div class="rmetric-val" style="color: var(--teal)">97%</div>
+            <div class="rmetric-sub">Districts with USSD</div>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">USSD Configuration</span
+              ><button class="card-action" (click)="showToast('USSD config saved', 'success')">
+                Save →
+              </button>
+            </div>
+            <div class="config-block">
+              <div class="config-block-title">USSD Channel</div>
+              <div class="config-row">
+                <span class="config-key">USSD Code</span
+                ><span class="config-val">*167*5# (Orange) · *120*3# (Mascom)</span>
+              </div>
+              <div class="config-row">
+                <span class="config-key">Session Timeout</span
+                ><span class="config-val">180 seconds</span>
+              </div>
+              <div class="config-row">
+                <span class="config-key">Max transaction per session</span
+                ><span class="config-val">BWP 5,000</span>
+              </div>
+              <div class="config-row">
+                <span class="config-key">Language options</span
+                ><span class="config-val">English · Setswana</span>
+              </div>
+              <div class="config-row">
+                <span class="config-key">PIN required</span
+                ><span class="config-val" style="color: var(--teal)">Yes — 4 digit</span>
+              </div>
+            </div>
+            <div class="config-block">
+              <div class="config-block-title">SMS Receipts</div>
+              <div class="config-row">
+                <span class="config-key">SMS Gateway</span
+                ><span class="config-val">BotswanaLife SMS Hub</span>
+              </div>
+              <div class="config-row">
+                <span class="config-key">Receipt template</span
+                ><span class="config-val">BL-SMS-RECEIPT-V2</span>
+              </div>
+              <div class="config-row">
+                <span class="config-key">Delivery SLA</span
+                ><span class="config-val">&lt; 30 seconds</span>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><span class="card-title">USSD Session Performance</span></div>
+            <div class="progress-row">
+              <div class="progress-label">
+                <span>Sessions completed</span
+                ><span style="color: var(--teal); font-weight: 600">93.3%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill teal" style="width: 93.3%"></div>
+              </div>
+            </div>
+            <div class="progress-row">
+              <div class="progress-label">
+                <span>Sessions timed out</span
+                ><span style="color: var(--amber); font-weight: 600">4.2%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width: 4.2%; background: var(--amber)"></div>
+              </div>
+            </div>
+            <div class="progress-row" style="margin-bottom: 0">
+              <div class="progress-label">
+                <span>Sessions abandoned</span
+                ><span style="color: var(--red); font-weight: 600">2.5%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width: 2.5%; background: var(--red)"></div>
+              </div>
+            </div>
+            <div style="margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--sand-200)">
+              <div class="mini-row">
+                <span class="mini-k">Avg session duration</span
+                ><span class="mini-v">42 seconds</span>
+              </div>
+              <div class="mini-row">
+                <span class="mini-k">SMS delivery rate</span
+                ><span class="mini-v" style="color: var(--teal)">99.4%</span>
+              </div>
+              <div class="mini-row">
+                <span class="mini-k">Most used USSD code</span
+                ><span class="mini-v">*167*5# (Orange)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ROUTING RULES -->
+      <div class="chsub" id="chsub-routing">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Channel Routing Rules
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Configure how transactions are routed, prioritised and failovered across channels
+          </div>
+        </div>
+        <div class="two-col" style="margin-bottom: 16px">
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Default Routing Priority</span
+              ><button class="card-action" (click)="showToast('Routing rules saved', 'success')">
+                Save order →
+              </button>
+            </div>
+            <div class="info-box">
+              Transactions are routed in priority order. If the primary channel fails or is
+              unavailable, the next available channel is tried automatically.
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 8px">
+              <div
+                style="
+                  display: flex;
+                  align-items: center;
+                  gap: 10px;
+                  padding: 10px 12px;
+                  background: var(--orange-50);
+                  border: 1px solid var(--orange-200);
+                  border-radius: var(--radius-md);
+                  cursor: grab;
+                "
+              >
+                <span
+                  style="
+                    font-size: 11px;
+                    color: var(--orange-600);
+                    font-family: var(--font-brand);
+                    font-weight: 600;
+                    width: 20px;
+                  "
+                  >1</span
+                ><span style="font-size: 12px; font-weight: 500; flex: 1">Orange Money</span
+                ><span class="pill pill-active" style="font-size: 9px"
+                  ><span class="pill-dot"></span>Primary</span
+                >
+              </div>
+              <div
+                style="
+                  display: flex;
+                  align-items: center;
+                  gap: 10px;
+                  padding: 10px 12px;
+                  background: var(--teal-bg);
+                  border: 1px solid rgba(29, 158, 117, 0.2);
+                  border-radius: var(--radius-md);
+                  cursor: grab;
+                "
+              >
+                <span
+                  style="
+                    font-size: 11px;
+                    color: var(--teal-dark);
+                    font-family: var(--font-brand);
+                    font-weight: 600;
+                    width: 20px;
+                  "
+                  >2</span
+                ><span style="font-size: 12px; font-weight: 500; flex: 1">MyZaka</span
+                ><span
+                  class="pill"
+                  style="font-size: 9px; background: var(--teal-bg); color: var(--teal-dark)"
+                  ><span class="pill-dot" style="background: var(--teal)"></span>Secondary</span
+                >
+              </div>
+              <div
+                style="
+                  display: flex;
+                  align-items: center;
+                  gap: 10px;
+                  padding: 10px 12px;
+                  background: var(--blue-bg);
+                  border: 1px solid rgba(55, 138, 221, 0.2);
+                  border-radius: var(--radius-md);
+                  cursor: grab;
+                "
+              >
+                <span
+                  style="
+                    font-size: 11px;
+                    color: var(--blue-dark);
+                    font-family: var(--font-brand);
+                    font-weight: 600;
+                    width: 20px;
+                  "
+                  >3</span
+                ><span style="font-size: 12px; font-weight: 500; flex: 1">Bank EFT</span
+                ><span
+                  class="pill"
+                  style="font-size: 9px; background: var(--blue-bg); color: var(--blue-dark)"
+                  ><span class="pill-dot" style="background: var(--blue)"></span>Tertiary</span
+                >
+              </div>
+              <div
+                style="
+                  display: flex;
+                  align-items: center;
+                  gap: 10px;
+                  padding: 10px 12px;
+                  background: var(--amber-bg);
+                  border: 1px solid rgba(133, 79, 11, 0.15);
+                  border-radius: var(--radius-md);
+                  cursor: grab;
+                "
+              >
+                <span
+                  style="
+                    font-size: 11px;
+                    color: var(--amber);
+                    font-family: var(--font-brand);
+                    font-weight: 600;
+                    width: 20px;
+                  "
+                  >4</span
+                ><span style="font-size: 12px; font-weight: 500; flex: 1">Cash Collection</span
+                ><span class="pill pill-pending" style="font-size: 9px"
+                  ><span class="pill-dot"></span>Fallback</span
+                >
+              </div>
+              <div
+                style="
+                  display: flex;
+                  align-items: center;
+                  gap: 10px;
+                  padding: 10px 12px;
+                  background: var(--sand-50);
+                  border: 1px solid var(--sand-200);
+                  border-radius: var(--radius-md);
+                  cursor: grab;
+                "
+              >
+                <span
+                  style="
+                    font-size: 11px;
+                    color: var(--orange-600);
+                    font-family: var(--font-brand);
+                    font-weight: 600;
+                    width: 20px;
+                  "
+                  >5</span
+                ><span style="font-size: 12px; font-weight: 500; flex: 1">USSD Offline</span
+                ><span
+                  class="pill"
+                  style="font-size: 9px; background: var(--sand-100); color: var(--orange-700)"
+                  ><span class="pill-dot"></span>Last Resort</span
+                >
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Failover Rules</span
+              ><button class="card-action" (click)="showToast('Failover rules saved', 'success')">
+                Save →
+              </button>
+            </div>
+            <div class="config-block">
+              <div class="config-block-title">Auto-Failover Settings</div>
+              <div class="config-row">
+                <span class="config-key">Failover trigger</span
+                ><span class="config-val">3 consecutive timeouts</span>
+              </div>
+              <div class="config-row">
+                <span class="config-key">Max retry attempts</span
+                ><span class="config-val">3 per transaction</span>
+              </div>
+              <div class="config-row">
+                <span class="config-key">Retry interval</span
+                ><span class="config-val">10 seconds</span>
+              </div>
+              <div class="config-row">
+                <span class="config-key">Failover notification</span
+                ><span class="config-val" style="color: var(--teal)">SMS + email to ops</span>
+              </div>
+              <div class="config-row">
+                <span class="config-key">Auto-restore check</span
+                ><span class="config-val">Every 5 minutes</span>
+              </div>
+            </div>
+            <div class="config-block">
+              <div class="config-block-title">Merchant-specific Overrides</div>
+              <div class="config-row">
+                <span class="config-key">Partners</span
+                ><span class="config-val">EFT preferred (API)</span>
+              </div>
+              <div class="config-row">
+                <span class="config-key">Rural agents</span
+                ><span class="config-val">USSD + Cash enabled</span>
+              </div>
+              <div class="config-row">
+                <span class="config-key">Aggregators</span
+                ><span class="config-val">All channels enabled</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INCIDENTS -->
+      <div class="chsub" id="chsub-incidents">
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+          "
+        >
+          <div>
+            <div
+              style="
+                font-family: var(--font-brand);
+                font-size: 14px;
+                font-weight: 600;
+                color: var(--orange-900);
+                margin-bottom: 2px;
+              "
+            >
+              Incidents &amp; Alerts — 2 active
+            </div>
+            <div style="font-size: 11px; color: var(--orange-600)">
+              Channel outages, degraded performance and integration errors
+            </div>
+          </div>
+          <button
+            class="btn btn-outline"
+            (click)="showToast('Incident history exported', 'success')"
+          >
+            Export history
+          </button>
+        </div>
+
+        <div class="rmetric-strip">
+          <div class="rmetric c-red">
+            <div class="rmetric-lbl">Active Incidents</div>
+            <div class="rmetric-val" style="color: var(--red)">2</div>
+            <div class="rmetric-sub neg">Monitoring now</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Resolved MTD</div>
+            <div class="rmetric-val" style="color: var(--teal)">8</div>
+            <div class="rmetric-sub">Avg resolution: 22 min</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">Channels Affected</div>
+            <div class="rmetric-val" style="color: var(--amber)">1</div>
+            <div class="rmetric-sub warn">EFT — partial</div>
+          </div>
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">MTTR (30d)</div>
+            <div class="rmetric-val" style="color: var(--blue)">22 min</div>
+            <div class="rmetric-sub">Mean time to resolve</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Overall Uptime (30d)</div>
+            <div class="rmetric-val" style="color: var(--teal)">99.1%</div>
+            <div class="rmetric-sub">All channels combined</div>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 16px">
+          <div
+            class="aml-alert high"
+            (click)="showToast('EFT degradation incident opened', 'warning')"
+          >
+            <div class="aml-alert-icon aa-high">!</div>
+            <div class="aml-alert-body">
+              <div class="aml-alert-title">Bank EFT — Degraded Performance (FNB)</div>
+              <div class="aml-alert-detail">
+                FNB Botswana batch processing showing elevated latency (avg 18.4s vs SLA 5s). 38
+                transactions delayed. Failover to ABSA active for FNB-originating transactions. FNB
+                tech team notified.
+              </div>
+              <div class="aml-alert-time">
+                Started 12:41 today · Incident #INC-2026-0328-002 · Assigned: Ops Team
+              </div>
+            </div>
+            <div class="aml-alert-right">
+              <span class="risk-badge rb-med">Active</span>
+              <button
+                class="btn btn-outline"
+                style="font-size: 10px; padding: 4px 8px; margin-top: 4px"
+                (click)="$event.stopPropagation(); showToast('Status page updated', 'success')"
+              >
+                Update Status
+              </button>
+            </div>
+          </div>
+
+          <div
+            class="aml-alert medium"
+            (click)="showToast('Orange Money timeout spike incident opened', 'warning')"
+          >
+            <div class="aml-alert-icon aa-med">i</div>
+            <div class="aml-alert-body">
+              <div class="aml-alert-title">Orange Money — Timeout Spike (Resolved)</div>
+              <div class="aml-alert-detail">
+                Elevated timeout rate (4.2%) between 07:15–07:48. 52 transactions failed, all
+                retried successfully. Root cause: Orange Botswana scheduled maintenance (not
+                communicated in advance).
+              </div>
+              <div class="aml-alert-time">
+                07:15–07:48 today · Incident #INC-2026-0328-001 · Resolved 07:52
+              </div>
+            </div>
+            <div class="aml-alert-right">
+              <span class="risk-badge rb-low">Resolved</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Incident History — Last 30 Days</span>
+          </div>
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Incident ID</th>
+                <th>Channel</th>
+                <th>Type</th>
+                <th>Started</th>
+                <th>Duration</th>
+                <th>Impact</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr (click)="showToast('Incident detail opened', 'warning')">
+                <td style="font-size: 11px; font-family: var(--font-brand)">#INC-0328-002</td>
+                <td style="font-size: 12px">Bank EFT (FNB)</td>
+                <td style="font-size: 11px; color: var(--amber)">Degraded performance</td>
+                <td style="font-size: 11px; color: var(--orange-600)">Today 12:41</td>
+                <td style="font-size: 11px">Ongoing</td>
+                <td style="font-size: 11px; color: var(--amber)">38 txns delayed</td>
+                <td>
+                  <span class="pill pill-pending" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Active</span
+                  >
+                </td>
+              </tr>
+              <tr (click)="showToast('Incident detail opened', 'warning')">
+                <td style="font-size: 11px; font-family: var(--font-brand)">#INC-0328-001</td>
+                <td style="font-size: 12px">Orange Money</td>
+                <td style="font-size: 11px; color: var(--orange-600)">Timeout spike</td>
+                <td style="font-size: 11px; color: var(--orange-600)">Today 07:15</td>
+                <td style="font-size: 11px">33 min</td>
+                <td style="font-size: 11px; color: var(--amber)">52 failed — retried</td>
+                <td>
+                  <span class="pill pill-active" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Resolved</span
+                  >
+                </td>
+              </tr>
+              <tr (click)="showToast('Incident detail opened', 'warning')">
+                <td style="font-size: 11px; font-family: var(--font-brand)">#INC-0325-001</td>
+                <td style="font-size: 12px">MyZaka</td>
+                <td style="font-size: 11px; color: var(--orange-600)">Batch delay</td>
+                <td style="font-size: 11px; color: var(--orange-600)">25 Mar 14:00</td>
+                <td style="font-size: 11px">18 min</td>
+                <td style="font-size: 11px; color: var(--teal)">3 batches delayed</td>
+                <td>
+                  <span class="pill pill-active" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Resolved</span
+                  >
+                </td>
+              </tr>
+              <tr (click)="showToast('Incident detail opened', 'warning')">
+                <td style="font-size: 11px; font-family: var(--font-brand)">#INC-0318-001</td>
+                <td style="font-size: 12px">Orange Money</td>
+                <td style="font-size: 11px; color: var(--red)">Full outage</td>
+                <td style="font-size: 11px; color: var(--orange-600)">18 Mar 03:12</td>
+                <td style="font-size: 11px">41 min</td>
+                <td style="font-size: 11px; color: var(--red)">Maintenance window</td>
+                <td>
+                  <span class="pill pill-active" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Resolved</span
+                  >
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- FEES & RATES -->
+      <div class="chsub" id="chsub-fees">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Channel Fees &amp; Transaction Rates
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Fee structures, transaction costs and merchant-facing charges per collection channel
+          </div>
+        </div>
+        <div class="card" style="margin-bottom: 16px">
+          <div class="card-head">
+            <span class="card-title">Fee Schedule — FY 2026</span
+            ><button
+              class="card-action"
+              (click)="showToast('Fee schedule downloaded as PDF', 'success')"
+            >
+              Download PDF →
+            </button>
+          </div>
+          <div style="overflow-x: auto">
+            <div class="criteria-row header">
+              <div class="cr-cell header-cell">Channel</div>
+              <div class="cr-cell header-cell">Transaction Fee</div>
+              <div class="cr-cell header-cell">Min Fee</div>
+              <div class="cr-cell header-cell">Max Fee</div>
+              <div class="cr-cell header-cell">Settlement Fee</div>
+            </div>
+            <div class="criteria-row">
+              <div class="cr-cell" style="font-weight: 600; color: var(--orange-500)">
+                Orange Money
+              </div>
+              <div class="cr-cell">0.85% of txn value</div>
+              <div class="cr-cell">BWP 0.50</div>
+              <div class="cr-cell">BWP 42.50</div>
+              <div class="cr-cell" style="color: var(--teal)">None (real-time)</div>
+            </div>
+            <div class="criteria-row">
+              <div class="cr-cell" style="font-weight: 600; color: var(--teal)">MyZaka</div>
+              <div class="cr-cell">0.75% of txn value</div>
+              <div class="cr-cell">BWP 0.40</div>
+              <div class="cr-cell">BWP 35.00</div>
+              <div class="cr-cell" style="color: var(--teal)">None (real-time)</div>
+            </div>
+            <div class="criteria-row">
+              <div class="cr-cell" style="font-weight: 600; color: var(--blue)">Bank EFT</div>
+              <div class="cr-cell">BWP 4.20 flat</div>
+              <div class="cr-cell">BWP 4.20</div>
+              <div class="cr-cell">BWP 4.20</div>
+              <div class="cr-cell">BWP 1.80 / batch</div>
+            </div>
+            <div class="criteria-row">
+              <div class="cr-cell" style="font-weight: 600; color: var(--blue)">Debit Orders</div>
+              <div class="cr-cell">BWP 3.50 flat</div>
+              <div class="cr-cell">BWP 3.50</div>
+              <div class="cr-cell">BWP 3.50</div>
+              <div class="cr-cell">BWP 1.20 / mandate</div>
+            </div>
+            <div class="criteria-row">
+              <div class="cr-cell" style="font-weight: 600; color: var(--amber)">
+                Cash Collection
+              </div>
+              <div class="cr-cell">None (absorbed)</div>
+              <div class="cr-cell">—</div>
+              <div class="cr-cell">—</div>
+              <div class="cr-cell">—</div>
+            </div>
+            <div class="criteria-row">
+              <div class="cr-cell" style="font-weight: 600; color: var(--orange-600)">USSD</div>
+              <div class="cr-cell">BWP 0.30 flat</div>
+              <div class="cr-cell">BWP 0.30</div>
+              <div class="cr-cell">BWP 0.30</div>
+              <div class="cr-cell" style="color: var(--teal)">None</div>
+            </div>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="card">
+            <div class="card-head"><span class="card-title">Total Fees Paid (MTD)</span></div>
+            <div class="mini-row">
+              <span class="mini-k">Orange Money fees</span
+              ><span class="mini-v" style="color: var(--orange-400)">BWP 136,000</span>
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">MyZaka fees</span
+              ><span class="mini-v" style="color: var(--teal)">BWP 78,750</span>
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">Bank EFT fees</span
+              ><span class="mini-v" style="color: var(--blue)">BWP 17,228</span>
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">Debit order fees</span
+              ><span class="mini-v" style="color: var(--blue)">BWP 29,400</span>
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">USSD fees</span><span class="mini-v">BWP 385</span>
+            </div>
+            <div
+              class="mini-row"
+              style="border-top: 2px solid var(--orange-400); margin-top: 4px; padding-top: 8px"
+            >
+              <span class="mini-k" style="font-weight: 600; color: var(--orange-900)"
+                >Total channel fees (MTD)</span
+              ><span class="mini-v" style="color: var(--red); font-size: 14px">BWP 261,763</span>
+            </div>
+            <div style="margin-top: 4px; font-size: 10.5px; color: var(--orange-600)">
+              0.62% of BWP 42.1M collected — within 0.75% budget target
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Cost per Channel (per BWP 100 collected)</span>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 0">
+              <div class="ch-recon-item">
+                <span class="cr-name">Orange Money</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 85%; background: var(--orange-400)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--orange-400)">BWP 0.85</span>
+              </div>
+              <div class="ch-recon-item">
+                <span class="cr-name">MyZaka</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 75%; background: var(--teal)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--teal)">BWP 0.75</span>
+              </div>
+              <div class="ch-recon-item">
+                <span class="cr-name">Bank EFT (avg txn BWP 2,268)</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 19%; background: var(--blue)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--blue)">BWP 0.19</span>
+              </div>
+              <div class="ch-recon-item">
+                <span class="cr-name">Debit Orders (avg txn BWP 487)</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 72%; background: var(--blue-dark)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--blue-dark)">BWP 0.72</span>
+              </div>
+              <div class="ch-recon-item">
+                <span class="cr-name">Cash Collection</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 0%; background: var(--sand-200)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--teal)">Free</span>
+              </div>
+              <div class="ch-recon-item">
+                <span class="cr-name">USSD (avg txn BWP 420)</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 7%; background: var(--orange-200)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--orange-600)">BWP 0.07</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- /chn-content -->
+  </div>
+  <!-- /chn-layout -->
+</div>

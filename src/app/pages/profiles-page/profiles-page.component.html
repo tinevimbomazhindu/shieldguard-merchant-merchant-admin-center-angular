@@ -1,0 +1,2975 @@
+<div class="view active" id="view-profiles">
+  <div class="page-header">
+    <div>
+      <div class="page-title">Merchant Profiles</div>
+      <div class="page-sub">1,284 active merchants across Botswana &nbsp;·&nbsp; 28 March 2026</div>
+    </div>
+    <div class="header-btns">
+      <button
+        class="btn btn-outline"
+        (click)="showToast('Full merchant directory exported', 'success')"
+      >
+        Export Directory
+      </button>
+      <button class="btn btn-primary" (click)="navigate('onboarding')">+ Register Merchant</button>
+    </div>
+  </div>
+
+  <div class="prof-layout">
+    <!-- Sub-navigation -->
+    <div class="prof-subnav">
+      <span class="prof-subnav-label">Directory</span>
+      <a class="psn-item active" id="psn-directory" (click)="switchProfile('directory')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <rect x=".5" y=".5" width="5" height="5" rx="1" fill="currentColor" />
+          <rect x="7.5" y=".5" width="5" height="5" rx="1" fill="currentColor" opacity=".5" />
+          <rect x=".5" y="7.5" width="5" height="5" rx="1" fill="currentColor" opacity=".5" />
+          <rect x="7.5" y="7.5" width="5" height="5" rx="1" fill="currentColor" opacity=".5" />
+        </svg>
+        All Merchants
+        <span class="psn-badge">1,284</span>
+      </a>
+      <a class="psn-item" id="psn-active" (click)="switchProfile('active')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <circle cx="6.5" cy="6.5" r="5.5" stroke="currentColor" stroke-width="1.2" />
+          <path
+            d="M4 6.5l1.8 1.8 3.2-3.2"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        Active
+        <span class="psn-badge">1,215</span>
+      </a>
+      <a class="psn-item" id="psn-pending" (click)="switchProfile('pending')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <circle cx="6.5" cy="6.5" r="5.5" stroke="currentColor" stroke-width="1.2" />
+          <path
+            d="M6.5 4v2.5L8 8"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+        </svg>
+        Pending
+        <span class="psn-badge">45</span>
+      </a>
+      <a class="psn-item" id="psn-suspended" (click)="switchProfile('suspended')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <circle cx="6.5" cy="6.5" r="5.5" stroke="currentColor" stroke-width="1.2" />
+          <path
+            d="M4.5 4.5l4 4M8.5 4.5l-4 4"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+        </svg>
+        Suspended
+        <span class="psn-badge">24</span>
+      </a>
+      <div class="psn-divider"></div>
+      <span class="prof-subnav-label">Individual Profile</span>
+      <a class="psn-item" id="psn-kabo" (click)="switchProfile('kabo')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <circle cx="6.5" cy="4.5" r="2.5" stroke="currentColor" stroke-width="1.2" />
+          <path
+            d="M1.5 11.5c0-2.485 2.239-4.5 5-4.5s5 2.015 5 4.5"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+        </svg>
+        Kabo Mosimanegape
+      </a>
+      <a class="psn-item" id="psn-tshepho" (click)="switchProfile('tshepho')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <circle cx="6.5" cy="4.5" r="2.5" stroke="currentColor" stroke-width="1.2" />
+          <path
+            d="M1.5 11.5c0-2.485 2.239-4.5 5-4.5s5 2.015 5 4.5"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+        </svg>
+        Tshepho Nkwe Funeral
+      </a>
+      <a class="psn-item" id="psn-letlhogonolo" (click)="switchProfile('letlhogonolo')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <circle cx="6.5" cy="4.5" r="2.5" stroke="currentColor" stroke-width="1.2" />
+          <path
+            d="M1.5 11.5c0-2.485 2.239-4.5 5-4.5s5 2.015 5 4.5"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+        </svg>
+        Letlhogonolo Baaitse
+      </a>
+      <a class="psn-item" id="psn-segametsi" (click)="switchProfile('segametsi')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <circle cx="6.5" cy="4.5" r="2.5" stroke="currentColor" stroke-width="1.2" />
+          <path
+            d="M1.5 11.5c0-2.485 2.239-4.5 5-4.5s5 2.015 5 4.5"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+        </svg>
+        Segametsi Retail Hub
+      </a>
+      <a class="psn-item" id="psn-dineo" (click)="switchProfile('dineo')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <circle cx="6.5" cy="4.5" r="2.5" stroke="currentColor" stroke-width="1.2" />
+          <path
+            d="M1.5 11.5c0-2.485 2.239-4.5 5-4.5s5 2.015 5 4.5"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+        </svg>
+        Dineo Mabusa Agency
+      </a>
+      <div class="psn-divider"></div>
+      <span class="prof-subnav-label">Views</span>
+      <a class="psn-item" id="psn-map" (click)="switchProfile('map')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <path
+            d="M6.5 1.5C4.567 1.5 3 3.067 3 5c0 2.5 3.5 6.5 3.5 6.5S10 7.5 10 5c0-1.933-1.567-3.5-3.5-3.5z"
+            stroke="currentColor"
+            stroke-width="1.2"
+          />
+          <circle cx="6.5" cy="5" r="1.2" fill="currentColor" />
+        </svg>
+        Network Map
+      </a>
+      <a class="psn-item" id="psn-compare" (click)="switchProfile('compare')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <path
+            d="M2 9.5L4.5 6.5l2 1.5 3-4"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M7.5 9.5L10 6.5l0 0"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+            stroke-dasharray="1.5 1"
+          />
+        </svg>
+        Compare Merchants
+      </a>
+    </div>
+
+    <!-- Sub-pages -->
+    <div class="prof-content">
+      <!-- ALL MERCHANTS DIRECTORY -->
+      <div class="psub active" id="psub-directory">
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+          "
+        >
+          <div>
+            <div
+              style="
+                font-family: var(--font-brand);
+                font-size: 14px;
+                font-weight: 600;
+                color: var(--orange-900);
+                margin-bottom: 2px;
+              "
+            >
+              Merchant Directory — 1,284 merchants
+            </div>
+            <div style="font-size: 11px; color: var(--orange-600)">
+              All active, pending and suspended merchants across the BotswanaLife collection network
+            </div>
+          </div>
+          <div style="display: flex; gap: 8px; align-items: center">
+            <input
+              class="form-input"
+              placeholder="Search name, ID, region…"
+              style="width: 200px; font-size: 11px; padding: 6px 10px"
+              (input)="showToast('Searching: ' + $any($event.target).value, 'warning')"
+            />
+            <select
+              class="form-select"
+              style="font-size: 11px; padding: 6px 10px; width: 130px"
+              (change)="showToast('Filter applied', 'warning')"
+            >
+              <option>All regions</option>
+              <option>Gaborone</option>
+              <option>Francistown</option>
+              <option>Maun</option>
+              <option>Lobatse</option>
+              <option>Serowe</option>
+              <option>Palapye</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap">
+          <span class="tag active" (click)="filterTag($any($event.currentTarget))"
+            >All (1,284)</span
+          >
+          <span class="tag" (click)="filterTag($any($event.currentTarget))">Brokers (312)</span>
+          <span class="tag" (click)="filterTag($any($event.currentTarget))">Agents (748)</span>
+          <span class="tag" (click)="filterTag($any($event.currentTarget))">Aggregators (142)</span>
+          <span class="tag" (click)="filterTag($any($event.currentTarget))">Partners (82)</span>
+        </div>
+
+        <!-- Card grid view -->
+        <div class="merchant-card-grid">
+          <div class="merchant-card mc-orange" (click)="switchProfile('kabo')">
+            <div class="mc-header">
+              <div class="mc-av" style="background: #fff5ec; color: #e07a0a">KM</div>
+              <div>
+                <div class="mc-name">Kabo Mosimanegape</div>
+                <div class="mc-id">BL-M-00124 · Gaborone · South-East</div>
+              </div>
+              <span class="pill pill-active" style="font-size: 9px; margin-left: auto"
+                ><span class="pill-dot"></span>Active</span
+              >
+            </div>
+            <div class="mc-stats">
+              <div class="mc-stat">
+                <div class="mc-stat-lbl">MTD Collections</div>
+                <div class="mc-stat-val">BWP 482K</div>
+              </div>
+              <div class="mc-stat">
+                <div class="mc-stat-lbl">Tier</div>
+                <div class="mc-stat-val">
+                  <span class="tier-tag tier-broker" style="font-size: 10px">Broker</span>
+                </div>
+              </div>
+              <div class="mc-stat">
+                <div class="mc-stat-lbl">Policies</div>
+                <div class="mc-stat-val">384</div>
+              </div>
+              <div class="mc-stat">
+                <div class="mc-stat-lbl">KYC</div>
+                <div class="mc-stat-val" style="color: var(--teal); font-size: 11px">Compliant</div>
+              </div>
+            </div>
+            <div class="mc-footer">
+              <div class="mc-channels"><span class="mc-channel-dot">Orange Money</span></div>
+              <button
+                class="btn btn-outline"
+                style="font-size: 10px; padding: 4px 10px"
+                (click)="$event.stopPropagation(); switchProfile('kabo')"
+              >
+                View profile →
+              </button>
+            </div>
+          </div>
+
+          <div class="merchant-card mc-teal" (click)="switchProfile('tshepho')">
+            <div class="mc-header">
+              <div class="mc-av" style="background: #e1f5ee; color: #0f6e56">TN</div>
+              <div>
+                <div class="mc-name">Tshepho Nkwe Funeral</div>
+                <div class="mc-id">BL-M-00089 · Francistown · North-East</div>
+              </div>
+              <span class="pill pill-active" style="font-size: 9px; margin-left: auto"
+                ><span class="pill-dot"></span>Active</span
+              >
+            </div>
+            <div class="mc-stats">
+              <div class="mc-stat">
+                <div class="mc-stat-lbl">MTD Collections</div>
+                <div class="mc-stat-val">BWP 391K</div>
+              </div>
+              <div class="mc-stat">
+                <div class="mc-stat-lbl">Tier</div>
+                <div class="mc-stat-val">
+                  <span class="tier-tag tier-agg" style="font-size: 10px">Aggregator</span>
+                </div>
+              </div>
+              <div class="mc-stat">
+                <div class="mc-stat-lbl">Policies</div>
+                <div class="mc-stat-val">841</div>
+              </div>
+              <div class="mc-stat">
+                <div class="mc-stat-lbl">KYC</div>
+                <div class="mc-stat-val" style="color: var(--teal); font-size: 11px">Compliant</div>
+              </div>
+            </div>
+            <div class="mc-footer">
+              <div class="mc-channels">
+                <span class="mc-channel-dot">Cash</span><span class="mc-channel-dot">MyZaka</span>
+              </div>
+              <button
+                class="btn btn-outline"
+                style="font-size: 10px; padding: 4px 10px"
+                (click)="$event.stopPropagation(); switchProfile('tshepho')"
+              >
+                View profile →
+              </button>
+            </div>
+          </div>
+
+          <div class="merchant-card mc-blue" (click)="switchProfile('letlhogonolo')">
+            <div class="mc-header">
+              <div class="mc-av" style="background: #e6f1fb; color: #185fa5">LB</div>
+              <div>
+                <div class="mc-name">Letlhogonolo Baaitse</div>
+                <div class="mc-id">BL-M-00201 · Maun · North-West</div>
+              </div>
+              <span class="pill pill-active" style="font-size: 9px; margin-left: auto"
+                ><span class="pill-dot"></span>Active</span
+              >
+            </div>
+            <div class="mc-stats">
+              <div class="mc-stat">
+                <div class="mc-stat-lbl">MTD Collections</div>
+                <div class="mc-stat-val">BWP 275K</div>
+              </div>
+              <div class="mc-stat">
+                <div class="mc-stat-lbl">Tier</div>
+                <div class="mc-stat-val">
+                  <span class="tier-tag tier-agent" style="font-size: 10px">Agent</span>
+                </div>
+              </div>
+              <div class="mc-stat">
+                <div class="mc-stat-lbl">Policies</div>
+                <div class="mc-stat-val">184</div>
+              </div>
+              <div class="mc-stat">
+                <div class="mc-stat-lbl">KYC</div>
+                <div class="mc-stat-val" style="color: var(--teal); font-size: 11px">Compliant</div>
+              </div>
+            </div>
+            <div class="mc-footer">
+              <div class="mc-channels"><span class="mc-channel-dot">Orange Money</span></div>
+              <button
+                class="btn btn-outline"
+                style="font-size: 10px; padding: 4px 10px"
+                (click)="$event.stopPropagation(); switchProfile('letlhogonolo')"
+              >
+                View profile →
+              </button>
+            </div>
+          </div>
+
+          <div class="merchant-card mc-amber" (click)="switchProfile('segametsi')">
+            <div class="mc-header">
+              <div class="mc-av" style="background: #faeeda; color: #854f0b">SR</div>
+              <div>
+                <div class="mc-name">Segametsi Retail Hub</div>
+                <div class="mc-id">BL-M-00318 · Lobatse · Southern</div>
+              </div>
+              <span class="pill pill-pending" style="font-size: 9px; margin-left: auto"
+                ><span class="pill-dot"></span>Pending KYC</span
+              >
+            </div>
+            <div class="mc-stats">
+              <div class="mc-stat">
+                <div class="mc-stat-lbl">MTD Collections</div>
+                <div class="mc-stat-val">BWP 199K</div>
+              </div>
+              <div class="mc-stat">
+                <div class="mc-stat-lbl">Tier</div>
+                <div class="mc-stat-val">
+                  <span class="tier-tag tier-partner" style="font-size: 10px">Partner</span>
+                </div>
+              </div>
+              <div class="mc-stat">
+                <div class="mc-stat-lbl">Policies</div>
+                <div class="mc-stat-val">421</div>
+              </div>
+              <div class="mc-stat">
+                <div class="mc-stat-lbl">KYC</div>
+                <div class="mc-stat-val" style="color: var(--amber); font-size: 11px">
+                  Incomplete
+                </div>
+              </div>
+            </div>
+            <div class="mc-footer">
+              <div class="mc-channels"><span class="mc-channel-dot">Bank EFT</span></div>
+              <button
+                class="btn btn-outline"
+                style="font-size: 10px; padding: 4px 10px"
+                (click)="$event.stopPropagation(); switchProfile('segametsi')"
+              >
+                View profile →
+              </button>
+            </div>
+          </div>
+
+          <div class="merchant-card mc-red" (click)="switchProfile('dineo')">
+            <div class="mc-header">
+              <div class="mc-av" style="background: #fcebeb; color: #a32d2d">DM</div>
+              <div>
+                <div class="mc-name">Dineo Mabusa Agency</div>
+                <div class="mc-id">BL-M-00156 · Serowe · Central</div>
+              </div>
+              <span class="pill pill-suspended" style="font-size: 9px; margin-left: auto"
+                ><span class="pill-dot"></span>Suspended</span
+              >
+            </div>
+            <div class="mc-stats">
+              <div class="mc-stat">
+                <div class="mc-stat-lbl">MTD Collections</div>
+                <div class="mc-stat-val" style="color: var(--red)">BWP 0</div>
+              </div>
+              <div class="mc-stat">
+                <div class="mc-stat-lbl">Tier</div>
+                <div class="mc-stat-val">
+                  <span class="tier-tag tier-agent" style="font-size: 10px">Agent</span>
+                </div>
+              </div>
+              <div class="mc-stat">
+                <div class="mc-stat-lbl">Policies</div>
+                <div class="mc-stat-val" style="color: var(--red)">0 active</div>
+              </div>
+              <div class="mc-stat">
+                <div class="mc-stat-lbl">Risk</div>
+                <div class="mc-stat-val" style="color: var(--red); font-size: 11px">AML alert</div>
+              </div>
+            </div>
+            <div class="mc-footer">
+              <div class="mc-channels">
+                <span
+                  class="mc-channel-dot"
+                  style="background: var(--red-bg); color: var(--red-dark)"
+                  >Suspended</span
+                >
+              </div>
+              <button
+                class="btn btn-outline"
+                style="font-size: 10px; padding: 4px 10px"
+                (click)="$event.stopPropagation(); switchProfile('dineo')"
+              >
+                View profile →
+              </button>
+            </div>
+          </div>
+
+          <!-- Add new placeholder -->
+          <div
+            class="merchant-card"
+            style="
+              border-style: dashed;
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              justify-content: center;
+              min-height: 200px;
+              gap: 8px;
+            "
+            (click)="navigate('onboarding')"
+          >
+            <div
+              style="
+                width: 42px;
+                height: 42px;
+                border-radius: 50%;
+                background: var(--sand-100);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 20px;
+                color: var(--orange-400);
+              "
+            >
+              +
+            </div>
+            <div
+              style="
+                font-family: var(--font-brand);
+                font-size: 12px;
+                font-weight: 600;
+                color: var(--orange-700);
+              "
+            >
+              Register New Merchant
+            </div>
+            <div style="font-size: 10.5px; color: var(--orange-600)">Start KYC onboarding</div>
+          </div>
+        </div>
+
+        <!-- Full list table -->
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Full Merchant List</span
+            ><button
+              class="card-action"
+              (click)="showToast('Merchant list exported to XLSX', 'success')"
+            >
+              Export XLSX →
+            </button>
+          </div>
+          <div style="overflow-x: auto">
+            <table class="tbl" style="min-width: 720px">
+              <thead>
+                <tr>
+                  <th>Merchant</th>
+                  <th>Tier</th>
+                  <th>Region</th>
+                  <th>MTD Collections</th>
+                  <th>Policies</th>
+                  <th>Channel</th>
+                  <th>KYC</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr (click)="switchProfile('kabo')">
+                  <td>
+                    <div class="merchant-cell">
+                      <div class="m-av" style="background: #fff5ec; color: #e07a0a">KM</div>
+                      <div>
+                        <div class="m-name">Kabo Mosimanegape</div>
+                        <div class="m-type">BL-M-00124</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="tier-tag tier-broker">Broker</span></td>
+                  <td style="font-size: 11px">Gaborone</td>
+                  <td><span class="amt">BWP 482,400</span></td>
+                  <td style="font-size: 12px; text-align: center">384</td>
+                  <td style="font-size: 11px; color: var(--orange-600)">Orange Money</td>
+                  <td>
+                    <span class="pill pill-active" style="font-size: 9px"
+                      ><span class="pill-dot"></span>Compliant</span
+                    >
+                  </td>
+                  <td>
+                    <span class="pill pill-active" style="font-size: 9px"
+                      ><span class="pill-dot"></span>Active</span
+                    >
+                  </td>
+                </tr>
+                <tr (click)="switchProfile('tshepho')">
+                  <td>
+                    <div class="merchant-cell">
+                      <div class="m-av" style="background: #e1f5ee; color: #0f6e56">TN</div>
+                      <div>
+                        <div class="m-name">Tshepho Nkwe Funeral</div>
+                        <div class="m-type">BL-M-00089</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="tier-tag tier-agg">Aggregator</span></td>
+                  <td style="font-size: 11px">Francistown</td>
+                  <td><span class="amt">BWP 391,200</span></td>
+                  <td style="font-size: 12px; text-align: center">841</td>
+                  <td style="font-size: 11px; color: var(--orange-600)">Cash + MyZaka</td>
+                  <td>
+                    <span class="pill pill-active" style="font-size: 9px"
+                      ><span class="pill-dot"></span>Compliant</span
+                    >
+                  </td>
+                  <td>
+                    <span class="pill pill-active" style="font-size: 9px"
+                      ><span class="pill-dot"></span>Active</span
+                    >
+                  </td>
+                </tr>
+                <tr (click)="switchProfile('letlhogonolo')">
+                  <td>
+                    <div class="merchant-cell">
+                      <div class="m-av" style="background: #e6f1fb; color: #185fa5">LB</div>
+                      <div>
+                        <div class="m-name">Letlhogonolo Baaitse</div>
+                        <div class="m-type">BL-M-00201</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="tier-tag tier-agent">Agent</span></td>
+                  <td style="font-size: 11px">Maun</td>
+                  <td><span class="amt">BWP 274,800</span></td>
+                  <td style="font-size: 12px; text-align: center">184</td>
+                  <td style="font-size: 11px; color: var(--orange-600)">Orange Money</td>
+                  <td>
+                    <span class="pill pill-active" style="font-size: 9px"
+                      ><span class="pill-dot"></span>Compliant</span
+                    >
+                  </td>
+                  <td>
+                    <span class="pill pill-active" style="font-size: 9px"
+                      ><span class="pill-dot"></span>Active</span
+                    >
+                  </td>
+                </tr>
+                <tr (click)="switchProfile('segametsi')">
+                  <td>
+                    <div class="merchant-cell">
+                      <div class="m-av" style="background: #faeeda; color: #854f0b">SR</div>
+                      <div>
+                        <div class="m-name">Segametsi Retail Hub</div>
+                        <div class="m-type">BL-M-00318</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="tier-tag tier-partner">Partner</span></td>
+                  <td style="font-size: 11px">Lobatse</td>
+                  <td><span class="amt">BWP 198,500</span></td>
+                  <td style="font-size: 12px; text-align: center">421</td>
+                  <td style="font-size: 11px; color: var(--orange-600)">Bank EFT</td>
+                  <td>
+                    <span class="pill pill-pending" style="font-size: 9px"
+                      ><span class="pill-dot"></span>Incomplete</span
+                    >
+                  </td>
+                  <td>
+                    <span class="pill pill-pending" style="font-size: 9px"
+                      ><span class="pill-dot"></span>Pending KYC</span
+                    >
+                  </td>
+                </tr>
+                <tr (click)="switchProfile('dineo')">
+                  <td>
+                    <div class="merchant-cell">
+                      <div class="m-av" style="background: #fcebeb; color: #a32d2d">DM</div>
+                      <div>
+                        <div class="m-name">Dineo Mabusa Agency</div>
+                        <div class="m-type">BL-M-00156</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="tier-tag tier-agent">Agent</span></td>
+                  <td style="font-size: 11px">Serowe</td>
+                  <td><span class="amt" style="color: var(--red)">BWP 0</span></td>
+                  <td style="font-size: 12px; text-align: center; color: var(--red)">0</td>
+                  <td style="font-size: 11px; color: var(--orange-600)">Cash</td>
+                  <td>
+                    <span class="pill pill-suspended" style="font-size: 9px"
+                      ><span class="pill-dot"></span>AML alert</span
+                    >
+                  </td>
+                  <td>
+                    <span class="pill pill-suspended" style="font-size: 9px"
+                      ><span class="pill-dot"></span>Suspended</span
+                    >
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACTIVE merchants -->
+      <div class="psub" id="psub-active">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Active Merchants — 1,215
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Fully onboarded, KYC-compliant merchants collecting premiums today
+          </div>
+        </div>
+        <div class="rmetric-strip">
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Active merchants</div>
+            <div class="rmetric-val" style="color: var(--teal)">1,215</div>
+            <div class="rmetric-sub">94.6% of network</div>
+          </div>
+          <div class="rmetric c-orange">
+            <div class="rmetric-lbl">Collected today</div>
+            <div class="rmetric-val">BWP 4.2M</div>
+            <div class="rmetric-sub">36,734 transactions</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Collecting today</div>
+            <div class="rmetric-val" style="color: var(--teal)">842</div>
+            <div class="rmetric-sub">69.5% have txns today</div>
+          </div>
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">New this month</div>
+            <div class="rmetric-val" style="color: var(--blue)">23</div>
+            <div class="rmetric-sub">↑ +4 vs last month</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">No activity 30 days</div>
+            <div class="rmetric-val" style="color: var(--amber)">89</div>
+            <div class="rmetric-sub warn">Engagement required</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Active Merchant List</span
+            ><button
+              class="card-action"
+              (click)="showToast('Active merchant list exported', 'success')"
+            >
+              Export →
+            </button>
+          </div>
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Merchant</th>
+                <th>Tier</th>
+                <th>Region</th>
+                <th>MTD Collections</th>
+                <th>Last Active</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr (click)="switchProfile('kabo')">
+                <td>
+                  <div class="merchant-cell">
+                    <div class="m-av" style="background: #fff5ec; color: #e07a0a">KM</div>
+                    <div>
+                      <div class="m-name">Kabo Mosimanegape</div>
+                      <div class="m-type">BL-M-00124 · Gaborone</div>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="tier-tag tier-broker">Broker</span></td>
+                <td style="font-size: 11px">South-East</td>
+                <td><span class="amt">BWP 482,400</span></td>
+                <td style="font-size: 11px; color: var(--teal)">Today 14:32</td>
+                <td>
+                  <span class="pill pill-active" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Active</span
+                  >
+                </td>
+              </tr>
+              <tr (click)="switchProfile('tshepho')">
+                <td>
+                  <div class="merchant-cell">
+                    <div class="m-av" style="background: #e1f5ee; color: #0f6e56">TN</div>
+                    <div>
+                      <div class="m-name">Tshepho Nkwe Funeral</div>
+                      <div class="m-type">BL-M-00089 · Francistown</div>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="tier-tag tier-agg">Aggregator</span></td>
+                <td style="font-size: 11px">North-East</td>
+                <td><span class="amt">BWP 391,200</span></td>
+                <td style="font-size: 11px; color: var(--teal)">Today 14:28</td>
+                <td>
+                  <span class="pill pill-active" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Active</span
+                  >
+                </td>
+              </tr>
+              <tr (click)="switchProfile('letlhogonolo')">
+                <td>
+                  <div class="merchant-cell">
+                    <div class="m-av" style="background: #e6f1fb; color: #185fa5">LB</div>
+                    <div>
+                      <div class="m-name">Letlhogonolo Baaitse</div>
+                      <div class="m-type">BL-M-00201 · Maun</div>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="tier-tag tier-agent">Agent</span></td>
+                <td style="font-size: 11px">North-West</td>
+                <td><span class="amt">BWP 274,800</span></td>
+                <td style="font-size: 11px; color: var(--teal)">Today 09:12</td>
+                <td>
+                  <span class="pill pill-active" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Active</span
+                  >
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- PENDING merchants -->
+      <div class="psub" id="psub-pending">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Pending Merchants — 45
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Onboarded but awaiting full KYC clearance — restricted to limited collection activity
+          </div>
+        </div>
+        <div class="rmetric-strip">
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">Total pending</div>
+            <div class="rmetric-val" style="color: var(--amber)">45</div>
+            <div class="rmetric-sub warn">3.5% of network</div>
+          </div>
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">Docs submitted</div>
+            <div class="rmetric-val" style="color: var(--blue)">18</div>
+            <div class="rmetric-sub">Awaiting officer review</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">Docs outstanding</div>
+            <div class="rmetric-val" style="color: var(--amber)">27</div>
+            <div class="rmetric-sub warn">Reminders sent</div>
+          </div>
+          <div class="rmetric c-red">
+            <div class="rmetric-lbl">Overdue (&gt;10 days)</div>
+            <div class="rmetric-val" style="color: var(--red)">4</div>
+            <div class="rmetric-sub neg">At risk of rejection</div>
+          </div>
+          <div class="rmetric c-orange">
+            <div class="rmetric-lbl">Avg wait time</div>
+            <div class="rmetric-val" style="color: var(--orange-400)">3.2 days</div>
+            <div class="rmetric-sub">Target: &lt; 3 days</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Pending Approval Queue</span
+            ><button class="card-action" (click)="navigate('kyc')">Full KYC review →</button>
+          </div>
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Merchant</th>
+                <th>Tier</th>
+                <th>Region</th>
+                <th>Submitted</th>
+                <th>Docs</th>
+                <th>KYC Stage</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr (click)="switchProfile('segametsi')">
+                <td>
+                  <div class="merchant-cell">
+                    <div class="m-av" style="background: #faeeda; color: #854f0b">SR</div>
+                    <div>
+                      <div class="m-name">Segametsi Retail Hub</div>
+                      <div class="m-type">BL-M-00318</div>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="tier-tag tier-partner">Partner</span></td>
+                <td style="font-size: 11px">Lobatse</td>
+                <td style="font-size: 11px; color: var(--orange-600)">3 days ago</td>
+                <td style="font-size: 11px; text-align: center">4/6</td>
+                <td>
+                  <span class="pill pill-pending" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Under Review</span
+                  >
+                </td>
+                <td>
+                  <button
+                    class="btn btn-primary"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="
+                      $event.stopPropagation();
+                      navigate('kyc');
+                      showToast('KYC review opened', 'success')
+                    "
+                  >
+                    Review
+                  </button>
+                </td>
+              </tr>
+              <tr (click)="navigate('kyc')">
+                <td>
+                  <div class="merchant-cell">
+                    <div class="m-av" style="background: #e1f5ee; color: #0f6e56">MT</div>
+                    <div>
+                      <div class="m-name">Mpho Tlhagale Funeral</div>
+                      <div class="m-type">BL-M-PENDING</div>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="tier-tag tier-agg">Aggregator</span></td>
+                <td style="font-size: 11px">Palapye</td>
+                <td style="font-size: 11px; color: var(--orange-600)">38 min ago</td>
+                <td style="font-size: 11px; text-align: center">3/6</td>
+                <td>
+                  <span class="pill pill-pending" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Docs Submitted</span
+                  >
+                </td>
+                <td>
+                  <button
+                    class="btn btn-primary"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="
+                      $event.stopPropagation();
+                      navigate('kyc');
+                      showToast('KYC review opened', 'success')
+                    "
+                  >
+                    Review
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SUSPENDED merchants -->
+      <div class="psub" id="psub-suspended">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Suspended Merchants — 24
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Collections frozen — AML alerts, compliance breaches or tier violations
+          </div>
+        </div>
+        <div class="rmetric-strip">
+          <div class="rmetric c-red">
+            <div class="rmetric-lbl">Total suspended</div>
+            <div class="rmetric-val" style="color: var(--red)">24</div>
+            <div class="rmetric-sub neg">1.9% of network</div>
+          </div>
+          <div class="rmetric c-red">
+            <div class="rmetric-lbl">AML suspension</div>
+            <div class="rmetric-val" style="color: var(--red)">4</div>
+            <div class="rmetric-sub neg">NBFIRA notified</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">KYC breach</div>
+            <div class="rmetric-val" style="color: var(--amber)">11</div>
+            <div class="rmetric-sub warn">Docs overdue</div>
+          </div>
+          <div class="rmetric c-orange">
+            <div class="rmetric-lbl">Tier demotion</div>
+            <div class="rmetric-val" style="color: var(--orange-400)">9</div>
+            <div class="rmetric-sub">Below minimum threshold</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Avg suspension days</div>
+            <div class="rmetric-val" style="color: var(--teal)">14.2</div>
+            <div class="rmetric-sub">Before resolution</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Suspended Merchant List</span
+            ><button
+              class="card-action"
+              (click)="showToast('Suspension report exported', 'success')"
+            >
+              Export →
+            </button>
+          </div>
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Merchant</th>
+                <th>Tier</th>
+                <th>Reason</th>
+                <th>Suspended</th>
+                <th>Revenue Impact</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr (click)="switchProfile('dineo')">
+                <td>
+                  <div class="merchant-cell">
+                    <div class="m-av" style="background: #fcebeb; color: #a32d2d">DM</div>
+                    <div>
+                      <div class="m-name">Dineo Mabusa Agency</div>
+                      <div class="m-type">BL-M-00156</div>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="tier-tag tier-agent">Agent</span></td>
+                <td style="font-size: 11px; color: var(--red)">AML — Structuring</td>
+                <td style="font-size: 11px; color: var(--orange-600)">Today 08:40</td>
+                <td style="font-size: 12px; color: var(--red)">-BWP 87K/mo</td>
+                <td>
+                  <button
+                    class="btn btn-danger"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="
+                      $event.stopPropagation();
+                      navigate('fraud');
+                      showToast('AML investigation opened', 'error')
+                    "
+                  >
+                    Investigate
+                  </button>
+                </td>
+              </tr>
+              <tr (click)="navigate('kyc')">
+                <td>
+                  <div class="merchant-cell">
+                    <div class="m-av" style="background: #fcebeb; color: #a32d2d">CC</div>
+                    <div>
+                      <div class="m-name">Unnamed Cash Collector #4</div>
+                      <div class="m-type">BL-M-00499</div>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="tier-tag tier-agent">Agent</span></td>
+                <td style="font-size: 11px; color: var(--red)">AML — Watchlist hit</td>
+                <td style="font-size: 11px; color: var(--orange-600)">26 Mar</td>
+                <td style="font-size: 12px; color: var(--red)">-BWP 84K</td>
+                <td>
+                  <button
+                    class="btn btn-danger"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="
+                      $event.stopPropagation();
+                      navigate('fraud');
+                      showToast('AML investigation opened', 'error')
+                    "
+                  >
+                    Investigate
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- KABO PROFILE -->
+      <div class="psub" id="psub-kabo">
+        <div
+          style="
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+          "
+        >
+          <div>
+            <div
+              style="
+                font-family: var(--font-brand);
+                font-size: 14px;
+                font-weight: 600;
+                color: var(--orange-900);
+                margin-bottom: 2px;
+              "
+            >
+              Merchant Profile — Kabo Mosimanegape
+            </div>
+            <div style="font-size: 11px; color: var(--orange-600)">
+              BL-M-00124 · Senior Broker · Gaborone · Member since Jan 2019
+            </div>
+          </div>
+          <div style="display: flex; gap: 8px">
+            <button
+              class="btn btn-outline"
+              (click)="showToast('Merchant profile PDF downloaded', 'success')"
+            >
+              Download PDF
+            </button>
+            <button class="btn btn-primary" (click)="openModal('modal-new-collection')">
+              + Record Collection
+            </button>
+          </div>
+        </div>
+        <div class="profile-detail">
+          <div class="profile-sidebar-card">
+            <div class="profile-big-av" style="background: #fff5ec; color: #e07a0a">KM</div>
+            <div class="profile-name">Kabo Mosimanegape</div>
+            <div class="profile-sub">
+              Senior Broker &nbsp;·&nbsp;
+              <span class="tier-tag tier-broker" style="font-size: 10px">Broker</span>
+            </div>
+            <div style="margin-bottom: 12px">
+              <div class="profile-info-row">
+                <span class="pir-k">Merchant ID</span><span class="pir-v">BL-M-00124</span>
+              </div>
+              <div class="profile-info-row">
+                <span class="pir-k">Omang</span><span class="pir-v">548211****</span>
+              </div>
+              <div class="profile-info-row">
+                <span class="pir-k">Mobile</span><span class="pir-v">+267 72 348 211</span>
+              </div>
+              <div class="profile-info-row">
+                <span class="pir-k">Email</span
+                ><span class="pir-v"
+                  ><a
+                    href="/cdn-cgi/l/email-protection"
+                    class="__cf_email__"
+                    data-cfemail="8ae1a4e7e5f9e3caede7ebe3e6a4e9e5e7"
+                    >[email&#160;protected]</a
+                  ></span
+                >
+              </div>
+              <div class="profile-info-row">
+                <span class="pir-k">Region</span><span class="pir-v">Gaborone, South-East</span>
+              </div>
+              <div class="profile-info-row">
+                <span class="pir-k">District</span><span class="pir-v">Gaborone City</span>
+              </div>
+              <div class="profile-info-row">
+                <span class="pir-k">Active since</span><span class="pir-v">Jan 2019</span>
+              </div>
+              <div class="profile-info-row">
+                <span class="pir-k">KYC Status</span
+                ><span class="pir-v" style="color: var(--teal)">✓ Fully compliant</span>
+              </div>
+              <div class="profile-info-row">
+                <span class="pir-k">NBFIRA Licence</span
+                ><span class="pir-v" style="color: var(--teal)">CAT-II-00841</span>
+              </div>
+              <div class="profile-info-row">
+                <span class="pir-k">Commission rate</span
+                ><span class="pir-v" style="color: var(--orange-400)">3.5%</span>
+              </div>
+              <div class="profile-info-row">
+                <span class="pir-k">Primary channel</span><span class="pir-v">Orange Money</span>
+              </div>
+              <div class="profile-info-row">
+                <span class="pir-k">Bank account</span><span class="pir-v">ABSA ****4421</span>
+              </div>
+              <div class="profile-info-row">
+                <span class="pir-k">Risk score</span
+                ><span class="pir-v" style="color: var(--teal)">12 / 100 (Low)</span>
+              </div>
+            </div>
+            <div class="profile-actions">
+              <button
+                class="btn btn-outline"
+                style="font-size: 11px; width: 100%"
+                (click)="navigate('kyc'); showToast('KYC documents opened for Kabo', 'success')"
+              >
+                View KYC Documents
+              </button>
+              <button
+                class="btn btn-outline"
+                style="font-size: 11px; width: 100%"
+                (click)="navigate('commissions'); showToast('Commission history opened', 'success')"
+              >
+                Commission History
+              </button>
+              <button
+                class="btn btn-outline"
+                style="font-size: 11px; width: 100%"
+                (click)="navigate('tiering'); showToast('Tier record opened for Kabo', 'success')"
+              >
+                Tier Record
+              </button>
+              <button
+                class="btn btn-danger"
+                style="font-size: 11px; width: 100%"
+                (click)="showToast('Merchant suspension initiated — requires dual auth', 'error')"
+              >
+                Suspend Merchant
+              </button>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 16px">
+            <!-- KPI strip -->
+            <div class="rmetric-strip" style="grid-template-columns: repeat(4, 1fr)">
+              <div class="rmetric c-orange">
+                <div class="rmetric-lbl">MTD Collections</div>
+                <div class="rmetric-val">BWP 482K</div>
+                <div class="rmetric-sub">↑ +18% vs Feb</div>
+              </div>
+              <div class="rmetric c-teal">
+                <div class="rmetric-lbl">Active Policies</div>
+                <div class="rmetric-val" style="color: var(--teal)">384</div>
+                <div class="rmetric-sub">+12 this month</div>
+              </div>
+              <div class="rmetric c-blue">
+                <div class="rmetric-lbl">Agents Managed</div>
+                <div class="rmetric-val" style="color: var(--blue)">12</div>
+                <div class="rmetric-sub">Under this broker</div>
+              </div>
+              <div class="rmetric c-amber">
+                <div class="rmetric-lbl">Wallet Balance</div>
+                <div class="rmetric-val" style="color: var(--amber)">BWP 8,400</div>
+                <div class="rmetric-sub">Float available</div>
+              </div>
+            </div>
+
+            <!-- Collection history chart -->
+            <div class="card">
+              <div class="card-head">
+                <span class="card-title">Collection History — 6 Months</span>
+              </div>
+              <div
+                style="
+                  display: flex;
+                  align-items: flex-end;
+                  gap: 6px;
+                  height: 80px;
+                  margin-bottom: 6px;
+                "
+              >
+                <div
+                  style="
+                    flex: 1;
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    gap: 4px;
+                  "
+                >
+                  <div
+                    style="width: 100%; border-radius: 3px 3px 0 0; background: var(--orange-200)"
+                    style="height: 67%"
+                  ></div>
+                </div>
+                <div
+                  style="
+                    flex: 1;
+                    border-radius: 3px 3px 0 0;
+                    background: var(--orange-400);
+                    opacity: 0.7;
+                    height: 74%;
+                  "
+                ></div>
+                <div
+                  style="
+                    flex: 1;
+                    border-radius: 3px 3px 0 0;
+                    background: var(--orange-200);
+                    height: 62%;
+                  "
+                ></div>
+                <div
+                  style="
+                    flex: 1;
+                    border-radius: 3px 3px 0 0;
+                    background: var(--orange-400);
+                    opacity: 0.8;
+                    height: 84%;
+                  "
+                ></div>
+                <div
+                  style="
+                    flex: 1;
+                    border-radius: 3px 3px 0 0;
+                    background: var(--orange-400);
+                    opacity: 0.75;
+                    height: 71%;
+                  "
+                ></div>
+                <div
+                  style="flex: 1; border-radius: 3px 3px 0 0; background: var(--teal); height: 100%"
+                ></div>
+              </div>
+              <div style="display: flex; justify-content: space-between; margin-bottom: 10px">
+                <span
+                  style="font-size: 9px; color: var(--orange-600); font-family: var(--font-brand)"
+                  >Oct '25</span
+                >
+                <span
+                  style="font-size: 9px; color: var(--orange-600); font-family: var(--font-brand)"
+                  >Nov</span
+                >
+                <span
+                  style="font-size: 9px; color: var(--orange-600); font-family: var(--font-brand)"
+                  >Dec</span
+                >
+                <span
+                  style="font-size: 9px; color: var(--orange-600); font-family: var(--font-brand)"
+                  >Jan '26</span
+                >
+                <span
+                  style="font-size: 9px; color: var(--orange-600); font-family: var(--font-brand)"
+                  >Feb</span
+                >
+                <span
+                  style="
+                    font-size: 9px;
+                    color: var(--teal);
+                    font-weight: 600;
+                    font-family: var(--font-brand);
+                  "
+                  >Mar '26</span
+                >
+              </div>
+              <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px">
+                <div>
+                  <div class="stat-label">6-month total</div>
+                  <div
+                    style="
+                      font-family: var(--font-brand);
+                      font-size: 14px;
+                      font-weight: 700;
+                      color: var(--orange-900);
+                    "
+                  >
+                    BWP 2.41M
+                  </div>
+                </div>
+                <div>
+                  <div class="stat-label">Best month</div>
+                  <div
+                    style="
+                      font-family: var(--font-brand);
+                      font-size: 14px;
+                      font-weight: 700;
+                      color: var(--teal);
+                    "
+                  >
+                    Mar 2026
+                  </div>
+                </div>
+                <div>
+                  <div class="stat-label">Growth MoM</div>
+                  <div
+                    style="
+                      font-family: var(--font-brand);
+                      font-size: 14px;
+                      font-weight: 700;
+                      color: var(--teal);
+                    "
+                  >
+                    +18.4%
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Recent transactions + activity -->
+            <div class="two-col">
+              <div class="card">
+                <div class="card-head">
+                  <span class="card-title">Recent Collections</span
+                  ><button
+                    class="card-action"
+                    (click)="
+                      switchCapture('manual'); showToast('Filtered to Kabo Mosimanegape', 'success')
+                    "
+                  >
+                    View all →
+                  </button>
+                </div>
+                <table class="tbl">
+                  <thead>
+                    <tr>
+                      <th>Time</th>
+                      <th>Policy</th>
+                      <th>Amount</th>
+                      <th>Channel</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td style="font-size: 11px; color: var(--orange-600)">14:32</td>
+                      <td style="font-size: 11px">#BL-009841</td>
+                      <td><span class="amt">BWP 1,250</span></td>
+                      <td style="font-size: 11px">Orange Money</td>
+                    </tr>
+                    <tr>
+                      <td style="font-size: 11px; color: var(--orange-600)">13:18</td>
+                      <td style="font-size: 11px">#BL-009612</td>
+                      <td><span class="amt">BWP 800</span></td>
+                      <td style="font-size: 11px">Orange Money</td>
+                    </tr>
+                    <tr>
+                      <td style="font-size: 11px; color: var(--orange-600)">11:42</td>
+                      <td style="font-size: 11px">#BL-008744</td>
+                      <td><span class="amt">BWP 2,100</span></td>
+                      <td style="font-size: 11px">Orange Money</td>
+                    </tr>
+                    <tr>
+                      <td style="font-size: 11px; color: var(--orange-600)">09:11</td>
+                      <td style="font-size: 11px">#BL-006812</td>
+                      <td><span class="amt">BWP 3,800</span></td>
+                      <td style="font-size: 11px">Orange Money</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="card">
+                <div class="card-head"><span class="card-title">Activity Timeline</span></div>
+                <div class="ptl-item">
+                  <div class="ptl-dot" style="background: var(--teal)"></div>
+                  <div class="ptl-body">
+                    <div class="ptl-text">
+                      <strong>BWP 1,250</strong> collected — Policy #BL-009841
+                    </div>
+                    <div class="ptl-time">Today 14:32 · Orange Money</div>
+                  </div>
+                </div>
+                <div class="ptl-item">
+                  <div class="ptl-dot" style="background: var(--teal)"></div>
+                  <div class="ptl-body">
+                    <div class="ptl-text">
+                      Commission payout <strong>BWP 16,884</strong> processed
+                    </div>
+                    <div class="ptl-time">Today 12:00 · ABSA Bank</div>
+                  </div>
+                </div>
+                <div class="ptl-item">
+                  <div class="ptl-dot" style="background: var(--blue)"></div>
+                  <div class="ptl-body">
+                    <div class="ptl-text">Annual KYC review completed — all docs verified</div>
+                    <div class="ptl-time">Today 09:14 · System</div>
+                  </div>
+                </div>
+                <div class="ptl-item">
+                  <div class="ptl-dot" style="background: var(--amber)"></div>
+                  <div class="ptl-body">
+                    <div class="ptl-text">Velocity alert triggered — 38 txns in 45 min</div>
+                    <div class="ptl-time">Today 09:12 · AML Monitor</div>
+                  </div>
+                </div>
+                <div class="ptl-item">
+                  <div class="ptl-dot" style="background: var(--teal)"></div>
+                  <div class="ptl-body">
+                    <div class="ptl-text">KYC document renewal completed</div>
+                    <div class="ptl-time">27 Mar · A. Kgosi</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TSHEPHO PROFILE -->
+      <div class="psub" id="psub-tshepho">
+        <div
+          style="
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+          "
+        >
+          <div>
+            <div
+              style="
+                font-family: var(--font-brand);
+                font-size: 14px;
+                font-weight: 600;
+                color: var(--orange-900);
+                margin-bottom: 2px;
+              "
+            >
+              Merchant Profile — Tshepho Nkwe Funeral Services
+            </div>
+            <div style="font-size: 11px; color: var(--orange-600)">
+              BL-M-00089 · Aggregator · Francistown · Member since Mar 2017
+            </div>
+          </div>
+          <button class="btn btn-primary" (click)="openModal('modal-new-collection')">
+            + Record Collection
+          </button>
+        </div>
+        <div class="profile-detail">
+          <div class="profile-sidebar-card">
+            <div class="profile-big-av" style="background: #e1f5ee; color: #0f6e56">TN</div>
+            <div class="profile-name">Tshepho Nkwe Funeral Services</div>
+            <div class="profile-sub">
+              Funeral Parlour Aggregator &nbsp;·&nbsp;
+              <span class="tier-tag tier-agg" style="font-size: 10px">Aggregator</span>
+            </div>
+            <div style="margin-bottom: 12px">
+              <div class="profile-info-row">
+                <span class="pir-k">Merchant ID</span><span class="pir-v">BL-M-00089</span>
+              </div>
+              <div class="profile-info-row">
+                <span class="pir-k">CIPA Reg No.</span><span class="pir-v">BW/2014/001982</span>
+              </div>
+              <div class="profile-info-row">
+                <span class="pir-k">Director</span><span class="pir-v">Tshepho Nkwe</span>
+              </div>
+              <div class="profile-info-row">
+                <span class="pir-k">Mobile</span><span class="pir-v">+267 71 844 102</span>
+              </div>
+              <div class="profile-info-row">
+                <span class="pir-k">Region</span><span class="pir-v">Francistown, North-East</span>
+              </div>
+              <div class="profile-info-row">
+                <span class="pir-k">Active since</span><span class="pir-v">Mar 2017</span>
+              </div>
+              <div class="profile-info-row">
+                <span class="pir-k">KYC Status</span
+                ><span class="pir-v" style="color: var(--teal)">✓ Fully compliant</span>
+              </div>
+              <div class="profile-info-row">
+                <span class="pir-k">NBFIRA Licence</span
+                ><span class="pir-v" style="color: var(--teal)">CAT-III-00211</span>
+              </div>
+              <div class="profile-info-row">
+                <span class="pir-k">Commission rate</span
+                ><span class="pir-v" style="color: var(--orange-400)">4.2%</span>
+              </div>
+              <div class="profile-info-row">
+                <span class="pir-k">Channels</span><span class="pir-v">Cash, MyZaka</span>
+              </div>
+              <div class="profile-info-row">
+                <span class="pir-k">Risk score</span
+                ><span class="pir-v" style="color: var(--teal)">6 / 100 (Low)</span>
+              </div>
+            </div>
+            <div class="profile-actions">
+              <button
+                class="btn btn-outline"
+                style="font-size: 11px; width: 100%"
+                (click)="navigate('kyc'); showToast('KYC opened for Tshepho', 'success')"
+              >
+                View KYC Documents
+              </button>
+              <button
+                class="btn btn-outline"
+                style="font-size: 11px; width: 100%"
+                (click)="navigate('commissions'); showToast('Commission opened', 'success')"
+              >
+                Commission History
+              </button>
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 16px">
+            <div class="rmetric-strip" style="grid-template-columns: repeat(4, 1fr)">
+              <div class="rmetric c-teal">
+                <div class="rmetric-lbl">MTD Collections</div>
+                <div class="rmetric-val" style="color: var(--teal)">BWP 391K</div>
+                <div class="rmetric-sub">↑ +8.1% vs Feb</div>
+              </div>
+              <div class="rmetric c-orange">
+                <div class="rmetric-lbl">Active Policies</div>
+                <div class="rmetric-val">841</div>
+                <div class="rmetric-sub">Funeral cover</div>
+              </div>
+              <div class="rmetric c-blue">
+                <div class="rmetric-lbl">Branches</div>
+                <div class="rmetric-val" style="color: var(--blue)">4</div>
+                <div class="rmetric-sub">Francistown area</div>
+              </div>
+              <div class="rmetric c-amber">
+                <div class="rmetric-lbl">Wallet Balance</div>
+                <div class="rmetric-val" style="color: var(--amber)">BWP 22,100</div>
+                <div class="rmetric-sub">Float available</div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head"><span class="card-title">Recent Collections</span></div>
+              <table class="tbl">
+                <thead>
+                  <tr>
+                    <th>Time</th>
+                    <th>Policy</th>
+                    <th>Amount</th>
+                    <th>Channel</th>
+                    <th>Type</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style="font-size: 11px; color: var(--orange-600)">14:28</td>
+                    <td style="font-size: 11px">#BL-007712</td>
+                    <td><span class="amt">BWP 800</span></td>
+                    <td style="font-size: 11px">MyZaka</td>
+                    <td><span class="pt-tag pt-full" style="font-size: 9px">Full</span></td>
+                  </tr>
+                  <tr>
+                    <td style="font-size: 11px; color: var(--orange-600)">12:11</td>
+                    <td style="font-size: 11px">#BL-007401</td>
+                    <td><span class="amt">BWP 1,400</span></td>
+                    <td style="font-size: 11px">Cash</td>
+                    <td><span class="pt-tag pt-full" style="font-size: 9px">Full</span></td>
+                  </tr>
+                  <tr>
+                    <td style="font-size: 11px; color: var(--orange-600)">10:44</td>
+                    <td style="font-size: 11px">#BL-007210</td>
+                    <td><span class="amt">BWP 600</span></td>
+                    <td style="font-size: 11px">Cash</td>
+                    <td><span class="pt-tag pt-partial" style="font-size: 9px">Partial</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LETLHOGONOLO PROFILE -->
+      <div class="psub" id="psub-letlhogonolo">
+        <div
+          style="
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+          "
+        >
+          <div>
+            <div
+              style="
+                font-family: var(--font-brand);
+                font-size: 14px;
+                font-weight: 600;
+                color: var(--orange-900);
+                margin-bottom: 2px;
+              "
+            >
+              Merchant Profile — Letlhogonolo Baaitse
+            </div>
+            <div style="font-size: 11px; color: var(--orange-600)">
+              BL-M-00201 · Agent (Upgrade pending: Broker) · Maun · Member since Jun 2021
+            </div>
+          </div>
+          <button
+            class="btn btn-primary"
+            (click)="
+              switchTier('upgrades'); showToast('Upgrade record opened for Letlhogonolo', 'success')
+            "
+          >
+            Review Upgrade
+          </button>
+        </div>
+        <div class="profile-detail">
+          <div class="profile-sidebar-card">
+            <div class="profile-big-av" style="background: #e6f1fb; color: #185fa5">LB</div>
+            <div class="profile-name">Letlhogonolo Baaitse</div>
+            <div class="profile-sub">
+              Agent
+              <span style="color: var(--orange-400); font-weight: 500"
+                >→ Broker upgrade pending</span
+              >
+            </div>
+            <div style="margin-bottom: 12px">
+              <div class="profile-info-row">
+                <span class="pir-k">Merchant ID</span><span class="pir-v">BL-M-00201</span>
+              </div>
+              <div class="profile-info-row">
+                <span class="pir-k">Omang</span><span class="pir-v">624182****</span>
+              </div>
+              <div class="profile-info-row">
+                <span class="pir-k">Mobile</span><span class="pir-v">+267 74 912 384</span>
+              </div>
+              <div class="profile-info-row">
+                <span class="pir-k">Region</span><span class="pir-v">Maun, North-West</span>
+              </div>
+              <div class="profile-info-row">
+                <span class="pir-k">Active since</span><span class="pir-v">Jun 2021</span>
+              </div>
+              <div class="profile-info-row">
+                <span class="pir-k">KYC Status</span
+                ><span class="pir-v" style="color: var(--teal)">✓ Fully compliant</span>
+              </div>
+              <div class="profile-info-row">
+                <span class="pir-k">Current tier</span><span class="pir-v">Agent</span>
+              </div>
+              <div class="profile-info-row">
+                <span class="pir-k">Proposed tier</span
+                ><span class="pir-v" style="color: var(--orange-400)">Broker (pending)</span>
+              </div>
+              <div class="profile-info-row">
+                <span class="pir-k">Commission rate</span><span class="pir-v">2.5%</span>
+              </div>
+              <div class="profile-info-row">
+                <span class="pir-k">Risk score</span
+                ><span class="pir-v" style="color: var(--teal)">8 / 100 (Low)</span>
+              </div>
+            </div>
+            <div class="profile-actions">
+              <button
+                class="btn btn-primary"
+                style="font-size: 11px; width: 100%"
+                (click)="
+                  switchTier('upgrades'); showToast('Upgrade approval page opened', 'success')
+                "
+              >
+                Approve Tier Upgrade
+              </button>
+              <button
+                class="btn btn-outline"
+                style="font-size: 11px; width: 100%"
+                (click)="navigate('kyc')"
+              >
+                View KYC Documents
+              </button>
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 16px">
+            <div class="rmetric-strip" style="grid-template-columns: repeat(4, 1fr)">
+              <div class="rmetric c-blue">
+                <div class="rmetric-lbl">MTD Collections</div>
+                <div class="rmetric-val" style="color: var(--blue)">BWP 275K</div>
+                <div class="rmetric-sub">137% of Agent threshold</div>
+              </div>
+              <div class="rmetric c-teal">
+                <div class="rmetric-lbl">Active Policies</div>
+                <div class="rmetric-val" style="color: var(--teal)">184</div>
+                <div class="rmetric-sub">Maun & surrounds</div>
+              </div>
+              <div class="rmetric c-orange">
+                <div class="rmetric-lbl">Months above threshold</div>
+                <div class="rmetric-val">4</div>
+                <div class="rmetric-sub">Consecutive months</div>
+              </div>
+              <div class="rmetric c-amber">
+                <div class="rmetric-lbl">Wallet</div>
+                <div class="rmetric-val" style="color: var(--amber)">BWP 3,200</div>
+                <div class="rmetric-sub">Float available</div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head"><span class="card-title">Tier Upgrade Progress</span></div>
+              <div class="info-box">
+                Letlhogonolo has exceeded the BWP 200,000/month Broker threshold for
+                <strong>4 consecutive months</strong>. Upgrade approved by T. Molefe — awaiting
+                final sign-off from Compliance Manager.
+              </div>
+              <div
+                style="
+                  display: grid;
+                  grid-template-columns: repeat(4, 1fr);
+                  gap: 8px;
+                  margin-top: 8px;
+                "
+              >
+                <div
+                  style="
+                    text-align: center;
+                    padding: 10px;
+                    background: var(--green-bg);
+                    border-radius: 8px;
+                  "
+                >
+                  <div
+                    style="
+                      font-size: 9px;
+                      color: var(--green);
+                      font-family: var(--font-brand);
+                      font-weight: 600;
+                      margin-bottom: 4px;
+                    "
+                  >
+                    JAN 2026
+                  </div>
+                  <div
+                    style="
+                      font-family: var(--font-brand);
+                      font-size: 13px;
+                      font-weight: 700;
+                      color: var(--green);
+                    "
+                  >
+                    BWP 241K
+                  </div>
+                </div>
+                <div
+                  style="
+                    text-align: center;
+                    padding: 10px;
+                    background: var(--green-bg);
+                    border-radius: 8px;
+                  "
+                >
+                  <div
+                    style="
+                      font-size: 9px;
+                      color: var(--green);
+                      font-family: var(--font-brand);
+                      font-weight: 600;
+                      margin-bottom: 4px;
+                    "
+                  >
+                    FEB 2026
+                  </div>
+                  <div
+                    style="
+                      font-family: var(--font-brand);
+                      font-size: 13px;
+                      font-weight: 700;
+                      color: var(--green);
+                    "
+                  >
+                    BWP 258K
+                  </div>
+                </div>
+                <div
+                  style="
+                    text-align: center;
+                    padding: 10px;
+                    background: var(--green-bg);
+                    border-radius: 8px;
+                  "
+                >
+                  <div
+                    style="
+                      font-size: 9px;
+                      color: var(--green);
+                      font-family: var(--font-brand);
+                      font-weight: 600;
+                      margin-bottom: 4px;
+                    "
+                  >
+                    MAR 2026
+                  </div>
+                  <div
+                    style="
+                      font-family: var(--font-brand);
+                      font-size: 13px;
+                      font-weight: 700;
+                      color: var(--teal);
+                    "
+                  >
+                    BWP 275K
+                  </div>
+                </div>
+                <div
+                  style="
+                    text-align: center;
+                    padding: 10px;
+                    background: var(--orange-50);
+                    border-radius: 8px;
+                    border: 1px solid var(--orange-200);
+                  "
+                >
+                  <div
+                    style="
+                      font-size: 9px;
+                      color: var(--orange-500);
+                      font-family: var(--font-brand);
+                      font-weight: 600;
+                      margin-bottom: 4px;
+                    "
+                  >
+                    APR 2026
+                  </div>
+                  <div style="font-size: 11px; color: var(--orange-500); font-weight: 500">
+                    Broker rate<br />effective
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEGAMETSI PROFILE -->
+      <div class="psub" id="psub-segametsi">
+        <div
+          style="
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+          "
+        >
+          <div>
+            <div
+              style="
+                font-family: var(--font-brand);
+                font-size: 14px;
+                font-weight: 600;
+                color: var(--orange-900);
+                margin-bottom: 2px;
+              "
+            >
+              Merchant Profile — Segametsi Retail Hub
+            </div>
+            <div style="font-size: 11px; color: var(--orange-600)">
+              BL-M-00318 · Partner · Lobatse · KYC incomplete — action required
+            </div>
+          </div>
+          <button
+            class="btn btn-primary"
+            (click)="navigate('kyc'); showToast('KYC review opened for Segametsi', 'success')"
+          >
+            Complete KYC
+          </button>
+        </div>
+        <div class="profile-detail">
+          <div class="profile-sidebar-card">
+            <div class="profile-big-av" style="background: #faeeda; color: #854f0b">SR</div>
+            <div class="profile-name">Segametsi Retail Hub</div>
+            <div class="profile-sub">
+              Retail Partner &nbsp;·&nbsp;
+              <span class="tier-tag tier-partner" style="font-size: 10px">Partner</span>
+            </div>
+            <div style="margin-bottom: 12px">
+              <div class="profile-info-row">
+                <span class="pir-k">Merchant ID</span><span class="pir-v">BL-M-00318</span>
+              </div>
+              <div class="profile-info-row">
+                <span class="pir-k">CIPA Reg</span><span class="pir-v">BW/2018/004411</span>
+              </div>
+              <div class="profile-info-row">
+                <span class="pir-k">Director</span><span class="pir-v">Segametsi Kgamane</span>
+              </div>
+              <div class="profile-info-row">
+                <span class="pir-k">Region</span><span class="pir-v">Lobatse, Southern</span>
+              </div>
+              <div class="profile-info-row">
+                <span class="pir-k">KYC Status</span
+                ><span class="pir-v" style="color: var(--amber)">⚠ Incomplete (4/6)</span>
+              </div>
+              <div class="profile-info-row">
+                <span class="pir-k">Missing docs</span
+                ><span class="pir-v" style="color: var(--red)">NBFIRA, BURS</span>
+              </div>
+              <div class="profile-info-row">
+                <span class="pir-k">Commission rate</span><span class="pir-v">4.5%</span>
+              </div>
+              <div class="profile-info-row">
+                <span class="pir-k">Risk score</span
+                ><span class="pir-v" style="color: var(--amber)">52 / 100 (Med)</span>
+              </div>
+              <div class="profile-info-row">
+                <span class="pir-k">AML flags</span
+                ><span class="pir-v" style="color: var(--amber)">1 — after-hours</span>
+              </div>
+            </div>
+            <div class="profile-actions">
+              <button
+                class="btn btn-primary"
+                style="font-size: 11px; width: 100%"
+                (click)="navigate('kyc'); showToast('KYC document request sent', 'success')"
+              >
+                Request Missing Docs
+              </button>
+              <button
+                class="btn btn-danger"
+                style="font-size: 11px; width: 100%"
+                (click)="showToast('Downgrade notice issued to Segametsi', 'error')"
+              >
+                Issue Downgrade Notice
+              </button>
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 16px">
+            <div class="rmetric-strip" style="grid-template-columns: repeat(4, 1fr)">
+              <div class="rmetric c-amber">
+                <div class="rmetric-lbl">MTD Collections</div>
+                <div class="rmetric-val" style="color: var(--amber)">BWP 199K</div>
+                <div class="rmetric-sub">Below BWP 500K target</div>
+              </div>
+              <div class="rmetric c-blue">
+                <div class="rmetric-lbl">Active Policies</div>
+                <div class="rmetric-val" style="color: var(--blue)">421</div>
+                <div class="rmetric-sub">Lobatse area</div>
+              </div>
+              <div class="rmetric c-red">
+                <div class="rmetric-lbl">KYC Docs Missing</div>
+                <div class="rmetric-val" style="color: var(--red)">2</div>
+                <div class="rmetric-sub neg">NBFIRA + BURS</div>
+              </div>
+              <div class="rmetric c-amber">
+                <div class="rmetric-lbl">AML Alerts</div>
+                <div class="rmetric-val" style="color: var(--amber)">1</div>
+                <div class="rmetric-sub warn">After-hours pattern</div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head"><span class="card-title">Outstanding Actions</span></div>
+              <div class="val-step">
+                <div class="val-icon vi-err">✕</div>
+                <div>
+                  <div class="val-label">NBFIRA Intermediary Licence — missing</div>
+                  <div class="val-detail">
+                    Critical — cannot operate as Partner without Category III licence. Deadline: 7
+                    April 2026.
+                  </div>
+                </div>
+                <button
+                  class="btn btn-primary"
+                  style="font-size: 10px; padding: 4px 8px; margin-left: 10px; flex-shrink: 0"
+                  (click)="showToast('NBFIRA licence request sent to Segametsi', 'success')"
+                >
+                  Request
+                </button>
+              </div>
+              <div class="val-step">
+                <div class="val-icon vi-err">✕</div>
+                <div>
+                  <div class="val-label">BURS Tax Clearance — missing</div>
+                  <div class="val-detail">
+                    Required for Partner tier. Annual certificate must be dated within 12 months.
+                  </div>
+                </div>
+                <button
+                  class="btn btn-primary"
+                  style="font-size: 10px; padding: 4px 8px; margin-left: 10px; flex-shrink: 0"
+                  (click)="showToast('BURS request sent to Segametsi', 'success')"
+                >
+                  Request
+                </button>
+              </div>
+              <div class="val-step">
+                <div class="val-icon vi-warn">!</div>
+                <div>
+                  <div class="val-label">AML — after-hours collections pattern</div>
+                  <div class="val-detail">
+                    3 consecutive nights of BWP 9,800 cash at 02:14 AM. Under monitoring — not yet
+                    escalated.
+                  </div>
+                </div>
+                <button
+                  class="btn btn-danger"
+                  style="font-size: 10px; padding: 4px 8px; margin-left: 10px; flex-shrink: 0"
+                  (click)="navigate('fraud'); showToast('AML investigation opened', 'warning')"
+                >
+                  Review
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DINEO PROFILE -->
+      <div class="psub" id="psub-dineo">
+        <div
+          style="
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+          "
+        >
+          <div>
+            <div
+              style="
+                font-family: var(--font-brand);
+                font-size: 14px;
+                font-weight: 600;
+                color: var(--orange-900);
+                margin-bottom: 2px;
+              "
+            >
+              Merchant Profile — Dineo Mabusa Agency
+            </div>
+            <div style="font-size: 11px; color: var(--red)">
+              BL-M-00156 · SUSPENDED — AML Structuring Alert · Account frozen 28 March 2026
+            </div>
+          </div>
+          <div style="display: flex; gap: 8px">
+            <button
+              class="btn btn-outline"
+              (click)="navigate('fraud'); showToast('AML case opened for Dineo', 'error')"
+            >
+              AML Case
+            </button>
+            <button
+              class="btn btn-danger"
+              (click)="showToast('Merchant permanently blacklisted — requires dual auth', 'error')"
+            >
+              Blacklist
+            </button>
+          </div>
+        </div>
+        <div class="profile-detail">
+          <div class="profile-sidebar-card" style="border-color: rgba(226, 75, 74, 0.3)">
+            <div class="profile-big-av" style="background: #fcebeb; color: #a32d2d">DM</div>
+            <div class="profile-name">Dineo Mabusa Agency</div>
+            <div class="profile-sub" style="color: var(--red)">
+              ⚠ Account suspended · AML investigation active
+            </div>
+            <div style="margin-bottom: 12px">
+              <div class="profile-info-row">
+                <span class="pir-k">Merchant ID</span><span class="pir-v">BL-M-00156</span>
+              </div>
+              <div class="profile-info-row">
+                <span class="pir-k">Region</span><span class="pir-v">Serowe, Central</span>
+              </div>
+              <div class="profile-info-row">
+                <span class="pir-k">Suspended</span
+                ><span class="pir-v" style="color: var(--red)">28 Mar 2026 08:40</span>
+              </div>
+              <div class="profile-info-row">
+                <span class="pir-k">Suspended by</span><span class="pir-v">A. Kgosi</span>
+              </div>
+              <div class="profile-info-row">
+                <span class="pir-k">Reason</span
+                ><span class="pir-v" style="color: var(--red)">AML — Structuring</span>
+              </div>
+              <div class="profile-info-row">
+                <span class="pir-k">Risk score</span
+                ><span class="pir-v" style="color: var(--red)">84 / 100 (Critical)</span>
+              </div>
+              <div class="profile-info-row">
+                <span class="pir-k">NBFIRA notified</span
+                ><span class="pir-v" style="color: var(--red)">Yes — 28 Mar 2026</span>
+              </div>
+              <div class="profile-info-row">
+                <span class="pir-k">STR filed</span
+                ><span class="pir-v" style="color: var(--red)">Yes — Case #AML-047</span>
+              </div>
+              <div class="profile-info-row">
+                <span class="pir-k">Frozen collections</span
+                ><span class="pir-v" style="color: var(--red)">BWP 47,000</span>
+              </div>
+            </div>
+            <div class="profile-actions">
+              <button
+                class="btn btn-outline"
+                style="font-size: 11px; width: 100%"
+                (click)="navigate('fraud'); showToast('AML case #AML-047 opened', 'error')"
+              >
+                Open AML Case
+              </button>
+              <button
+                class="btn btn-primary"
+                style="font-size: 11px; width: 100%; background: var(--teal)"
+                (click)="showToast('Reinstatement requires NBFIRA clearance first', 'warning')"
+              >
+                Reinstate (pending)
+              </button>
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 16px">
+            <div
+              class="info-box"
+              style="
+                background: var(--red-bg);
+                border-color: rgba(226, 75, 74, 0.3);
+                color: var(--red-dark);
+              "
+            >
+              <strong>Account suspended:</strong> 47 micro-transactions of BWP 950–1,050 in a 2-hour
+              window detected on 28 March 2026. Structuring pattern confirmed. STR #AML-047 filed
+              with NBFIRA. All collections frozen pending investigation outcome.
+            </div>
+            <div class="rmetric-strip" style="grid-template-columns: repeat(4, 1fr)">
+              <div class="rmetric c-red">
+                <div class="rmetric-lbl">Frozen Collections</div>
+                <div class="rmetric-val" style="color: var(--red)">BWP 47K</div>
+                <div class="rmetric-sub neg">Held in suspense</div>
+              </div>
+              <div class="rmetric c-red">
+                <div class="rmetric-lbl">Suspicious Txns</div>
+                <div class="rmetric-val" style="color: var(--red)">47</div>
+                <div class="rmetric-sub neg">In 2-hour window</div>
+              </div>
+              <div class="rmetric c-amber">
+                <div class="rmetric-lbl">Affected Policies</div>
+                <div class="rmetric-val" style="color: var(--amber)">0</div>
+                <div class="rmetric-sub warn">No valid policies found</div>
+              </div>
+              <div class="rmetric c-red">
+                <div class="rmetric-lbl">Case Status</div>
+                <div class="rmetric-val" style="font-size: 14px; color: var(--red)">Active</div>
+                <div class="rmetric-sub neg">NBFIRA investigating</div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head">
+                <span class="card-title">Suspicious Transaction Pattern</span>
+              </div>
+              <div class="info-box">
+                All 47 transactions occurred between 07:22 and 09:18 on 28 March 2026. Each
+                transaction was between BWP 950 and BWP 1,050 — consistent with structuring to avoid
+                the BWP 10,000 AML reporting threshold.
+              </div>
+              <div
+                style="
+                  display: flex;
+                  align-items: flex-end;
+                  gap: 2px;
+                  height: 60px;
+                  margin-top: 8px;
+                "
+              >
+                <!-- dense bar chart representing the 47 micro-transactions -->
+                <div
+                  style="
+                    flex: 1;
+                    border-radius: 2px 2px 0 0;
+                    background: var(--red);
+                    height: 95%;
+                    opacity: 0.8;
+                  "
+                ></div>
+                <div
+                  style="
+                    flex: 1;
+                    border-radius: 2px 2px 0 0;
+                    background: var(--red);
+                    height: 90%;
+                    opacity: 0.8;
+                  "
+                ></div>
+                <div
+                  style="
+                    flex: 1;
+                    border-radius: 2px 2px 0 0;
+                    background: var(--red);
+                    height: 100%;
+                    opacity: 0.8;
+                  "
+                ></div>
+                <div
+                  style="
+                    flex: 1;
+                    border-radius: 2px 2px 0 0;
+                    background: var(--red);
+                    height: 92%;
+                    opacity: 0.8;
+                  "
+                ></div>
+                <div
+                  style="
+                    flex: 1;
+                    border-radius: 2px 2px 0 0;
+                    background: var(--red);
+                    height: 88%;
+                    opacity: 0.8;
+                  "
+                ></div>
+                <div
+                  style="
+                    flex: 1;
+                    border-radius: 2px 2px 0 0;
+                    background: var(--red);
+                    height: 96%;
+                    opacity: 0.8;
+                  "
+                ></div>
+                <div
+                  style="
+                    flex: 1;
+                    border-radius: 2px 2px 0 0;
+                    background: var(--red);
+                    height: 100%;
+                    opacity: 0.8;
+                  "
+                ></div>
+                <div
+                  style="
+                    flex: 1;
+                    border-radius: 2px 2px 0 0;
+                    background: var(--red);
+                    height: 91%;
+                    opacity: 0.8;
+                  "
+                ></div>
+                <div
+                  style="
+                    flex: 1;
+                    border-radius: 2px 2px 0 0;
+                    background: var(--red);
+                    height: 94%;
+                    opacity: 0.8;
+                  "
+                ></div>
+                <div
+                  style="
+                    flex: 1;
+                    border-radius: 2px 2px 0 0;
+                    background: var(--red);
+                    height: 100%;
+                    opacity: 0.8;
+                  "
+                ></div>
+                <div
+                  style="
+                    flex: 1;
+                    border-radius: 2px 2px 0 0;
+                    background: var(--red);
+                    height: 87%;
+                    opacity: 0.8;
+                  "
+                ></div>
+                <div
+                  style="
+                    flex: 1;
+                    border-radius: 2px 2px 0 0;
+                    background: var(--red);
+                    height: 93%;
+                    opacity: 0.8;
+                  "
+                ></div>
+              </div>
+              <div
+                style="
+                  font-size: 9px;
+                  color: var(--orange-600);
+                  font-family: var(--font-brand);
+                  margin-top: 4px;
+                "
+              >
+                07:22 ← 47 transactions in 116 minutes → 09:18
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NETWORK MAP -->
+      <div class="psub" id="psub-map">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Merchant Network Map
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Geographic distribution of all 1,284 merchants across Botswana's districts
+          </div>
+        </div>
+        <div class="two-col" style="margin-bottom: 16px">
+          <div class="card" style="min-height: 280px; position: relative">
+            <div class="card-head">
+              <span class="card-title">Botswana — Merchant Distribution</span>
+            </div>
+            <!-- Schematic Botswana map using CSS -->
+            <div class="region-map" style="min-height: 220px; font-size: 11px; position: relative">
+              <!-- Approximate region labels positioned on the map -->
+              <div style="position: absolute; top: 8%; left: 10%; text-align: center">
+                <div style="font-size: 18px">📍</div>
+                <div
+                  style="
+                    font-size: 9px;
+                    color: var(--orange-600);
+                    font-family: var(--font-brand);
+                    font-weight: 600;
+                  "
+                >
+                  Maun
+                </div>
+                <div style="font-size: 9px; color: var(--orange-900)">48 agents</div>
+              </div>
+              <div style="position: absolute; top: 15%; right: 15%; text-align: center">
+                <div style="font-size: 18px">📍</div>
+                <div
+                  style="
+                    font-size: 9px;
+                    color: var(--orange-600);
+                    font-family: var(--font-brand);
+                    font-weight: 600;
+                  "
+                >
+                  Francistown
+                </div>
+                <div style="font-size: 9px; color: var(--orange-900)">142 merchants</div>
+              </div>
+              <div style="position: absolute; top: 35%; left: 35%; text-align: center">
+                <div style="font-size: 18px">📍</div>
+                <div
+                  style="
+                    font-size: 9px;
+                    color: var(--orange-600);
+                    font-family: var(--font-brand);
+                    font-weight: 600;
+                  "
+                >
+                  Serowe
+                </div>
+                <div style="font-size: 9px; color: var(--orange-900)">88 agents</div>
+              </div>
+              <div style="position: absolute; top: 55%; right: 28%; text-align: center">
+                <div style="font-size: 20px">📍</div>
+                <div
+                  style="
+                    font-size: 9px;
+                    color: var(--orange-600);
+                    font-family: var(--font-brand);
+                    font-weight: 600;
+                  "
+                >
+                  Palapye
+                </div>
+                <div style="font-size: 9px; color: var(--orange-900)">61 agents</div>
+              </div>
+              <div style="position: absolute; bottom: 20%; left: 38%; text-align: center">
+                <div style="font-size: 22px">🏙️</div>
+                <div
+                  style="
+                    font-size: 9px;
+                    color: var(--orange-500);
+                    font-family: var(--font-brand);
+                    font-weight: 700;
+                  "
+                >
+                  Gaborone
+                </div>
+                <div style="font-size: 9px; color: var(--orange-900); font-weight: 500">
+                  412 merchants
+                </div>
+              </div>
+              <div style="position: absolute; bottom: 12%; left: 20%; text-align: center">
+                <div style="font-size: 16px">📍</div>
+                <div
+                  style="
+                    font-size: 9px;
+                    color: var(--orange-600);
+                    font-family: var(--font-brand);
+                    font-weight: 600;
+                  "
+                >
+                  Lobatse
+                </div>
+                <div style="font-size: 9px; color: var(--orange-900)">94 merchants</div>
+              </div>
+              <div style="position: absolute; bottom: 30%; left: 12%; text-align: center">
+                <div style="font-size: 16px">📍</div>
+                <div
+                  style="
+                    font-size: 9px;
+                    color: var(--orange-600);
+                    font-family: var(--font-brand);
+                    font-weight: 600;
+                  "
+                >
+                  Kanye
+                </div>
+                <div style="font-size: 9px; color: var(--orange-900)">71 agents</div>
+              </div>
+              <div style="position: absolute; top: 50%; left: 18%; text-align: center">
+                <div style="font-size: 14px">📍</div>
+                <div
+                  style="
+                    font-size: 9px;
+                    color: var(--orange-600);
+                    font-family: var(--font-brand);
+                    font-weight: 600;
+                  "
+                >
+                  Ghanzi
+                </div>
+                <div style="font-size: 9px; color: var(--orange-900)">18 agents</div>
+              </div>
+              <div style="position: absolute; top: 8%; left: 40%; text-align: center">
+                <div style="font-size: 14px">📍</div>
+                <div
+                  style="
+                    font-size: 9px;
+                    color: var(--orange-600);
+                    font-family: var(--font-brand);
+                    font-weight: 600;
+                  "
+                >
+                  Kasane
+                </div>
+                <div style="font-size: 9px; color: var(--orange-900)">22 agents</div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><span class="card-title">Distribution by District</span></div>
+            <div style="display: flex; flex-direction: column; gap: 0">
+              <div class="ch-recon-item">
+                <span class="cr-name">Gaborone (South-East)</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 100%; background: var(--orange-400)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--orange-400)">412</span>
+              </div>
+              <div class="ch-recon-item">
+                <span class="cr-name">Francistown (NE)</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 34%; background: var(--blue)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--blue)">142</span>
+              </div>
+              <div class="ch-recon-item">
+                <span class="cr-name">Serowe (Central)</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 21%; background: var(--teal)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--teal)">88</span>
+              </div>
+              <div class="ch-recon-item">
+                <span class="cr-name">Lobatse (Southern)</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 23%; background: var(--amber)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--amber)">94</span>
+              </div>
+              <div class="ch-recon-item">
+                <span class="cr-name">Kanye (Southern)</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 17%; background: var(--orange-200)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--orange-600)">71</span>
+              </div>
+              <div class="ch-recon-item">
+                <span class="cr-name">Palapye (Central)</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 15%; background: var(--teal)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--teal)">61</span>
+              </div>
+              <div class="ch-recon-item">
+                <span class="cr-name">Maun (North-West)</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 12%; background: var(--blue)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--blue)">48</span>
+              </div>
+              <div class="ch-recon-item">
+                <span class="cr-name">Other districts</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 83%; background: var(--sand-200)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--orange-600)">368</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COMPARE MERCHANTS -->
+      <div class="psub" id="psub-compare">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Compare Merchants
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Side-by-side performance, KYC, tier and channel comparison
+          </div>
+        </div>
+        <div
+          style="
+            display: grid;
+            grid-template-columns: 140px repeat(3, 1fr);
+            gap: 0;
+            border: 1px solid var(--sand-200);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            margin-bottom: 16px;
+          "
+        >
+          <!-- Header row -->
+          <div
+            style="
+              background: var(--sand-50);
+              padding: 10px 12px;
+              border-bottom: 1px solid var(--sand-200);
+              border-right: 1px solid var(--sand-200);
+            "
+          ></div>
+          <div
+            style="
+              padding: 12px 14px;
+              border-bottom: 1px solid var(--sand-200);
+              border-right: 1px solid var(--sand-200);
+              text-align: center;
+            "
+          >
+            <div
+              class="m-av"
+              style="
+                background: #fff5ec;
+                color: #e07a0a;
+                margin: 0 auto 6px;
+                width: 36px;
+                height: 36px;
+                font-size: 11px;
+              "
+            >
+              KM
+            </div>
+            <div
+              style="
+                font-size: 12px;
+                font-weight: 600;
+                color: var(--orange-900);
+                font-family: var(--font-brand);
+              "
+            >
+              Kabo Mosimanegape
+            </div>
+            <div style="font-size: 10px; color: var(--orange-600)">Broker · Gaborone</div>
+          </div>
+          <div
+            style="
+              padding: 12px 14px;
+              border-bottom: 1px solid var(--sand-200);
+              border-right: 1px solid var(--sand-200);
+              text-align: center;
+            "
+          >
+            <div
+              class="m-av"
+              style="
+                background: #e1f5ee;
+                color: #0f6e56;
+                margin: 0 auto 6px;
+                width: 36px;
+                height: 36px;
+                font-size: 11px;
+              "
+            >
+              TN
+            </div>
+            <div
+              style="
+                font-size: 12px;
+                font-weight: 600;
+                color: var(--orange-900);
+                font-family: var(--font-brand);
+              "
+            >
+              Tshepho Nkwe
+            </div>
+            <div style="font-size: 10px; color: var(--orange-600)">Aggregator · Francistown</div>
+          </div>
+          <div
+            style="padding: 12px 14px; border-bottom: 1px solid var(--sand-200); text-align: center"
+          >
+            <div
+              class="m-av"
+              style="
+                background: #e6f1fb;
+                color: #185fa5;
+                margin: 0 auto 6px;
+                width: 36px;
+                height: 36px;
+                font-size: 11px;
+              "
+            >
+              LB
+            </div>
+            <div
+              style="
+                font-size: 12px;
+                font-weight: 600;
+                color: var(--orange-900);
+                font-family: var(--font-brand);
+              "
+            >
+              Letlhogonolo Baaitse
+            </div>
+            <div style="font-size: 10px; color: var(--orange-600)">Agent (→ Broker) · Maun</div>
+          </div>
+
+          <!-- Comparison rows -->
+          <div
+            style="
+              background: var(--sand-50);
+              padding: 9px 12px;
+              border-bottom: 1px solid rgba(234, 217, 186, 0.4);
+              border-right: 1px solid var(--sand-200);
+              font-size: 11px;
+              font-weight: 600;
+              color: var(--orange-700);
+              font-family: var(--font-brand);
+            "
+          >
+            MTD Collections
+          </div>
+          <div
+            style="
+              padding: 9px 14px;
+              border-bottom: 1px solid rgba(234, 217, 186, 0.4);
+              border-right: 1px solid rgba(234, 217, 186, 0.4);
+              text-align: center;
+              font-family: var(--font-brand);
+              font-size: 13px;
+              font-weight: 700;
+              color: var(--orange-400);
+            "
+          >
+            BWP 482,400
+          </div>
+          <div
+            style="
+              padding: 9px 14px;
+              border-bottom: 1px solid rgba(234, 217, 186, 0.4);
+              border-right: 1px solid rgba(234, 217, 186, 0.4);
+              text-align: center;
+              font-family: var(--font-brand);
+              font-size: 13px;
+              font-weight: 700;
+              color: var(--teal);
+            "
+          >
+            BWP 391,200
+          </div>
+          <div
+            style="
+              padding: 9px 14px;
+              border-bottom: 1px solid rgba(234, 217, 186, 0.4);
+              text-align: center;
+              font-family: var(--font-brand);
+              font-size: 13px;
+              font-weight: 700;
+              color: var(--blue);
+            "
+          >
+            BWP 274,800
+          </div>
+
+          <div
+            style="
+              background: var(--sand-50);
+              padding: 9px 12px;
+              border-bottom: 1px solid rgba(234, 217, 186, 0.4);
+              border-right: 1px solid var(--sand-200);
+              font-size: 11px;
+              font-weight: 600;
+              color: var(--orange-700);
+              font-family: var(--font-brand);
+            "
+          >
+            Active Policies
+          </div>
+          <div
+            style="
+              padding: 9px 14px;
+              border-bottom: 1px solid rgba(234, 217, 186, 0.4);
+              border-right: 1px solid rgba(234, 217, 186, 0.4);
+              text-align: center;
+              font-size: 12px;
+            "
+          >
+            384
+          </div>
+          <div
+            style="
+              padding: 9px 14px;
+              border-bottom: 1px solid rgba(234, 217, 186, 0.4);
+              border-right: 1px solid rgba(234, 217, 186, 0.4);
+              text-align: center;
+              font-size: 12px;
+              font-weight: 600;
+              color: var(--teal);
+            "
+          >
+            841 ★
+          </div>
+          <div
+            style="
+              padding: 9px 14px;
+              border-bottom: 1px solid rgba(234, 217, 186, 0.4);
+              text-align: center;
+              font-size: 12px;
+            "
+          >
+            184
+          </div>
+
+          <div
+            style="
+              background: var(--sand-50);
+              padding: 9px 12px;
+              border-bottom: 1px solid rgba(234, 217, 186, 0.4);
+              border-right: 1px solid var(--sand-200);
+              font-size: 11px;
+              font-weight: 600;
+              color: var(--orange-700);
+              font-family: var(--font-brand);
+            "
+          >
+            Commission Rate
+          </div>
+          <div
+            style="
+              padding: 9px 14px;
+              border-bottom: 1px solid rgba(234, 217, 186, 0.4);
+              border-right: 1px solid rgba(234, 217, 186, 0.4);
+              text-align: center;
+              font-size: 12px;
+            "
+          >
+            3.5%
+          </div>
+          <div
+            style="
+              padding: 9px 14px;
+              border-bottom: 1px solid rgba(234, 217, 186, 0.4);
+              border-right: 1px solid rgba(234, 217, 186, 0.4);
+              text-align: center;
+              font-size: 12px;
+              font-weight: 600;
+              color: var(--teal);
+            "
+          >
+            4.2% ★
+          </div>
+          <div
+            style="
+              padding: 9px 14px;
+              border-bottom: 1px solid rgba(234, 217, 186, 0.4);
+              text-align: center;
+              font-size: 12px;
+            "
+          >
+            2.5%
+          </div>
+
+          <div
+            style="
+              background: var(--sand-50);
+              padding: 9px 12px;
+              border-bottom: 1px solid rgba(234, 217, 186, 0.4);
+              border-right: 1px solid var(--sand-200);
+              font-size: 11px;
+              font-weight: 600;
+              color: var(--orange-700);
+              font-family: var(--font-brand);
+            "
+          >
+            KYC Status
+          </div>
+          <div
+            style="
+              padding: 9px 14px;
+              border-bottom: 1px solid rgba(234, 217, 186, 0.4);
+              border-right: 1px solid rgba(234, 217, 186, 0.4);
+              text-align: center;
+            "
+          >
+            <span class="pill pill-active" style="font-size: 9px"
+              ><span class="pill-dot"></span>Compliant</span
+            >
+          </div>
+          <div
+            style="
+              padding: 9px 14px;
+              border-bottom: 1px solid rgba(234, 217, 186, 0.4);
+              border-right: 1px solid rgba(234, 217, 186, 0.4);
+              text-align: center;
+            "
+          >
+            <span class="pill pill-active" style="font-size: 9px"
+              ><span class="pill-dot"></span>Compliant</span
+            >
+          </div>
+          <div
+            style="
+              padding: 9px 14px;
+              border-bottom: 1px solid rgba(234, 217, 186, 0.4);
+              text-align: center;
+            "
+          >
+            <span class="pill pill-active" style="font-size: 9px"
+              ><span class="pill-dot"></span>Compliant</span
+            >
+          </div>
+
+          <div
+            style="
+              background: var(--sand-50);
+              padding: 9px 12px;
+              border-bottom: 1px solid rgba(234, 217, 186, 0.4);
+              border-right: 1px solid var(--sand-200);
+              font-size: 11px;
+              font-weight: 600;
+              color: var(--orange-700);
+              font-family: var(--font-brand);
+            "
+          >
+            Risk Score
+          </div>
+          <div
+            style="
+              padding: 9px 14px;
+              border-bottom: 1px solid rgba(234, 217, 186, 0.4);
+              border-right: 1px solid rgba(234, 217, 186, 0.4);
+              text-align: center;
+              font-size: 12px;
+              color: var(--amber);
+            "
+          >
+            12 / 100
+          </div>
+          <div
+            style="
+              padding: 9px 14px;
+              border-bottom: 1px solid rgba(234, 217, 186, 0.4);
+              border-right: 1px solid rgba(234, 217, 186, 0.4);
+              text-align: center;
+              font-size: 12px;
+              color: var(--teal);
+              font-weight: 600;
+            "
+          >
+            6 / 100 ★
+          </div>
+          <div
+            style="
+              padding: 9px 14px;
+              border-bottom: 1px solid rgba(234, 217, 186, 0.4);
+              text-align: center;
+              font-size: 12px;
+              color: var(--teal);
+            "
+          >
+            8 / 100
+          </div>
+
+          <div
+            style="
+              background: var(--sand-50);
+              padding: 9px 12px;
+              border-right: 1px solid var(--sand-200);
+              font-size: 11px;
+              font-weight: 600;
+              color: var(--orange-700);
+              font-family: var(--font-brand);
+            "
+          >
+            Tier Upgrade
+          </div>
+          <div
+            style="
+              padding: 9px 14px;
+              border-right: 1px solid rgba(234, 217, 186, 0.4);
+              text-align: center;
+              font-size: 11px;
+              color: var(--amber);
+            "
+          >
+            Eligible: Aggregator
+          </div>
+          <div
+            style="
+              padding: 9px 14px;
+              border-right: 1px solid rgba(234, 217, 186, 0.4);
+              text-align: center;
+              font-size: 11px;
+              color: var(--teal);
+            "
+          >
+            Eligible: Partner
+          </div>
+          <div
+            style="
+              padding: 9px 14px;
+              text-align: center;
+              font-size: 11px;
+              color: var(--orange-400);
+              font-weight: 500;
+            "
+          >
+            Pending: Broker
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- /prof-content -->
+  </div>
+  <!-- /prof-layout -->
+</div>

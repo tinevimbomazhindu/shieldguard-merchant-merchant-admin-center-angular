@@ -1,0 +1,2111 @@
+<div class="view active" id="view-bulk">
+  <div class="page-header">
+    <div>
+      <div class="page-title">Bulk Upload Center</div>
+      <div class="page-sub">
+        28 March 2026 &nbsp;·&nbsp; 3 files processed today &nbsp;·&nbsp; 5,881 records posted
+      </div>
+    </div>
+    <div class="header-btns">
+      <button class="btn btn-outline" (click)="switchBulk('templates')">Templates</button>
+      <button class="btn btn-primary" (click)="switchBulk('upload')">+ New Upload</button>
+    </div>
+  </div>
+
+  <div class="bulk-layout">
+    <!-- Sub-navigation -->
+    <div class="bulk-subnav">
+      <span class="bulk-subnav-label">Bulk Center</span>
+      <a class="bsn-item active" id="bsn-overview" (click)="switchBulk('overview')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <rect x=".5" y=".5" width="5" height="5" rx="1" fill="currentColor" />
+          <rect x="7.5" y=".5" width="5" height="5" rx="1" fill="currentColor" opacity=".5" />
+          <rect x=".5" y="7.5" width="5" height="5" rx="1" fill="currentColor" opacity=".5" />
+          <rect x="7.5" y="7.5" width="5" height="5" rx="1" fill="currentColor" opacity=".5" />
+        </svg>
+        Overview
+      </a>
+      <div class="bsn-divider"></div>
+      <span class="bulk-subnav-label">Upload</span>
+      <a class="bsn-item" id="bsn-upload" (click)="switchBulk('upload')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <path
+            d="M6.5 9V3M4 5.5l2.5-2.5L9 5.5"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path d="M2 10.5h9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+        </svg>
+        New Upload
+      </a>
+      <a class="bsn-item" id="bsn-mapping" (click)="switchBulk('mapping')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <path
+            d="M1.5 3h4M7.5 3h4M1.5 6.5h4M7.5 6.5h4M1.5 10h4M7.5 10h4"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+          <path
+            d="M5.5 3h2M5.5 6.5h2M5.5 10h2"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+            stroke-dasharray="1.5 1"
+          />
+        </svg>
+        Field Mapping
+      </a>
+      <a class="bsn-item" id="bsn-validation" (click)="switchBulk('validation')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <circle cx="6.5" cy="6.5" r="5.5" stroke="currentColor" stroke-width="1.2" />
+          <path
+            d="M4.5 6.5l1.5 1.5 2.5-2.5"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        Validation Rules
+      </a>
+      <div class="bsn-divider"></div>
+      <span class="bulk-subnav-label">Queue &amp; History</span>
+      <a class="bsn-item" id="bsn-queue" (click)="switchBulk('queue')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <circle cx="6.5" cy="6.5" r="5.5" stroke="currentColor" stroke-width="1.2" />
+          <path
+            d="M6.5 4v2.5L8 8"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+        </svg>
+        Processing Queue
+        <span class="bsn-badge">2</span>
+      </a>
+      <a class="bsn-item" id="bsn-history" (click)="switchBulk('history')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <rect
+            x="1.5"
+            y="2"
+            width="10"
+            height="9"
+            rx="1.2"
+            stroke="currentColor"
+            stroke-width="1.2"
+          />
+          <path
+            d="M4 5.5h5M4 7.5h3"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+        </svg>
+        Upload History
+      </a>
+      <a class="bsn-item" id="bsn-errors" (click)="switchBulk('errors')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <circle cx="6.5" cy="6.5" r="5.5" stroke="currentColor" stroke-width="1.2" />
+          <path
+            d="M6.5 4v2.5M6.5 8.5v.5"
+            stroke="currentColor"
+            stroke-width="1.3"
+            stroke-linecap="round"
+          />
+        </svg>
+        Error Review
+        <span class="bsn-badge">44</span>
+      </a>
+      <div class="bsn-divider"></div>
+      <span class="bulk-subnav-label">Tools</span>
+      <a class="bsn-item" id="bsn-templates" (click)="switchBulk('templates')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <rect
+            x="1.5"
+            y="1.5"
+            width="10"
+            height="10"
+            rx="1.2"
+            stroke="currentColor"
+            stroke-width="1.2"
+          />
+          <path
+            d="M4 4.5h5M4 6.5h3"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+        </svg>
+        Templates
+      </a>
+      <a class="bsn-item" id="bsn-schedule" (click)="switchBulk('schedule')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <rect
+            x="1.5"
+            y="2.5"
+            width="10"
+            height="9"
+            rx="1.2"
+            stroke="currentColor"
+            stroke-width="1.2"
+          />
+          <path
+            d="M4.5 1.5v2M8.5 1.5v2M1.5 6h10"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+        </svg>
+        Scheduled Uploads
+      </a>
+    </div>
+
+    <!-- Sub-pages -->
+    <div class="bulk-content">
+      <!-- OVERVIEW -->
+      <div class="bsub active" id="bsub-overview">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Bulk Upload Overview — 28 March 2026
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Summary of all batch file activity, processing status and data quality
+          </div>
+        </div>
+
+        <div class="rmetric-strip">
+          <div class="rmetric c-teal" (click)="switchBulk('history')">
+            <div class="rmetric-lbl">Files Today</div>
+            <div class="rmetric-val" style="color: var(--teal)">3</div>
+            <div class="rmetric-sub">5,881 records posted</div>
+          </div>
+          <div class="rmetric c-orange" (click)="switchBulk('queue')">
+            <div class="rmetric-lbl">In Queue</div>
+            <div class="rmetric-val" style="color: var(--orange-400)">2</div>
+            <div class="rmetric-sub warn">Processing now</div>
+          </div>
+          <div class="rmetric c-red" (click)="switchBulk('errors')">
+            <div class="rmetric-lbl">Total Errors</div>
+            <div class="rmetric-val" style="color: var(--red)">44</div>
+            <div class="rmetric-sub neg">Across 3 files</div>
+          </div>
+          <div class="rmetric c-blue" (click)="switchBulk('history')">
+            <div class="rmetric-lbl">Post Rate</div>
+            <div class="rmetric-val" style="color: var(--blue)">99.3%</div>
+            <div class="rmetric-sub">5,837 / 5,881</div>
+          </div>
+          <div class="rmetric c-amber" (click)="switchBulk('schedule')">
+            <div class="rmetric-lbl">Scheduled Today</div>
+            <div class="rmetric-val" style="color: var(--amber)">4</div>
+            <div class="rmetric-sub warn">Next at 16:00</div>
+          </div>
+        </div>
+
+        <div class="two-col" style="margin-bottom: 16px">
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Today's File Activity</span
+              ><button class="card-action" (click)="switchBulk('history')">Full history →</button>
+            </div>
+            <div class="run-timeline">
+              <div class="run-item">
+                <div class="run-dot run"></div>
+                <div class="run-info">
+                  <div class="run-name">LB_collections.csv — Processing</div>
+                  <div class="run-meta">Letlhogonolo Baaitse · 921 records · 882 posted so far</div>
+                </div>
+                <div class="run-right">
+                  <div class="run-rate" style="color: var(--blue)">95.8%</div>
+                  <div style="font-size: 10px; color: var(--orange-600)">39 errors</div>
+                </div>
+              </div>
+              <div class="run-item">
+                <div class="run-dot warn"></div>
+                <div class="run-info">
+                  <div class="run-name">TN_Mar2026_v2.xlsx — Partial</div>
+                  <div class="run-meta">Tshepho Nkwe Funeral · 3,120 records</div>
+                </div>
+                <div class="run-right">
+                  <div class="run-rate" style="color: var(--amber)">99.9%</div>
+                  <div style="font-size: 10px; color: var(--orange-600)">2 errors</div>
+                </div>
+              </div>
+              <div class="run-item">
+                <div class="run-dot ok"></div>
+                <div class="run-info">
+                  <div class="run-name">BTLF_KM_20260328.csv — Complete</div>
+                  <div class="run-meta">Kabo Mosimanegape · 1,842 records</div>
+                </div>
+                <div class="run-right">
+                  <div class="run-rate" style="color: var(--teal)">99.8%</div>
+                  <div style="font-size: 10px; color: var(--orange-600)">3 errors</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Error Breakdown — Today</span
+              ><button class="card-action" (click)="switchBulk('errors')">Review errors →</button>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 0">
+              <div class="ch-recon-item">
+                <span class="cr-name">Policy not found</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 50%; background: var(--red)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--red)">22</span>
+              </div>
+              <div class="ch-recon-item">
+                <span class="cr-name">Amount out of range</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 25%; background: var(--amber)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--amber)">11</span>
+              </div>
+              <div class="ch-recon-item">
+                <span class="cr-name">Duplicate reference</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 16%; background: var(--orange-400)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--orange-400)">7</span>
+              </div>
+              <div class="ch-recon-item">
+                <span class="cr-name">Invalid date format</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 9%; background: var(--blue)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--blue)">4</span>
+              </div>
+            </div>
+            <div style="margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--sand-200)">
+              <div class="mini-row">
+                <span class="mini-k">Auto-correctable errors</span
+                ><span class="mini-v" style="color: var(--teal)">11</span>
+              </div>
+              <div class="mini-row">
+                <span class="mini-k">Require manual fix</span
+                ><span class="mini-v" style="color: var(--amber)">33</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><span class="card-title">7-Day Upload Volume</span></div>
+          <div
+            style="display: flex; align-items: flex-end; gap: 6px; height: 72px; margin-bottom: 6px"
+          >
+            <div
+              style="
+                flex: 1;
+                border-radius: 3px 3px 0 0;
+                background: var(--orange-200);
+                height: 60%;
+              "
+            ></div>
+            <div
+              style="
+                flex: 1;
+                border-radius: 3px 3px 0 0;
+                background: var(--orange-400);
+                opacity: 0.8;
+                height: 78%;
+              "
+            ></div>
+            <div
+              style="flex: 1; border-radius: 3px 3px 0 0; background: var(--sand-200); height: 42%"
+            ></div>
+            <div
+              style="
+                flex: 1;
+                border-radius: 3px 3px 0 0;
+                background: var(--orange-400);
+                opacity: 0.8;
+                height: 91%;
+              "
+            ></div>
+            <div
+              style="
+                flex: 1;
+                border-radius: 3px 3px 0 0;
+                background: var(--orange-200);
+                height: 55%;
+              "
+            ></div>
+            <div
+              style="
+                flex: 1;
+                border-radius: 3px 3px 0 0;
+                background: var(--orange-400);
+                opacity: 0.9;
+                height: 85%;
+              "
+            ></div>
+            <div
+              style="flex: 1; border-radius: 3px 3px 0 0; background: var(--teal); height: 100%"
+            ></div>
+          </div>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 10px">
+            <span style="font-size: 9px; color: var(--orange-600); font-family: var(--font-brand)"
+              >Mon</span
+            >
+            <span style="font-size: 9px; color: var(--orange-600); font-family: var(--font-brand)"
+              >Tue</span
+            >
+            <span style="font-size: 9px; color: var(--orange-600); font-family: var(--font-brand)"
+              >Wed</span
+            >
+            <span style="font-size: 9px; color: var(--orange-600); font-family: var(--font-brand)"
+              >Thu</span
+            >
+            <span style="font-size: 9px; color: var(--orange-600); font-family: var(--font-brand)"
+              >Fri</span
+            >
+            <span style="font-size: 9px; color: var(--orange-600); font-family: var(--font-brand)"
+              >Sat</span
+            >
+            <span
+              style="
+                font-size: 9px;
+                color: var(--teal);
+                font-weight: 600;
+                font-family: var(--font-brand);
+              "
+              >Today</span
+            >
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px">
+            <div>
+              <div class="stat-label">7d files</div>
+              <div
+                style="
+                  font-family: var(--font-brand);
+                  font-size: 15px;
+                  font-weight: 700;
+                  color: var(--orange-900);
+                "
+              >
+                18
+              </div>
+            </div>
+            <div>
+              <div class="stat-label">7d records</div>
+              <div
+                style="
+                  font-family: var(--font-brand);
+                  font-size: 15px;
+                  font-weight: 700;
+                  color: var(--orange-900);
+                "
+              >
+                41,284
+              </div>
+            </div>
+            <div>
+              <div class="stat-label">7d post rate</div>
+              <div
+                style="
+                  font-family: var(--font-brand);
+                  font-size: 15px;
+                  font-weight: 700;
+                  color: var(--teal);
+                "
+              >
+                99.1%
+              </div>
+            </div>
+            <div>
+              <div class="stat-label">7d errors</div>
+              <div
+                style="
+                  font-family: var(--font-brand);
+                  font-size: 15px;
+                  font-weight: 700;
+                  color: var(--amber);
+                "
+              >
+                372
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NEW UPLOAD -->
+      <div class="bsub" id="bsub-upload">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            New Bulk Upload
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Upload a batch collection file for automated validation and posting
+          </div>
+        </div>
+
+        <div class="two-col" style="margin-bottom: 16px">
+          <div class="card">
+            <div class="card-head"><span class="card-title">File Upload</span></div>
+            <div
+              class="dropzone"
+              style="margin-bottom: 16px"
+              (click)="showToast('File browser opened — select CSV, XLSX or TXT', 'warning')"
+            >
+              <div class="dropzone-icon">📤</div>
+              <div class="dropzone-title">Drop file here or click to browse</div>
+              <div class="dropzone-sub">CSV · XLSX · TXT · up to 50MB per file</div>
+            </div>
+
+            <div class="upload-progress-wrap">
+              <div class="up-file">
+                <div class="up-icon">📄</div>
+                <div class="up-info">
+                  <div class="up-name">LB_collections_v3.csv</div>
+                  <div class="up-size">2.4 MB · 921 rows detected</div>
+                  <div class="up-bar-wrap"><div class="up-bar" style="width: 68%"></div></div>
+                </div>
+                <div class="up-status" style="color: var(--blue)">68%</div>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">Merchant</label>
+                <select class="form-select">
+                  <option>Select merchant…</option>
+                  <option>Kabo Mosimanegape</option>
+                  <option>Tshepho Nkwe Funeral</option>
+                  <option>Letlhogonolo Baaitse</option>
+                  <option>Segametsi Retail Hub</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Collection Period</label
+                ><input class="form-input" type="month" value="2026-03" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Channel</label>
+                <select class="form-select">
+                  <option>Auto-detect from file</option>
+                  <option>Orange Money</option>
+                  <option>MyZaka</option>
+                  <option>Bank EFT</option>
+                  <option>Cash</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Payment Type Override</label>
+                <select class="form-select">
+                  <option>Use file values</option>
+                  <option>Force: Full payment</option>
+                  <option>Force: Partial</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Duplicate Handling</label>
+                <select class="form-select">
+                  <option>Flag &amp; hold for review</option>
+                  <option>Auto-reject duplicates</option>
+                  <option>Allow with warning</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Post on Completion</label>
+                <select class="form-select">
+                  <option>Auto-post if 0 errors</option>
+                  <option>Always require approval</option>
+                  <option>Post if error rate &lt; 1%</option>
+                </select>
+              </div>
+            </div>
+            <div style="display: flex; gap: 8px">
+              <button class="btn btn-outline" (click)="switchBulk('validation')">
+                Validate Only
+              </button>
+              <button
+                class="btn btn-primary"
+                (click)="showToast('Upload started — validating 921 records…', 'success')"
+              >
+                Upload &amp; Validate
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><span class="card-title">Pre-upload Checklist</span></div>
+            <div class="val-step">
+              <div class="val-icon vi-ok">✓</div>
+              <div>
+                <div class="val-label">File format supported</div>
+                <div class="val-detail">CSV detected — UTF-8 encoding confirmed</div>
+              </div>
+            </div>
+            <div class="val-step">
+              <div class="val-icon vi-ok">✓</div>
+              <div>
+                <div class="val-label">Header row detected</div>
+                <div class="val-detail">8 columns found — mapping available</div>
+              </div>
+            </div>
+            <div class="val-step">
+              <div class="val-icon vi-ok">✓</div>
+              <div>
+                <div class="val-label">Record count</div>
+                <div class="val-detail">921 data rows detected (excl. header)</div>
+              </div>
+            </div>
+            <div class="val-step">
+              <div class="val-icon vi-warn">!</div>
+              <div>
+                <div class="val-label">Merchant not selected</div>
+                <div class="val-detail">Select a merchant to validate portfolio ownership</div>
+              </div>
+            </div>
+            <div class="val-step">
+              <div class="val-icon vi-skip">—</div>
+              <div>
+                <div class="val-label">Duplicate pre-scan</div>
+                <div class="val-detail">Will run once merchant is selected</div>
+              </div>
+            </div>
+            <div class="val-step">
+              <div class="val-icon vi-ok">✓</div>
+              <div>
+                <div class="val-label">File size within limit</div>
+                <div class="val-detail">2.4 MB — well within 50 MB limit</div>
+              </div>
+            </div>
+            <div
+              style="
+                margin-top: 12px;
+                padding: 10px 12px;
+                background: var(--amber-bg);
+                border-radius: var(--radius-md);
+                font-size: 11.5px;
+                color: var(--amber);
+                font-weight: 500;
+              "
+            >
+              1 warning — select a merchant to proceed to full validation
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FIELD MAPPING -->
+      <div class="bsub" id="bsub-mapping">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Field Mapping
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Map columns from your file to BotswanaLife system fields — saved per merchant
+          </div>
+        </div>
+
+        <div class="two-col" style="margin-bottom: 16px">
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Column Mapping — LB_collections_v3.csv</span>
+              <button
+                class="card-action"
+                (click)="showToast('Mapping saved for Letlhogonolo Baaitse', 'success')"
+              >
+                Save mapping →
+              </button>
+            </div>
+            <div
+              style="
+                display: grid;
+                grid-template-columns: 1fr 20px 1fr;
+                gap: 6px;
+                margin-bottom: 8px;
+                padding-bottom: 8px;
+                border-bottom: 1px solid var(--sand-200);
+              "
+            >
+              <div
+                style="
+                  font-size: 9.5px;
+                  font-weight: 600;
+                  color: var(--orange-600);
+                  font-family: var(--font-brand);
+                  letter-spacing: 0.5px;
+                  text-transform: uppercase;
+                "
+              >
+                Your file column
+              </div>
+              <div></div>
+              <div
+                style="
+                  font-size: 9.5px;
+                  font-weight: 600;
+                  color: var(--orange-600);
+                  font-family: var(--font-brand);
+                  letter-spacing: 0.5px;
+                  text-transform: uppercase;
+                "
+              >
+                System field
+              </div>
+            </div>
+            <div class="map-row">
+              <div class="map-col map-source">POLICY_REF</div>
+              <div class="map-arrow">→</div>
+              <div class="map-col map-target">PolicyNumber ✓</div>
+            </div>
+            <div class="map-row">
+              <div class="map-col map-source">AMOUNT_PAID</div>
+              <div class="map-arrow">→</div>
+              <div class="map-col map-target">PremiumAmount ✓</div>
+            </div>
+            <div class="map-row">
+              <div class="map-col map-source">COLL_DATE</div>
+              <div class="map-arrow">→</div>
+              <div class="map-col map-target">CollectionDate ✓</div>
+            </div>
+            <div class="map-row">
+              <div class="map-col map-source">MERCHANT_ID</div>
+              <div class="map-arrow">→</div>
+              <div class="map-col map-target">MerchantID ✓</div>
+            </div>
+            <div class="map-row">
+              <div class="map-col map-source">PAY_CHANNEL</div>
+              <div class="map-arrow">→</div>
+              <div class="map-col map-target">Channel ✓</div>
+            </div>
+            <div class="map-row">
+              <div class="map-col map-source">MOBILE_REF</div>
+              <div class="map-arrow">→</div>
+              <div class="map-col map-target">ExternalReference ✓</div>
+            </div>
+            <div class="map-row">
+              <div class="map-col map-source" style="color: var(--amber)">PAY_TYPE</div>
+              <div class="map-arrow" style="color: var(--amber)">?</div>
+              <select
+                class="form-select map-col"
+                style="background: var(--amber-bg); border-color: var(--amber); color: var(--amber)"
+              >
+                <option>— select field —</option>
+                <option>PaymentType</option>
+                <option>Notes</option>
+                <option>Ignore column</option>
+              </select>
+            </div>
+            <div class="map-row">
+              <div class="map-col map-source" style="color: var(--red)">AGENT_CODE</div>
+              <div class="map-arrow" style="color: var(--red)">✕</div>
+              <select
+                class="form-select map-col"
+                style="background: var(--red-bg); border-color: var(--red); color: var(--red-dark)"
+              >
+                <option>— no match found —</option>
+                <option>AgentCode</option>
+                <option>Notes</option>
+                <option>Ignore column</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Saved Mappings</span
+              ><button
+                class="card-action"
+                (click)="showToast('New mapping template created', 'success')"
+              >
+                + New template
+              </button>
+            </div>
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>Template Name</th>
+                  <th>Merchant</th>
+                  <th>Columns</th>
+                  <th>Last Used</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr (click)="showToast('Mapping loaded for Kabo Mosimanegape', 'success')">
+                  <td style="font-size: 12px; font-weight: 500">Standard KM Format</td>
+                  <td style="font-size: 11px">Kabo Mosimanegape</td>
+                  <td style="font-size: 11px; text-align: center">7</td>
+                  <td style="font-size: 11px; color: var(--orange-600)">Today</td>
+                  <td>
+                    <button
+                      class="btn btn-outline"
+                      style="font-size: 10px; padding: 4px 8px"
+                      (click)="$event.stopPropagation(); showToast('KM mapping loaded', 'success')"
+                    >
+                      Load
+                    </button>
+                  </td>
+                </tr>
+                <tr (click)="showToast('Mapping loaded for Tshepho Nkwe', 'success')">
+                  <td style="font-size: 12px; font-weight: 500">TN Funeral XLSX</td>
+                  <td style="font-size: 11px">Tshepho Nkwe Funeral</td>
+                  <td style="font-size: 11px; text-align: center">8</td>
+                  <td style="font-size: 11px; color: var(--orange-600)">Today</td>
+                  <td>
+                    <button
+                      class="btn btn-outline"
+                      style="font-size: 10px; padding: 4px 8px"
+                      (click)="$event.stopPropagation(); showToast('TN mapping loaded', 'success')"
+                    >
+                      Load
+                    </button>
+                  </td>
+                </tr>
+                <tr (click)="showToast('Mapping loaded for Segametsi Retail', 'success')">
+                  <td style="font-size: 12px; font-weight: 500">Retail Hub CSV v2</td>
+                  <td style="font-size: 11px">Segametsi Retail Hub</td>
+                  <td style="font-size: 11px; text-align: center">6</td>
+                  <td style="font-size: 11px; color: var(--orange-600)">27 Mar</td>
+                  <td>
+                    <button
+                      class="btn btn-outline"
+                      style="font-size: 10px; padding: 4px 8px"
+                      (click)="$event.stopPropagation(); showToast('SR mapping loaded', 'success')"
+                    >
+                      Load
+                    </button>
+                  </td>
+                </tr>
+                <tr (click)="showToast('Generic mapping loaded', 'success')">
+                  <td style="font-size: 12px; font-weight: 500">BotswanaLife Standard</td>
+                  <td style="font-size: 11px">All merchants</td>
+                  <td style="font-size: 11px; text-align: center">6</td>
+                  <td style="font-size: 11px; color: var(--orange-600)">25 Mar</td>
+                  <td>
+                    <button
+                      class="btn btn-outline"
+                      style="font-size: 10px; padding: 4px 8px"
+                      (click)="
+                        $event.stopPropagation(); showToast('Standard mapping loaded', 'success')
+                      "
+                    >
+                      Load
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- VALIDATION RULES -->
+      <div class="bsub" id="bsub-validation">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Validation Rules Engine
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Configure which checks run on every uploaded file and what happens when they fail
+          </div>
+        </div>
+
+        <div class="two-col" style="margin-bottom: 16px">
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Active Validation Rules</span
+              ><button class="card-action" (click)="showToast('Rules saved', 'success')">
+                Save changes →
+              </button>
+            </div>
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>Rule</th>
+                  <th>Severity</th>
+                  <th>On Fail</th>
+                  <th>Active</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="font-size: 12px; font-weight: 500">Policy must exist in system</td>
+                  <td><span class="exc-type-tag et-missing">Critical</span></td>
+                  <td style="font-size: 11px; color: var(--red)">Reject row</td>
+                  <td style="text-align: center">
+                    <input type="checkbox" checked (click)="showToast('Rule toggled', 'warning')" />
+                  </td>
+                </tr>
+                <tr>
+                  <td style="font-size: 12px; font-weight: 500">Policy must be active/in-force</td>
+                  <td><span class="exc-type-tag et-missing">Critical</span></td>
+                  <td style="font-size: 11px; color: var(--red)">Reject row</td>
+                  <td style="text-align: center">
+                    <input type="checkbox" checked (click)="showToast('Rule toggled', 'warning')" />
+                  </td>
+                </tr>
+                <tr>
+                  <td style="font-size: 12px; font-weight: 500">Amount ≥ BWP 10</td>
+                  <td><span class="exc-type-tag et-missing">Critical</span></td>
+                  <td style="font-size: 11px; color: var(--red)">Reject row</td>
+                  <td style="text-align: center">
+                    <input type="checkbox" checked (click)="showToast('Rule toggled', 'warning')" />
+                  </td>
+                </tr>
+                <tr>
+                  <td style="font-size: 12px; font-weight: 500">Amount ≤ BWP 500,000</td>
+                  <td><span class="exc-type-tag et-missing">Critical</span></td>
+                  <td style="font-size: 11px; color: var(--red)">Reject row</td>
+                  <td style="text-align: center">
+                    <input type="checkbox" checked (click)="showToast('Rule toggled', 'warning')" />
+                  </td>
+                </tr>
+                <tr>
+                  <td style="font-size: 12px; font-weight: 500">Date is valid &amp; not future</td>
+                  <td><span class="exc-type-tag et-short">Warning</span></td>
+                  <td style="font-size: 11px; color: var(--amber)">Flag row</td>
+                  <td style="text-align: center">
+                    <input type="checkbox" checked (click)="showToast('Rule toggled', 'warning')" />
+                  </td>
+                </tr>
+                <tr>
+                  <td style="font-size: 12px; font-weight: 500">
+                    Duplicate detection (policy+date+amount)
+                  </td>
+                  <td><span class="exc-type-tag et-short">Warning</span></td>
+                  <td style="font-size: 11px; color: var(--amber)">Hold for review</td>
+                  <td style="text-align: center">
+                    <input type="checkbox" checked (click)="showToast('Rule toggled', 'warning')" />
+                  </td>
+                </tr>
+                <tr>
+                  <td style="font-size: 12px; font-weight: 500">Merchant owns policy</td>
+                  <td><span class="exc-type-tag et-missing">Critical</span></td>
+                  <td style="font-size: 11px; color: var(--red)">Reject row</td>
+                  <td style="text-align: center">
+                    <input type="checkbox" checked (click)="showToast('Rule toggled', 'warning')" />
+                  </td>
+                </tr>
+                <tr>
+                  <td style="font-size: 12px; font-weight: 500">
+                    AML threshold check (&gt; BWP 10,000)
+                  </td>
+                  <td><span class="exc-type-tag et-dup">Info</span></td>
+                  <td style="font-size: 11px; color: var(--orange-600)">Flag for review</td>
+                  <td style="text-align: center">
+                    <input type="checkbox" checked (click)="showToast('Rule toggled', 'warning')" />
+                  </td>
+                </tr>
+                <tr>
+                  <td style="font-size: 12px; font-weight: 500">
+                    Channel matches merchant profile
+                  </td>
+                  <td><span class="exc-type-tag et-short">Warning</span></td>
+                  <td style="font-size: 11px; color: var(--amber)">Flag row</td>
+                  <td style="text-align: center">
+                    <input type="checkbox" (click)="showToast('Rule toggled', 'warning')" />
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><span class="card-title">Auto-Correction Settings</span></div>
+            <div class="info-box" style="margin-bottom: 12px">
+              Auto-corrections fix common, low-risk issues without manual intervention. They are
+              logged in the audit trail.
+            </div>
+            <div class="val-step">
+              <div class="val-icon vi-ok">✓</div>
+              <div>
+                <div class="val-label">Date format normalisation</div>
+                <div class="val-detail">DD/MM/YYYY and YYYYMMDD auto-converted to ISO</div>
+              </div>
+            </div>
+            <div class="val-step">
+              <div class="val-icon vi-ok">✓</div>
+              <div>
+                <div class="val-label">Amount decimal normalisation</div>
+                <div class="val-detail">Commas as decimal separators auto-converted</div>
+              </div>
+            </div>
+            <div class="val-step">
+              <div class="val-icon vi-ok">✓</div>
+              <div>
+                <div class="val-label">Policy number padding</div>
+                <div class="val-detail">BL-XXXX auto-padded to 6-digit standard</div>
+              </div>
+            </div>
+            <div class="val-step">
+              <div class="val-icon vi-warn">!</div>
+              <div>
+                <div class="val-label">Channel name normalisation</div>
+                <div class="val-detail">"orange money", "OM" etc mapped to canonical values</div>
+              </div>
+            </div>
+            <div class="val-step">
+              <div class="val-icon vi-skip">—</div>
+              <div>
+                <div class="val-label">Merchant ID lookup by name</div>
+                <div class="val-detail">Disabled — requires exact MerchantID in file</div>
+              </div>
+            </div>
+            <div style="margin-top: 12px">
+              <button
+                class="btn btn-outline"
+                (click)="showToast('Auto-correction settings saved', 'success')"
+              >
+                Save Auto-correction Config
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROCESSING QUEUE -->
+      <div class="bsub" id="bsub-queue">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Processing Queue
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Files currently being validated, processed or awaiting approval before posting
+          </div>
+        </div>
+
+        <div class="rmetric-strip">
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">Processing Now</div>
+            <div class="rmetric-val" style="color: var(--blue)">1</div>
+            <div class="rmetric-sub">LB_collections_v3.csv</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">Awaiting Approval</div>
+            <div class="rmetric-val" style="color: var(--amber)">1</div>
+            <div class="rmetric-sub warn">TN_Mar2026_v2.xlsx</div>
+          </div>
+          <div class="rmetric c-orange">
+            <div class="rmetric-lbl">Scheduled</div>
+            <div class="rmetric-val" style="color: var(--orange-400)">4</div>
+            <div class="rmetric-sub">Next at 16:00</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Avg Processing Time</div>
+            <div class="rmetric-val" style="color: var(--teal)">4.2m</div>
+            <div class="rmetric-sub">Per 1,000 records</div>
+          </div>
+          <div class="rmetric c-red">
+            <div class="rmetric-lbl">Stalled / Errored</div>
+            <div class="rmetric-val" style="color: var(--red)">0</div>
+            <div class="rmetric-sub">All clear</div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom: 16px">
+          <div class="card-head"><span class="card-title">Active &amp; Pending Jobs</span></div>
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>File</th>
+                <th>Merchant</th>
+                <th>Records</th>
+                <th>Progress</th>
+                <th>Stage</th>
+                <th>ETA</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="font-size: 11px; font-family: var(--font-brand)">
+                  LB_collections_v3.csv
+                </td>
+                <td style="font-size: 12px">Letlhogonolo Baaitse</td>
+                <td style="font-size: 12px">921</td>
+                <td>
+                  <div style="display: flex; align-items: center; gap: 8px">
+                    <div
+                      style="
+                        flex: 1;
+                        height: 6px;
+                        background: var(--sand-100);
+                        border-radius: 3px;
+                        overflow: hidden;
+                      "
+                    >
+                      <div
+                        style="
+                          width: 68%;
+                          height: 100%;
+                          background: var(--blue);
+                          border-radius: 3px;
+                        "
+                      ></div>
+                    </div>
+                    <span
+                      style="
+                        font-size: 11px;
+                        font-family: var(--font-brand);
+                        color: var(--blue);
+                        font-weight: 600;
+                      "
+                      >68%</span
+                    >
+                  </div>
+                </td>
+                <td>
+                  <span
+                    class="pill"
+                    style="background: var(--blue-bg); color: var(--blue-dark); font-size: 10px"
+                    ><span class="pill-dot" style="background: var(--blue)"></span>Posting</span
+                  >
+                </td>
+                <td style="font-size: 11px; color: var(--orange-600)">~1 min</td>
+                <td>
+                  <button
+                    class="btn btn-danger"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="showToast('Job paused — 626 records already posted', 'warning')"
+                  >
+                    Pause
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td style="font-size: 11px; font-family: var(--font-brand)">TN_Mar2026_v2.xlsx</td>
+                <td style="font-size: 12px">Tshepho Nkwe Funeral</td>
+                <td style="font-size: 12px">3,120</td>
+                <td>
+                  <div style="display: flex; align-items: center; gap: 8px">
+                    <div
+                      style="
+                        flex: 1;
+                        height: 6px;
+                        background: var(--sand-100);
+                        border-radius: 3px;
+                        overflow: hidden;
+                      "
+                    >
+                      <div
+                        style="
+                          width: 100%;
+                          height: 100%;
+                          background: var(--amber);
+                          border-radius: 3px;
+                        "
+                      ></div>
+                    </div>
+                    <span
+                      style="
+                        font-size: 11px;
+                        font-family: var(--font-brand);
+                        color: var(--amber);
+                        font-weight: 600;
+                      "
+                      >100%</span
+                    >
+                  </div>
+                </td>
+                <td>
+                  <span class="pill pill-pending" style="font-size: 10px"
+                    ><span class="pill-dot"></span>Awaiting approval</span
+                  >
+                </td>
+                <td style="font-size: 11px; color: var(--orange-600)">Held</td>
+                <td style="display: flex; gap: 4px">
+                  <button
+                    class="btn btn-primary"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="showToast('3,118 records posted — 2 errors held', 'success')"
+                  >
+                    Approve</button
+                  ><button
+                    class="btn btn-outline"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="switchBulk('errors')"
+                  >
+                    Errors
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Upcoming Scheduled Jobs</span
+            ><button class="card-action" (click)="switchBulk('schedule')">Manage schedule →</button>
+          </div>
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Scheduled Time</th>
+                <th>File Source</th>
+                <th>Merchant</th>
+                <th>Expected Records</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="font-size: 11px; color: var(--orange-600)">Today 16:00</td>
+                <td style="font-size: 11px">SFTP: /incoming/KM_daily.csv</td>
+                <td style="font-size: 12px">Kabo Mosimanegape</td>
+                <td style="font-size: 12px">~1,800</td>
+                <td>
+                  <button
+                    class="btn btn-outline"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="showToast('Scheduled job cancelled', 'error')"
+                  >
+                    Cancel
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td style="font-size: 11px; color: var(--orange-600)">Today 18:00</td>
+                <td style="font-size: 11px">SFTP: /incoming/SR_eod.xlsx</td>
+                <td style="font-size: 12px">Segametsi Retail Hub</td>
+                <td style="font-size: 12px">~400</td>
+                <td>
+                  <button
+                    class="btn btn-outline"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="showToast('Scheduled job cancelled', 'error')"
+                  >
+                    Cancel
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td style="font-size: 11px; color: var(--orange-600)">29 Mar 02:00</td>
+                <td style="font-size: 11px">Email attachment auto-collect</td>
+                <td style="font-size: 12px">Tshepho Nkwe Funeral</td>
+                <td style="font-size: 12px">~3,000</td>
+                <td>
+                  <button
+                    class="btn btn-outline"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="showToast('Scheduled job cancelled', 'error')"
+                  >
+                    Cancel
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- UPLOAD HISTORY -->
+      <div class="bsub" id="bsub-history">
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+          "
+        >
+          <div>
+            <div
+              style="
+                font-family: var(--font-brand);
+                font-size: 14px;
+                font-weight: 600;
+                color: var(--orange-900);
+                margin-bottom: 2px;
+              "
+            >
+              Upload History
+            </div>
+            <div style="font-size: 11px; color: var(--orange-600)">
+              Full audit log of all batch files uploaded — last 30 days
+            </div>
+          </div>
+          <button
+            class="btn btn-outline"
+            (click)="showToast('Upload history exported to CSV', 'success')"
+          >
+            Export history
+          </button>
+        </div>
+
+        <div style="display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap">
+          <span class="tag active" (click)="filterBulkHistory($any($event.currentTarget), 'all')"
+            >All (18)</span
+          >
+          <span class="tag" (click)="filterBulkHistory($any($event.currentTarget), 'complete')"
+            >Complete (14)</span
+          >
+          <span class="tag" (click)="filterBulkHistory($any($event.currentTarget), 'partial')"
+            >Partial (3)</span
+          >
+          <span class="tag" (click)="filterBulkHistory($any($event.currentTarget), 'failed')"
+            >Failed (1)</span
+          >
+        </div>
+
+        <div class="card">
+          <div class="card-head"><span class="card-title">Files — Last 7 Days</span></div>
+          <div style="overflow-x: auto">
+            <table class="tbl" style="min-width: 780px">
+              <thead>
+                <tr>
+                  <th>File</th>
+                  <th>Merchant</th>
+                  <th>Uploaded</th>
+                  <th>Records</th>
+                  <th>Posted</th>
+                  <th>Errors</th>
+                  <th>Post Rate</th>
+                  <th>Uploaded By</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="warn-row" (click)="switchBulk('errors')">
+                  <td style="font-size: 11px; font-family: var(--font-brand)">
+                    LB_collections_v3.csv
+                  </td>
+                  <td style="font-size: 12px">Letlhogonolo Baaitse</td>
+                  <td style="font-size: 11px; color: var(--orange-600)">28 Mar 06:30</td>
+                  <td style="font-size: 12px">921</td>
+                  <td style="font-size: 12px; color: var(--teal); font-weight: 600">882</td>
+                  <td style="font-size: 12px; color: var(--red); font-weight: 600">39</td>
+                  <td>
+                    <span class="pill pill-pending" style="font-size: 9px"
+                      ><span class="pill-dot"></span>95.8%</span
+                    >
+                  </td>
+                  <td style="font-size: 11px">SFTP auto</td>
+                  <td>
+                    <button
+                      class="btn btn-outline"
+                      style="font-size: 10px; padding: 4px 8px"
+                      (click)="$event.stopPropagation(); switchBulk('errors')"
+                    >
+                      Errors
+                    </button>
+                  </td>
+                </tr>
+                <tr (click)="showToast('TN file detail opened', 'warning')">
+                  <td style="font-size: 11px; font-family: var(--font-brand)">
+                    TN_Mar2026_v2.xlsx
+                  </td>
+                  <td style="font-size: 12px">Tshepho Nkwe Funeral</td>
+                  <td style="font-size: 11px; color: var(--orange-600)">28 Mar 07:55</td>
+                  <td style="font-size: 12px">3,120</td>
+                  <td style="font-size: 12px; color: var(--teal); font-weight: 600">3,118</td>
+                  <td style="font-size: 12px; color: var(--amber)">2</td>
+                  <td>
+                    <span class="pill pill-active" style="font-size: 9px"
+                      ><span class="pill-dot"></span>99.9%</span
+                    >
+                  </td>
+                  <td style="font-size: 11px">Tshepho N.</td>
+                  <td>
+                    <button
+                      class="btn btn-outline"
+                      style="font-size: 10px; padding: 4px 8px"
+                      (click)="$event.stopPropagation(); showToast('Receipt downloaded', 'success')"
+                    >
+                      Receipt
+                    </button>
+                  </td>
+                </tr>
+                <tr (click)="showToast('KM file detail opened', 'warning')">
+                  <td style="font-size: 11px; font-family: var(--font-brand)">
+                    BTLF_KM_20260328.csv
+                  </td>
+                  <td style="font-size: 12px">Kabo Mosimanegape</td>
+                  <td style="font-size: 11px; color: var(--orange-600)">28 Mar 08:15</td>
+                  <td style="font-size: 12px">1,842</td>
+                  <td style="font-size: 12px; color: var(--teal); font-weight: 600">1,839</td>
+                  <td style="font-size: 12px; color: var(--amber)">3</td>
+                  <td>
+                    <span class="pill pill-active" style="font-size: 9px"
+                      ><span class="pill-dot"></span>99.8%</span
+                    >
+                  </td>
+                  <td style="font-size: 11px">Ama Kgosi</td>
+                  <td>
+                    <button
+                      class="btn btn-outline"
+                      style="font-size: 10px; padding: 4px 8px"
+                      (click)="$event.stopPropagation(); showToast('Receipt downloaded', 'success')"
+                    >
+                      Receipt
+                    </button>
+                  </td>
+                </tr>
+                <tr (click)="showToast('SR file detail opened', 'warning')">
+                  <td style="font-size: 11px; font-family: var(--font-brand)">
+                    SR_27Mar_collections.csv
+                  </td>
+                  <td style="font-size: 12px">Segametsi Retail Hub</td>
+                  <td style="font-size: 11px; color: var(--orange-600)">27 Mar 17:00</td>
+                  <td style="font-size: 12px">412</td>
+                  <td style="font-size: 12px; color: var(--teal); font-weight: 600">412</td>
+                  <td style="font-size: 12px; color: var(--teal)">0</td>
+                  <td>
+                    <span class="pill pill-active" style="font-size: 9px"
+                      ><span class="pill-dot"></span>100%</span
+                    >
+                  </td>
+                  <td style="font-size: 11px">SFTP auto</td>
+                  <td>
+                    <button
+                      class="btn btn-outline"
+                      style="font-size: 10px; padding: 4px 8px"
+                      (click)="$event.stopPropagation(); showToast('Receipt downloaded', 'success')"
+                    >
+                      Receipt
+                    </button>
+                  </td>
+                </tr>
+                <tr class="err-row" (click)="showToast('Failed file detail opened', 'error')">
+                  <td style="font-size: 11px; font-family: var(--font-brand)">
+                    unknown_batch_27.txt
+                  </td>
+                  <td style="font-size: 12px; color: var(--red)">Unknown merchant</td>
+                  <td style="font-size: 11px; color: var(--orange-600)">27 Mar 14:22</td>
+                  <td style="font-size: 12px">88</td>
+                  <td style="font-size: 12px; color: var(--red); font-weight: 600">0</td>
+                  <td style="font-size: 12px; color: var(--red); font-weight: 600">88</td>
+                  <td>
+                    <span class="pill pill-suspended" style="font-size: 9px"
+                      ><span class="pill-dot"></span>Failed</span
+                    >
+                  </td>
+                  <td style="font-size: 11px">Email auto</td>
+                  <td>
+                    <button
+                      class="btn btn-danger"
+                      style="font-size: 10px; padding: 4px 8px"
+                      (click)="
+                        $event.stopPropagation(); showToast('Failed file investigated', 'error')
+                      "
+                    >
+                      Investigate
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ERROR REVIEW -->
+      <div class="bsub" id="bsub-errors">
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+          "
+        >
+          <div>
+            <div
+              style="
+                font-family: var(--font-brand);
+                font-size: 14px;
+                font-weight: 600;
+                color: var(--orange-900);
+                margin-bottom: 2px;
+              "
+            >
+              Error Review — 44 errors open
+            </div>
+            <div style="font-size: 11px; color: var(--orange-600)">
+              Rows rejected or flagged during validation — fix and resubmit or override
+            </div>
+          </div>
+          <div style="display: flex; gap: 8px">
+            <button
+              class="btn btn-outline"
+              (click)="showToast('Error report downloaded', 'success')"
+            >
+              Download error file
+            </button>
+            <button
+              class="btn btn-primary"
+              (click)="showToast('11 auto-correctable errors fixed and resubmitted', 'success')"
+            >
+              Auto-fix &amp; resubmit
+            </button>
+          </div>
+        </div>
+
+        <div class="rmetric-strip">
+          <div class="rmetric c-red">
+            <div class="rmetric-lbl">Critical Errors</div>
+            <div class="rmetric-val" style="color: var(--red)">33</div>
+            <div class="rmetric-sub neg">Rows rejected entirely</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">Warnings</div>
+            <div class="rmetric-val" style="color: var(--amber)">11</div>
+            <div class="rmetric-sub warn">Rows flagged, not rejected</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Auto-correctable</div>
+            <div class="rmetric-val" style="color: var(--teal)">11</div>
+            <div class="rmetric-sub">Can fix without manual edit</div>
+          </div>
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">Files Affected</div>
+            <div class="rmetric-val" style="color: var(--blue)">3</div>
+            <div class="rmetric-sub">LB, TN, KM batches</div>
+          </div>
+          <div class="rmetric c-orange">
+            <div class="rmetric-lbl">Records at Risk</div>
+            <div class="rmetric-val" style="color: var(--orange-400)">BWP 48,200</div>
+            <div class="rmetric-sub warn">If errors not resolved</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Error Log</span>
+            <div style="display: flex; gap: 8px; align-items: center">
+              <span
+                class="tag active"
+                style="font-size: 10px; padding: 4px 10px"
+                (click)="showToast('All errors shown', 'warning')"
+                >All (44)</span
+              >
+              <span
+                class="tag"
+                style="font-size: 10px; padding: 4px 10px"
+                (click)="showToast('Critical errors shown', 'warning')"
+                >Critical (33)</span
+              >
+              <span
+                class="tag"
+                style="font-size: 10px; padding: 4px 10px"
+                (click)="showToast('Warnings shown', 'warning')"
+                >Warnings (11)</span
+              >
+            </div>
+          </div>
+          <div style="overflow-x: auto">
+            <table class="tbl" style="min-width: 780px">
+              <thead>
+                <tr>
+                  <th>File</th>
+                  <th>Row</th>
+                  <th>Policy</th>
+                  <th>Amount</th>
+                  <th>Error Type</th>
+                  <th>Details</th>
+                  <th>Auto-fix?</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="err-row" (click)="showToast('Error detail opened', 'warning')">
+                  <td style="font-size: 11px">LB_v3.csv</td>
+                  <td style="font-size: 11px; text-align: center">14</td>
+                  <td style="font-size: 11px; color: var(--red)">BL-099999</td>
+                  <td style="font-size: 12px">BWP 1,100</td>
+                  <td><span class="exc-type-tag et-missing">Policy not found</span></td>
+                  <td style="font-size: 11px; color: var(--orange-700)">
+                    Policy does not exist in PAS
+                  </td>
+                  <td style="font-size: 11px; color: var(--red)">No</td>
+                  <td>
+                    <button
+                      class="btn btn-outline"
+                      style="font-size: 10px; padding: 4px 8px"
+                      (click)="$event.stopPropagation(); openModal('modal-allocate')"
+                    >
+                      Manual fix
+                    </button>
+                  </td>
+                </tr>
+                <tr class="err-row" (click)="showToast('Error detail opened', 'warning')">
+                  <td style="font-size: 11px">LB_v3.csv</td>
+                  <td style="font-size: 11px; text-align: center">37</td>
+                  <td style="font-size: 11px">#BL-003391</td>
+                  <td style="font-size: 12px; color: var(--red)">BWP 0</td>
+                  <td><span class="exc-type-tag et-missing">Amount invalid</span></td>
+                  <td style="font-size: 11px; color: var(--orange-700)">
+                    Zero amount not permitted
+                  </td>
+                  <td style="font-size: 11px; color: var(--red)">No</td>
+                  <td>
+                    <button
+                      class="btn btn-outline"
+                      style="font-size: 10px; padding: 4px 8px"
+                      (click)="
+                        $event.stopPropagation(); showToast('Row removed from batch', 'success')
+                      "
+                    >
+                      Remove row
+                    </button>
+                  </td>
+                </tr>
+                <tr class="warn-row" (click)="showToast('Warning detail opened', 'warning')">
+                  <td style="font-size: 11px">LB_v3.csv</td>
+                  <td style="font-size: 11px; text-align: center">88</td>
+                  <td style="font-size: 11px">#BL-007712</td>
+                  <td style="font-size: 12px">BWP 800</td>
+                  <td><span class="exc-type-tag et-dup">Duplicate</span></td>
+                  <td style="font-size: 11px; color: var(--orange-700)">
+                    Same policy+date already in batch
+                  </td>
+                  <td style="font-size: 11px; color: var(--teal)">Yes — auto-void</td>
+                  <td>
+                    <button
+                      class="btn btn-primary"
+                      style="font-size: 10px; padding: 4px 8px"
+                      (click)="
+                        $event.stopPropagation(); showToast('Duplicate auto-voided', 'success')
+                      "
+                    >
+                      Auto-fix
+                    </button>
+                  </td>
+                </tr>
+                <tr class="warn-row" (click)="showToast('Warning detail opened', 'warning')">
+                  <td style="font-size: 11px">TN_v2.xlsx</td>
+                  <td style="font-size: 11px; text-align: center">201</td>
+                  <td style="font-size: 11px">#BL-001122</td>
+                  <td style="font-size: 12px">BWP 2,400</td>
+                  <td><span class="exc-type-tag et-short">Amount mismatch</span></td>
+                  <td style="font-size: 11px; color: var(--orange-700)">
+                    File: 2400 — system expects BWP 2,200
+                  </td>
+                  <td style="font-size: 11px; color: var(--teal)">Yes — partial</td>
+                  <td>
+                    <button
+                      class="btn btn-primary"
+                      style="font-size: 10px; padding: 4px 8px"
+                      (click)="
+                        $event.stopPropagation();
+                        showToast('Row accepted as partial payment', 'success')
+                      "
+                    >
+                      Accept partial
+                    </button>
+                  </td>
+                </tr>
+                <tr class="err-row" (click)="showToast('Error detail opened', 'warning')">
+                  <td style="font-size: 11px">KM.csv</td>
+                  <td style="font-size: 11px; text-align: center">412</td>
+                  <td style="font-size: 11px">#BL-008920</td>
+                  <td style="font-size: 12px">BWP 12,000</td>
+                  <td><span class="exc-type-tag et-missing">Policy not found</span></td>
+                  <td style="font-size: 11px; color: var(--orange-700)">
+                    Policy #BL-008920 belongs to Segametsi — not KM
+                  </td>
+                  <td style="font-size: 11px; color: var(--red)">No</td>
+                  <td>
+                    <button
+                      class="btn btn-danger"
+                      style="font-size: 10px; padding: 4px 8px"
+                      (click)="
+                        $event.stopPropagation();
+                        showToast('Row rejected — wrong merchant', 'error')
+                      "
+                    >
+                      Reject row
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TEMPLATES -->
+      <div class="bsub" id="bsub-templates">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            File Templates
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Download standard templates to give to merchants for correct bulk upload formatting
+          </div>
+        </div>
+
+        <div class="section-grid">
+          <div
+            class="stat-card"
+            style="cursor: pointer"
+            (click)="showToast('Standard CSV template downloaded', 'success')"
+          >
+            <div style="font-size: 24px; margin-bottom: 8px">📄</div>
+            <div class="stat-label">Standard CSV Template</div>
+            <div
+              style="
+                font-size: 12px;
+                color: var(--orange-900);
+                font-weight: 500;
+                margin-top: 4px;
+                margin-bottom: 4px;
+              "
+            >
+              BotswanaLife_Standard.csv
+            </div>
+            <div style="font-size: 11px; color: var(--orange-600)">
+              6 required columns · with sample data · suitable for all merchants
+            </div>
+            <div style="margin-top: 12px">
+              <button
+                class="btn btn-primary"
+                style="font-size: 11px"
+                (click)="showToast('CSV template downloaded', 'success')"
+              >
+                Download CSV
+              </button>
+            </div>
+          </div>
+          <div
+            class="stat-card"
+            style="cursor: pointer"
+            (click)="showToast('Excel template downloaded', 'success')"
+          >
+            <div style="font-size: 24px; margin-bottom: 8px">📊</div>
+            <div class="stat-label">Excel Template (XLSX)</div>
+            <div
+              style="
+                font-size: 12px;
+                color: var(--orange-900);
+                font-weight: 500;
+                margin-top: 4px;
+                margin-bottom: 4px;
+              "
+            >
+              BotswanaLife_Template.xlsx
+            </div>
+            <div style="font-size: 11px; color: var(--orange-600)">
+              With data validation dropdowns · suitable for larger merchants
+            </div>
+            <div style="margin-top: 12px">
+              <button
+                class="btn btn-primary"
+                style="font-size: 11px"
+                (click)="showToast('XLSX template downloaded', 'success')"
+              >
+                Download XLSX
+              </button>
+            </div>
+          </div>
+          <div
+            class="stat-card"
+            style="cursor: pointer"
+            (click)="showToast('Funeral parlour template downloaded', 'success')"
+          >
+            <div style="font-size: 24px; margin-bottom: 8px">🏛️</div>
+            <div class="stat-label">Funeral Parlour Template</div>
+            <div
+              style="
+                font-size: 12px;
+                color: var(--orange-900);
+                font-weight: 500;
+                margin-top: 4px;
+                margin-bottom: 4px;
+              "
+            >
+              FuneralParlour_Template.csv
+            </div>
+            <div style="font-size: 11px; color: var(--orange-600)">
+              Includes group policy columns · for aggregators collecting families
+            </div>
+            <div style="margin-top: 12px">
+              <button
+                class="btn btn-primary"
+                style="font-size: 11px"
+                (click)="showToast('Funeral parlour template downloaded', 'success')"
+              >
+                Download CSV
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><span class="card-title">Required Fields Reference</span></div>
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Field Name</th>
+                <th>Format</th>
+                <th>Required</th>
+                <th>Example</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="font-size: 12px; font-weight: 500">PolicyNumber</td>
+                <td style="font-size: 11px; font-family: var(--font-brand)">BL-XXXXXX</td>
+                <td style="text-align: center">
+                  <span class="pill pill-suspended" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Required</span
+                  >
+                </td>
+                <td style="font-size: 11px; color: var(--orange-600)">BL-009841</td>
+                <td style="font-size: 11px; color: var(--orange-700)">Must exist in PAS</td>
+              </tr>
+              <tr>
+                <td style="font-size: 12px; font-weight: 500">PremiumAmount</td>
+                <td style="font-size: 11px; font-family: var(--font-brand)">Numeric (2dp)</td>
+                <td style="text-align: center">
+                  <span class="pill pill-suspended" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Required</span
+                  >
+                </td>
+                <td style="font-size: 11px; color: var(--orange-600)">1250.00</td>
+                <td style="font-size: 11px; color: var(--orange-700)">BWP 10–500,000</td>
+              </tr>
+              <tr>
+                <td style="font-size: 12px; font-weight: 500">CollectionDate</td>
+                <td style="font-size: 11px; font-family: var(--font-brand)">YYYY-MM-DD</td>
+                <td style="text-align: center">
+                  <span class="pill pill-suspended" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Required</span
+                  >
+                </td>
+                <td style="font-size: 11px; color: var(--orange-600)">2026-03-28</td>
+                <td style="font-size: 11px; color: var(--orange-700)">Not future-dated</td>
+              </tr>
+              <tr>
+                <td style="font-size: 12px; font-weight: 500">MerchantID</td>
+                <td style="font-size: 11px; font-family: var(--font-brand)">BL-M-XXXXX</td>
+                <td style="text-align: center">
+                  <span class="pill pill-suspended" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Required</span
+                  >
+                </td>
+                <td style="font-size: 11px; color: var(--orange-600)">BL-M-00124</td>
+                <td style="font-size: 11px; color: var(--orange-700)">
+                  Must match upload merchant
+                </td>
+              </tr>
+              <tr>
+                <td style="font-size: 12px; font-weight: 500">Channel</td>
+                <td style="font-size: 11px; font-family: var(--font-brand)">Text enum</td>
+                <td style="text-align: center">
+                  <span class="pill pill-suspended" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Required</span
+                  >
+                </td>
+                <td style="font-size: 11px; color: var(--orange-600)">OrangeMoney</td>
+                <td style="font-size: 11px; color: var(--orange-700)">See channel codes doc</td>
+              </tr>
+              <tr>
+                <td style="font-size: 12px; font-weight: 500">ExternalReference</td>
+                <td style="font-size: 11px; font-family: var(--font-brand)">Text (50 chars)</td>
+                <td style="text-align: center">
+                  <span class="pill pill-active" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Optional</span
+                  >
+                </td>
+                <td style="font-size: 11px; color: var(--orange-600)">OM-TXN-928471</td>
+                <td style="font-size: 11px; color: var(--orange-700)">Mobile money or bank ref</td>
+              </tr>
+              <tr>
+                <td style="font-size: 12px; font-weight: 500">PaymentType</td>
+                <td style="font-size: 11px; font-family: var(--font-brand)">Text enum</td>
+                <td style="text-align: center">
+                  <span class="pill pill-active" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Optional</span
+                  >
+                </td>
+                <td style="font-size: 11px; color: var(--orange-600)">Full</td>
+                <td style="font-size: 11px; color: var(--orange-700)">
+                  Full/Partial/Advance/Arrears
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SCHEDULED UPLOADS -->
+      <div class="bsub" id="bsub-schedule">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Scheduled Uploads
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Automate recurring bulk uploads via SFTP, email or API — set once, runs continuously
+          </div>
+        </div>
+
+        <div style="margin-bottom: 16px">
+          <div
+            style="
+              font-size: 11px;
+              font-weight: 600;
+              color: var(--orange-700);
+              font-family: var(--font-brand);
+              margin-bottom: 8px;
+              text-transform: uppercase;
+              letter-spacing: 0.5px;
+            "
+          >
+            Week of 28 March 2026
+          </div>
+          <div class="sched-strip">
+            <div class="sched-day has-upload">
+              <div class="sd-label">Mon</div>
+              <div class="sd-num">23</div>
+              <div class="sd-dot"></div>
+            </div>
+            <div class="sched-day has-upload">
+              <div class="sd-label">Tue</div>
+              <div class="sd-num">24</div>
+              <div class="sd-dot"></div>
+            </div>
+            <div class="sched-day">
+              <div class="sd-label">Wed</div>
+              <div class="sd-num">25</div>
+              <div class="sd-dot" style="background: transparent"></div>
+            </div>
+            <div class="sched-day has-upload">
+              <div class="sd-label">Thu</div>
+              <div class="sd-num">26</div>
+              <div class="sd-dot"></div>
+            </div>
+            <div class="sched-day has-upload">
+              <div class="sd-label">Fri</div>
+              <div class="sd-num">27</div>
+              <div class="sd-dot"></div>
+            </div>
+            <div class="sched-day">
+              <div class="sd-label">Sat</div>
+              <div class="sd-num">28</div>
+              <div class="sd-dot" style="background: transparent"></div>
+            </div>
+            <div class="sched-day today-sched has-upload">
+              <div class="sd-label">Today</div>
+              <div class="sd-num">28</div>
+              <div class="sd-dot"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="two-col" style="margin-bottom: 16px">
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Active Scheduled Jobs</span
+              ><button class="card-action" (click)="showToast('New schedule created', 'success')">
+                + New schedule
+              </button>
+            </div>
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>Merchant</th>
+                  <th>Source</th>
+                  <th>Frequency</th>
+                  <th>Next Run</th>
+                  <th>Status</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr (click)="showToast('Schedule detail opened', 'warning')">
+                  <td style="font-size: 12px">Kabo Mosimanegape</td>
+                  <td style="font-size: 11px; color: var(--orange-600)">SFTP /incoming/KM_*.csv</td>
+                  <td style="font-size: 11px">Daily 16:00</td>
+                  <td style="font-size: 11px; color: var(--orange-400)">Today 16:00</td>
+                  <td>
+                    <span class="pill pill-active" style="font-size: 9px"
+                      ><span class="pill-dot"></span>Active</span
+                    >
+                  </td>
+                  <td>
+                    <button
+                      class="btn btn-outline"
+                      style="font-size: 10px; padding: 4px 8px"
+                      (click)="$event.stopPropagation(); showToast('KM schedule paused', 'warning')"
+                    >
+                      Pause
+                    </button>
+                  </td>
+                </tr>
+                <tr (click)="showToast('Schedule detail opened', 'warning')">
+                  <td style="font-size: 12px">Tshepho Nkwe Funeral</td>
+                  <td style="font-size: 11px; color: var(--orange-600)">Email auto-collect</td>
+                  <td style="font-size: 11px">Daily 02:00</td>
+                  <td style="font-size: 11px; color: var(--orange-600)">29 Mar 02:00</td>
+                  <td>
+                    <span class="pill pill-active" style="font-size: 9px"
+                      ><span class="pill-dot"></span>Active</span
+                    >
+                  </td>
+                  <td>
+                    <button
+                      class="btn btn-outline"
+                      style="font-size: 10px; padding: 4px 8px"
+                      (click)="$event.stopPropagation(); showToast('TN schedule paused', 'warning')"
+                    >
+                      Pause
+                    </button>
+                  </td>
+                </tr>
+                <tr (click)="showToast('Schedule detail opened', 'warning')">
+                  <td style="font-size: 12px">Segametsi Retail Hub</td>
+                  <td style="font-size: 11px; color: var(--orange-600)">
+                    SFTP /incoming/SR_*.xlsx
+                  </td>
+                  <td style="font-size: 11px">Weekdays 18:00</td>
+                  <td style="font-size: 11px; color: var(--orange-400)">Today 18:00</td>
+                  <td>
+                    <span class="pill pill-active" style="font-size: 9px"
+                      ><span class="pill-dot"></span>Active</span
+                    >
+                  </td>
+                  <td>
+                    <button
+                      class="btn btn-outline"
+                      style="font-size: 10px; padding: 4px 8px"
+                      (click)="$event.stopPropagation(); showToast('SR schedule paused', 'warning')"
+                    >
+                      Pause
+                    </button>
+                  </td>
+                </tr>
+                <tr (click)="showToast('Schedule detail opened', 'warning')">
+                  <td style="font-size: 12px">Letlhogonolo Baaitse</td>
+                  <td style="font-size: 11px; color: var(--orange-600)">SFTP /incoming/LB_*.csv</td>
+                  <td style="font-size: 11px">Mon, Wed, Fri 06:00</td>
+                  <td style="font-size: 11px; color: var(--orange-600)">30 Mar 06:00</td>
+                  <td>
+                    <span class="pill pill-pending" style="font-size: 9px"
+                      ><span class="pill-dot"></span>Paused</span
+                    >
+                  </td>
+                  <td>
+                    <button
+                      class="btn btn-primary"
+                      style="font-size: 10px; padding: 4px 8px"
+                      (click)="
+                        $event.stopPropagation(); showToast('LB schedule resumed', 'success')
+                      "
+                    >
+                      Resume
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><span class="card-title">Create New Schedule</span></div>
+            <div class="form-group" style="margin-bottom: 12px">
+              <label class="form-label">Merchant</label
+              ><select class="form-select">
+                <option>Select merchant…</option>
+                <option>Kabo Mosimanegape</option>
+                <option>Tshepho Nkwe Funeral</option>
+                <option>Letlhogonolo Baaitse</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom: 12px">
+              <label class="form-label">Source Type</label>
+              <select class="form-select">
+                <option>SFTP pickup</option>
+                <option>Email auto-collect</option>
+                <option>API push (webhook)</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom: 12px">
+              <label class="form-label">SFTP Path / Email Filter</label
+              ><input class="form-input" placeholder="e.g. /incoming/KM_*.csv" />
+            </div>
+            <div class="form-group" style="margin-bottom: 12px">
+              <label class="form-label">Frequency</label>
+              <select class="form-select">
+                <option>Daily</option>
+                <option>Weekdays only</option>
+                <option>Weekly</option>
+                <option>Mon, Wed, Fri</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom: 16px">
+              <label class="form-label">Time</label
+              ><input class="form-input" type="time" value="06:00" />
+            </div>
+            <button
+              class="btn btn-primary"
+              (click)="showToast('New schedule saved and activated', 'success')"
+            >
+              Create Schedule
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- /bulk-content -->
+  </div>
+  <!-- /bulk-layout -->
+</div>

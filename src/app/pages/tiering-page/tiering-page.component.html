@@ -1,0 +1,2328 @@
+<div class="view active" id="view-tiering">
+  <div class="page-header">
+    <div>
+      <div class="page-title">Merchant Tiering Center</div>
+      <div class="page-sub">
+        28 March 2026 &nbsp;·&nbsp; 1,284 merchants across 4 tiers &nbsp;·&nbsp; 2 upgrades pending
+        approval
+      </div>
+    </div>
+    <div class="header-btns">
+      <button class="btn btn-outline" (click)="switchTier('criteria')">Tier Criteria</button>
+      <button class="btn btn-primary" (click)="switchTier('upgrades')">Review Upgrades (2)</button>
+    </div>
+  </div>
+
+  <div class="tier-layout">
+    <!-- Sub-navigation -->
+    <div class="tier-subnav">
+      <span class="tier-subnav-label">Tiering Center</span>
+      <a class="tsn-item active" id="tsn-overview" (click)="switchTier('overview')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <rect x=".5" y=".5" width="5" height="5" rx="1" fill="currentColor" />
+          <rect x="7.5" y=".5" width="5" height="5" rx="1" fill="currentColor" opacity=".5" />
+          <rect x=".5" y="7.5" width="5" height="5" rx="1" fill="currentColor" opacity=".5" />
+          <rect x="7.5" y="7.5" width="5" height="5" rx="1" fill="currentColor" opacity=".5" />
+        </svg>
+        Overview
+      </a>
+      <div class="tsn-divider"></div>
+      <span class="tier-subnav-label">Tiers</span>
+      <a class="tsn-item" id="tsn-agents" (click)="switchTier('agents')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <circle cx="6.5" cy="4.5" r="2.5" stroke="currentColor" stroke-width="1.2" />
+          <path
+            d="M1.5 11.5c0-2.485 2.239-4.5 5-4.5s5 2.015 5 4.5"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+        </svg>
+        Agents
+        <span class="tsn-badge">748</span>
+      </a>
+      <a class="tsn-item" id="tsn-brokers" (click)="switchTier('brokers')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <path
+            d="M1.5 9.5L4 6.5l2.5 2 3.5-4.5"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        Brokers
+        <span class="tsn-badge">312</span>
+      </a>
+      <a class="tsn-item" id="tsn-aggregators" (click)="switchTier('aggregators')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <circle cx="4" cy="4" r="1.8" stroke="currentColor" stroke-width="1.2" />
+          <circle cx="9" cy="4" r="1.8" stroke="currentColor" stroke-width="1.2" />
+          <circle cx="6.5" cy="9" r="1.8" stroke="currentColor" stroke-width="1.2" />
+          <path
+            d="M4 5.8V7.2M9 5.8V7.2M4.5 8.5l1.5 0M8.5 8.5l-1.5 0"
+            stroke="currentColor"
+            stroke-width="1.1"
+          />
+        </svg>
+        Aggregators
+        <span class="tsn-badge">142</span>
+      </a>
+      <a class="tsn-item" id="tsn-partners" (click)="switchTier('partners')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <path
+            d="M2 9.5L4.5 4.5 6.5 7l2-3 2 5"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        Partners
+        <span class="tsn-badge">82</span>
+      </a>
+      <div class="tsn-divider"></div>
+      <span class="tier-subnav-label">Management</span>
+      <a class="tsn-item" id="tsn-upgrades" (click)="switchTier('upgrades')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <path
+            d="M6.5 10V4M4 6.5l2.5-2.5 2.5 2.5"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        Upgrades
+        <span class="tsn-badge">2</span>
+      </a>
+      <a class="tsn-item" id="tsn-downgrades" (click)="switchTier('downgrades')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <path
+            d="M6.5 3v6M4 7l2.5 2.5L9 7"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        Downgrades
+        <span class="tsn-badge">4</span>
+      </a>
+      <a class="tsn-item" id="tsn-criteria" (click)="switchTier('criteria')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <rect
+            x="1.5"
+            y="1.5"
+            width="10"
+            height="10"
+            rx="1.2"
+            stroke="currentColor"
+            stroke-width="1.2"
+          />
+          <path d="M4 6h5M4 4h3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+        </svg>
+        Tier Criteria
+      </a>
+      <div class="tsn-divider"></div>
+      <span class="tier-subnav-label">Incentives</span>
+      <a class="tsn-item" id="tsn-incentives" (click)="switchTier('incentives')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <path
+            d="M6.5 1.5l1.4 2.8 3.1.45-2.25 2.19.53 3.11L6.5 8.48l-2.78 1.57.53-3.11L2 4.75l3.1-.45L6.5 1.5z"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linejoin="round"
+          />
+        </svg>
+        Incentive Schemes
+      </a>
+      <a class="tsn-item" id="tsn-performance" (click)="switchTier('performance')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <path
+            d="M2 10L4.5 6.5l2.5 1.5L10 3.5"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        Performance Tracking
+      </a>
+    </div>
+
+    <!-- Sub-pages -->
+    <div class="tier-content">
+      <!-- OVERVIEW -->
+      <div class="tsub active" id="tsub-overview">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Tiering Overview — March 2026
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Network composition, tier movement and upgrade pipeline across all 1,284 active
+            merchants
+          </div>
+        </div>
+
+        <div class="tier-band-grid">
+          <div class="tier-band tb-agent" (click)="switchTier('agents')">
+            <div class="tb-label">Agents</div>
+            <div class="tb-count">748</div>
+            <div class="tb-sub">58.3% of network</div>
+            <div class="tb-bar" style="width: 58.3%"></div>
+          </div>
+          <div class="tier-band tb-broker" (click)="switchTier('brokers')">
+            <div class="tb-label">Brokers</div>
+            <div class="tb-count">312</div>
+            <div class="tb-sub">24.3% of network</div>
+            <div class="tb-bar" style="width: 24.3%"></div>
+          </div>
+          <div class="tier-band tb-aggregator" (click)="switchTier('aggregators')">
+            <div class="tb-label">Aggregators</div>
+            <div class="tb-count">142</div>
+            <div class="tb-sub">11.1% of network</div>
+            <div class="tb-bar" style="width: 11.1%"></div>
+          </div>
+          <div class="tier-band tb-partner" (click)="switchTier('partners')">
+            <div class="tb-label">Partners</div>
+            <div class="tb-count">82</div>
+            <div class="tb-sub">6.4% of network</div>
+            <div class="tb-bar" style="width: 6.4%"></div>
+          </div>
+        </div>
+
+        <!-- Upgrade pipeline strip -->
+        <div class="upgrade-pipeline" style="margin-bottom: 16px" (click)="switchTier('upgrades')">
+          <div class="up-stage">
+            <div class="up-stage-label">Eligible for Review</div>
+            <div class="up-stage-num">11</div>
+            <div class="up-stage-sub">3+ months above threshold</div>
+          </div>
+          <div class="up-stage">
+            <div class="up-stage-label">Under Assessment</div>
+            <div class="up-stage-num">5</div>
+            <div class="up-stage-sub">KYC &amp; performance check</div>
+          </div>
+          <div class="up-stage">
+            <div class="up-stage-label">Pending Approval</div>
+            <div class="up-stage-num" style="color: var(--orange-400)">2</div>
+            <div class="up-stage-sub">Awaiting sign-off</div>
+          </div>
+          <div class="up-stage">
+            <div class="up-stage-label">Approved MTD</div>
+            <div class="up-stage-num" style="color: var(--teal)">7</div>
+            <div class="up-stage-sub">Upgrades this month</div>
+          </div>
+        </div>
+
+        <div class="two-col" style="margin-bottom: 16px">
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Tier Revenue Contribution</span
+              ><button class="card-action" (click)="switchTier('performance')">
+                Performance view →
+              </button>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 0">
+              <div class="ch-recon-item">
+                <span class="cr-name" style="color: var(--teal-dark)">Aggregators (142)</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 48%; background: var(--teal)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--teal)">48%</span>
+                <span
+                  style="
+                    font-size: 11px;
+                    color: var(--orange-600);
+                    min-width: 70px;
+                    text-align: right;
+                  "
+                  >BWP 20.2M</span
+                >
+              </div>
+              <div class="ch-recon-item">
+                <span class="cr-name" style="color: var(--blue-dark)">Brokers (312)</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 30%; background: var(--blue)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--blue)">30%</span>
+                <span
+                  style="
+                    font-size: 11px;
+                    color: var(--orange-600);
+                    min-width: 70px;
+                    text-align: right;
+                  "
+                  >BWP 12.6M</span
+                >
+              </div>
+              <div class="ch-recon-item">
+                <span class="cr-name" style="color: var(--amber)">Partners (82)</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 14%; background: var(--amber)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--amber)">14%</span>
+                <span
+                  style="
+                    font-size: 11px;
+                    color: var(--orange-600);
+                    min-width: 70px;
+                    text-align: right;
+                  "
+                  >BWP 5.9M</span
+                >
+              </div>
+              <div class="ch-recon-item">
+                <span class="cr-name" style="color: var(--orange-600)">Agents (748)</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 8%; background: var(--orange-400)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--orange-400)">8%</span>
+                <span
+                  style="
+                    font-size: 11px;
+                    color: var(--orange-600);
+                    min-width: 70px;
+                    text-align: right;
+                  "
+                  >BWP 3.4M</span
+                >
+              </div>
+            </div>
+            <div style="margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--sand-200)">
+              <div class="mini-row">
+                <span class="mini-k">Avg collection per agent</span
+                ><span class="mini-v">BWP 4,545</span>
+              </div>
+              <div class="mini-row">
+                <span class="mini-k">Avg collection per broker</span
+                ><span class="mini-v">BWP 40,385</span>
+              </div>
+              <div class="mini-row">
+                <span class="mini-k">Avg collection per aggregator</span
+                ><span class="mini-v" style="color: var(--teal)">BWP 142,254</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Tier Movement — March 2026</span
+              ><button class="card-action" (click)="switchTier('upgrades')">View all →</button>
+            </div>
+            <div class="run-timeline">
+              <div class="run-item">
+                <div class="run-dot ok"></div>
+                <div class="run-info">
+                  <div class="run-name">Letlhogonolo Baaitse → Broker</div>
+                  <div class="run-meta">Was: Agent · BWP 268,400/month avg · Pending approval</div>
+                </div>
+                <div class="run-right">
+                  <span class="tier-tag tier-broker" style="font-size: 10px">Upgrade</span>
+                </div>
+              </div>
+              <div class="run-item">
+                <div class="run-dot ok"></div>
+                <div class="run-info">
+                  <div class="run-name">Mpho Tlhagale Funeral → Aggregator</div>
+                  <div class="run-meta">Was: Agent · BWP 312,100/month avg · Pending approval</div>
+                </div>
+                <div class="run-right">
+                  <span class="tier-tag tier-agg" style="font-size: 10px">Upgrade</span>
+                </div>
+              </div>
+              <div class="run-item">
+                <div class="run-dot warn"></div>
+                <div class="run-info">
+                  <div class="run-name">Dineo Mabusa Agency → Agent</div>
+                  <div class="run-meta">
+                    Was: Broker · AML suspension + 3 months below threshold
+                  </div>
+                </div>
+                <div class="run-right">
+                  <span
+                    class="tier-tag tier-agent"
+                    style="font-size: 10px; background: var(--red-bg); color: var(--red-dark)"
+                    >Downgrade</span
+                  >
+                </div>
+              </div>
+              <div class="run-item">
+                <div class="run-dot ok"></div>
+                <div class="run-info">
+                  <div class="run-name">Bonolo Kgari Insurance → Broker</div>
+                  <div class="run-meta">
+                    Was: Agent · KYC just approved · Upgrade effective 1 Apr
+                  </div>
+                </div>
+                <div class="run-right">
+                  <span class="tier-tag tier-broker" style="font-size: 10px">Approved</span>
+                </div>
+              </div>
+              <div class="run-item">
+                <div class="run-dot ok"></div>
+                <div class="run-info">
+                  <div class="run-name">Tshepho Nkwe Funeral → Aggregator</div>
+                  <div class="run-meta">
+                    Was: Broker · Exceeded BWP 350K threshold 4 months running
+                  </div>
+                </div>
+                <div class="run-right">
+                  <span class="tier-tag tier-agg" style="font-size: 10px">Approved</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Network Growth — Tier Composition (12 months)</span>
+          </div>
+          <div
+            style="display: flex; align-items: flex-end; gap: 4px; height: 80px; margin-bottom: 6px"
+          >
+            <!-- stacked bars per month, 12 months -->
+            <div
+              style="
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-end;
+                gap: 1px;
+              "
+            >
+              <div style="height: 18%; background: var(--amber); border-radius: 1px"></div>
+              <div style="height: 12%; background: var(--teal); border-radius: 1px"></div>
+              <div style="height: 22%; background: var(--blue); border-radius: 1px"></div>
+              <div style="height: 48%; background: var(--orange-200); border-radius: 1px"></div>
+            </div>
+            <div
+              style="
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-end;
+                gap: 1px;
+              "
+            >
+              <div style="height: 18%; background: var(--amber); border-radius: 1px"></div>
+              <div style="height: 12%; background: var(--teal); border-radius: 1px"></div>
+              <div style="height: 23%; background: var(--blue); border-radius: 1px"></div>
+              <div style="height: 47%; background: var(--orange-200); border-radius: 1px"></div>
+            </div>
+            <div
+              style="
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-end;
+                gap: 1px;
+              "
+            >
+              <div style="height: 19%; background: var(--amber); border-radius: 1px"></div>
+              <div style="height: 11%; background: var(--teal); border-radius: 1px"></div>
+              <div style="height: 24%; background: var(--blue); border-radius: 1px"></div>
+              <div style="height: 46%; background: var(--orange-200); border-radius: 1px"></div>
+            </div>
+            <div
+              style="
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-end;
+                gap: 1px;
+              "
+            >
+              <div style="height: 19%; background: var(--amber); border-radius: 1px"></div>
+              <div style="height: 11%; background: var(--teal); border-radius: 1px"></div>
+              <div style="height: 24%; background: var(--blue); border-radius: 1px"></div>
+              <div style="height: 46%; background: var(--orange-200); border-radius: 1px"></div>
+            </div>
+            <div
+              style="
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-end;
+                gap: 1px;
+              "
+            >
+              <div style="height: 18%; background: var(--amber); border-radius: 1px"></div>
+              <div style="height: 12%; background: var(--teal); border-radius: 1px"></div>
+              <div style="height: 25%; background: var(--blue); border-radius: 1px"></div>
+              <div style="height: 45%; background: var(--orange-200); border-radius: 1px"></div>
+            </div>
+            <div
+              style="
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-end;
+                gap: 1px;
+              "
+            >
+              <div style="height: 19%; background: var(--amber); border-radius: 1px"></div>
+              <div style="height: 12%; background: var(--teal); border-radius: 1px"></div>
+              <div style="height: 24%; background: var(--blue); border-radius: 1px"></div>
+              <div style="height: 45%; background: var(--orange-200); border-radius: 1px"></div>
+            </div>
+            <div
+              style="
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-end;
+                gap: 1px;
+              "
+            >
+              <div style="height: 20%; background: var(--amber); border-radius: 1px"></div>
+              <div style="height: 12%; background: var(--teal); border-radius: 1px"></div>
+              <div style="height: 24%; background: var(--blue); border-radius: 1px"></div>
+              <div style="height: 44%; background: var(--orange-200); border-radius: 1px"></div>
+            </div>
+            <div
+              style="
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-end;
+                gap: 1px;
+              "
+            >
+              <div style="height: 20%; background: var(--amber); border-radius: 1px"></div>
+              <div style="height: 12%; background: var(--teal); border-radius: 1px"></div>
+              <div style="height: 24%; background: var(--blue); border-radius: 1px"></div>
+              <div style="height: 44%; background: var(--orange-200); border-radius: 1px"></div>
+            </div>
+            <div
+              style="
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-end;
+                gap: 1px;
+              "
+            >
+              <div style="height: 20%; background: var(--amber); border-radius: 1px"></div>
+              <div style="height: 11%; background: var(--teal); border-radius: 1px"></div>
+              <div style="height: 25%; background: var(--blue); border-radius: 1px"></div>
+              <div style="height: 44%; background: var(--orange-200); border-radius: 1px"></div>
+            </div>
+            <div
+              style="
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-end;
+                gap: 1px;
+              "
+            >
+              <div style="height: 21%; background: var(--amber); border-radius: 1px"></div>
+              <div style="height: 11%; background: var(--teal); border-radius: 1px"></div>
+              <div style="height: 24%; background: var(--blue); border-radius: 1px"></div>
+              <div style="height: 44%; background: var(--orange-200); border-radius: 1px"></div>
+            </div>
+            <div
+              style="
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-end;
+                gap: 1px;
+              "
+            >
+              <div style="height: 21%; background: var(--amber); border-radius: 1px"></div>
+              <div style="height: 11%; background: var(--teal); border-radius: 1px"></div>
+              <div style="height: 24%; background: var(--blue); border-radius: 1px"></div>
+              <div style="height: 44%; background: var(--orange-200); border-radius: 1px"></div>
+            </div>
+            <div
+              style="
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-end;
+                gap: 1px;
+              "
+            >
+              <div style="height: 22%; background: var(--amber); border-radius: 1px"></div>
+              <div style="height: 11%; background: var(--teal); border-radius: 1px"></div>
+              <div style="height: 24%; background: var(--blue); border-radius: 1px"></div>
+              <div style="height: 43%; background: var(--orange-400); border-radius: 1px"></div>
+            </div>
+          </div>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 10px">
+            <span style="font-size: 9px; color: var(--orange-600); font-family: var(--font-brand)"
+              >Apr '25</span
+            >
+            <span style="font-size: 9px; color: var(--orange-600); font-family: var(--font-brand)"
+              >Jun</span
+            >
+            <span style="font-size: 9px; color: var(--orange-600); font-family: var(--font-brand)"
+              >Aug</span
+            >
+            <span style="font-size: 9px; color: var(--orange-600); font-family: var(--font-brand)"
+              >Oct</span
+            >
+            <span style="font-size: 9px; color: var(--orange-600); font-family: var(--font-brand)"
+              >Dec</span
+            >
+            <span style="font-size: 9px; color: var(--orange-600); font-family: var(--font-brand)"
+              >Feb '26</span
+            >
+            <span
+              style="
+                font-size: 9px;
+                color: var(--teal);
+                font-weight: 600;
+                font-family: var(--font-brand);
+              "
+              >Mar '26</span
+            >
+          </div>
+          <div style="display: flex; gap: 16px; flex-wrap: wrap">
+            <div class="dl-item">
+              <div class="dl-dot" style="background: var(--orange-400)"></div>
+              Agents
+            </div>
+            <div class="dl-item">
+              <div class="dl-dot" style="background: var(--blue)"></div>
+              Brokers
+            </div>
+            <div class="dl-item">
+              <div class="dl-dot" style="background: var(--teal)"></div>
+              Aggregators
+            </div>
+            <div class="dl-item">
+              <div class="dl-dot" style="background: var(--amber)"></div>
+              Partners
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AGENTS -->
+      <div class="tsub" id="tsub-agents">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Agent Tier — 748 merchants
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Entry-level collectors — individuals and small agencies operating under a licensed
+            broker
+          </div>
+        </div>
+        <div class="rmetric-strip">
+          <div class="rmetric c-orange">
+            <div class="rmetric-lbl">Total Agents</div>
+            <div class="rmetric-val">748</div>
+            <div class="rmetric-sub">58.3% of network</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">MTD Collections</div>
+            <div class="rmetric-val" style="color: var(--teal)">BWP 3.4M</div>
+            <div class="rmetric-sub">↑ +4.1% vs Feb</div>
+          </div>
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">Avg per Agent</div>
+            <div class="rmetric-val" style="color: var(--blue)">BWP 4,545</div>
+            <div class="rmetric-sub">Monthly average</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">Upgrade Eligible</div>
+            <div class="rmetric-val" style="color: var(--amber)">23</div>
+            <div class="rmetric-sub warn">Above BWP 200K threshold</div>
+          </div>
+          <div class="rmetric c-red">
+            <div class="rmetric-lbl">At Risk (Inactive)</div>
+            <div class="rmetric-val" style="color: var(--red)">41</div>
+            <div class="rmetric-sub neg">No collections 60+ days</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Top Performing Agents</span
+            ><button class="card-action" (click)="showToast('Full agent list exported', 'success')">
+              Export all 748 →
+            </button>
+          </div>
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Agent</th>
+                <th>Region</th>
+                <th>MTD Collections</th>
+                <th>Policies Active</th>
+                <th>Threshold Progress</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr (click)="switchTier('upgrades')">
+                <td>
+                  <div class="merchant-cell">
+                    <div class="m-av" style="background: #e6f1fb; color: #185fa5">LB</div>
+                    <div>
+                      <div class="m-name">Letlhogonolo Baaitse</div>
+                      <div class="m-type">BL-M-00201 · Maun</div>
+                    </div>
+                  </div>
+                </td>
+                <td style="font-size: 11px">North-West</td>
+                <td><span class="amt">BWP 274,800</span></td>
+                <td style="font-size: 12px; text-align: center">184</td>
+                <td>
+                  <div style="display: flex; align-items: center; gap: 6px">
+                    <div
+                      style="
+                        flex: 1;
+                        height: 5px;
+                        background: var(--sand-100);
+                        border-radius: 3px;
+                        overflow: hidden;
+                      "
+                    >
+                      <div
+                        style="
+                          width: 137%;
+                          height: 100%;
+                          background: var(--teal);
+                          border-radius: 3px;
+                        "
+                      ></div>
+                    </div>
+                    <span style="font-size: 10px; color: var(--teal); font-weight: 600">137%</span>
+                  </div>
+                </td>
+                <td>
+                  <span class="pill pill-active" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Upgrade pending</span
+                  >
+                </td>
+              </tr>
+              <tr (click)="showToast('Agent profile opened', 'warning')">
+                <td>
+                  <div class="merchant-cell">
+                    <div
+                      class="m-av"
+                      style="background: var(--orange-50); color: var(--orange-500)"
+                    >
+                      NM
+                    </div>
+                    <div>
+                      <div class="m-name">Naledi Matshediso</div>
+                      <div class="m-type">BL-M-00441 · Gaborone</div>
+                    </div>
+                  </div>
+                </td>
+                <td style="font-size: 11px">South-East</td>
+                <td><span class="amt">BWP 218,400</span></td>
+                <td style="font-size: 12px; text-align: center">142</td>
+                <td>
+                  <div style="display: flex; align-items: center; gap: 6px">
+                    <div
+                      style="
+                        flex: 1;
+                        height: 5px;
+                        background: var(--sand-100);
+                        border-radius: 3px;
+                        overflow: hidden;
+                      "
+                    >
+                      <div
+                        style="
+                          width: 109%;
+                          height: 100%;
+                          background: var(--orange-400);
+                          border-radius: 3px;
+                        "
+                      ></div>
+                    </div>
+                    <span style="font-size: 10px; color: var(--orange-400); font-weight: 600"
+                      >109%</span
+                    >
+                  </div>
+                </td>
+                <td>
+                  <span class="pill pill-pending" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Eligible review</span
+                  >
+                </td>
+              </tr>
+              <tr (click)="showToast('Agent profile opened', 'warning')">
+                <td>
+                  <div class="merchant-cell">
+                    <div class="m-av" style="background: var(--teal-bg); color: var(--teal-dark)">
+                      OM
+                    </div>
+                    <div>
+                      <div class="m-name">Oratile Modise</div>
+                      <div class="m-type">BL-M-00512 · Lobatse</div>
+                    </div>
+                  </div>
+                </td>
+                <td style="font-size: 11px">Southern</td>
+                <td><span class="amt">BWP 187,200</span></td>
+                <td style="font-size: 12px; text-align: center">121</td>
+                <td>
+                  <div style="display: flex; align-items: center; gap: 6px">
+                    <div
+                      style="
+                        flex: 1;
+                        height: 5px;
+                        background: var(--sand-100);
+                        border-radius: 3px;
+                        overflow: hidden;
+                      "
+                    >
+                      <div
+                        style="
+                          width: 94%;
+                          height: 100%;
+                          background: var(--orange-200);
+                          border-radius: 3px;
+                        "
+                      ></div>
+                    </div>
+                    <span style="font-size: 10px; color: var(--orange-600); font-weight: 600"
+                      >94%</span
+                    >
+                  </div>
+                </td>
+                <td>
+                  <span class="pill pill-active" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Active</span
+                  >
+                </td>
+              </tr>
+              <tr (click)="showToast('Agent profile opened', 'warning')">
+                <td>
+                  <div class="merchant-cell">
+                    <div class="m-av" style="background: var(--amber-bg); color: var(--amber)">
+                      TK
+                    </div>
+                    <div>
+                      <div class="m-name">Tiro Kgosi</div>
+                      <div class="m-type">BL-M-00388 · Francistown</div>
+                    </div>
+                  </div>
+                </td>
+                <td style="font-size: 11px">North-East</td>
+                <td><span class="amt">BWP 142,100</span></td>
+                <td style="font-size: 12px; text-align: center">98</td>
+                <td>
+                  <div style="display: flex; align-items: center; gap: 6px">
+                    <div
+                      style="
+                        flex: 1;
+                        height: 5px;
+                        background: var(--sand-100);
+                        border-radius: 3px;
+                        overflow: hidden;
+                      "
+                    >
+                      <div
+                        style="
+                          width: 71%;
+                          height: 100%;
+                          background: var(--orange-200);
+                          border-radius: 3px;
+                        "
+                      ></div>
+                    </div>
+                    <span style="font-size: 10px; color: var(--orange-600); font-weight: 600"
+                      >71%</span
+                    >
+                  </div>
+                </td>
+                <td>
+                  <span class="pill pill-active" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Active</span
+                  >
+                </td>
+              </tr>
+              <tr (click)="showToast('Inactive agent flagged for review', 'warning')">
+                <td>
+                  <div class="merchant-cell">
+                    <div class="m-av" style="background: var(--red-bg); color: var(--red-dark)">
+                      DM
+                    </div>
+                    <div>
+                      <div class="m-name">Dineo Mabusa Agency</div>
+                      <div class="m-type">BL-M-00156 · Serowe</div>
+                    </div>
+                  </div>
+                </td>
+                <td style="font-size: 11px">Central</td>
+                <td><span class="amt" style="color: var(--red)">BWP 0</span></td>
+                <td style="font-size: 12px; text-align: center; color: var(--red)">0</td>
+                <td>
+                  <div style="display: flex; align-items: center; gap: 6px">
+                    <div
+                      style="
+                        flex: 1;
+                        height: 5px;
+                        background: var(--sand-100);
+                        border-radius: 3px;
+                        overflow: hidden;
+                      "
+                    >
+                      <div
+                        style="width: 0%; height: 100%; background: var(--red); border-radius: 3px"
+                      ></div>
+                    </div>
+                    <span style="font-size: 10px; color: var(--red); font-weight: 600"
+                      >Suspended</span
+                    >
+                  </div>
+                </td>
+                <td>
+                  <span class="pill pill-suspended" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Suspended</span
+                  >
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- BROKERS -->
+      <div class="tsub" id="tsub-brokers">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Broker Tier — 312 merchants
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Licensed intermediaries managing agent networks — NBFIRA regulated, minimum BWP
+            200K/month
+          </div>
+        </div>
+        <div class="rmetric-strip">
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">Total Brokers</div>
+            <div class="rmetric-val" style="color: var(--blue)">312</div>
+            <div class="rmetric-sub">24.3% of network</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">MTD Collections</div>
+            <div class="rmetric-val" style="color: var(--teal)">BWP 12.6M</div>
+            <div class="rmetric-sub">↑ +6.8% vs Feb</div>
+          </div>
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">Avg per Broker</div>
+            <div class="rmetric-val" style="color: var(--blue)">BWP 40,385</div>
+            <div class="rmetric-sub">Monthly average</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">Eligible for Aggregator</div>
+            <div class="rmetric-val" style="color: var(--amber)">8</div>
+            <div class="rmetric-sub warn">Above BWP 350K threshold</div>
+          </div>
+          <div class="rmetric c-red">
+            <div class="rmetric-lbl">Below Minimum</div>
+            <div class="rmetric-val" style="color: var(--red)">14</div>
+            <div class="rmetric-sub neg">Below BWP 200K 2+ months</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Top Brokers — March 2026</span
+            ><button
+              class="card-action"
+              (click)="showToast('Full broker list exported', 'success')"
+            >
+              Export all 312 →
+            </button>
+          </div>
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Broker</th>
+                <th>Region</th>
+                <th>MTD Collections</th>
+                <th>Agents Managed</th>
+                <th>Policies</th>
+                <th>Upgrade Eligibility</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr (click)="showToast('Broker profile opened', 'warning')">
+                <td>
+                  <div class="merchant-cell">
+                    <div
+                      class="m-av"
+                      style="background: var(--orange-50); color: var(--orange-500)"
+                    >
+                      KM
+                    </div>
+                    <div>
+                      <div class="m-name">Kabo Mosimanegape</div>
+                      <div class="m-type">BL-M-00124 · Gaborone</div>
+                    </div>
+                  </div>
+                </td>
+                <td style="font-size: 11px">South-East</td>
+                <td><span class="amt">BWP 482,400</span></td>
+                <td style="font-size: 12px; text-align: center">12</td>
+                <td style="font-size: 12px; text-align: center">384</td>
+                <td>
+                  <span class="pill pill-pending" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Eligible: Aggregator</span
+                  >
+                </td>
+              </tr>
+              <tr (click)="showToast('Broker profile opened', 'warning')">
+                <td>
+                  <div class="merchant-cell">
+                    <div class="m-av" style="background: var(--blue-bg); color: var(--blue-dark)">
+                      BK
+                    </div>
+                    <div>
+                      <div class="m-name">Bonolo Kgari Insurance</div>
+                      <div class="m-type">BL-M-00501 · Gaborone</div>
+                    </div>
+                  </div>
+                </td>
+                <td style="font-size: 11px">South-East</td>
+                <td><span class="amt">BWP 391,800</span></td>
+                <td style="font-size: 12px; text-align: center">9</td>
+                <td style="font-size: 12px; text-align: center">312</td>
+                <td>
+                  <span class="pill pill-pending" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Eligible: Aggregator</span
+                  >
+                </td>
+              </tr>
+              <tr (click)="showToast('Broker profile opened', 'warning')">
+                <td>
+                  <div class="merchant-cell">
+                    <div class="m-av" style="background: var(--teal-bg); color: var(--teal-dark)">
+                      MO
+                    </div>
+                    <div>
+                      <div class="m-name">Moabi &amp; Associates</div>
+                      <div class="m-type">BL-M-00289 · Mahalapye</div>
+                    </div>
+                  </div>
+                </td>
+                <td style="font-size: 11px">Central</td>
+                <td><span class="amt">BWP 312,200</span></td>
+                <td style="font-size: 12px; text-align: center">8</td>
+                <td style="font-size: 12px; text-align: center">248</td>
+                <td>
+                  <span class="pill pill-active" style="font-size: 9px"
+                    ><span class="pill-dot"></span>On track</span
+                  >
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- AGGREGATORS -->
+      <div class="tsub" id="tsub-aggregators">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Aggregator Tier — 142 merchants
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            High-volume collectors — funeral parlours, employers, retail chains — minimum BWP
+            350K/month
+          </div>
+        </div>
+        <div class="rmetric-strip">
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Total Aggregators</div>
+            <div class="rmetric-val" style="color: var(--teal)">142</div>
+            <div class="rmetric-sub">11.1% of network</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">MTD Collections</div>
+            <div class="rmetric-val" style="color: var(--teal)">BWP 20.2M</div>
+            <div class="rmetric-sub">↑ +9.2% vs Feb</div>
+          </div>
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">Avg per Aggregator</div>
+            <div class="rmetric-val" style="color: var(--blue)">BWP 142,254</div>
+            <div class="rmetric-sub">Monthly average</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">Eligible for Partner</div>
+            <div class="rmetric-val" style="color: var(--amber)">5</div>
+            <div class="rmetric-sub warn">BWP 500K+ threshold</div>
+          </div>
+          <div class="rmetric c-red">
+            <div class="rmetric-lbl">Below Minimum</div>
+            <div class="rmetric-val" style="color: var(--red)">6</div>
+            <div class="rmetric-sub neg">At risk of demotion</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Top Aggregators — March 2026</span
+            ><button
+              class="card-action"
+              (click)="showToast('Full aggregator list exported', 'success')"
+            >
+              Export all 142 →
+            </button>
+          </div>
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Aggregator</th>
+                <th>Type</th>
+                <th>Region</th>
+                <th>MTD Collections</th>
+                <th>Policies</th>
+                <th>Tier Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr (click)="showToast('Aggregator profile opened', 'warning')">
+                <td>
+                  <div class="merchant-cell">
+                    <div class="m-av" style="background: var(--teal-bg); color: var(--teal-dark)">
+                      TN
+                    </div>
+                    <div>
+                      <div class="m-name">Tshepho Nkwe Funeral</div>
+                      <div class="m-type">BL-M-00089 · Francistown</div>
+                    </div>
+                  </div>
+                </td>
+                <td style="font-size: 11px">Funeral Parlour</td>
+                <td style="font-size: 11px">North-East</td>
+                <td><span class="amt">BWP 391,200</span></td>
+                <td style="font-size: 12px; text-align: center">841</td>
+                <td>
+                  <span class="pill pill-active" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Healthy</span
+                  >
+                </td>
+              </tr>
+              <tr (click)="showToast('Aggregator profile opened', 'warning')">
+                <td>
+                  <div class="merchant-cell">
+                    <div
+                      class="m-av"
+                      style="background: var(--orange-50); color: var(--orange-500)"
+                    >
+                      GL
+                    </div>
+                    <div>
+                      <div class="m-name">Gaborone Life &amp; Funeral</div>
+                      <div class="m-type">BL-M-00211 · Gaborone</div>
+                    </div>
+                  </div>
+                </td>
+                <td style="font-size: 11px">Funeral Parlour</td>
+                <td style="font-size: 11px">South-East</td>
+                <td><span class="amt">BWP 521,400</span></td>
+                <td style="font-size: 12px; text-align: center">1,124</td>
+                <td>
+                  <span class="pill pill-pending" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Eligible: Partner</span
+                  >
+                </td>
+              </tr>
+              <tr (click)="showToast('Aggregator profile opened', 'warning')">
+                <td>
+                  <div class="merchant-cell">
+                    <div class="m-av" style="background: var(--blue-bg); color: var(--blue-dark)">
+                      SA
+                    </div>
+                    <div>
+                      <div class="m-name">Spar Botswana Agency</div>
+                      <div class="m-type">BL-M-00344 · National</div>
+                    </div>
+                  </div>
+                </td>
+                <td style="font-size: 11px">Retail Chain</td>
+                <td style="font-size: 11px">National</td>
+                <td><span class="amt">BWP 612,800</span></td>
+                <td style="font-size: 12px; text-align: center">1,482</td>
+                <td>
+                  <span class="pill pill-pending" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Eligible: Partner</span
+                  >
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- PARTNERS -->
+      <div class="tsub" id="tsub-partners">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Partner Tier — 82 merchants
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Strategic distribution partners — employers, banks, telecoms — minimum BWP 500K/month,
+            separate SLA
+          </div>
+        </div>
+        <div class="rmetric-strip">
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">Total Partners</div>
+            <div class="rmetric-val" style="color: var(--amber)">82</div>
+            <div class="rmetric-sub">6.4% of network</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">MTD Collections</div>
+            <div class="rmetric-val" style="color: var(--teal)">BWP 5.9M</div>
+            <div class="rmetric-sub">↑ +7.1% vs Feb</div>
+          </div>
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">Avg per Partner</div>
+            <div class="rmetric-val" style="color: var(--blue)">BWP 71,951</div>
+            <div class="rmetric-sub">Monthly average</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">SLA Compliance</div>
+            <div class="rmetric-val" style="color: var(--teal)">97.6%</div>
+            <div class="rmetric-sub">Dedicated SLA tracked</div>
+          </div>
+          <div class="rmetric c-red">
+            <div class="rmetric-lbl">Below Minimum</div>
+            <div class="rmetric-val" style="color: var(--red)">3</div>
+            <div class="rmetric-sub neg">Under performance review</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Strategic Partners</span
+            ><button class="card-action" (click)="showToast('Partner report exported', 'success')">
+              Export →
+            </button>
+          </div>
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Partner</th>
+                <th>Type</th>
+                <th>MTD Collections</th>
+                <th>Policies</th>
+                <th>SLA Score</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr (click)="showToast('Partner profile opened', 'warning')">
+                <td>
+                  <div class="merchant-cell">
+                    <div class="m-av" style="background: var(--amber-bg); color: var(--amber)">
+                      SR
+                    </div>
+                    <div>
+                      <div class="m-name">Segametsi Retail Hub</div>
+                      <div class="m-type">BL-M-00318 · Lobatse</div>
+                    </div>
+                  </div>
+                </td>
+                <td style="font-size: 11px">Retail Chain</td>
+                <td><span class="amt">BWP 198,500</span></td>
+                <td style="font-size: 12px; text-align: center">421</td>
+                <td style="font-size: 12px; color: var(--amber); font-weight: 600">72%</td>
+                <td>
+                  <span class="pill pill-pending" style="font-size: 9px"
+                    ><span class="pill-dot"></span>KYC Pending</span
+                  >
+                </td>
+              </tr>
+              <tr (click)="showToast('Partner profile opened', 'warning')">
+                <td>
+                  <div class="merchant-cell">
+                    <div class="m-av" style="background: var(--blue-bg); color: var(--blue-dark)">
+                      BC
+                    </div>
+                    <div>
+                      <div class="m-name">Botswana Civil Servants Fund</div>
+                      <div class="m-type">BL-M-00191 · Gaborone</div>
+                    </div>
+                  </div>
+                </td>
+                <td style="font-size: 11px">Employer / Payroll</td>
+                <td><span class="amt">BWP 1,842,400</span></td>
+                <td style="font-size: 12px; text-align: center">3,841</td>
+                <td style="font-size: 12px; color: var(--teal); font-weight: 600">99%</td>
+                <td>
+                  <span class="pill pill-active" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Active</span
+                  >
+                </td>
+              </tr>
+              <tr (click)="showToast('Partner profile opened', 'warning')">
+                <td>
+                  <div class="merchant-cell">
+                    <div
+                      class="m-av"
+                      style="background: var(--orange-50); color: var(--orange-500)"
+                    >
+                      OB
+                    </div>
+                    <div>
+                      <div class="m-name">Orange Botswana</div>
+                      <div class="m-type">BL-M-00044 · National</div>
+                    </div>
+                  </div>
+                </td>
+                <td style="font-size: 11px">Telecom</td>
+                <td><span class="amt">BWP 642,200</span></td>
+                <td style="font-size: 12px; text-align: center">1,284</td>
+                <td style="font-size: 12px; color: var(--teal); font-weight: 600">98%</td>
+                <td>
+                  <span class="pill pill-active" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Active</span
+                  >
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- UPGRADES -->
+      <div class="tsub" id="tsub-upgrades">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Tier Upgrade Queue — 2 pending approval
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Merchants who have exceeded their current tier threshold for 3+ consecutive months —
+            eligible for automatic upgrade
+          </div>
+        </div>
+        <div class="info-box">
+          Upgrades take effect on the <strong>1st of the following month</strong>. Commission rates
+          and incentive schemes update automatically on activation. Merchants are notified via SMS
+          and email.
+        </div>
+
+        <div class="rmetric-strip">
+          <div class="rmetric c-orange">
+            <div class="rmetric-lbl">Eligible (total)</div>
+            <div class="rmetric-val" style="color: var(--orange-400)">11</div>
+            <div class="rmetric-sub">Exceed threshold 3+ months</div>
+          </div>
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">Under Assessment</div>
+            <div class="rmetric-val" style="color: var(--blue)">5</div>
+            <div class="rmetric-sub">KYC &amp; performance check</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">Pending Approval</div>
+            <div class="rmetric-val" style="color: var(--amber)">2</div>
+            <div class="rmetric-sub warn">Awaiting sign-off today</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Approved MTD</div>
+            <div class="rmetric-val" style="color: var(--teal)">7</div>
+            <div class="rmetric-sub">Effective 1 April 2026</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Approved YTD</div>
+            <div class="rmetric-val" style="color: var(--teal)">18</div>
+            <div class="rmetric-sub">Since 1 Jan 2026</div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom: 16px">
+          <div class="card-head">
+            <span class="card-title">Pending Approval — 2 upgrades</span>
+            <div style="display: flex; gap: 8px">
+              <button
+                class="btn btn-outline"
+                (click)="showToast('Both upgrades sent back for re-assessment', 'warning')"
+              >
+                Reject all
+              </button>
+              <button
+                class="btn btn-primary"
+                (click)="showToast('Both upgrades approved — effective 1 April 2026', 'success')"
+              >
+                Approve all
+              </button>
+            </div>
+          </div>
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Merchant</th>
+                <th>Current Tier</th>
+                <th>Proposed Tier</th>
+                <th>Avg 3-Month Collections</th>
+                <th>Months Above Threshold</th>
+                <th>KYC Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr (click)="showToast('Upgrade detail opened for Letlhogonolo', 'warning')">
+                <td>
+                  <div class="merchant-cell">
+                    <div class="m-av" style="background: #e6f1fb; color: #185fa5">LB</div>
+                    <div>
+                      <div class="m-name">Letlhogonolo Baaitse</div>
+                      <div class="m-type">BL-M-00201 · Maun</div>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="tier-tag tier-agent">Agent</span></td>
+                <td><span class="tier-tag tier-broker">Broker</span></td>
+                <td><span class="amt">BWP 268,400</span></td>
+                <td
+                  style="font-size: 12px; text-align: center; color: var(--teal); font-weight: 600"
+                >
+                  4 months
+                </td>
+                <td>
+                  <span class="pill pill-active" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Fully compliant</span
+                  >
+                </td>
+                <td style="display: flex; gap: 4px; padding: 10px 8px">
+                  <button
+                    class="btn btn-outline"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="
+                      $event.stopPropagation();
+                      showToast('Upgrade rejected for Letlhogonolo', 'error')
+                    "
+                  >
+                    Reject
+                  </button>
+                  <button
+                    class="btn btn-primary"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="
+                      $event.stopPropagation();
+                      showToast('Upgrade approved — Letlhogonolo now Broker from 1 Apr', 'success')
+                    "
+                  >
+                    Approve
+                  </button>
+                </td>
+              </tr>
+              <tr (click)="showToast('Upgrade detail opened for Mpho Tlhagale', 'warning')">
+                <td>
+                  <div class="merchant-cell">
+                    <div class="m-av" style="background: #e1f5ee; color: #0f6e56">MT</div>
+                    <div>
+                      <div class="m-name">Mpho Tlhagale Funeral Svcs</div>
+                      <div class="m-type">BL-M-PENDING · Palapye</div>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="tier-tag tier-agent">Agent</span></td>
+                <td><span class="tier-tag tier-agg">Aggregator</span></td>
+                <td><span class="amt">BWP 312,100</span></td>
+                <td
+                  style="font-size: 12px; text-align: center; color: var(--teal); font-weight: 600"
+                >
+                  3 months
+                </td>
+                <td>
+                  <span class="pill pill-pending" style="font-size: 9px"
+                    ><span class="pill-dot"></span>KYC in progress</span
+                  >
+                </td>
+                <td style="display: flex; gap: 4px; padding: 10px 8px">
+                  <button
+                    class="btn btn-outline"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="
+                      $event.stopPropagation();
+                      showToast('Held pending full KYC completion', 'warning')
+                    "
+                  >
+                    Hold
+                  </button>
+                  <button
+                    class="btn btn-primary"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="
+                      $event.stopPropagation();
+                      showToast('Conditional approval — pending KYC finalisation', 'success')
+                    "
+                  >
+                    Conditional
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Recently Approved Upgrades — March 2026</span
+            ><button class="card-action" (click)="showToast('Upgrade history exported', 'success')">
+              Export →
+            </button>
+          </div>
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Merchant</th>
+                <th>From → To</th>
+                <th>Effective Date</th>
+                <th>Approved By</th>
+                <th>New Commission Rate</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr (click)="showToast('Upgrade record opened', 'warning')">
+                <td style="font-size: 12px">Bonolo Kgari Insurance</td>
+                <td>
+                  <span style="font-size: 11px"
+                    >Agent →
+                    <span class="tier-tag tier-broker" style="font-size: 10px">Broker</span></span
+                  >
+                </td>
+                <td style="font-size: 11px; color: var(--orange-600)">1 April 2026</td>
+                <td style="font-size: 11px">A. Kgosi</td>
+                <td style="font-size: 12px; color: var(--teal); font-weight: 600">3.0% → 3.5%</td>
+              </tr>
+              <tr (click)="showToast('Upgrade record opened', 'warning')">
+                <td style="font-size: 12px">Tshepho Nkwe Funeral</td>
+                <td>
+                  <span style="font-size: 11px"
+                    >Broker →
+                    <span class="tier-tag tier-agg" style="font-size: 10px">Aggregator</span></span
+                  >
+                </td>
+                <td style="font-size: 11px; color: var(--orange-600)">1 March 2026</td>
+                <td style="font-size: 11px">T. Molefe</td>
+                <td style="font-size: 12px; color: var(--teal); font-weight: 600">3.5% → 4.2%</td>
+              </tr>
+              <tr (click)="showToast('Upgrade record opened', 'warning')">
+                <td style="font-size: 12px">Naledi Matshediso</td>
+                <td>
+                  <span style="font-size: 11px"
+                    >Agent →
+                    <span class="tier-tag tier-broker" style="font-size: 10px">Broker</span></span
+                  >
+                </td>
+                <td style="font-size: 11px; color: var(--orange-600)">1 March 2026</td>
+                <td style="font-size: 11px">A. Kgosi</td>
+                <td style="font-size: 12px; color: var(--teal); font-weight: 600">2.5% → 3.0%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- DOWNGRADES -->
+      <div class="tsub" id="tsub-downgrades">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Tier Downgrade Queue — 4 proposed
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Merchants below minimum threshold for 2+ consecutive months or with compliance
+            violations requiring tier review
+          </div>
+        </div>
+        <div
+          class="info-box"
+          style="
+            background: var(--red-bg);
+            border-color: rgba(226, 75, 74, 0.25);
+            color: var(--red-dark);
+          "
+        >
+          Downgrades take effect on the <strong>1st of the following month</strong> after approval.
+          Merchants are notified 14 days in advance. Commission rates reduce to the new tier rate.
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Proposed Downgrades</span>
+            <div style="display: flex; gap: 8px">
+              <button
+                class="btn btn-outline"
+                (click)="showToast('All downgrades reviewed — no action taken', 'success')"
+              >
+                Dismiss all
+              </button>
+              <button
+                class="btn btn-danger"
+                (click)="showToast('All 4 downgrades confirmed — notifications sending', 'error')"
+              >
+                Confirm all
+              </button>
+            </div>
+          </div>
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Merchant</th>
+                <th>Current Tier</th>
+                <th>Proposed Tier</th>
+                <th>Trigger</th>
+                <th>Months Below Min</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr (click)="showToast('Downgrade detail opened', 'warning')">
+                <td>
+                  <div class="merchant-cell">
+                    <div class="m-av" style="background: var(--red-bg); color: var(--red-dark)">
+                      DM
+                    </div>
+                    <div>
+                      <div class="m-name">Dineo Mabusa Agency</div>
+                      <div class="m-type">BL-M-00156 · Serowe</div>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="tier-tag tier-broker">Broker</span></td>
+                <td><span class="tier-tag tier-agent">Agent</span></td>
+                <td style="font-size: 11px; color: var(--red)">AML suspension</td>
+                <td style="font-size: 12px; text-align: center; color: var(--red)">3 months</td>
+                <td style="display: flex; gap: 4px; padding: 10px 8px">
+                  <button
+                    class="btn btn-outline"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="
+                      $event.stopPropagation();
+                      showToast('Downgrade dismissed — monitoring period extended', 'success')
+                    "
+                  >
+                    Dismiss</button
+                  ><button
+                    class="btn btn-danger"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="
+                      $event.stopPropagation();
+                      showToast('Downgrade confirmed for Dineo Mabusa', 'error')
+                    "
+                  >
+                    Confirm
+                  </button>
+                </td>
+              </tr>
+              <tr (click)="showToast('Downgrade detail opened', 'warning')">
+                <td>
+                  <div class="merchant-cell">
+                    <div class="m-av" style="background: var(--amber-bg); color: var(--amber)">
+                      RK
+                    </div>
+                    <div>
+                      <div class="m-name">Rre Kgomotso Agency</div>
+                      <div class="m-type">BL-M-00334 · Kanye</div>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="tier-tag tier-agg">Aggregator</span></td>
+                <td><span class="tier-tag tier-broker">Broker</span></td>
+                <td style="font-size: 11px; color: var(--amber)">Below BWP 350K threshold</td>
+                <td style="font-size: 12px; text-align: center; color: var(--amber)">2 months</td>
+                <td style="display: flex; gap: 4px; padding: 10px 8px">
+                  <button
+                    class="btn btn-outline"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="
+                      $event.stopPropagation();
+                      showToast('Performance improvement plan issued', 'warning')
+                    "
+                  >
+                    PIP</button
+                  ><button
+                    class="btn btn-danger"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="
+                      $event.stopPropagation();
+                      showToast('Downgrade confirmed for Rre Kgomotso', 'error')
+                    "
+                  >
+                    Confirm
+                  </button>
+                </td>
+              </tr>
+              <tr (click)="showToast('Downgrade detail opened', 'warning')">
+                <td>
+                  <div class="merchant-cell">
+                    <div class="m-av" style="background: var(--sand-100); color: var(--orange-700)">
+                      SL
+                    </div>
+                    <div>
+                      <div class="m-name">Selemo Life Agency</div>
+                      <div class="m-type">BL-M-00412 · Jwaneng</div>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="tier-tag tier-broker">Broker</span></td>
+                <td><span class="tier-tag tier-agent">Agent</span></td>
+                <td style="font-size: 11px; color: var(--amber)">Below BWP 200K threshold</td>
+                <td style="font-size: 12px; text-align: center; color: var(--amber)">2 months</td>
+                <td style="display: flex; gap: 4px; padding: 10px 8px">
+                  <button
+                    class="btn btn-outline"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="
+                      $event.stopPropagation();
+                      showToast('Performance improvement plan issued', 'warning')
+                    "
+                  >
+                    PIP</button
+                  ><button
+                    class="btn btn-danger"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="
+                      $event.stopPropagation();
+                      showToast('Downgrade confirmed for Selemo Life', 'error')
+                    "
+                  >
+                    Confirm
+                  </button>
+                </td>
+              </tr>
+              <tr (click)="showToast('Downgrade detail opened', 'warning')">
+                <td>
+                  <div class="merchant-cell">
+                    <div class="m-av" style="background: var(--amber-bg); color: var(--amber)">
+                      SR
+                    </div>
+                    <div>
+                      <div class="m-name">Segametsi Retail Hub</div>
+                      <div class="m-type">BL-M-00318 · Lobatse</div>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="tier-tag tier-partner">Partner</span></td>
+                <td><span class="tier-tag tier-agg">Aggregator</span></td>
+                <td style="font-size: 11px; color: var(--amber)">KYC incomplete 60+ days</td>
+                <td style="font-size: 12px; text-align: center; color: var(--amber)">KYC breach</td>
+                <td style="display: flex; gap: 4px; padding: 10px 8px">
+                  <button
+                    class="btn btn-outline"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="
+                      $event.stopPropagation();
+                      showToast('KYC deadline extended 14 days', 'warning')
+                    "
+                  >
+                    Extend</button
+                  ><button
+                    class="btn btn-danger"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="
+                      $event.stopPropagation();
+                      showToast('Downgrade confirmed for Segametsi', 'error')
+                    "
+                  >
+                    Confirm
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TIER CRITERIA -->
+      <div class="tsub" id="tsub-criteria">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Tier Classification Criteria
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Minimum thresholds, eligibility requirements and review periods per tier — last reviewed
+            1 January 2026
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom: 16px">
+          <div class="card-head">
+            <span class="card-title">Tier Requirements Matrix</span
+            ><button
+              class="card-action"
+              (click)="showToast('Criteria document downloaded', 'success')"
+            >
+              Download PDF →
+            </button>
+          </div>
+          <div style="overflow-x: auto">
+            <div class="criteria-row header">
+              <div class="cr-cell header-cell">Requirement</div>
+              <div class="cr-cell header-cell" style="color: var(--orange-600)">Agent</div>
+              <div class="cr-cell header-cell" style="color: var(--blue-dark)">Broker</div>
+              <div class="cr-cell header-cell" style="color: var(--teal-dark)">Aggregator</div>
+              <div class="cr-cell header-cell" style="color: var(--amber)">Partner</div>
+            </div>
+            <div class="criteria-row">
+              <div class="cr-cell" style="font-weight: 500">Min. Monthly Collections</div>
+              <div class="cr-cell" style="color: var(--orange-600)">BWP 10,000</div>
+              <div class="cr-cell" style="color: var(--blue)">BWP 200,000</div>
+              <div class="cr-cell" style="color: var(--teal)">BWP 350,000</div>
+              <div class="cr-cell" style="color: var(--amber)">BWP 500,000</div>
+            </div>
+            <div class="criteria-row">
+              <div class="cr-cell" style="font-weight: 500">Min. Active Policies</div>
+              <div class="cr-cell">20</div>
+              <div class="cr-cell">100</div>
+              <div class="cr-cell">500</div>
+              <div class="cr-cell">1,000</div>
+            </div>
+            <div class="criteria-row">
+              <div class="cr-cell" style="font-weight: 500">NBFIRA Licence Required</div>
+              <div class="cr-cell" style="color: var(--orange-600)">No</div>
+              <div class="cr-cell" style="color: var(--blue)">Yes — Category II</div>
+              <div class="cr-cell" style="color: var(--teal)">Yes — Category III</div>
+              <div class="cr-cell" style="color: var(--amber)">Yes — Category III+</div>
+            </div>
+            <div class="criteria-row">
+              <div class="cr-cell" style="font-weight: 500">KYC Completion Required</div>
+              <div class="cr-cell">4 of 6 docs</div>
+              <div class="cr-cell">6 of 6 docs</div>
+              <div class="cr-cell">6 of 6 docs + audit</div>
+              <div class="cr-cell">Full due diligence</div>
+            </div>
+            <div class="criteria-row">
+              <div class="cr-cell" style="font-weight: 500">Commission Rate</div>
+              <div class="cr-cell" style="color: var(--orange-600)">2.0 – 2.5%</div>
+              <div class="cr-cell" style="color: var(--blue)">2.5 – 3.5%</div>
+              <div class="cr-cell" style="color: var(--teal)">3.5 – 4.5%</div>
+              <div class="cr-cell" style="color: var(--amber)">4.5 – 5.5%</div>
+            </div>
+            <div class="criteria-row">
+              <div class="cr-cell" style="font-weight: 500">Review Period</div>
+              <div class="cr-cell">Annual</div>
+              <div class="cr-cell">Semi-annual</div>
+              <div class="cr-cell">Quarterly</div>
+              <div class="cr-cell">Quarterly + SLA</div>
+            </div>
+            <div class="criteria-row">
+              <div class="cr-cell" style="font-weight: 500">Upgrade Trigger</div>
+              <div class="cr-cell">3 months above next tier min</div>
+              <div class="cr-cell">3 months above next tier min</div>
+              <div class="cr-cell">3 months above next tier min</div>
+              <div class="cr-cell">Negotiated</div>
+            </div>
+            <div class="criteria-row">
+              <div class="cr-cell" style="font-weight: 500">Downgrade Trigger</div>
+              <div class="cr-cell" style="color: var(--red)">2 months below min</div>
+              <div class="cr-cell" style="color: var(--red)">2 months below min</div>
+              <div class="cr-cell" style="color: var(--red)">2 months below min</div>
+              <div class="cr-cell" style="color: var(--red)">SLA breach or 2 months below</div>
+            </div>
+            <div class="criteria-row">
+              <div class="cr-cell" style="font-weight: 500">Dedicated Relationship Manager</div>
+              <div class="cr-cell" style="color: var(--orange-600)">No</div>
+              <div class="cr-cell" style="color: var(--orange-600)">No</div>
+              <div class="cr-cell" style="color: var(--teal)">Yes</div>
+              <div class="cr-cell" style="color: var(--teal)">Yes + SLA manager</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INCENTIVE SCHEMES -->
+      <div class="tsub" id="tsub-incentives">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Incentive Schemes — FY 2026
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Commission rates, performance bonuses and non-financial benefits per tier — effective 1
+            January 2026
+          </div>
+        </div>
+
+        <div
+          style="
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
+            margin-bottom: 16px;
+          "
+        >
+          <div class="incentive-card">
+            <div class="ic-header">
+              <div class="ic-badge" style="background: var(--orange-50); color: var(--orange-500)">
+                A
+              </div>
+              <div>
+                <div class="ic-name">Agent</div>
+                <div class="ic-threshold">≥ BWP 10,000/month</div>
+              </div>
+            </div>
+            <div class="ic-benefit">
+              <div class="ic-check" style="background: var(--green-bg); color: var(--green)">✓</div>
+              Base commission: 2.0–2.5%
+            </div>
+            <div class="ic-benefit">
+              <div class="ic-check" style="background: var(--green-bg); color: var(--green)">✓</div>
+              SMS receipt per collection
+            </div>
+            <div class="ic-benefit">
+              <div class="ic-check" style="background: var(--green-bg); color: var(--green)">✓</div>
+              Offline collection support
+            </div>
+            <div class="ic-benefit">
+              <div class="ic-check" style="background: var(--sand-100); color: var(--orange-600)">
+                –
+              </div>
+              No performance bonus
+            </div>
+            <div class="ic-benefit">
+              <div class="ic-check" style="background: var(--sand-100); color: var(--orange-600)">
+                –
+              </div>
+              No dedicated RM
+            </div>
+            <div
+              style="
+                margin-top: 12px;
+                padding: 8px 10px;
+                background: var(--orange-50);
+                border-radius: 6px;
+                font-size: 10.5px;
+                color: var(--orange-600);
+              "
+            >
+              Q1 2026 bonus: +0.25% for agents exceeding BWP 150K for 3 months
+            </div>
+          </div>
+          <div class="incentive-card">
+            <div class="ic-header">
+              <div class="ic-badge" style="background: var(--blue-bg); color: var(--blue-dark)">
+                B
+              </div>
+              <div>
+                <div class="ic-name">Broker</div>
+                <div class="ic-threshold">≥ BWP 200,000/month</div>
+              </div>
+            </div>
+            <div class="ic-benefit">
+              <div class="ic-check" style="background: var(--green-bg); color: var(--green)">✓</div>
+              Base commission: 2.5–3.5%
+            </div>
+            <div class="ic-benefit">
+              <div class="ic-check" style="background: var(--green-bg); color: var(--green)">✓</div>
+              Monthly performance bonus
+            </div>
+            <div class="ic-benefit">
+              <div class="ic-check" style="background: var(--green-bg); color: var(--green)">✓</div>
+              Float advance facility
+            </div>
+            <div class="ic-benefit">
+              <div class="ic-check" style="background: var(--green-bg); color: var(--green)">✓</div>
+              Priority recon support
+            </div>
+            <div class="ic-benefit">
+              <div class="ic-check" style="background: var(--sand-100); color: var(--orange-600)">
+                –
+              </div>
+              No dedicated RM
+            </div>
+            <div
+              style="
+                margin-top: 12px;
+                padding: 8px 10px;
+                background: var(--blue-bg);
+                border-radius: 6px;
+                font-size: 10.5px;
+                color: var(--blue-dark);
+              "
+            >
+              Referral bonus: BWP 500 per new policy from referred merchant
+            </div>
+          </div>
+          <div class="incentive-card">
+            <div class="ic-header">
+              <div class="ic-badge" style="background: var(--teal-bg); color: var(--teal-dark)">
+                G
+              </div>
+              <div>
+                <div class="ic-name">Aggregator</div>
+                <div class="ic-threshold">≥ BWP 350,000/month</div>
+              </div>
+            </div>
+            <div class="ic-benefit">
+              <div class="ic-check" style="background: var(--green-bg); color: var(--green)">✓</div>
+              Base commission: 3.5–4.5%
+            </div>
+            <div class="ic-benefit">
+              <div class="ic-check" style="background: var(--green-bg); color: var(--green)">✓</div>
+              Quarterly volume bonus
+            </div>
+            <div class="ic-benefit">
+              <div class="ic-check" style="background: var(--green-bg); color: var(--green)">✓</div>
+              Dedicated Relationship Manager
+            </div>
+            <div class="ic-benefit">
+              <div class="ic-check" style="background: var(--green-bg); color: var(--green)">✓</div>
+              Branded collection receipts
+            </div>
+            <div class="ic-benefit">
+              <div class="ic-check" style="background: var(--green-bg); color: var(--green)">✓</div>
+              Co-marketing support
+            </div>
+            <div
+              style="
+                margin-top: 12px;
+                padding: 8px 10px;
+                background: var(--teal-bg);
+                border-radius: 6px;
+                font-size: 10.5px;
+                color: var(--teal-dark);
+              "
+            >
+              Q1 2026 accelerator: +0.5% for every BWP 100K above BWP 400K
+            </div>
+          </div>
+          <div class="incentive-card">
+            <div class="ic-header">
+              <div class="ic-badge" style="background: var(--amber-bg); color: var(--amber)">P</div>
+              <div>
+                <div class="ic-name">Partner</div>
+                <div class="ic-threshold">≥ BWP 500,000/month</div>
+              </div>
+            </div>
+            <div class="ic-benefit">
+              <div class="ic-check" style="background: var(--green-bg); color: var(--green)">✓</div>
+              Base commission: 4.5–5.5%
+            </div>
+            <div class="ic-benefit">
+              <div class="ic-check" style="background: var(--green-bg); color: var(--green)">✓</div>
+              Custom SLA agreement
+            </div>
+            <div class="ic-benefit">
+              <div class="ic-check" style="background: var(--green-bg); color: var(--green)">✓</div>
+              Dedicated SLA manager
+            </div>
+            <div class="ic-benefit">
+              <div class="ic-check" style="background: var(--green-bg); color: var(--green)">✓</div>
+              API integration support
+            </div>
+            <div class="ic-benefit">
+              <div class="ic-check" style="background: var(--green-bg); color: var(--green)">✓</div>
+              White-label collection portal
+            </div>
+            <div
+              style="
+                margin-top: 12px;
+                padding: 8px 10px;
+                background: var(--amber-bg);
+                border-radius: 6px;
+                font-size: 10.5px;
+                color: var(--amber);
+              "
+            >
+              Annual bonus: BWP 50,000 for maintaining Partner status 12 months
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Commission Payouts — March 2026</span
+            ><button class="card-action" (click)="navigate('commissions')">
+              Full commissions view →
+            </button>
+          </div>
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Tier</th>
+                <th>Merchants Paid</th>
+                <th>Total Commission</th>
+                <th>Avg Rate</th>
+                <th>Bonuses Paid</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr (click)="switchTier('agents')">
+                <td><span class="tier-tag tier-agent">Agent</span></td>
+                <td style="font-size: 12px">748</td>
+                <td><span class="amt">BWP 72,100</span></td>
+                <td style="font-size: 12px; color: var(--orange-600)">2.1% avg</td>
+                <td style="font-size: 12px; color: var(--teal)">BWP 8,400</td>
+              </tr>
+              <tr (click)="switchTier('brokers')">
+                <td><span class="tier-tag tier-broker">Broker</span></td>
+                <td style="font-size: 12px">312</td>
+                <td><span class="amt">BWP 388,200</span></td>
+                <td style="font-size: 12px; color: var(--blue)">3.1% avg</td>
+                <td style="font-size: 12px; color: var(--teal)">BWP 42,100</td>
+              </tr>
+              <tr (click)="switchTier('aggregators')">
+                <td><span class="tier-tag tier-agg">Aggregator</span></td>
+                <td style="font-size: 12px">142</td>
+                <td><span class="amt">BWP 788,200</span></td>
+                <td style="font-size: 12px; color: var(--teal)">3.9% avg</td>
+                <td style="font-size: 12px; color: var(--teal)">BWP 91,400</td>
+              </tr>
+              <tr (click)="switchTier('partners')">
+                <td><span class="tier-tag tier-partner">Partner</span></td>
+                <td style="font-size: 12px">82</td>
+                <td><span class="amt">BWP 289,400</span></td>
+                <td style="font-size: 12px; color: var(--amber)">4.9% avg</td>
+                <td style="font-size: 12px; color: var(--teal)">BWP 68,200</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- PERFORMANCE TRACKING -->
+      <div class="tsub" id="tsub-performance">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Merchant Performance Tracking
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Monitor collection trends, activity and threshold progress to identify upgrade and
+            at-risk merchants
+          </div>
+        </div>
+
+        <div class="rmetric-strip">
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Above Target (MTD)</div>
+            <div class="rmetric-val" style="color: var(--teal)">841</div>
+            <div class="rmetric-sub">65.5% of network</div>
+          </div>
+          <div class="rmetric c-orange">
+            <div class="rmetric-lbl">On Track</div>
+            <div class="rmetric-val" style="color: var(--orange-400)">312</div>
+            <div class="rmetric-sub">80–99% of target</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">Underperforming</div>
+            <div class="rmetric-val" style="color: var(--amber)">89</div>
+            <div class="rmetric-sub warn">50–79% of target</div>
+          </div>
+          <div class="rmetric c-red">
+            <div class="rmetric-lbl">At Risk</div>
+            <div class="rmetric-val" style="color: var(--red)">42</div>
+            <div class="rmetric-sub neg">Below 50% of target</div>
+          </div>
+          <div class="rmetric c-red">
+            <div class="rmetric-lbl">Inactive 60+ days</div>
+            <div class="rmetric-val" style="color: var(--red)">41</div>
+            <div class="rmetric-sub neg">Deactivation review</div>
+          </div>
+        </div>
+
+        <div class="two-col" style="margin-bottom: 16px">
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Top 10 Merchants by Collections — MTD</span>
+            </div>
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Merchant</th>
+                  <th>Tier</th>
+                  <th>MTD Collections</th>
+                  <th>vs Target</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="font-size: 11px; text-align: center; color: var(--orange-600)">1</td>
+                  <td style="font-size: 12px">Botswana Civil Servants Fund</td>
+                  <td><span class="tier-tag tier-partner">Partner</span></td>
+                  <td><span class="amt">BWP 1,842,400</span></td>
+                  <td style="font-size: 11px; color: var(--teal); font-weight: 600">+23%</td>
+                </tr>
+                <tr>
+                  <td style="font-size: 11px; text-align: center; color: var(--orange-600)">2</td>
+                  <td style="font-size: 12px">Spar Botswana Agency</td>
+                  <td><span class="tier-tag tier-agg">Aggregator</span></td>
+                  <td><span class="amt">BWP 612,800</span></td>
+                  <td style="font-size: 11px; color: var(--teal); font-weight: 600">+22%</td>
+                </tr>
+                <tr>
+                  <td style="font-size: 11px; text-align: center; color: var(--orange-600)">3</td>
+                  <td style="font-size: 12px">Gaborone Life &amp; Funeral</td>
+                  <td><span class="tier-tag tier-agg">Aggregator</span></td>
+                  <td><span class="amt">BWP 521,400</span></td>
+                  <td style="font-size: 11px; color: var(--teal); font-weight: 600">+4%</td>
+                </tr>
+                <tr>
+                  <td style="font-size: 11px; text-align: center; color: var(--orange-600)">4</td>
+                  <td style="font-size: 12px">Orange Botswana</td>
+                  <td><span class="tier-tag tier-partner">Partner</span></td>
+                  <td><span class="amt">BWP 642,200</span></td>
+                  <td style="font-size: 11px; color: var(--teal); font-weight: 600">+28%</td>
+                </tr>
+                <tr>
+                  <td style="font-size: 11px; text-align: center; color: var(--orange-600)">5</td>
+                  <td style="font-size: 12px">Kabo Mosimanegape</td>
+                  <td><span class="tier-tag tier-broker">Broker</span></td>
+                  <td><span class="amt">BWP 482,400</span></td>
+                  <td style="font-size: 11px; color: var(--teal); font-weight: 600">+141%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">At-Risk Merchants — Action Required</span>
+            </div>
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>Merchant</th>
+                  <th>Tier</th>
+                  <th>MTD</th>
+                  <th>% of Min</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr (click)="showToast('Performance improvement plan sent', 'warning')">
+                  <td style="font-size: 12px">Selemo Life Agency</td>
+                  <td><span class="tier-tag tier-broker">Broker</span></td>
+                  <td><span class="amt" style="color: var(--red)">BWP 82,100</span></td>
+                  <td style="font-size: 12px; color: var(--red); font-weight: 600">41%</td>
+                  <td>
+                    <button
+                      class="btn btn-outline"
+                      style="font-size: 10px; padding: 4px 8px"
+                      (click)="
+                        $event.stopPropagation(); showToast('PIP issued to Selemo Life', 'warning')
+                      "
+                    >
+                      PIP
+                    </button>
+                  </td>
+                </tr>
+                <tr (click)="showToast('Performance improvement plan sent', 'warning')">
+                  <td style="font-size: 12px">Rre Kgomotso Agency</td>
+                  <td><span class="tier-tag tier-agg">Aggregator</span></td>
+                  <td><span class="amt" style="color: var(--amber)">BWP 218,400</span></td>
+                  <td style="font-size: 12px; color: var(--amber); font-weight: 600">62%</td>
+                  <td>
+                    <button
+                      class="btn btn-outline"
+                      style="font-size: 10px; padding: 4px 8px"
+                      (click)="
+                        $event.stopPropagation(); showToast('PIP issued to Rre Kgomotso', 'warning')
+                      "
+                    >
+                      PIP
+                    </button>
+                  </td>
+                </tr>
+                <tr (click)="showToast('Inactive merchant flagged', 'warning')">
+                  <td style="font-size: 12px">Kgabo Tshwene Agents</td>
+                  <td><span class="tier-tag tier-agent">Agent</span></td>
+                  <td><span class="amt" style="color: var(--red)">BWP 0</span></td>
+                  <td style="font-size: 12px; color: var(--red); font-weight: 600">0%</td>
+                  <td>
+                    <button
+                      class="btn btn-danger"
+                      style="font-size: 10px; padding: 4px 8px"
+                      (click)="
+                        $event.stopPropagation(); showToast('Deactivation notice sent', 'error')
+                      "
+                    >
+                      Deactivate
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- /tier-content -->
+  </div>
+  <!-- /tier-layout -->
+</div>

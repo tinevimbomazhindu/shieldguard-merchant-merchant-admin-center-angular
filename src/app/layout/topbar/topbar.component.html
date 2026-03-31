@@ -1,0 +1,692 @@
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="brand" (click)="navigate('dashboard')">
+    <div class="brand-icon">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <path d="M10 2L16 6V14L10 18L4 14V6L10 2Z" fill="white" opacity=".9" />
+        <circle cx="10" cy="10" r="3" fill="#E07A0A" />
+      </svg>
+    </div>
+    <div class="brand-text">
+      <span class="name">BotswanaLife</span>
+      <span class="sub">Merchant Collections Admin Center</span>
+    </div>
+  </div>
+
+  <div class="topbar-right">
+    <span class="live-badge">● Live</span>
+    <span class="live-total">BWP <strong id="live-counter">4,218,390</strong> collected today</span>
+
+    <div
+      class="rp-trigger"
+      id="rp-trigger-btn"
+      (click)="togglePanel('reports', $event)"
+      title="Reports quick access"
+    >
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+        <path
+          d="M2 9.5L4.5 6.5l2.5 2 3-4"
+          stroke="white"
+          stroke-width="1.2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+      <span class="rp-trigger-label">Reports</span>
+    </div>
+
+    <div
+      class="cq-trigger"
+      id="cq-trigger-btn"
+      (click)="togglePanel('complaints', $event)"
+      title="Complaints & queries"
+    >
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+        <path
+          d="M1.5 2.5h9v6.5H7L4.5 11V9H1.5V2.5z"
+          stroke="white"
+          stroke-width="1.2"
+          stroke-linejoin="round"
+        />
+        <path d="M4 5.5h4M4 7h2" stroke="white" stroke-width="1.2" stroke-linecap="round" />
+      </svg>
+      <span class="cq-trigger-label">Complaints</span>
+      <span class="cq-trigger-count" id="cq-trigger-count">8</span>
+    </div>
+
+    <div
+      class="st-trigger"
+      id="st-trigger-btn"
+      (click)="togglePanel('settings', $event)"
+      title="System settings"
+    >
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+        <circle cx="6" cy="6" r="2" stroke="white" stroke-width="1.2" />
+        <path
+          d="M6 1v1.5M6 9.5V11M1 6h1.5M9.5 6H11M2.2 2.2l1 1M8.8 8.8l1 1M2.2 9.8l1-1M8.8 3.2l1-1"
+          stroke="white"
+          stroke-width="1.2"
+          stroke-linecap="round"
+        />
+      </svg>
+      <span class="st-trigger-label">Settings</span>
+    </div>
+
+    <div
+      class="fr-trigger"
+      id="fr-trigger-btn"
+      (click)="togglePanel('fraud', $event)"
+      title="Fraud & Risk summary"
+    >
+      <div class="fr-trigger-dot"></div>
+      <span class="fr-trigger-label">Fraud &amp; Risk</span>
+      <span class="fr-trigger-count" id="fr-trigger-count">5</span>
+    </div>
+
+    <div
+      class="avatar"
+      id="avatar-btn"
+      (click)="togglePanel('avatar', $event)"
+      title="Ama Kgosi — Admin"
+    >
+      AK
+      <div class="avatar-menu" id="avatar-menu" [class.open]="topbarPanels.isOpen('avatar')">
+        <a (click)="toast('Profile settings coming soon', 'warning')">My Profile</a>
+        <a (click)="openSettings()">Settings</a>
+        <a (click)="toast('Notification preferences saved', 'success')">Notifications</a>
+        <div class="divider"></div>
+        <a (click)="signOut()">Sign out</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div
+  class="fr-overlay"
+  id="fr-overlay"
+  [class.open]="topbarPanels.isOpen('fraud')"
+  (click)="closePanel('fraud')"
+></div>
+
+<div class="fr-panel" id="fr-panel" [class.open]="topbarPanels.isOpen('fraud')">
+  <div class="fr-panel-header">
+    <div class="fr-panel-title">
+      <div class="fr-trigger-dot"></div>
+      Fraud &amp; Risk — Live Summary
+      <span style="font-size: 10px; opacity: 0.7; font-weight: 400">28 Mar 2026 · Updated now</span>
+    </div>
+    <button class="fr-panel-close" (click)="closePanel('fraud')">✕</button>
+  </div>
+
+  <div class="fr-widgets">
+    <div class="fr-widget fw-crit" (click)="openFraudSection('alerts')">
+      <div class="fw-header">
+        <span class="fw-label">Active Alerts</span>
+        <span class="fw-badge fw-badge-crit">5 open</span>
+      </div>
+      <div class="fw-val" style="color: var(--red)">5</div>
+      <div class="fw-sub">2 critical, 1 high, 2 medium</div>
+      <div class="fw-mini-list" style="margin-top: 8px">
+        <div class="fw-mini-item">
+          <div class="fw-mini-dot" style="background: var(--red)"></div>
+          <span class="fw-mini-name">Dineo Mabusa — AML Structuring</span>
+          <span class="fw-mini-tag" style="background: var(--red); color: #fff">AML-047</span>
+        </div>
+        <div class="fw-mini-item">
+          <div class="fw-mini-dot" style="background: #e07a0a"></div>
+          <span class="fw-mini-name">Cash Collector #4 — INTERPOL</span>
+          <span class="fw-mini-tag" style="background: #e07a0a; color: #fff">AML-046</span>
+        </div>
+        <div class="fw-mini-item">
+          <div class="fw-mini-dot" style="background: var(--amber)"></div>
+          <span class="fw-mini-name">Segametsi — After-hours pattern</span>
+          <span class="fw-mini-tag" style="background: var(--amber); color: #fff">Med</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="fr-widget fw-high" (click)="openFraudSection('scoreboard')">
+      <div class="fw-header">
+        <span class="fw-label">Risk Scoreboard</span>
+        <span class="fw-badge fw-badge-high">4 high-risk</span>
+      </div>
+      <div class="fw-val" style="color: #e07a0a">84</div>
+      <div class="fw-sub">Dineo Mabusa — <strong>critical</strong> · highest score</div>
+      <div class="fw-mini-list" style="margin-top: 8px">
+        <div class="fw-mini-item">
+          <div class="fw-mini-dot" style="background: var(--red)"></div>
+          <span class="fw-mini-name">Dineo Mabusa Agency</span>
+          <span class="fw-mini-tag" style="background: var(--red); color: #fff">84/100</span>
+        </div>
+        <div class="fw-mini-item">
+          <div class="fw-mini-dot" style="background: #e07a0a"></div>
+          <span class="fw-mini-name">Cash Collector #4</span>
+          <span class="fw-mini-tag" style="background: #e07a0a; color: #fff">79/100</span>
+        </div>
+        <div class="fw-mini-item">
+          <div class="fw-mini-dot" style="background: var(--amber)"></div>
+          <span class="fw-mini-name">Segametsi Retail Hub</span>
+          <span class="fw-mini-tag" style="background: var(--amber); color: #fff">52/100</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="fr-widget fw-amber" (click)="openFraudSection('aml')">
+      <div class="fw-header">
+        <span class="fw-label">AML and STR</span>
+        <span class="fw-badge fw-badge-amber">2 filed</span>
+      </div>
+      <div class="fw-val" style="color: var(--amber)">2</div>
+      <div class="fw-sub">STRs filed this month · <strong>NBFIRA acknowledged</strong></div>
+      <div class="fw-mini-list" style="margin-top: 8px">
+        <div class="fw-mini-item">
+          <div class="fw-mini-dot" style="background: var(--red)"></div>
+          <span class="fw-mini-name">STR-047 · Structuring</span>
+          <span class="fw-mini-tag" style="background: var(--teal); color: #fff">Ack'd</span>
+        </div>
+        <div class="fw-mini-item">
+          <div class="fw-mini-dot" style="background: #e07a0a"></div>
+          <span class="fw-mini-name">STR-046 · Watchlist</span>
+          <span class="fw-mini-tag" style="background: var(--amber); color: #fff">Review</span>
+        </div>
+        <div class="fw-mini-item" style="opacity: 0.7">
+          <div class="fw-mini-dot" style="background: var(--sand-200)"></div>
+          <span class="fw-mini-name">41 merchants — enhanced monitoring</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="fr-widget fw-crit" (click)="openFraudSection('watchlist')">
+      <div class="fw-header">
+        <span class="fw-label">Watchlist Hits</span>
+        <span class="fw-badge fw-badge-crit">2 active</span>
+      </div>
+      <div class="fw-val" style="color: var(--red)">2</div>
+      <div class="fw-sub"><strong>BWP 131K frozen</strong> pending investigation</div>
+      <div class="fw-mini-list" style="margin-top: 8px">
+        <div class="fw-mini-item">
+          <div class="fw-mini-dot" style="background: var(--red)"></div>
+          <span class="fw-mini-name">OFAC SDN — Dineo (97%)</span>
+          <span class="fw-mini-tag" style="background: var(--red); color: #fff">Suspended</span>
+        </div>
+        <div class="fw-mini-item">
+          <div class="fw-mini-dot" style="background: #e07a0a"></div>
+          <span class="fw-mini-name">INTERPOL — Collector #4 (92%)</span>
+          <span class="fw-mini-tag" style="background: #e07a0a; color: #fff">Verifying</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="fr-widget fw-ok" (click)="openFraudSection('rules')">
+      <div class="fw-header">
+        <span class="fw-label">Detection Rules</span>
+        <span class="fw-badge fw-badge-ok">7 active</span>
+      </div>
+      <div class="fw-val" style="color: var(--teal)">4</div>
+      <div class="fw-sub">Rules triggered today</div>
+      <div class="fw-mini-list" style="margin-top: 8px">
+        <div class="fw-mini-item">
+          <div class="fw-mini-dot" style="background: var(--red)"></div>
+          <span class="fw-mini-name">RULE-AML-003 · Structuring</span>
+          <span class="fw-mini-tag" style="background: var(--red); color: #fff">Today</span>
+        </div>
+        <div class="fw-mini-item">
+          <div class="fw-mini-dot" style="background: #e07a0a"></div>
+          <span class="fw-mini-name">RULE-VELOCITY-01 · Spike</span>
+          <span class="fw-mini-tag" style="background: #e07a0a; color: #fff">Today</span>
+        </div>
+        <div class="fw-mini-item">
+          <div class="fw-mini-dot" style="background: var(--amber)"></div>
+          <span class="fw-mini-name">RULE-HOURS-01 · After-hours</span>
+          <span class="fw-mini-tag" style="background: var(--amber); color: #fff">Yesterday</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="fr-widget fw-ok" (click)="openFraudSection('overview')">
+      <div class="fw-header">
+        <span class="fw-label">Revenue Protected</span>
+        <span class="fw-badge fw-badge-ok">MTD</span>
+      </div>
+      <div class="fw-val" style="color: var(--teal)">BWP 240K</div>
+      <div class="fw-sub">Via fraud detection &amp; prevention</div>
+      <div class="fw-mini-list" style="margin-top: 8px">
+        <div class="fw-mini-item">
+          <div class="fw-mini-dot" style="background: var(--teal)"></div>
+          <span class="fw-mini-name">Alerts resolved (MTD)</span>
+          <span class="fw-mini-tag" style="background: var(--teal); color: #fff">11</span>
+        </div>
+        <div class="fw-mini-item">
+          <div class="fw-mini-dot" style="background: var(--blue)"></div>
+          <span class="fw-mini-name">False positives cleared</span>
+          <span class="fw-mini-tag" style="background: var(--blue); color: #fff">7</span>
+        </div>
+        <div class="fw-mini-item">
+          <div class="fw-mini-dot" style="background: var(--orange-400)"></div>
+          <span class="fw-mini-name">Avg resolution time</span>
+          <span class="fw-mini-tag" style="background: var(--orange-400); color: #fff"
+            >4.2 hrs</span
+          >
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fr-footer">
+    <span class="fr-footer-note"
+      ><span
+        class="live-dot"
+        style="width: 6px; height: 6px; margin-right: 4px; display: inline-block"
+      ></span
+      >Live data · Last scan 06:00 today · 1,284 merchants screened</span
+    >
+    <div style="display: flex; gap: 8px">
+      <button
+        class="btn btn-outline"
+        style="font-size: 11px; padding: 5px 12px"
+        (click)="openFraudSection('overview')"
+      >
+        Open Full Center
+      </button>
+      <button
+        class="btn btn-danger"
+        style="font-size: 11px; padding: 5px 12px"
+        (click)="openFraudSection('alerts')"
+      >
+        View All Alerts
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="rp-panel" id="rp-panel" [class.open]="topbarPanels.isOpen('reports')">
+  <div class="rp-header">
+    <div class="rp-title">📊 Reports &amp; Analytics</div>
+    <button class="rp-close" (click)="closePanel('reports')">✕</button>
+  </div>
+
+  <div class="rp-body">
+    <div class="rp-item" (click)="openReports()">
+      <div class="rp-item-icon" style="background: var(--orange-50)">📋</div>
+      <div class="rp-item-info">
+        <div class="rp-item-name">All Reports</div>
+        <div class="rp-item-sub">Collections, merchant, compliance, regulatory</div>
+      </div>
+      <span class="rp-item-action">Open →</span>
+    </div>
+
+    <div
+      class="rp-item"
+      (click)="
+        closePanel('reports'); toast('March 2026 Collections Summary — PDF downloading…', 'success')
+      "
+    >
+      <div class="rp-item-icon" style="background: var(--teal-bg)">📥</div>
+      <div class="rp-item-info">
+        <div class="rp-item-name">March 2026 Collections Summary</div>
+        <div class="rp-item-sub">BWP 42.1M · All channels · Generated today 06:00</div>
+      </div>
+      <span class="rp-item-action">↓ PDF</span>
+    </div>
+
+    <div
+      class="rp-item"
+      (click)="
+        closePanel('reports'); toast('Merchant performance report — XLSX downloading…', 'success')
+      "
+    >
+      <div class="rp-item-icon" style="background: var(--blue-bg)">📊</div>
+      <div class="rp-item-info">
+        <div class="rp-item-name">Merchant Performance — MTD</div>
+        <div class="rp-item-sub">1,284 merchants · Top 20 · Commission earned</div>
+      </div>
+      <span class="rp-item-action">↓ XLSX</span>
+    </div>
+
+    <div
+      class="rp-item"
+      style="border-color: rgba(133, 79, 11, 0.25); background: var(--amber-bg)"
+      (click)="openKycSection('submissions')"
+    >
+      <div class="rp-item-icon" style="background: var(--amber-bg)">⚠️</div>
+      <div class="rp-item-info">
+        <div class="rp-item-name" style="color: var(--amber)">
+          NBFIRA Q1 2026 Return — Due 31 March
+        </div>
+        <div class="rp-item-sub" style="color: var(--amber)">
+          65% prepared · 3 days remaining · Action required
+        </div>
+      </div>
+      <span class="rp-item-action" style="color: var(--amber)">Prepare →</span>
+    </div>
+
+    <div
+      class="rp-item"
+      (click)="closePanel('reports'); toast('KYC compliance report — PDF downloading…', 'success')"
+    >
+      <div class="rp-item-icon" style="background: var(--orange-50)">🔒</div>
+      <div class="rp-item-info">
+        <div class="rp-item-name">KYC Compliance Report — March 2026</div>
+        <div class="rp-item-sub">94.7% compliant · 42 pending · 3 overdue</div>
+      </div>
+      <span class="rp-item-action">↓ PDF</span>
+    </div>
+
+    <div
+      class="rp-item"
+      (click)="
+        closePanel('reports'); toast('Commission payout report — XLSX downloading…', 'success')
+      "
+    >
+      <div class="rp-item-icon" style="background: var(--green-bg)">💰</div>
+      <div class="rp-item-info">
+        <div class="rp-item-name">Commission Payout Report — March 2026</div>
+        <div class="rp-item-sub">BWP 1.54M · 921 paid · 363 pending</div>
+      </div>
+      <span class="rp-item-action">↓ XLSX</span>
+    </div>
+  </div>
+
+  <div class="fr-footer">
+    <span class="fr-footer-note">47 reports generated this month · Last auto-run: 06:00 today</span>
+    <button
+      class="btn btn-primary"
+      style="font-size: 11px; padding: 5px 12px"
+      (click)="openReports()"
+    >
+      Full Reports Center →
+    </button>
+  </div>
+</div>
+
+<div class="st-panel" id="st-panel" [class.open]="topbarPanels.isOpen('settings')">
+  <div class="st-header">
+    <div class="st-title">⚙️ System Settings</div>
+    <button class="st-close" (click)="closePanel('settings')">✕</button>
+  </div>
+
+  <div class="st-body">
+    <div class="st-section">Quick Actions</div>
+    <div class="rp-item" (click)="closePanel('settings'); openSettings()">
+      <div class="rp-item-icon" style="background: var(--orange-50)">⚙️</div>
+      <div class="rp-item-info">
+        <div class="rp-item-name">All Settings</div>
+        <div class="rp-item-sub">Config, notifications, users, system</div>
+      </div>
+      <span class="rp-item-action">Open →</span>
+    </div>
+    <div class="rp-item" (click)="closePanel('settings'); navigate('api')">
+      <div class="rp-item-icon" style="background: var(--blue-bg)">🔌</div>
+      <div class="rp-item-info">
+        <div class="rp-item-name">API &amp; Integrations</div>
+        <div class="rp-item-sub">6 / 7 connected · FNB degraded</div>
+      </div>
+      <span class="rp-item-action">Open →</span>
+    </div>
+
+    <div class="st-section" style="margin-top: 8px">System Status</div>
+    <div class="st-row">
+      <span class="st-row-label">Application version</span
+      ><span class="st-row-val" style="color: var(--teal)">v4.2.1</span>
+    </div>
+    <div class="st-row">
+      <span class="st-row-label">Database</span
+      ><span class="st-row-val" style="color: var(--teal)">● Online</span>
+    </div>
+    <div class="st-row">
+      <span class="st-row-label">AML engine</span
+      ><span class="st-row-val" style="color: var(--teal)">v2.4 · 8 rules active</span>
+    </div>
+    <div class="st-row">
+      <span class="st-row-label">FNB EFT Gateway</span
+      ><span class="st-row-val" style="color: var(--amber)">⚠ Degraded 18.4s</span>
+    </div>
+    <div class="st-row">
+      <span class="st-row-label">Watchlist updated</span><span class="st-row-val">06:00 today</span>
+    </div>
+    <div class="st-row">
+      <span class="st-row-label">Settlement cutoff</span><span class="st-row-val">16:00 daily</span>
+    </div>
+
+    <div class="st-section" style="margin-top: 8px">Notifications</div>
+    <div class="st-row">
+      <span class="st-row-label">Fraud Alerts — SMS</span
+      ><span class="st-row-val" style="color: var(--teal)">Enabled</span>
+    </div>
+    <div class="st-row">
+      <span class="st-row-label">Low Float — WhatsApp</span
+      ><span class="st-row-val" style="color: var(--teal)">Enabled</span>
+    </div>
+    <div class="st-row">
+      <span class="st-row-label">Daily Summary — Email</span
+      ><span class="st-row-val" style="color: var(--teal)">Enabled</span>
+    </div>
+  </div>
+
+  <div class="fr-footer">
+    <span class="fr-footer-note">Logged in as Ama Kgosi · Admin</span>
+    <button
+      class="btn btn-outline"
+      style="font-size: 11px; padding: 5px 12px"
+      (click)="closePanel('settings'); openSettings()"
+    >
+      Full Settings →
+    </button>
+  </div>
+</div>
+
+<div class="cq-panel" id="cq-panel" [class.open]="topbarPanels.isOpen('complaints')">
+  <div class="cq-panel-header">
+    <div class="cq-panel-title">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+        <path
+          d="M1.5 2.5h11v7.5H8L5.5 12.5V10H1.5V2.5z"
+          stroke="white"
+          stroke-width="1.3"
+          stroke-linejoin="round"
+        />
+        <path d="M4.5 6h5M4.5 7.5h3" stroke="white" stroke-width="1.3" stroke-linecap="round" />
+      </svg>
+      Complaints &amp; Queries — Live
+      <span style="font-size: 10px; opacity: 0.65; font-weight: 400">28 Mar 2026 · 8 open</span>
+    </div>
+    <button class="cq-panel-close" (click)="closePanel('complaints')">✕</button>
+  </div>
+
+  <div class="cq-widgets">
+    <div class="cq-widget cqw-urgent" (click)="closePanel('complaints'); navigate('complaints')">
+      <div class="cqw-header">
+        <span class="cqw-label">Open Complaints</span>
+        <span class="cqw-badge cqw-badge-red">3 urgent</span>
+      </div>
+      <div class="cqw-val" style="color: var(--red)">5</div>
+      <div class="cqw-sub">3 urgent · 2 standard</div>
+      <div class="cqw-list">
+        <div class="cqw-item">
+          <div class="cqw-dot" style="background: var(--red)"></div>
+          <span class="cqw-name">Kabo — Commission short-paid BWP 1,200</span
+          ><span class="cqw-tag" style="background: var(--red); color: #fff">Day 3</span>
+        </div>
+        <div class="cqw-item">
+          <div class="cqw-dot" style="background: var(--red)"></div>
+          <span class="cqw-name">Tshepho — Duplicate deduction OM</span
+          ><span class="cqw-tag" style="background: var(--red); color: #fff">Day 2</span>
+        </div>
+        <div class="cqw-item">
+          <div class="cqw-dot" style="background: var(--amber)"></div>
+          <span class="cqw-name">Neo Moyo — Float top-up delayed</span
+          ><span class="cqw-tag" style="background: var(--amber); color: #fff">Day 1</span>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="cq-widget cqw-warn"
+      (click)="closePanel('complaints'); toast('Queries register opened', 'warning')"
+    >
+      <div class="cqw-header">
+        <span class="cqw-label">Open Queries</span>
+        <span class="cqw-badge cqw-badge-amber">3 pending</span>
+      </div>
+      <div class="cqw-val" style="color: var(--amber)">3</div>
+      <div class="cqw-sub">Awaiting merchant or officer response</div>
+      <div class="cqw-list">
+        <div class="cqw-item">
+          <div class="cqw-dot" style="background: var(--amber)"></div>
+          <span class="cqw-name">Segametsi — Rate schedule clarification</span
+          ><span class="cqw-tag" style="background: var(--amber); color: #fff">2d</span>
+        </div>
+        <div class="cqw-item">
+          <div class="cqw-dot" style="background: var(--amber)"></div>
+          <span class="cqw-name">Bonolo Kgari — KYC doc request</span
+          ><span class="cqw-tag" style="background: var(--blue); color: #fff">1d</span>
+        </div>
+        <div class="cqw-item">
+          <div class="cqw-dot" style="background: var(--orange-400)"></div>
+          <span class="cqw-name">Mpho Tlhagale — Payout date query</span
+          ><span class="cqw-tag" style="background: var(--orange-400); color: #fff">4h</span>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="cq-widget cqw-blue"
+      (click)="closePanel('complaints'); toast('SLA dashboard opened', 'warning')"
+    >
+      <div class="cqw-header">
+        <span class="cqw-label">SLA Status</span>
+        <span class="cqw-badge cqw-badge-blue">5 day target</span>
+      </div>
+      <div class="cqw-val" style="color: var(--blue)">62%</div>
+      <div class="cqw-sub">On-time resolution rate MTD</div>
+      <div class="cqw-list">
+        <div class="cqw-item">
+          <div class="cqw-dot" style="background: var(--teal)"></div>
+          <span class="cqw-name">Within SLA (≤5 days)</span
+          ><span class="cqw-tag" style="background: var(--teal); color: #fff">5</span>
+        </div>
+        <div class="cqw-item">
+          <div class="cqw-dot" style="background: var(--amber)"></div>
+          <span class="cqw-name">At risk (&gt;3 days open)</span
+          ><span class="cqw-tag" style="background: var(--amber); color: #fff">2</span>
+        </div>
+        <div class="cqw-item">
+          <div class="cqw-dot" style="background: var(--red)"></div>
+          <span class="cqw-name">Breached (&gt;5 days)</span
+          ><span class="cqw-tag" style="background: var(--red); color: #fff">1</span>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="cq-widget cqw-ok"
+      (click)="closePanel('complaints'); toast('Resolved complaints history opened', 'success')"
+    >
+      <div class="cqw-header">
+        <span class="cqw-label">Resolved MTD</span>
+        <span class="cqw-badge cqw-badge-ok">March</span>
+      </div>
+      <div class="cqw-val" style="color: var(--teal)">34</div>
+      <div class="cqw-sub">Avg 2.8 days to resolution</div>
+      <div class="cqw-list">
+        <div class="cqw-item">
+          <div class="cqw-dot" style="background: var(--teal)"></div>
+          <span class="cqw-name">Commission disputes</span
+          ><span class="cqw-tag" style="background: var(--teal); color: #fff">14</span>
+        </div>
+        <div class="cqw-item">
+          <div class="cqw-dot" style="background: var(--blue)"></div>
+          <span class="cqw-name">Payment / channel issues</span
+          ><span class="cqw-tag" style="background: var(--blue); color: #fff">12</span>
+        </div>
+        <div class="cqw-item">
+          <div class="cqw-dot" style="background: var(--orange-400)"></div>
+          <span class="cqw-name">KYC / onboarding queries</span
+          ><span class="cqw-tag" style="background: var(--orange-400); color: #fff">8</span>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="cq-widget cqw-blue"
+      (click)="closePanel('complaints'); toast('Complaint categories opened', 'warning')"
+    >
+      <div class="cqw-header">
+        <span class="cqw-label">By Category (Open)</span>
+        <span class="cqw-badge cqw-badge-blue">8 total</span>
+      </div>
+      <div class="cqw-val" style="color: var(--blue)">3</div>
+      <div class="cqw-sub">Commission disputes — largest category</div>
+      <div class="cqw-list">
+        <div class="cqw-item">
+          <div class="cqw-dot" style="background: var(--red)"></div>
+          <span class="cqw-name">Commission disputes</span
+          ><span class="cqw-tag" style="background: var(--red); color: #fff">3</span>
+        </div>
+        <div class="cqw-item">
+          <div class="cqw-dot" style="background: var(--amber)"></div>
+          <span class="cqw-name">Payment channel issues</span
+          ><span class="cqw-tag" style="background: var(--amber); color: #fff">2</span>
+        </div>
+        <div class="cqw-item">
+          <div class="cqw-dot" style="background: var(--blue)"></div>
+          <span class="cqw-name">KYC / documentation</span
+          ><span class="cqw-tag" style="background: var(--blue); color: #fff">2</span>
+        </div>
+        <div class="cqw-item">
+          <div class="cqw-dot" style="background: var(--orange-400)"></div>
+          <span class="cqw-name">Float &amp; wallet issues</span
+          ><span class="cqw-tag" style="background: var(--orange-400); color: #fff">1</span>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="cq-widget"
+      (click)="closePanel('complaints'); toast('NBFIRA complaints log opened', 'warning')"
+    >
+      <div class="cqw-header">
+        <span class="cqw-label">Regulatory / Escalated</span>
+        <span class="cqw-badge cqw-badge-red">1 NBFIRA</span>
+      </div>
+      <div class="cqw-val" style="color: var(--orange-400)">1</div>
+      <div class="cqw-sub">NBFIRA-referred complaint open</div>
+      <div class="cqw-list">
+        <div class="cqw-item">
+          <div class="cqw-dot" style="background: var(--red)"></div>
+          <span class="cqw-name">CMP-2026-0312 — Dineo commission withheld</span
+          ><span class="cqw-tag" style="background: var(--red); color: #fff">NBFIRA</span>
+        </div>
+        <div class="cqw-item" style="opacity: 0.6">
+          <div class="cqw-dot" style="background: var(--sand-200)"></div>
+          <span class="cqw-name">NBFIRA response deadline: 4 April</span>
+        </div>
+        <div class="cqw-item" style="margin-top: 2px">
+          <div class="cqw-dot" style="background: var(--teal)"></div>
+          <span class="cqw-name">All others internal only</span
+          ><span class="cqw-tag" style="background: var(--teal); color: #fff">7</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fr-footer">
+    <span class="fr-footer-note">8 open · 34 resolved MTD · SLA target: 5 business days</span>
+    <div style="display: flex; gap: 8px">
+      <button
+        class="btn btn-outline"
+        style="font-size: 11px; padding: 5px 12px"
+        (click)="closePanel('complaints'); toast('New complaint/query form opened', 'success')"
+      >
+        + Log Complaint
+      </button>
+      <button
+        class="btn btn-primary"
+        style="font-size: 11px; padding: 5px 12px"
+        (click)="closePanel('complaints'); navigate('complaints')"
+      >
+        Full Register →
+      </button>
+    </div>
+  </div>
+</div>

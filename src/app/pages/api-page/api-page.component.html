@@ -1,0 +1,1054 @@
+<div class="view active" id="view-api">
+  <div class="page-header">
+    <div>
+      <div class="page-title">API &amp; Integrations Center</div>
+      <div class="page-sub">
+        28 March 2026 &nbsp;·&nbsp; 6 / 7 systems connected &nbsp;·&nbsp; 99.2% avg uptime
+        &nbsp;·&nbsp; FNB degraded
+      </div>
+    </div>
+    <div class="header-btns">
+      <button class="btn btn-outline" (click)="showToast('API documentation opened', 'success')">
+        API Docs
+      </button>
+      <button
+        class="btn btn-primary"
+        (click)="showToast('New API key generated and copied', 'success')"
+      >
+        Generate Key
+      </button>
+    </div>
+  </div>
+  <div class="mon-layout">
+    <div class="mon-subnav">
+      <span class="mon-subnav-label">Integrations</span>
+      <a class="msn-item active" id="asn-overview" (click)="switchApi('overview')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <rect x=".5" y=".5" width="5" height="5" rx="1" fill="currentColor" />
+          <rect x="7.5" y=".5" width="5" height="5" rx="1" fill="currentColor" opacity=".5" />
+          <rect x=".5" y="7.5" width="5" height="5" rx="1" fill="currentColor" opacity=".5" />
+          <rect x="7.5" y="7.5" width="5" height="5" rx="1" fill="currentColor" opacity=".5" />
+        </svg>
+        Overview
+      </a>
+      <div class="msn-divider"></div>
+      <span class="mon-subnav-label">Systems</span>
+      <a class="msn-item" id="asn-payment" (click)="switchApi('payment')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <rect
+            x="1"
+            y="3.5"
+            width="11"
+            height="7"
+            rx="1.2"
+            stroke="currentColor"
+            stroke-width="1.2"
+          />
+          <path d="M1 6.5h11" stroke="currentColor" stroke-width="1.2" />
+        </svg>
+        Payment Gateways
+        <span class="msn-badge msn-warn">1</span>
+      </a>
+      <a class="msn-item" id="asn-core" (click)="switchApi('core')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <rect
+            x="1"
+            y="4"
+            width="11"
+            height="7"
+            rx="1.2"
+            stroke="currentColor"
+            stroke-width="1.2"
+          />
+          <path
+            d="M4 4V2.5M9 4V2.5"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+        </svg>
+        Core Systems
+      </a>
+      <a class="msn-item" id="asn-regulatory2" (click)="switchApi('regulatory2')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <path
+            d="M6.5 1.5L2 4v4c0 3 2.5 4.5 4.5 4.5S11 11 11 8V4L6.5 1.5z"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linejoin="round"
+          />
+        </svg>
+        Regulatory Portals
+      </a>
+      <div class="msn-divider"></div>
+      <span class="mon-subnav-label">Management</span>
+      <a class="msn-item" id="asn-keys" (click)="switchApi('keys')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <circle cx="4.5" cy="6.5" r="3" stroke="currentColor" stroke-width="1.2" />
+          <path
+            d="M7 6.5h4.5M9.5 5v3"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+        </svg>
+        API Keys
+      </a>
+      <a class="msn-item" id="asn-logs" (click)="switchApi('logs')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <rect
+            x="1.5"
+            y="1.5"
+            width="10"
+            height="10"
+            rx="1.2"
+            stroke="currentColor"
+            stroke-width="1.2"
+          />
+          <path
+            d="M4 5h5M4 7h5M4 9h3"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+        </svg>
+        API Logs
+      </a>
+      <a class="msn-item" id="asn-webhooks" (click)="switchApi('webhooks')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <path
+            d="M2 6.5c0-2.485 2.015-4.5 4.5-4.5S11 4.015 11 6.5"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+          <path
+            d="M6.5 9.5v-3M5 8l1.5 1.5L8 8"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        Webhooks
+      </a>
+    </div>
+    <div class="mon-content">
+      <!-- API OVERVIEW -->
+      <div class="monsub active" id="apisub-overview">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+            "
+          >
+            API &amp; Integrations Overview
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            All connected systems, uptime and active incidents
+          </div>
+        </div>
+        <div class="rmetric-strip">
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Systems Connected</div>
+            <div class="rmetric-val" style="color: var(--teal)">6 / 7</div>
+            <div class="rmetric-sub">1 partial auth issue</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Avg Uptime (30d)</div>
+            <div class="rmetric-val" style="color: var(--teal)">99.2%</div>
+            <div class="rmetric-sub">All gateways</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">Active Incidents</div>
+            <div class="rmetric-val" style="color: var(--amber)">1</div>
+            <div class="rmetric-sub warn">FNB EFT degraded</div>
+          </div>
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">API Calls Today</div>
+            <div class="rmetric-val" style="color: var(--blue)">218,400</div>
+            <div class="rmetric-sub">↑ +4.2% vs yesterday</div>
+          </div>
+          <div class="rmetric c-orange">
+            <div class="rmetric-lbl">Avg Response Time</div>
+            <div class="rmetric-val" style="color: var(--orange-400)">3.2s</div>
+            <div class="rmetric-sub">All endpoints</div>
+          </div>
+        </div>
+        <div
+          class="case-banner"
+          style="background: #fff4e9; border-color: rgba(224, 122, 10, 0.25)"
+          (click)="switchApi('payment')"
+        >
+          <div class="cb-icon cbi-high">!</div>
+          <div class="cb-body">
+            <div class="cb-title" style="color: #854f0b">
+              FNB EFT Gateway — Degraded · 18.4s avg latency
+            </div>
+            <div class="cb-detail" style="color: #854f0b">
+              38 transactions delayed · Failover to ABSA active · INC-0328-002
+            </div>
+          </div>
+          <button
+            class="btn btn-outline"
+            style="font-size: 10px; padding: 4px 10px; flex-shrink: 0"
+            (click)="$event.stopPropagation(); switchApi('payment')"
+          >
+            Details →
+          </button>
+        </div>
+        <div class="card" style="margin-top: 12px">
+          <div class="card-head"><span class="card-title">All Systems — Live Status</span></div>
+          <div class="ch-health" (click)="switchApi('payment')">
+            <div class="live-dot" style="flex-shrink: 0"></div>
+            <span class="chh-name">Orange Money API</span>
+            <div class="chh-bar-wrap">
+              <div class="chh-bar" style="width: 99.1%; background: var(--teal)"></div>
+            </div>
+            <span class="chh-pct" style="color: var(--teal)">99.1%</span
+            ><span class="chh-status"
+              ><span class="pill pill-active" style="font-size: 9px"
+                ><span class="pill-dot"></span>Live</span
+              ></span
+            >
+          </div>
+          <div class="ch-health" (click)="switchApi('payment')">
+            <div class="live-dot" style="flex-shrink: 0"></div>
+            <span class="chh-name">MyZaka API</span>
+            <div class="chh-bar-wrap">
+              <div class="chh-bar" style="width: 98.7%; background: var(--teal)"></div>
+            </div>
+            <span class="chh-pct" style="color: var(--teal)">98.7%</span
+            ><span class="chh-status"
+              ><span class="pill pill-active" style="font-size: 9px"
+                ><span class="pill-dot"></span>Live</span
+              ></span
+            >
+          </div>
+          <div class="ch-health" (click)="switchApi('payment')">
+            <div class="live-dot live-dot-amber" style="flex-shrink: 0"></div>
+            <span class="chh-name">FNB EFT Gateway</span>
+            <div class="chh-bar-wrap">
+              <div class="chh-bar" style="width: 94%; background: var(--amber)"></div>
+            </div>
+            <span class="chh-pct" style="color: var(--amber)">94.2%</span
+            ><span class="chh-status"
+              ><span class="pill pill-pending" style="font-size: 9px"
+                ><span class="pill-dot"></span>Degraded</span
+              ></span
+            >
+          </div>
+          <div class="ch-health" (click)="switchApi('payment')">
+            <div class="live-dot" style="flex-shrink: 0"></div>
+            <span class="chh-name">ABSA EFT (failover)</span>
+            <div class="chh-bar-wrap">
+              <div class="chh-bar" style="width: 99.4%; background: var(--teal)"></div>
+            </div>
+            <span class="chh-pct" style="color: var(--teal)">99.4%</span
+            ><span class="chh-status"
+              ><span class="pill pill-active" style="font-size: 9px"
+                ><span class="pill-dot"></span>Active</span
+              ></span
+            >
+          </div>
+          <div class="ch-health" (click)="switchApi('core')">
+            <div class="live-dot" style="flex-shrink: 0"></div>
+            <span class="chh-name">Policy Admin System (PAS)</span>
+            <div class="chh-bar-wrap">
+              <div class="chh-bar" style="width: 99.98%; background: var(--teal)"></div>
+            </div>
+            <span class="chh-pct" style="color: var(--teal)">99.98%</span
+            ><span class="chh-status"
+              ><span class="pill pill-active" style="font-size: 9px"
+                ><span class="pill-dot"></span>Live</span
+              ></span
+            >
+          </div>
+          <div class="ch-health" (click)="switchApi('core')">
+            <div class="live-dot" style="flex-shrink: 0"></div>
+            <span class="chh-name">CRM (Salesforce)</span>
+            <div class="chh-bar-wrap">
+              <div class="chh-bar" style="width: 97.2%; background: var(--blue)"></div>
+            </div>
+            <span class="chh-pct" style="color: var(--blue)">97.2%</span
+            ><span class="chh-status"
+              ><span class="pill pill-active" style="font-size: 9px"
+                ><span class="pill-dot"></span>Live</span
+              ></span
+            >
+          </div>
+          <div class="ch-health" (click)="switchApi('regulatory2')">
+            <div class="live-dot live-dot-amber" style="flex-shrink: 0"></div>
+            <span class="chh-name">NBFIRA Reporting Portal</span>
+            <div class="chh-bar-wrap">
+              <div class="chh-bar" style="width: 72%; background: var(--amber)"></div>
+            </div>
+            <span class="chh-pct" style="color: var(--amber)">Partial</span
+            ><span class="chh-status"
+              ><span class="pill pill-pending" style="font-size: 9px"
+                ><span class="pill-dot"></span>Auth issue</span
+              ></span
+            >
+          </div>
+        </div>
+      </div>
+
+      <!-- PAYMENT GATEWAYS -->
+      <div class="monsub" id="apisub-payment">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+            "
+          >
+            Payment Gateways
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Orange Money, MyZaka, Bank EFT connections and incident status
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="card">
+            <div class="card-head"><span class="card-title">Gateway Health</span></div>
+            <div style="display: flex; flex-direction: column; gap: 10px">
+              <div
+                style="
+                  padding: 12px;
+                  background: var(--green-bg);
+                  border-radius: 8px;
+                  border: 1px solid rgba(29, 158, 117, 0.2);
+                "
+              >
+                <div
+                  style="
+                    font-size: 12px;
+                    font-weight: 600;
+                    color: var(--teal-dark);
+                    margin-bottom: 6px;
+                  "
+                >
+                  ● Orange Money API
+                </div>
+                <div class="mini-row">
+                  <span class="mini-k">Success rate (30d)</span
+                  ><span class="mini-v" style="color: var(--teal)">99.1%</span>
+                </div>
+                <div class="mini-row">
+                  <span class="mini-k">Avg response</span><span class="mini-v">3.2s</span>
+                </div>
+                <div class="mini-row">
+                  <span class="mini-k">API calls today</span><span class="mini-v">82,900</span>
+                </div>
+              </div>
+              <div
+                style="
+                  padding: 12px;
+                  background: var(--green-bg);
+                  border-radius: 8px;
+                  border: 1px solid rgba(29, 158, 117, 0.2);
+                "
+              >
+                <div
+                  style="
+                    font-size: 12px;
+                    font-weight: 600;
+                    color: var(--teal-dark);
+                    margin-bottom: 6px;
+                  "
+                >
+                  ● MyZaka API
+                </div>
+                <div class="mini-row">
+                  <span class="mini-k">Success rate (30d)</span
+                  ><span class="mini-v" style="color: var(--teal)">98.7%</span>
+                </div>
+                <div class="mini-row">
+                  <span class="mini-k">Avg response</span><span class="mini-v">2.8s</span>
+                </div>
+                <div class="mini-row">
+                  <span class="mini-k">API calls today</span><span class="mini-v">54,400</span>
+                </div>
+              </div>
+              <div
+                style="
+                  padding: 12px;
+                  background: var(--amber-bg);
+                  border-radius: 8px;
+                  border: 1px solid rgba(133, 79, 11, 0.2);
+                "
+              >
+                <div
+                  style="font-size: 12px; font-weight: 600; color: var(--amber); margin-bottom: 6px"
+                >
+                  ⚠ FNB EFT Gateway — Degraded
+                </div>
+                <div class="mini-row">
+                  <span class="mini-k">Success rate (today)</span
+                  ><span class="mini-v" style="color: var(--amber)">94.2%</span>
+                </div>
+                <div class="mini-row">
+                  <span class="mini-k">Avg response</span
+                  ><span class="mini-v" style="color: var(--amber)">18.4s (SLA: 5s)</span>
+                </div>
+                <div class="mini-row">
+                  <span class="mini-k">Txns delayed</span
+                  ><span class="mini-v" style="color: var(--amber)">38 in queue</span>
+                </div>
+                <div class="mini-row">
+                  <span class="mini-k">Incident started</span
+                  ><span class="mini-v">12:41 today · INC-0328-002</span>
+                </div>
+                <button
+                  class="btn btn-outline"
+                  style="font-size: 11px; margin-top: 8px"
+                  (click)="navigate('channels'); switchChn('incidents')"
+                >
+                  View Incident →
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><span class="card-title">Today's API Call Volume</span></div>
+            <div style="display: flex; flex-direction: column; gap: 0">
+              <div class="ch-recon-item">
+                <span class="cr-name">Orange Money</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 63%; background: var(--orange-400)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--orange-400)">82,900</span>
+              </div>
+              <div class="ch-recon-item">
+                <span class="cr-name">MyZaka</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 42%; background: var(--teal)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--teal)">54,400</span>
+              </div>
+              <div class="ch-recon-item">
+                <span class="cr-name">ABSA EFT (failover)</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 28%; background: var(--blue)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--blue)">36,700</span>
+              </div>
+              <div class="ch-recon-item">
+                <span class="cr-name">FNB EFT (degraded)</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 18%; background: var(--amber)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--amber)">23,400</span>
+              </div>
+              <div class="ch-recon-item">
+                <span class="cr-name">PAS + Other</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 16%; background: var(--sand-200)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--orange-600)">21,000</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CORE SYSTEMS -->
+      <div class="monsub" id="apisub-core">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+            "
+          >
+            Core Systems
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Policy Admin System, Billing, CRM and internal integrations
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="card">
+            <div class="card-head"><span class="card-title">System Status</span></div>
+            <div style="display: flex; flex-direction: column; gap: 10px">
+              <div
+                style="
+                  padding: 12px;
+                  background: var(--green-bg);
+                  border-radius: 8px;
+                  border: 1px solid rgba(29, 158, 117, 0.2);
+                "
+              >
+                <div
+                  style="
+                    font-size: 12px;
+                    font-weight: 600;
+                    color: var(--teal-dark);
+                    margin-bottom: 6px;
+                  "
+                >
+                  ● Policy Admin System (PAS)
+                </div>
+                <div class="mini-row">
+                  <span class="mini-k">Uptime (30d)</span
+                  ><span class="mini-v" style="color: var(--teal)">99.98%</span>
+                </div>
+                <div class="mini-row">
+                  <span class="mini-k">Last sync</span
+                  ><span class="mini-v">Real-time · No lag</span>
+                </div>
+                <div class="mini-row">
+                  <span class="mini-k">Policies synced today</span
+                  ><span class="mini-v">38,912</span>
+                </div>
+              </div>
+              <div
+                style="
+                  padding: 12px;
+                  background: var(--green-bg);
+                  border-radius: 8px;
+                  border: 1px solid rgba(29, 158, 117, 0.2);
+                "
+              >
+                <div
+                  style="
+                    font-size: 12px;
+                    font-weight: 600;
+                    color: var(--teal-dark);
+                    margin-bottom: 6px;
+                  "
+                >
+                  ● Billing &amp; AR (Dunning)
+                </div>
+                <div class="mini-row">
+                  <span class="mini-k">Uptime (30d)</span
+                  ><span class="mini-v" style="color: var(--teal)">99.1%</span>
+                </div>
+                <div class="mini-row">
+                  <span class="mini-k">Last reconciliation</span
+                  ><span class="mini-v">Today 12:00</span>
+                </div>
+              </div>
+              <div
+                style="
+                  padding: 12px;
+                  background: var(--blue-bg);
+                  border-radius: 8px;
+                  border: 1px solid rgba(55, 138, 221, 0.2);
+                "
+              >
+                <div
+                  style="
+                    font-size: 12px;
+                    font-weight: 600;
+                    color: var(--blue-dark);
+                    margin-bottom: 6px;
+                  "
+                >
+                  ● CRM (Salesforce)
+                </div>
+                <div class="mini-row">
+                  <span class="mini-k">Uptime (30d)</span
+                  ><span class="mini-v" style="color: var(--blue)">97.2%</span>
+                </div>
+                <div class="mini-row">
+                  <span class="mini-k">Merchants synced</span
+                  ><span class="mini-v">1,284 records</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><span class="card-title">Data Sync Summary</span></div>
+            <div class="run-timeline">
+              <div class="run-item">
+                <div class="run-dot ok"></div>
+                <div class="run-info">
+                  <div class="run-name">PAS policy data sync</div>
+                  <div class="run-meta">38,912 policies synced · Real-time · No lag</div>
+                </div>
+                <div class="run-right" style="font-size: 10px; color: var(--teal)">Live</div>
+              </div>
+              <div class="run-item">
+                <div class="run-dot ok"></div>
+                <div class="run-info">
+                  <div class="run-name">CRM merchant sync</div>
+                  <div class="run-meta">1,284 records · Last updated 14:00</div>
+                </div>
+                <div class="run-right" style="font-size: 10px; color: var(--orange-600)">14:00</div>
+              </div>
+              <div class="run-item">
+                <div class="run-dot ok"></div>
+                <div class="run-info">
+                  <div class="run-name">Billing AR reconciliation</div>
+                  <div class="run-meta">BWP 42.1M matched · 47 exceptions</div>
+                </div>
+                <div class="run-right" style="font-size: 10px; color: var(--orange-600)">12:00</div>
+              </div>
+              <div class="run-item">
+                <div class="run-dot ok"></div>
+                <div class="run-info">
+                  <div class="run-name">Watchlist screening sync</div>
+                  <div class="run-meta">OFAC + INTERPOL lists updated</div>
+                </div>
+                <div class="run-right" style="font-size: 10px; color: var(--orange-600)">06:00</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- REGULATORY PORTALS -->
+      <div class="monsub" id="apisub-regulatory2">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+            "
+          >
+            Regulatory Portals
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            NBFIRA, FIA, BURS — submission portal connections
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><span class="card-title">Portal Connection Status</span></div>
+          <div style="display: flex; flex-direction: column; gap: 10px">
+            <div
+              style="
+                padding: 12px;
+                background: var(--amber-bg);
+                border-radius: 8px;
+                border: 1px solid rgba(133, 79, 11, 0.2);
+              "
+            >
+              <div
+                style="font-size: 12px; font-weight: 600; color: var(--amber); margin-bottom: 6px"
+              >
+                ⚠ NBFIRA Reporting Portal — Auth Issue
+              </div>
+              <div class="mini-row">
+                <span class="mini-k">Status</span
+                ><span class="mini-v" style="color: var(--amber)"
+                  >OAuth token expired · Re-auth required</span
+                >
+              </div>
+              <div class="mini-row">
+                <span class="mini-k">Last successful submission</span
+                ><span class="mini-v">Q4 2025 · 10 Jan 2026</span>
+              </div>
+              <div class="mini-row">
+                <span class="mini-k">Q1 return due</span
+                ><span class="mini-v" style="color: var(--red)">31 March 2026 · 3 days</span>
+              </div>
+              <button
+                class="btn btn-primary"
+                style="font-size: 11px; margin-top: 8px"
+                (click)="showToast('NBFIRA portal re-authentication initiated', 'success')"
+              >
+                Re-authenticate Portal →
+              </button>
+            </div>
+            <div
+              style="
+                padding: 12px;
+                background: var(--green-bg);
+                border-radius: 8px;
+                border: 1px solid rgba(29, 158, 117, 0.2);
+              "
+            >
+              <div
+                style="
+                  font-size: 12px;
+                  font-weight: 600;
+                  color: var(--teal-dark);
+                  margin-bottom: 6px;
+                "
+              >
+                ● FIA Portal
+              </div>
+              <div class="mini-row">
+                <span class="mini-k">Status</span
+                ><span class="mini-v" style="color: var(--teal)"
+                  >Connected · Token valid until Jun 2026</span
+                >
+              </div>
+              <div class="mini-row">
+                <span class="mini-k">Last STR submitted</span
+                ><span class="mini-v">STR-047 · 28 Mar 2026</span>
+              </div>
+            </div>
+            <div
+              style="
+                padding: 12px;
+                background: var(--green-bg);
+                border-radius: 8px;
+                border: 1px solid rgba(29, 158, 117, 0.2);
+              "
+            >
+              <div
+                style="
+                  font-size: 12px;
+                  font-weight: 600;
+                  color: var(--teal-dark);
+                  margin-bottom: 6px;
+                "
+              >
+                ● BURS e-Tax Portal
+              </div>
+              <div class="mini-row">
+                <span class="mini-k">Status</span
+                ><span class="mini-v" style="color: var(--teal)"
+                  >Connected · PAYE next due 15 Apr</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- API KEYS -->
+      <div class="monsub" id="apisub-keys">
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+          "
+        >
+          <div>
+            <div
+              style="
+                font-family: var(--font-brand);
+                font-size: 14px;
+                font-weight: 600;
+                color: var(--orange-900);
+              "
+            >
+              API Keys
+            </div>
+            <div style="font-size: 11px; color: var(--orange-600)">
+              Manage API keys for external system access
+            </div>
+          </div>
+          <button
+            class="btn btn-primary"
+            (click)="showToast('New API key generated and copied to clipboard', 'success')"
+          >
+            + Generate Key
+          </button>
+        </div>
+        <div class="card">
+          <div class="card-head"><span class="card-title">Active API Keys</span></div>
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Permissions</th>
+                <th>Created</th>
+                <th>Last Used</th>
+                <th>Expires</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr (click)="showToast('API key detail opened', 'warning')">
+                <td style="font-size: 12px; font-weight: 500">Production — Collections</td>
+                <td style="font-size: 11px">Read + Write</td>
+                <td style="font-size: 11px; color: var(--orange-600)">Jan 2026</td>
+                <td style="font-size: 11px; color: var(--teal)">14:32 today</td>
+                <td style="font-size: 11px">Dec 2026</td>
+                <td>
+                  <span class="pill pill-active" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Active</span
+                  >
+                </td>
+                <td>
+                  <button
+                    class="btn btn-outline"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="
+                      $event.stopPropagation(); showToast('API key revoked and replaced', 'success')
+                    "
+                  >
+                    Rotate
+                  </button>
+                </td>
+              </tr>
+              <tr (click)="showToast('API key detail opened', 'warning')">
+                <td style="font-size: 12px; font-weight: 500">Reporting — Read Only</td>
+                <td style="font-size: 11px">Read only</td>
+                <td style="font-size: 11px; color: var(--orange-600)">Jan 2026</td>
+                <td style="font-size: 11px; color: var(--teal)">09:00 today</td>
+                <td style="font-size: 11px">Jun 2026</td>
+                <td>
+                  <span class="pill pill-active" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Active</span
+                  >
+                </td>
+                <td>
+                  <button
+                    class="btn btn-outline"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="$event.stopPropagation(); showToast('Key rotated', 'success')"
+                  >
+                    Rotate
+                  </button>
+                </td>
+              </tr>
+              <tr (click)="showToast('API key detail opened', 'warning')">
+                <td style="font-size: 12px; font-weight: 500">Testing / Sandbox</td>
+                <td style="font-size: 11px">All (sandbox)</td>
+                <td style="font-size: 11px; color: var(--orange-600)">Mar 2026</td>
+                <td style="font-size: 11px; color: var(--orange-600)">Yesterday</td>
+                <td style="font-size: 11px">Never</td>
+                <td>
+                  <span class="pill pill-active" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Active</span
+                  >
+                </td>
+                <td>
+                  <button
+                    class="btn btn-danger"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="$event.stopPropagation(); showToast('Sandbox key revoked', 'error')"
+                  >
+                    Revoke
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- API LOGS -->
+      <div class="monsub" id="apisub-logs">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+            "
+          >
+            API Request Log — Today
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            218,400 API calls made today across all integrations
+          </div>
+        </div>
+        <div class="rmetric-strip">
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">Total Calls Today</div>
+            <div class="rmetric-val" style="color: var(--blue)">218,400</div>
+            <div class="rmetric-sub">↑ +4.2% vs yesterday</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Success Rate</div>
+            <div class="rmetric-val" style="color: var(--teal)">99.2%</div>
+            <div class="rmetric-sub">172 errors</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">Errors (4xx / 5xx)</div>
+            <div class="rmetric-val" style="color: var(--amber)">172</div>
+            <div class="rmetric-sub warn">Mostly FNB timeouts</div>
+          </div>
+          <div class="rmetric c-orange">
+            <div class="rmetric-lbl">Avg Response</div>
+            <div class="rmetric-val" style="color: var(--orange-400)">3.2s</div>
+            <div class="rmetric-sub">Excl. FNB</div>
+          </div>
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">Peak Rate</div>
+            <div class="rmetric-val" style="color: var(--blue)">420/min</div>
+            <div class="rmetric-sub">09:04 today</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Recent API Errors</span
+            ><button class="card-action" (click)="showToast('Full API log exported', 'success')">
+              Export →
+            </button>
+          </div>
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Endpoint</th>
+                <th>Method</th>
+                <th>Status</th>
+                <th>Error</th>
+                <th>Gateway</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr (click)="showToast('API error detail opened', 'warning')">
+                <td style="font-size: 11px; color: var(--orange-600)">14:32:11</td>
+                <td style="font-size: 11px; font-family: var(--font-brand)">/v1/collect</td>
+                <td style="font-size: 11px">POST</td>
+                <td style="font-size: 11px; color: var(--amber)">504</td>
+                <td style="font-size: 11px; color: var(--amber)">Gateway timeout</td>
+                <td style="font-size: 11px">FNB EFT</td>
+              </tr>
+              <tr (click)="showToast('API error detail opened', 'warning')">
+                <td style="font-size: 11px; color: var(--orange-600)">13:44:28</td>
+                <td style="font-size: 11px; font-family: var(--font-brand)">/v1/collect</td>
+                <td style="font-size: 11px">POST</td>
+                <td style="font-size: 11px; color: var(--amber)">504</td>
+                <td style="font-size: 11px; color: var(--amber)">Gateway timeout</td>
+                <td style="font-size: 11px">FNB EFT</td>
+              </tr>
+              <tr (click)="showToast('API error detail opened', 'warning')">
+                <td style="font-size: 11px; color: var(--orange-600)">12:01:44</td>
+                <td style="font-size: 11px; font-family: var(--font-brand)">/v1/merchant/00318</td>
+                <td style="font-size: 11px">GET</td>
+                <td style="font-size: 11px; color: var(--red)">403</td>
+                <td style="font-size: 11px; color: var(--red)">KYC hold — access restricted</td>
+                <td style="font-size: 11px">PAS</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- WEBHOOKS -->
+      <div class="monsub" id="apisub-webhooks">
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+          "
+        >
+          <div>
+            <div
+              style="
+                font-family: var(--font-brand);
+                font-size: 14px;
+                font-weight: 600;
+                color: var(--orange-900);
+              "
+            >
+              Webhooks
+            </div>
+            <div style="font-size: 11px; color: var(--orange-600)">
+              Event-driven notifications to external systems
+            </div>
+          </div>
+          <button
+            class="btn btn-primary"
+            (click)="showToast('New webhook endpoint form opened', 'success')"
+          >
+            + Add Webhook
+          </button>
+        </div>
+        <div class="card">
+          <div class="card-head"><span class="card-title">Active Webhooks</span></div>
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>URL</th>
+                <th>Events</th>
+                <th>Last Fired</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr (click)="showToast('Webhook detail opened', 'warning')">
+                <td style="font-size: 12px; font-weight: 500">Collection Posted</td>
+                <td
+                  style="font-size: 10px; font-family: var(--font-brand); color: var(--orange-600)"
+                >
+                  https://pas.bl.co.bw/hooks/…
+                </td>
+                <td style="font-size: 11px">collection.posted</td>
+                <td style="font-size: 11px; color: var(--teal)">14:32 today</td>
+                <td>
+                  <span class="pill pill-active" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Active</span
+                  >
+                </td>
+                <td>
+                  <button
+                    class="btn btn-outline"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="$event.stopPropagation(); showToast('Webhook test fired', 'success')"
+                  >
+                    Test
+                  </button>
+                </td>
+              </tr>
+              <tr (click)="showToast('Webhook detail opened', 'warning')">
+                <td style="font-size: 12px; font-weight: 500">AML Alert</td>
+                <td
+                  style="font-size: 10px; font-family: var(--font-brand); color: var(--orange-600)"
+                >
+                  https://compliance.bl.co.bw/…
+                </td>
+                <td style="font-size: 11px">aml.alert.critical</td>
+                <td style="font-size: 11px; color: var(--teal)">08:40 today</td>
+                <td>
+                  <span class="pill pill-active" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Active</span
+                  >
+                </td>
+                <td>
+                  <button
+                    class="btn btn-outline"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="$event.stopPropagation(); showToast('Webhook test fired', 'success')"
+                  >
+                    Test
+                  </button>
+                </td>
+              </tr>
+              <tr (click)="showToast('Webhook detail opened', 'warning')">
+                <td style="font-size: 12px; font-weight: 500">Merchant Suspended</td>
+                <td
+                  style="font-size: 10px; font-family: var(--font-brand); color: var(--orange-600)"
+                >
+                  https://crm.bl.co.bw/hooks/…
+                </td>
+                <td style="font-size: 11px">merchant.suspended</td>
+                <td style="font-size: 11px; color: var(--teal)">08:41 today</td>
+                <td>
+                  <span class="pill pill-active" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Active</span
+                  >
+                </td>
+                <td>
+                  <button
+                    class="btn btn-outline"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="$event.stopPropagation(); showToast('Webhook test fired', 'success')"
+                  >
+                    Test
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

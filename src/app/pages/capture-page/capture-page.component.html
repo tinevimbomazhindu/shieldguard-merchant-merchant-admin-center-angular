@@ -1,0 +1,1998 @@
+<div class="view active" id="view-capture">
+  <div class="page-header">
+    <div>
+      <div class="page-title">Premium Capture Center</div>
+      <div class="page-sub">
+        28 March 2026 &nbsp;·&nbsp; 36,734 transactions captured today &nbsp;·&nbsp; Allocation
+        rate: 99.2%
+      </div>
+    </div>
+    <div class="header-btns">
+      <button class="btn btn-outline" (click)="switchCapture('bulk')">Bulk Upload</button>
+      <button class="btn btn-primary" (click)="openModal('modal-new-collection')">
+        + Record Collection
+      </button>
+    </div>
+  </div>
+
+  <div class="cap-layout">
+    <!-- Sub-navigation -->
+    <div class="cap-subnav">
+      <span class="cap-subnav-label">Capture Center</span>
+      <a class="csn-item active" id="csn-overview" (click)="switchCapture('overview')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <rect x=".5" y=".5" width="5" height="5" rx="1" fill="currentColor" />
+          <rect x="7.5" y=".5" width="5" height="5" rx="1" fill="currentColor" opacity=".5" />
+          <rect x=".5" y="7.5" width="5" height="5" rx="1" fill="currentColor" opacity=".5" />
+          <rect x="7.5" y="7.5" width="5" height="5" rx="1" fill="currentColor" opacity=".5" />
+        </svg>
+        Overview
+      </a>
+      <div class="csn-divider"></div>
+      <span class="cap-subnav-label">Collection Entry</span>
+      <a class="csn-item" id="csn-manual" (click)="switchCapture('manual')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <rect
+            x="1.5"
+            y="1.5"
+            width="10"
+            height="10"
+            rx="1.2"
+            stroke="currentColor"
+            stroke-width="1.2"
+          />
+          <path
+            d="M4.5 6.5h4M6.5 4.5v4"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+        </svg>
+        Manual Entry
+      </a>
+      <a class="csn-item" id="csn-bulk" (click)="switchCapture('bulk')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <rect
+            x="1.5"
+            y="2"
+            width="10"
+            height="9"
+            rx="1.2"
+            stroke="currentColor"
+            stroke-width="1.2"
+          />
+          <path
+            d="M4 5.5h5M4 7.5h3"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+        </svg>
+        Bulk Upload
+      </a>
+      <a class="csn-item" id="csn-multi" (click)="switchCapture('multi')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <path
+            d="M2 3h9M2 6.5h9M2 10h6"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+        </svg>
+        Multi-Policy
+      </a>
+      <div class="csn-divider"></div>
+      <span class="cap-subnav-label">Allocation</span>
+      <a class="csn-item" id="csn-unallocated" (click)="switchCapture('unallocated')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <circle cx="6.5" cy="6.5" r="5.5" stroke="currentColor" stroke-width="1.2" />
+          <path
+            d="M6.5 4v2.5L8 8"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+        </svg>
+        Unallocated
+        <span class="csn-badge">12</span>
+      </a>
+      <a class="csn-item" id="csn-partial" (click)="switchCapture('partial')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <path
+            d="M2 10L4.5 6.5l2.5 2 3-4.5"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        Partial Payments
+        <span class="csn-badge">8</span>
+      </a>
+      <a class="csn-item" id="csn-reversal" (click)="switchCapture('reversal')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <path
+            d="M10 4H4.5A2.5 2.5 0 002 6.5v0A2.5 2.5 0 004.5 9H10"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+          <path
+            d="M8 2l2 2-2 2"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        Reversals
+      </a>
+      <div class="csn-divider"></div>
+      <span class="cap-subnav-label">Analytics</span>
+      <a class="csn-item" id="csn-policy" (click)="switchCapture('policy')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <rect
+            x="1.5"
+            y="1.5"
+            width="10"
+            height="10"
+            rx="1.2"
+            stroke="currentColor"
+            stroke-width="1.2"
+          />
+          <path
+            d="M4 6.5h5M4 4.5h3"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+        </svg>
+        Policy Lookup
+      </a>
+      <a class="csn-item" id="csn-trends" (click)="switchCapture('trends')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <path
+            d="M1.5 10L4 7l2.5 1.5L9 4l2.5 2"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        Capture Trends
+      </a>
+    </div>
+
+    <!-- Sub-pages -->
+    <div class="cap-content">
+      <!-- OVERVIEW -->
+      <div class="csub active" id="csub-overview">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Capture Overview — 28 March 2026
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Real-time summary of all premium collection and allocation activity
+          </div>
+        </div>
+
+        <div class="rmetric-strip">
+          <div class="rmetric c-orange" (click)="switchCapture('manual')">
+            <div class="rmetric-lbl">Captured Today</div>
+            <div class="rmetric-val">BWP 4.2M</div>
+            <div class="rmetric-sub">36,734 transactions</div>
+          </div>
+          <div class="rmetric c-teal" (click)="switchCapture('unallocated')">
+            <div class="rmetric-lbl">Allocation Rate</div>
+            <div class="rmetric-val" style="color: var(--teal)">99.2%</div>
+            <div class="rmetric-sub">Target: 98%</div>
+          </div>
+          <div class="rmetric c-amber" (click)="switchCapture('unallocated')">
+            <div class="rmetric-lbl">Unallocated</div>
+            <div class="rmetric-val" style="color: var(--amber)">BWP 34,200</div>
+            <div class="rmetric-sub warn">12 items pending</div>
+          </div>
+          <div class="rmetric c-blue" (click)="switchCapture('partial')">
+            <div class="rmetric-lbl">Partial Payments</div>
+            <div class="rmetric-val" style="color: var(--blue)">8</div>
+            <div class="rmetric-sub">BWP 12,800 short</div>
+          </div>
+          <div class="rmetric c-red" (click)="switchCapture('reversal')">
+            <div class="rmetric-lbl">Reversals Today</div>
+            <div class="rmetric-val" style="color: var(--red)">3</div>
+            <div class="rmetric-sub neg">BWP 7,400 reversed</div>
+          </div>
+        </div>
+
+        <div class="two-col" style="margin-bottom: 16px">
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Live Capture Feed</span
+              ><button class="card-action" (click)="switchCapture('manual')">View all →</button>
+            </div>
+            <div class="cap-feed">
+              <div class="cap-feed-item" (click)="switchCapture('manual')">
+                <div class="cap-dot live"></div>
+                <div class="cap-feed-info">
+                  <div class="cap-feed-name">Kabo Mosimanegape</div>
+                  <div class="cap-feed-meta">Policy #BL-009841 · Full payment</div>
+                </div>
+                <div class="cap-feed-right">
+                  <div class="cap-feed-amt">BWP 1,250</div>
+                  <div class="cap-feed-ch">Orange Money · now</div>
+                </div>
+              </div>
+              <div class="cap-feed-item" (click)="switchCapture('manual')">
+                <div class="cap-dot ok"></div>
+                <div class="cap-feed-info">
+                  <div class="cap-feed-name">Tshepho Nkwe Funeral</div>
+                  <div class="cap-feed-meta">Policy #BL-007712 · Full payment</div>
+                </div>
+                <div class="cap-feed-right">
+                  <div class="cap-feed-amt">BWP 800</div>
+                  <div class="cap-feed-ch">MyZaka · 2m ago</div>
+                </div>
+              </div>
+              <div class="cap-feed-item" (click)="switchCapture('partial')">
+                <div class="cap-dot warn"></div>
+                <div class="cap-feed-info">
+                  <div class="cap-feed-name">Segametsi Retail Hub</div>
+                  <div class="cap-feed-meta">Policy #BL-008920 · Partial — BWP 200 short</div>
+                </div>
+                <div class="cap-feed-right">
+                  <div class="cap-feed-amt">BWP 11,800</div>
+                  <div class="cap-feed-ch">Bank EFT · 5m ago</div>
+                </div>
+              </div>
+              <div class="cap-feed-item" (click)="switchCapture('unallocated')">
+                <div class="cap-dot err"></div>
+                <div class="cap-feed-info">
+                  <div class="cap-feed-name">Mpho Tlhagale Funeral</div>
+                  <div class="cap-feed-meta">No matching policy found</div>
+                </div>
+                <div class="cap-feed-right">
+                  <div class="cap-feed-amt">BWP 4,500</div>
+                  <div class="cap-feed-ch">Cash · 6m ago</div>
+                </div>
+              </div>
+              <div class="cap-feed-item" (click)="switchCapture('manual')">
+                <div class="cap-dot ok"></div>
+                <div class="cap-feed-info">
+                  <div class="cap-feed-name">Letlhogonolo Baaitse</div>
+                  <div class="cap-feed-meta">Policy #BL-003391 · Full payment</div>
+                </div>
+                <div class="cap-feed-right">
+                  <div class="cap-feed-amt">BWP 2,100</div>
+                  <div class="cap-feed-ch">Orange Money · 9m ago</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><span class="card-title">Payment Type Breakdown</span></div>
+            <div class="donut-wrap">
+              <svg class="donut" viewBox="0 0 80 80" style="transform: rotate(-90deg)">
+                <circle
+                  cx="40"
+                  cy="40"
+                  r="30"
+                  fill="none"
+                  stroke="var(--sand-100)"
+                  stroke-width="14"
+                />
+                <circle
+                  cx="40"
+                  cy="40"
+                  r="30"
+                  fill="none"
+                  stroke="#F7931E"
+                  stroke-width="14"
+                  stroke-dasharray="113 75"
+                  stroke-dashoffset="0"
+                />
+                <circle
+                  cx="40"
+                  cy="40"
+                  r="30"
+                  fill="none"
+                  stroke="#1D9E75"
+                  stroke-width="14"
+                  stroke-dasharray="45 143"
+                  stroke-dashoffset="-113"
+                />
+                <circle
+                  cx="40"
+                  cy="40"
+                  r="30"
+                  fill="none"
+                  stroke="#378ADD"
+                  stroke-width="14"
+                  stroke-dasharray="19 169"
+                  stroke-dashoffset="-158"
+                />
+                <circle
+                  cx="40"
+                  cy="40"
+                  r="30"
+                  fill="none"
+                  stroke="#E24B4A"
+                  stroke-width="14"
+                  stroke-dasharray="9 179"
+                  stroke-dashoffset="-177"
+                />
+                <circle
+                  cx="40"
+                  cy="40"
+                  r="30"
+                  fill="none"
+                  stroke="#EAD9BA"
+                  stroke-width="14"
+                  stroke-dasharray="3 185"
+                  stroke-dashoffset="-186"
+                />
+              </svg>
+              <div class="donut-legend">
+                <div class="dl-item">
+                  <div class="dl-dot" style="background: #f7931e"></div>
+                  Full payments — 60%
+                </div>
+                <div class="dl-item">
+                  <div class="dl-dot" style="background: #1d9e75"></div>
+                  Advance premiums — 24%
+                </div>
+                <div class="dl-item">
+                  <div class="dl-dot" style="background: #378add"></div>
+                  Partial payments — 10%
+                </div>
+                <div class="dl-item">
+                  <div class="dl-dot" style="background: #e24b4a"></div>
+                  Arrears catch-up — 5%
+                </div>
+                <div class="dl-item">
+                  <div class="dl-dot" style="background: #ead9ba"></div>
+                  Reversals — 1%
+                </div>
+              </div>
+            </div>
+            <div style="border-top: 1px solid var(--sand-200); padding-top: 12px; margin-top: 4px">
+              <div class="mini-row">
+                <span class="mini-k">Avg collection per txn</span
+                ><span class="mini-v">BWP 114</span>
+              </div>
+              <div class="mini-row">
+                <span class="mini-k">Highest single capture</span
+                ><span class="mini-v">BWP 48,200</span>
+              </div>
+              <div class="mini-row">
+                <span class="mini-k">Policies updated today</span
+                ><span class="mini-v" style="color: var(--teal)">36,622</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Collection Heatmap — Hourly Activity Today</span>
+          </div>
+          <div style="display: flex; gap: 8px; align-items: center; margin-bottom: 8px">
+            <span style="font-size: 10px; color: var(--orange-600)">00:00</span>
+            <div class="heatmap-grid" style="flex: 1; grid-template-columns: repeat(24, 1fr)">
+              <div class="hm-cell hm-0" title="00:00 — 12 txns"></div>
+              <div class="hm-cell hm-0" title="01:00 — 8 txns"></div>
+              <div class="hm-cell hm-1" title="02:00 — 42 txns"></div>
+              <div class="hm-cell hm-0" title="03:00 — 18 txns"></div>
+              <div class="hm-cell hm-0" title="04:00 — 21 txns"></div>
+              <div class="hm-cell hm-1" title="05:00 — 87 txns"></div>
+              <div class="hm-cell hm-2" title="06:00 — 421 txns"></div>
+              <div class="hm-cell hm-3" title="07:00 — 1,842 txns"></div>
+              <div class="hm-cell hm-4" title="08:00 — 3,210 txns"></div>
+              <div class="hm-cell hm-5" title="09:00 — 4,188 txns"></div>
+              <div class="hm-cell hm-4" title="10:00 — 3,820 txns"></div>
+              <div class="hm-cell hm-4" title="11:00 — 3,610 txns"></div>
+              <div class="hm-cell hm-3" title="12:00 — 2,940 txns"></div>
+              <div class="hm-cell hm-4" title="13:00 — 3,741 txns"></div>
+              <div class="hm-cell hm-5" title="14:00 — 4,220 txns (now)"></div>
+              <div class="hm-cell hm-0" title="15:00 — pending"></div>
+              <div class="hm-cell hm-0" title="16:00 — pending"></div>
+              <div class="hm-cell hm-0" title="17:00 — pending"></div>
+              <div class="hm-cell hm-0" title="18:00 — pending"></div>
+              <div class="hm-cell hm-0" title="19:00 — pending"></div>
+              <div class="hm-cell hm-0" title="20:00 — pending"></div>
+              <div class="hm-cell hm-0" title="21:00 — pending"></div>
+              <div class="hm-cell hm-0" title="22:00 — pending"></div>
+              <div class="hm-cell hm-0" title="23:00 — pending"></div>
+            </div>
+            <span style="font-size: 10px; color: var(--orange-600)">23:00</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 6px; margin-top: 4px">
+            <span style="font-size: 9.5px; color: var(--orange-600)">Low</span>
+            <div
+              class="hm-cell hm-0"
+              style="width: 14px; height: 14px; border-radius: 2px; aspect-ratio: unset"
+            ></div>
+            <div
+              class="hm-cell hm-1"
+              style="width: 14px; height: 14px; border-radius: 2px; aspect-ratio: unset"
+            ></div>
+            <div
+              class="hm-cell hm-2"
+              style="width: 14px; height: 14px; border-radius: 2px; aspect-ratio: unset"
+            ></div>
+            <div
+              class="hm-cell hm-3"
+              style="width: 14px; height: 14px; border-radius: 2px; aspect-ratio: unset"
+            ></div>
+            <div
+              class="hm-cell hm-4"
+              style="width: 14px; height: 14px; border-radius: 2px; aspect-ratio: unset"
+            ></div>
+            <div
+              class="hm-cell hm-5"
+              style="width: 14px; height: 14px; border-radius: 2px; aspect-ratio: unset"
+            ></div>
+            <span style="font-size: 9.5px; color: var(--orange-600)">Peak</span>
+            <span style="font-size: 9.5px; color: var(--orange-600); margin-left: 12px"
+              >Peak hour: 09:00 (4,188 txns) &nbsp;·&nbsp; Current: 14:00 running hot</span
+            >
+          </div>
+        </div>
+      </div>
+
+      <!-- MANUAL ENTRY -->
+      <div class="csub" id="csub-manual">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Manual Premium Entry
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Record individual collections with real-time policy validation
+          </div>
+        </div>
+
+        <div class="two-col" style="margin-bottom: 16px">
+          <div class="card">
+            <div class="card-head"><span class="card-title">New Collection Entry</span></div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">Policy Number</label
+                ><input
+                  class="form-input"
+                  placeholder="e.g. BL-009841"
+                  (input)="showPolicyResult($any($event.target).value)"
+                />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Merchant</label
+                ><select class="form-select">
+                  <option>Select merchant…</option>
+                  <option>Kabo Mosimanegape</option>
+                  <option>Tshepho Nkwe Funeral</option>
+                  <option>Letlhogonolo Baaitse</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Premium Amount (BWP)</label
+                ><input class="form-input" type="number" placeholder="0.00" id="cap-amount" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Payment Channel</label
+                ><select class="form-select">
+                  <option>Orange Money</option>
+                  <option>MyZaka</option>
+                  <option>Bank EFT</option>
+                  <option>Cash</option>
+                  <option>Debit Order</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Payment Type</label
+                ><select class="form-select">
+                  <option>Full Payment</option>
+                  <option>Partial Payment</option>
+                  <option>Advance Premium</option>
+                  <option>Arrears Payment</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Collection Date</label
+                ><input class="form-input" type="date" value="2026-03-28" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">External Reference</label
+                ><input class="form-input" placeholder="Mobile Money ref or bank ref" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Notes</label
+                ><input class="form-input" placeholder="Optional notes…" />
+              </div>
+            </div>
+            <div style="display: flex; gap: 8px; margin-top: 4px">
+              <button
+                class="btn btn-outline"
+                (click)="showToast('Collection draft saved', 'success')"
+              >
+                Save Draft
+              </button>
+              <button
+                class="btn btn-primary"
+                (click)="showToast('Collection recorded — Policy #BL-009841 updated', 'success')"
+              >
+                Record &amp; Post
+              </button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><span class="card-title">Validation Checklist</span></div>
+            <div class="val-step">
+              <div class="val-icon vi-ok">✓</div>
+              <div>
+                <div class="val-label">Policy validation</div>
+                <div class="val-detail">Policy exists and is active in the system</div>
+              </div>
+            </div>
+            <div class="val-step">
+              <div class="val-icon vi-ok">✓</div>
+              <div>
+                <div class="val-label">Merchant authorisation</div>
+                <div class="val-detail">Merchant is licensed to collect for this product</div>
+              </div>
+            </div>
+            <div class="val-step">
+              <div class="val-icon vi-warn">!</div>
+              <div>
+                <div class="val-label">Premium amount check</div>
+                <div class="val-detail">
+                  Amount entered is 8% above scheduled premium — confirm override
+                </div>
+              </div>
+            </div>
+            <div class="val-step">
+              <div class="val-icon vi-skip">—</div>
+              <div>
+                <div class="val-label">Duplicate detection</div>
+                <div class="val-detail">No duplicate found for this policy this month</div>
+              </div>
+            </div>
+            <div class="val-step">
+              <div class="val-icon vi-ok">✓</div>
+              <div>
+                <div class="val-label">Channel availability</div>
+                <div class="val-detail">Orange Money gateway is live (99.1% uptime)</div>
+              </div>
+            </div>
+            <div class="val-step">
+              <div class="val-icon vi-skip">—</div>
+              <div>
+                <div class="val-label">AML screening</div>
+                <div class="val-detail">Below BWP 10,000 threshold — no screening required</div>
+              </div>
+            </div>
+            <div
+              style="
+                margin-top: 14px;
+                padding: 10px 12px;
+                background: var(--green-bg);
+                border-radius: var(--radius-md);
+                font-size: 11.5px;
+                color: var(--green);
+                font-weight: 500;
+              "
+            >
+              4 of 4 required checks passed · 1 warning — confirm to proceed
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Recent Manual Entries — Today</span
+            ><button class="card-action" (click)="showToast('Manual entries exported', 'success')">
+              Export →
+            </button>
+          </div>
+          <div style="overflow-x: auto">
+            <table class="tbl" style="min-width: 720px">
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>Ref</th>
+                  <th>Merchant</th>
+                  <th>Policy</th>
+                  <th>Amount</th>
+                  <th>Channel</th>
+                  <th>Type</th>
+                  <th>Posted by</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr (click)="showToast('Entry detail opened', 'warning')">
+                  <td style="font-size: 11px; color: var(--orange-600)">14:32</td>
+                  <td style="font-size: 11px; font-family: var(--font-brand)">#MC-3847</td>
+                  <td style="font-size: 12px">Kabo Mosimanegape</td>
+                  <td style="font-size: 11px">#BL-009841</td>
+                  <td><span class="amt">BWP 1,250</span></td>
+                  <td style="font-size: 11px">Orange Money</td>
+                  <td><span class="pt-tag pt-full">Full</span></td>
+                  <td style="font-size: 11px">Ama Kgosi</td>
+                  <td>
+                    <span class="pill pill-active"><span class="pill-dot"></span>Posted</span>
+                  </td>
+                </tr>
+                <tr (click)="showToast('Entry detail opened', 'warning')">
+                  <td style="font-size: 11px; color: var(--orange-600)">14:28</td>
+                  <td style="font-size: 11px; font-family: var(--font-brand)">#MC-3846</td>
+                  <td style="font-size: 12px">Letlhogonolo Baaitse</td>
+                  <td style="font-size: 11px">#BL-003391</td>
+                  <td><span class="amt">BWP 2,100</span></td>
+                  <td style="font-size: 11px">Orange Money</td>
+                  <td><span class="pt-tag pt-advance">Advance</span></td>
+                  <td style="font-size: 11px">System</td>
+                  <td>
+                    <span class="pill pill-active"><span class="pill-dot"></span>Posted</span>
+                  </td>
+                </tr>
+                <tr (click)="switchCapture('partial')">
+                  <td style="font-size: 11px; color: var(--orange-600)">14:15</td>
+                  <td style="font-size: 11px; font-family: var(--font-brand)">#MC-3845</td>
+                  <td style="font-size: 12px">Segametsi Retail Hub</td>
+                  <td style="font-size: 11px">#BL-008920</td>
+                  <td><span class="amt">BWP 11,800</span></td>
+                  <td style="font-size: 11px">Bank EFT</td>
+                  <td><span class="pt-tag pt-partial">Partial</span></td>
+                  <td style="font-size: 11px">System</td>
+                  <td>
+                    <span class="pill pill-pending"><span class="pill-dot"></span>Queried</span>
+                  </td>
+                </tr>
+                <tr (click)="showToast('Entry detail opened', 'warning')">
+                  <td style="font-size: 11px; color: var(--orange-600)">13:58</td>
+                  <td style="font-size: 11px; font-family: var(--font-brand)">#MC-3844</td>
+                  <td style="font-size: 12px">Tshepho Nkwe Funeral</td>
+                  <td style="font-size: 11px">#BL-007712</td>
+                  <td><span class="amt">BWP 800</span></td>
+                  <td style="font-size: 11px">MyZaka</td>
+                  <td><span class="pt-tag pt-full">Full</span></td>
+                  <td style="font-size: 11px">System</td>
+                  <td>
+                    <span class="pill pill-active"><span class="pill-dot"></span>Posted</span>
+                  </td>
+                </tr>
+                <tr (click)="switchCapture('reversal')">
+                  <td style="font-size: 11px; color: var(--orange-600)">13:44</td>
+                  <td style="font-size: 11px; font-family: var(--font-brand)">#MC-3843</td>
+                  <td style="font-size: 12px">Dineo Mabusa Agency</td>
+                  <td style="font-size: 11px">#BL-002211</td>
+                  <td><span class="amt" style="color: var(--red)">-BWP 1,200</span></td>
+                  <td style="font-size: 11px">Cash</td>
+                  <td><span class="pt-tag pt-reversal">Reversal</span></td>
+                  <td style="font-size: 11px">Ama Kgosi</td>
+                  <td>
+                    <span class="pill pill-suspended"><span class="pill-dot"></span>Reversed</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- BULK UPLOAD -->
+      <div class="csub" id="csub-bulk">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Bulk Collection Upload
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Upload batch files from merchants — CSV, XLSX, TXT up to 50MB per file
+          </div>
+        </div>
+
+        <div class="two-col" style="margin-bottom: 16px">
+          <div class="card">
+            <div class="card-head"><span class="card-title">Upload New File</span></div>
+            <div
+              style="
+                border: 2px dashed var(--sand-200);
+                border-radius: var(--radius-md);
+                padding: 36px 20px;
+                text-align: center;
+                margin-bottom: 14px;
+                cursor: pointer;
+                transition: border-color 0.2s;
+              "
+              (click)="showToast('File browser opened', 'warning')"
+              onmouseover="this.style.borderColor = 'var(--orange-400)'"
+              onmouseout="this.style.borderColor = 'var(--sand-200)'"
+            >
+              <div style="font-size: 26px; margin-bottom: 8px">📤</div>
+              <div
+                style="
+                  font-family: var(--font-brand);
+                  font-size: 13px;
+                  font-weight: 600;
+                  color: var(--orange-900);
+                  margin-bottom: 4px;
+                "
+              >
+                Drop file here or click to browse
+              </div>
+              <div style="font-size: 11px; color: var(--orange-600)">
+                CSV · XLSX · TXT · up to 50MB
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">Merchant</label
+                ><select class="form-select">
+                  <option>Select merchant…</option>
+                  <option>Kabo Mosimanegape</option>
+                  <option>Tshepho Nkwe Funeral</option>
+                  <option>Letlhogonolo Baaitse</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Collection Period</label
+                ><input class="form-input" type="month" value="2026-03" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Channel</label
+                ><select class="form-select">
+                  <option>Auto-detect from file</option>
+                  <option>Orange Money</option>
+                  <option>MyZaka</option>
+                  <option>Bank EFT</option>
+                  <option>Cash</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Duplicate Handling</label
+                ><select class="form-select">
+                  <option>Flag &amp; hold</option>
+                  <option>Auto-reject</option>
+                  <option>Allow with warning</option>
+                </select>
+              </div>
+            </div>
+            <div style="display: flex; gap: 8px">
+              <button class="btn btn-outline" (click)="showToast('Template downloaded', 'success')">
+                Download Template
+              </button>
+              <button
+                class="btn btn-primary"
+                (click)="showToast('File processing started — 0 records detected', 'success')"
+              >
+                Upload &amp; Validate
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><span class="card-title">Validation Rules</span></div>
+            <div class="val-step">
+              <div class="val-icon vi-ok">✓</div>
+              <div>
+                <div class="val-label">Required columns present</div>
+                <div class="val-detail">PolicyNo, Amount, Date, MerchantID, Channel</div>
+              </div>
+            </div>
+            <div class="val-step">
+              <div class="val-icon vi-ok">✓</div>
+              <div>
+                <div class="val-label">Date format validation</div>
+                <div class="val-detail">Dates must be YYYY-MM-DD or DD/MM/YYYY</div>
+              </div>
+            </div>
+            <div class="val-step">
+              <div class="val-icon vi-ok">✓</div>
+              <div>
+                <div class="val-label">Amount range check</div>
+                <div class="val-detail">BWP 10 minimum · BWP 500,000 maximum per row</div>
+              </div>
+            </div>
+            <div class="val-step">
+              <div class="val-icon vi-ok">✓</div>
+              <div>
+                <div class="val-label">Policy existence check</div>
+                <div class="val-detail">Each PolicyNo matched against live policy register</div>
+              </div>
+            </div>
+            <div class="val-step">
+              <div class="val-icon vi-warn">!</div>
+              <div>
+                <div class="val-label">Duplicate detection</div>
+                <div class="val-detail">Same policy + amount + date combos flagged for review</div>
+              </div>
+            </div>
+            <div class="val-step">
+              <div class="val-icon vi-ok">✓</div>
+              <div>
+                <div class="val-label">Merchant authorisation</div>
+                <div class="val-detail">
+                  All policies must belong to the selected merchant's portfolio
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Recent Bulk Uploads</span
+            ><button class="card-action" (click)="showToast('Upload history exported', 'success')">
+              Export history →
+            </button>
+          </div>
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>File</th>
+                <th>Merchant</th>
+                <th>Records</th>
+                <th>Posted</th>
+                <th>Errors</th>
+                <th>Uploaded</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr (click)="showToast('Bulk file detail opened', 'warning')">
+                <td style="font-size: 11px; font-family: var(--font-brand)">
+                  BTLF_KM_20260328.csv
+                </td>
+                <td style="font-size: 12px">Kabo Mosimanegape</td>
+                <td style="font-size: 12px">1,842</td>
+                <td style="font-size: 12px; color: var(--teal); font-weight: 600">1,839</td>
+                <td style="font-size: 12px; color: var(--amber)">3</td>
+                <td style="font-size: 11px; color: var(--orange-600)">08:15 today</td>
+                <td>
+                  <span class="pill pill-active"><span class="pill-dot"></span>Complete</span>
+                </td>
+                <td>
+                  <button
+                    class="btn btn-outline"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="
+                      $event.stopPropagation(); showToast('Error report downloaded', 'success')
+                    "
+                  >
+                    Errors
+                  </button>
+                </td>
+              </tr>
+              <tr (click)="showToast('Bulk file detail opened', 'warning')">
+                <td style="font-size: 11px; font-family: var(--font-brand)">TN_Mar2026_v2.xlsx</td>
+                <td style="font-size: 12px">Tshepho Nkwe Funeral</td>
+                <td style="font-size: 12px">3,120</td>
+                <td style="font-size: 12px; color: var(--teal); font-weight: 600">3,118</td>
+                <td style="font-size: 12px; color: var(--amber)">2</td>
+                <td style="font-size: 11px; color: var(--orange-600)">07:55 today</td>
+                <td>
+                  <span class="pill pill-active"><span class="pill-dot"></span>Complete</span>
+                </td>
+                <td>
+                  <button
+                    class="btn btn-outline"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="
+                      $event.stopPropagation(); showToast('Error report downloaded', 'success')
+                    "
+                  >
+                    Errors
+                  </button>
+                </td>
+              </tr>
+              <tr (click)="showToast('Bulk file detail opened', 'warning')">
+                <td style="font-size: 11px; font-family: var(--font-brand)">LB_collections.csv</td>
+                <td style="font-size: 12px">Letlhogonolo Baaitse</td>
+                <td style="font-size: 12px">921</td>
+                <td style="font-size: 12px; color: var(--amber); font-weight: 600">882</td>
+                <td style="font-size: 12px; color: var(--red)">39</td>
+                <td style="font-size: 11px; color: var(--orange-600)">06:30 today</td>
+                <td>
+                  <span class="pill pill-pending"><span class="pill-dot"></span>Partial</span>
+                </td>
+                <td>
+                  <button
+                    class="btn btn-primary"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="$event.stopPropagation(); showToast('Error review opened', 'warning')"
+                  >
+                    Review
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- MULTI-POLICY -->
+      <div class="csub" id="csub-multi">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Multi-Policy Payment Capture
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Split a single payment across multiple policies for the same policyholder
+          </div>
+        </div>
+        <div class="two-col" style="margin-bottom: 16px">
+          <div class="card">
+            <div class="card-head"><span class="card-title">Payment Header</span></div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">Policyholder ID / Name</label
+                ><input class="form-input" placeholder="Search ID or name…" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Total Payment (BWP)</label
+                ><input
+                  class="form-input"
+                  type="number"
+                  placeholder="0.00"
+                  id="mp-total"
+                  (input)="updateMPRemaining()"
+                />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Channel</label
+                ><select class="form-select">
+                  <option>Orange Money</option>
+                  <option>MyZaka</option>
+                  <option>Bank EFT</option>
+                  <option>Cash</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Payment Date</label
+                ><input class="form-input" type="date" value="2026-03-28" />
+              </div>
+            </div>
+            <div
+              style="
+                background: var(--sand-50);
+                border: 1px solid var(--sand-200);
+                border-radius: var(--radius-md);
+                padding: 10px 14px;
+                margin-bottom: 12px;
+              "
+            >
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  font-size: 11px;
+                  color: var(--orange-600);
+                  margin-bottom: 4px;
+                "
+              >
+                <span>Total payment</span><span id="mp-total-display">BWP 0.00</span>
+              </div>
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  font-size: 11px;
+                  color: var(--orange-600);
+                  margin-bottom: 4px;
+                "
+              >
+                <span>Allocated so far</span
+                ><span id="mp-alloc-display" style="color: var(--teal)">BWP 0.00</span>
+              </div>
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  font-size: 12px;
+                  font-weight: 600;
+                  color: var(--orange-900);
+                "
+              >
+                <span>Remaining to allocate</span
+                ><span id="mp-remain-display" style="color: var(--orange-400)">BWP 0.00</span>
+              </div>
+            </div>
+            <button
+              class="btn btn-primary"
+              style="width: 100%"
+              (click)="showToast('Multi-policy split posted — 3 policies updated', 'success')"
+            >
+              Post Split Payment
+            </button>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Policy Allocation Lines</span
+              ><button
+                class="card-action"
+                (click)="showToast('New allocation line added', 'success')"
+              >
+                + Add line
+              </button>
+            </div>
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>Policy</th>
+                  <th>Due Premium</th>
+                  <th>Allocate (BWP)</th>
+                  <th>Type</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="font-size: 11px">#BL-009841</td>
+                  <td style="font-size: 12px">BWP 1,250</td>
+                  <td>
+                    <input
+                      type="number"
+                      class="form-input"
+                      placeholder="0.00"
+                      style="width: 90px; padding: 4px 8px; font-size: 11px"
+                    />
+                  </td>
+                  <td>
+                    <select class="form-select" style="font-size: 11px; padding: 4px 8px">
+                      <option>Full</option>
+                      <option>Partial</option>
+                    </select>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="font-size: 11px">#BL-007712</td>
+                  <td style="font-size: 12px">BWP 800</td>
+                  <td>
+                    <input
+                      type="number"
+                      class="form-input"
+                      placeholder="0.00"
+                      style="width: 90px; padding: 4px 8px; font-size: 11px"
+                    />
+                  </td>
+                  <td>
+                    <select class="form-select" style="font-size: 11px; padding: 4px 8px">
+                      <option>Full</option>
+                      <option>Partial</option>
+                    </select>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="font-size: 11px">#BL-003391</td>
+                  <td style="font-size: 12px">BWP 2,100</td>
+                  <td>
+                    <input
+                      type="number"
+                      class="form-input"
+                      placeholder="0.00"
+                      style="width: 90px; padding: 4px 8px; font-size: 11px"
+                    />
+                  </td>
+                  <td>
+                    <select class="form-select" style="font-size: 11px; padding: 4px 8px">
+                      <option>Full</option>
+                      <option>Partial</option>
+                    </select>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- UNALLOCATED -->
+      <div class="csub" id="csub-unallocated">
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+          "
+        >
+          <div>
+            <div
+              style="
+                font-family: var(--font-brand);
+                font-size: 14px;
+                font-weight: 600;
+                color: var(--orange-900);
+                margin-bottom: 2px;
+              "
+            >
+              Unallocated Collections — 12 open
+            </div>
+            <div style="font-size: 11px; color: var(--orange-600)">
+              Payments received but not yet matched to a policy — require manual intervention
+            </div>
+          </div>
+          <button
+            class="btn btn-primary"
+            (click)="showToast('Auto-allocation run started — matching 12 items', 'success')"
+          >
+            Auto-allocate all
+          </button>
+        </div>
+
+        <div class="rmetric-strip">
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">Total Unallocated</div>
+            <div class="rmetric-val" style="color: var(--amber)">BWP 34,200</div>
+            <div class="rmetric-sub warn">12 items</div>
+          </div>
+          <div class="rmetric c-red">
+            <div class="rmetric-lbl">Policy Not Found</div>
+            <div class="rmetric-val" style="color: var(--red)">5</div>
+            <div class="rmetric-sub neg">BWP 18,400</div>
+          </div>
+          <div class="rmetric c-orange">
+            <div class="rmetric-lbl">Duplicate Reference</div>
+            <div class="rmetric-val" style="color: var(--orange-400)">4</div>
+            <div class="rmetric-sub warn">BWP 9,600</div>
+          </div>
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">Amount Mismatch</div>
+            <div class="rmetric-val" style="color: var(--blue)">3</div>
+            <div class="rmetric-sub">BWP 6,200</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Auto-matchable</div>
+            <div class="rmetric-val" style="color: var(--teal)">4</div>
+            <div class="rmetric-sub">System can resolve</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Unallocated Queue</span
+            ><button
+              class="card-action"
+              (click)="showToast('Unallocated list exported', 'success')"
+            >
+              Export →
+            </button>
+          </div>
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Ref</th>
+                <th>Merchant</th>
+                <th>Amount</th>
+                <th>Channel</th>
+                <th>Date</th>
+                <th>Reason</th>
+                <th>Auto-match</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr (click)="openModal('modal-allocate')">
+                <td style="font-size: 11px; font-family: var(--font-brand)">#UA-001</td>
+                <td style="font-size: 12px">Tshepho Nkwe Funeral</td>
+                <td><span class="amt">BWP 4,500</span></td>
+                <td style="font-size: 11px">Cash</td>
+                <td style="font-size: 11px; color: var(--orange-600)">28 Mar</td>
+                <td style="font-size: 11px; color: var(--red)">Policy not found</td>
+                <td style="font-size: 11px; color: var(--orange-600)">No match</td>
+                <td>
+                  <button
+                    class="btn btn-primary"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="$event.stopPropagation(); openModal('modal-allocate')"
+                  >
+                    Allocate
+                  </button>
+                </td>
+              </tr>
+              <tr (click)="openModal('modal-allocate')">
+                <td style="font-size: 11px; font-family: var(--font-brand)">#UA-002</td>
+                <td style="font-size: 12px">Cash Collector — Serowe</td>
+                <td><span class="amt">BWP 3,200</span></td>
+                <td style="font-size: 11px">Cash</td>
+                <td style="font-size: 11px; color: var(--orange-600)">28 Mar</td>
+                <td style="font-size: 11px; color: var(--amber)">Duplicate ref</td>
+                <td style="font-size: 11px; color: var(--orange-600)">No match</td>
+                <td>
+                  <button
+                    class="btn btn-primary"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="$event.stopPropagation(); openModal('modal-allocate')"
+                  >
+                    Allocate
+                  </button>
+                </td>
+              </tr>
+              <tr (click)="openModal('modal-allocate')">
+                <td style="font-size: 11px; font-family: var(--font-brand)">#UA-003</td>
+                <td style="font-size: 12px">Kabo Mosimanegape</td>
+                <td><span class="amt">BWP 12,800</span></td>
+                <td style="font-size: 11px">Bank EFT</td>
+                <td style="font-size: 11px; color: var(--orange-600)">28 Mar</td>
+                <td style="font-size: 11px; color: var(--amber)">Amount mismatch</td>
+                <td style="font-size: 11px; color: var(--teal)">Suggested: #BL-009841</td>
+                <td>
+                  <button
+                    class="btn btn-primary"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="
+                      $event.stopPropagation();
+                      showToast('Auto-match accepted for #UA-003', 'success')
+                    "
+                  >
+                    Accept
+                  </button>
+                </td>
+              </tr>
+              <tr (click)="openModal('modal-allocate')">
+                <td style="font-size: 11px; font-family: var(--font-brand)">#UA-004</td>
+                <td style="font-size: 12px">Unknown payer</td>
+                <td><span class="amt">BWP 7,400</span></td>
+                <td style="font-size: 11px">MyZaka</td>
+                <td style="font-size: 11px; color: var(--orange-600)">27 Mar</td>
+                <td style="font-size: 11px; color: var(--red)">No merchant match</td>
+                <td style="font-size: 11px; color: var(--orange-600)">No match</td>
+                <td>
+                  <button
+                    class="btn btn-danger"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="
+                      $event.stopPropagation(); showToast('Escalated to compliance team', 'error')
+                    "
+                  >
+                    Escalate
+                  </button>
+                </td>
+              </tr>
+              <tr (click)="openModal('modal-allocate')">
+                <td style="font-size: 11px; font-family: var(--font-brand)">#UA-005</td>
+                <td style="font-size: 12px">Segametsi Retail Hub</td>
+                <td><span class="amt">BWP 6,300</span></td>
+                <td style="font-size: 11px">Orange Money</td>
+                <td style="font-size: 11px; color: var(--orange-600)">28 Mar</td>
+                <td style="font-size: 11px; color: var(--amber)">Policy lapsed</td>
+                <td style="font-size: 11px; color: var(--teal)">Suggested: #BL-008920</td>
+                <td>
+                  <button
+                    class="btn btn-outline"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="
+                      $event.stopPropagation(); showToast('Lapse review initiated', 'warning')
+                    "
+                  >
+                    Review lapse
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- PARTIAL PAYMENTS -->
+      <div class="csub" id="csub-partial">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Partial Payments Management
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Track and manage premiums where less than the scheduled amount was collected
+          </div>
+        </div>
+
+        <div class="rmetric-strip">
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">Open Partials</div>
+            <div class="rmetric-val" style="color: var(--blue)">8</div>
+            <div class="rmetric-sub">BWP 12,800 outstanding</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">Avg Shortfall</div>
+            <div class="rmetric-val" style="color: var(--amber)">BWP 1,600</div>
+            <div class="rmetric-sub warn">Per partial payment</div>
+          </div>
+          <div class="rmetric c-red">
+            <div class="rmetric-lbl">Policies at Lapse Risk</div>
+            <div class="rmetric-val" style="color: var(--red)">3</div>
+            <div class="rmetric-sub neg">2 consecutive partials</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Dunning Triggered</div>
+            <div class="rmetric-val" style="color: var(--teal)">6</div>
+            <div class="rmetric-sub">SMS reminders sent</div>
+          </div>
+          <div class="rmetric c-orange">
+            <div class="rmetric-lbl">Resolved This Month</div>
+            <div class="rmetric-val">41</div>
+            <div class="rmetric-sub">Collected in full</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Open Partial Payments</span
+            ><button
+              class="card-action"
+              (click)="showToast('Dunning batch triggered for all 8 partials', 'success')"
+            >
+              Trigger dunning →
+            </button>
+          </div>
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Policy</th>
+                <th>Policyholder</th>
+                <th>Due</th>
+                <th>Received</th>
+                <th>Shortfall</th>
+                <th>Consecutive</th>
+                <th>Lapse Risk</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr (click)="showToast('Partial detail opened', 'warning')">
+                <td style="font-size: 11px">#BL-008920</td>
+                <td style="font-size: 12px">Segametsi Retail Hub</td>
+                <td style="font-size: 12px">BWP 12,000</td>
+                <td style="font-size: 12px; color: var(--amber)">BWP 11,800</td>
+                <td style="font-size: 12px; color: var(--amber); font-weight: 600">-BWP 200</td>
+                <td style="font-size: 11px; text-align: center">1st</td>
+                <td>
+                  <span class="pill pill-active" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Low</span
+                  >
+                </td>
+                <td>
+                  <button
+                    class="btn btn-outline"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="$event.stopPropagation(); showToast('SMS reminder sent', 'success')"
+                  >
+                    Remind
+                  </button>
+                </td>
+              </tr>
+              <tr (click)="showToast('Partial detail opened', 'warning')">
+                <td style="font-size: 11px">#BL-002411</td>
+                <td style="font-size: 12px">Rural Agent — Kanye</td>
+                <td style="font-size: 12px">BWP 2,400</td>
+                <td style="font-size: 12px; color: var(--red)">BWP 1,200</td>
+                <td style="font-size: 12px; color: var(--red); font-weight: 600">-BWP 1,200</td>
+                <td style="font-size: 11px; text-align: center; color: var(--red)">3rd</td>
+                <td>
+                  <span class="pill pill-suspended" style="font-size: 9px"
+                    ><span class="pill-dot"></span>High</span
+                  >
+                </td>
+                <td>
+                  <button
+                    class="btn btn-danger"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="
+                      $event.stopPropagation();
+                      showToast('Lapse review initiated for #BL-002411', 'error')
+                    "
+                  >
+                    Review lapse
+                  </button>
+                </td>
+              </tr>
+              <tr (click)="showToast('Partial detail opened', 'warning')">
+                <td style="font-size: 11px">#BL-006812</td>
+                <td style="font-size: 12px">Kabo Mosimanegape</td>
+                <td style="font-size: 12px">BWP 3,800</td>
+                <td style="font-size: 12px; color: var(--amber)">BWP 3,200</td>
+                <td style="font-size: 12px; color: var(--amber); font-weight: 600">-BWP 600</td>
+                <td style="font-size: 11px; text-align: center; color: var(--amber)">2nd</td>
+                <td>
+                  <span class="pill pill-pending" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Medium</span
+                  >
+                </td>
+                <td>
+                  <button
+                    class="btn btn-outline"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="
+                      $event.stopPropagation(); showToast('WhatsApp reminder sent', 'success')
+                    "
+                  >
+                    Remind
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- REVERSALS -->
+      <div class="csub" id="csub-reversal">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Collection Reversals
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Reverse erroneous or duplicate collections — requires dual authorisation for amounts
+            above BWP 5,000
+          </div>
+        </div>
+
+        <div class="rmetric-strip">
+          <div class="rmetric c-red">
+            <div class="rmetric-lbl">Reversals Today</div>
+            <div class="rmetric-val" style="color: var(--red)">3</div>
+            <div class="rmetric-sub neg">BWP 7,400 reversed</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">Pending Approval</div>
+            <div class="rmetric-val" style="color: var(--amber)">1</div>
+            <div class="rmetric-sub warn">Awaiting dual auth</div>
+          </div>
+          <div class="rmetric c-orange">
+            <div class="rmetric-lbl">MTD Reversals</div>
+            <div class="rmetric-val">BWP 42,100</div>
+            <div class="rmetric-sub">0.1% of total captured</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Auto-approved</div>
+            <div class="rmetric-val" style="color: var(--teal)">2</div>
+            <div class="rmetric-sub">Below BWP 5K threshold</div>
+          </div>
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">Policy Impact</div>
+            <div class="rmetric-val" style="color: var(--blue)">3</div>
+            <div class="rmetric-sub">Policies re-opened</div>
+          </div>
+        </div>
+
+        <div class="two-col" style="margin-bottom: 16px">
+          <div class="card">
+            <div class="card-head"><span class="card-title">Request Reversal</span></div>
+            <div class="form-group" style="margin-bottom: 12px">
+              <label class="form-label">Original Collection Ref</label
+              ><input class="form-input" placeholder="e.g. #MC-3843" />
+            </div>
+            <div class="form-group" style="margin-bottom: 12px">
+              <label class="form-label">Reversal Reason</label
+              ><select class="form-select">
+                <option>Duplicate collection</option>
+                <option>Wrong policy allocated</option>
+                <option>Incorrect amount</option>
+                <option>System error</option>
+                <option>Customer request</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom: 12px">
+              <label class="form-label">Supporting Notes</label
+              ><textarea
+                class="form-input"
+                rows="3"
+                placeholder="Explain the reason for reversal…"
+                style="resize: none"
+              ></textarea>
+            </div>
+            <button
+              class="btn btn-danger"
+              (click)="
+                showToast('Reversal request submitted — awaiting second approver', 'warning')
+              "
+            >
+              Submit Reversal Request
+            </button>
+          </div>
+          <div class="card">
+            <div class="card-head"><span class="card-title">Pending Dual Authorisation</span></div>
+            <div class="info-box">
+              Reversals above BWP 5,000 require sign-off from a second administrator. The request
+              below is awaiting your approval.
+            </div>
+            <div class="policy-result">
+              <div class="pr-row">
+                <span class="pr-k">Original Ref</span><span class="pr-v">#MC-3820</span>
+              </div>
+              <div class="pr-row">
+                <span class="pr-k">Merchant</span><span class="pr-v">Tshepho Nkwe Funeral</span>
+              </div>
+              <div class="pr-row">
+                <span class="pr-k">Amount</span
+                ><span class="pr-v" style="color: var(--red)">BWP 8,000</span>
+              </div>
+              <div class="pr-row">
+                <span class="pr-k">Reason</span
+                ><span class="pr-v">Wrong policy — submitted by T. Molefe</span>
+              </div>
+              <div class="pr-row">
+                <span class="pr-k">Requested by</span
+                ><span class="pr-v">T. Molefe · 12:44 today</span>
+              </div>
+            </div>
+            <div style="display: flex; gap: 8px">
+              <button
+                class="btn btn-outline"
+                (click)="showToast('Reversal rejected — requestor notified', 'error')"
+              >
+                Reject
+              </button>
+              <button
+                class="btn btn-danger"
+                (click)="
+                  showToast(
+                    'Reversal approved — BWP 8,000 reversed and policy re-opened',
+                    'success'
+                  )
+                "
+              >
+                Approve Reversal
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Reversal History — This Month</span
+            ><button class="card-action" (click)="showToast('Reversal log exported', 'success')">
+              Export →
+            </button>
+          </div>
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Ref</th>
+                <th>Orig. Ref</th>
+                <th>Merchant</th>
+                <th>Amount</th>
+                <th>Reason</th>
+                <th>Approved by</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr (click)="showToast('Reversal detail opened', 'warning')">
+                <td style="font-size: 11px; font-family: var(--font-brand)">#REV-041</td>
+                <td style="font-size: 11px">#MC-3843</td>
+                <td style="font-size: 12px">Dineo Mabusa Agency</td>
+                <td><span class="amt" style="color: var(--red)">-BWP 1,200</span></td>
+                <td style="font-size: 11px; color: var(--orange-600)">Duplicate collection</td>
+                <td style="font-size: 11px">Auto-approved</td>
+                <td style="font-size: 11px; color: var(--orange-600)">28 Mar 13:44</td>
+              </tr>
+              <tr (click)="showToast('Reversal detail opened', 'warning')">
+                <td style="font-size: 11px; font-family: var(--font-brand)">#REV-040</td>
+                <td style="font-size: 11px">#MC-3800</td>
+                <td style="font-size: 12px">Cash Collector — Serowe</td>
+                <td><span class="amt" style="color: var(--red)">-BWP 3,200</span></td>
+                <td style="font-size: 11px; color: var(--orange-600)">System error</td>
+                <td style="font-size: 11px">Auto-approved</td>
+                <td style="font-size: 11px; color: var(--orange-600)">28 Mar 11:20</td>
+              </tr>
+              <tr (click)="showToast('Reversal detail opened', 'warning')">
+                <td style="font-size: 11px; font-family: var(--font-brand)">#REV-039</td>
+                <td style="font-size: 11px">#MC-3792</td>
+                <td style="font-size: 12px">Kabo Mosimanegape</td>
+                <td><span class="amt" style="color: var(--red)">-BWP 3,000</span></td>
+                <td style="font-size: 11px; color: var(--orange-600)">Wrong policy allocated</td>
+                <td style="font-size: 11px">Ama Kgosi</td>
+                <td style="font-size: 11px; color: var(--orange-600)">27 Mar 15:30</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- POLICY LOOKUP -->
+      <div class="csub" id="csub-policy">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Policy Lookup &amp; Validation
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Verify policy details, premium schedules and collection history before capture
+          </div>
+        </div>
+        <div class="two-col" style="margin-bottom: 16px">
+          <div class="card">
+            <div class="card-head"><span class="card-title">Policy Search</span></div>
+            <div class="form-group" style="margin-bottom: 12px">
+              <label class="form-label">Policy Number or Policyholder</label>
+              <div style="display: flex; gap: 8px">
+                <input
+                  class="form-input"
+                  placeholder="e.g. BL-009841 or Kabo Mosimane…"
+                  style="flex: 1"
+                />
+                <button
+                  class="btn btn-primary"
+                  (click)="showToast('Policy #BL-009841 found', 'success')"
+                >
+                  Search
+                </button>
+              </div>
+            </div>
+            <div class="policy-result">
+              <div class="pr-row">
+                <span class="pr-k">Policy Number</span><span class="pr-v">#BL-009841</span>
+              </div>
+              <div class="pr-row">
+                <span class="pr-k">Policyholder</span><span class="pr-v">Kabo Mosimanegape</span>
+              </div>
+              <div class="pr-row">
+                <span class="pr-k">Product</span
+                ><span class="pr-v">BotswanaLife Funeral Cover — Platinum</span>
+              </div>
+              <div class="pr-row">
+                <span class="pr-k">Sum Assured</span><span class="pr-v">BWP 50,000</span>
+              </div>
+              <div class="pr-row">
+                <span class="pr-k">Monthly Premium</span
+                ><span class="pr-v" style="color: var(--orange-400)">BWP 1,250</span>
+              </div>
+              <div class="pr-row">
+                <span class="pr-k">Due Date</span><span class="pr-v">28th of each month</span>
+              </div>
+              <div class="pr-row">
+                <span class="pr-k">Status</span
+                ><span class="pr-v" style="color: var(--teal)">Active — In force</span>
+              </div>
+              <div class="pr-row">
+                <span class="pr-k">Arrears</span
+                ><span class="pr-v" style="color: var(--teal)">None — fully paid</span>
+              </div>
+              <div class="pr-row">
+                <span class="pr-k">Last collection</span
+                ><span class="pr-v">27 Feb 2026 · BWP 1,250</span>
+              </div>
+              <div class="pr-row">
+                <span class="pr-k">Collecting merchant</span
+                ><span class="pr-v">Kabo Mosimanegape (BL-M-00124)</span>
+              </div>
+            </div>
+            <button
+              class="btn btn-primary"
+              style="width: 100%"
+              (click)="
+                switchCapture('manual'); showToast('Policy pre-filled in manual entry', 'success')
+              "
+            >
+              Capture Premium for This Policy
+            </button>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Collection History — #BL-009841</span>
+            </div>
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Amount</th>
+                  <th>Channel</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="font-size: 11px; color: var(--orange-600)">28 Mar 2026</td>
+                  <td><span class="amt">BWP 1,250</span></td>
+                  <td style="font-size: 11px">Orange Money</td>
+                  <td>
+                    <span class="pill pill-active" style="font-size: 9px"
+                      ><span class="pill-dot"></span>Posted</span
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <td style="font-size: 11px; color: var(--orange-600)">27 Feb 2026</td>
+                  <td><span class="amt">BWP 1,250</span></td>
+                  <td style="font-size: 11px">Orange Money</td>
+                  <td>
+                    <span class="pill pill-active" style="font-size: 9px"
+                      ><span class="pill-dot"></span>Posted</span
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <td style="font-size: 11px; color: var(--orange-600)">28 Jan 2026</td>
+                  <td><span class="amt">BWP 1,250</span></td>
+                  <td style="font-size: 11px">Orange Money</td>
+                  <td>
+                    <span class="pill pill-active" style="font-size: 9px"
+                      ><span class="pill-dot"></span>Posted</span
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <td style="font-size: 11px; color: var(--orange-600)">28 Dec 2025</td>
+                  <td><span class="amt">BWP 1,250</span></td>
+                  <td style="font-size: 11px">Cash</td>
+                  <td>
+                    <span class="pill pill-active" style="font-size: 9px"
+                      ><span class="pill-dot"></span>Posted</span
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <td style="font-size: 11px; color: var(--orange-600)">28 Nov 2025</td>
+                  <td><span class="amt">BWP 1,200</span></td>
+                  <td style="font-size: 11px">Cash</td>
+                  <td>
+                    <span class="pill pill-pending" style="font-size: 9px"
+                      ><span class="pill-dot"></span>Short</span
+                    >
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TRENDS -->
+      <div class="csub" id="csub-trends">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Capture Trends &amp; Analytics
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Collection volume, channel trends and merchant performance over time
+          </div>
+        </div>
+
+        <div class="rmetric-strip">
+          <div class="rmetric c-orange">
+            <div class="rmetric-lbl">MTD Captured</div>
+            <div class="rmetric-val">BWP 42.1M</div>
+            <div class="rmetric-sub">↑ +8.4% vs Feb</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">MTD Transactions</div>
+            <div class="rmetric-val">982,841</div>
+            <div class="rmetric-sub">↑ +6.1% vs Feb</div>
+          </div>
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">Avg Daily Volume</div>
+            <div class="rmetric-val">BWP 1.5M</div>
+            <div class="rmetric-sub">36,734 txns/day avg</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">Peak Day (March)</div>
+            <div class="rmetric-val">28 Mar</div>
+            <div class="rmetric-sub warn">BWP 4.2M so far</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">YTD Captured</div>
+            <div class="rmetric-val" style="color: var(--teal)">BWP 118.4M</div>
+            <div class="rmetric-sub">On track vs budget</div>
+          </div>
+        </div>
+
+        <div class="two-col" style="margin-bottom: 16px">
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Monthly Capture Trend — 2026</span>
+            </div>
+            <div
+              style="
+                display: flex;
+                align-items: flex-end;
+                gap: 8px;
+                height: 90px;
+                margin-bottom: 8px;
+              "
+            >
+              <div
+                style="
+                  flex: 1;
+                  display: flex;
+                  flex-direction: column;
+                  align-items: center;
+                  gap: 4px;
+                "
+              >
+                <div
+                  style="
+                    flex: 1;
+                    width: 100%;
+                    border-radius: 3px 3px 0 0;
+                    background: var(--orange-200);
+                  "
+                  title="Jan: BWP 36.8M"
+                ></div>
+                <span
+                  style="font-size: 9px; color: var(--orange-600); font-family: var(--font-brand)"
+                  >Jan</span
+                >
+              </div>
+              <div
+                style="
+                  flex: 1;
+                  display: flex;
+                  flex-direction: column;
+                  align-items: center;
+                  gap: 4px;
+                "
+              >
+                <div
+                  style="
+                    flex: 1;
+                    width: 100%;
+                    border-radius: 3px 3px 0 0;
+                    background: var(--orange-400);
+                    height: 84%;
+                  "
+                  title="Feb: BWP 38.8M"
+                ></div>
+                <span
+                  style="font-size: 9px; color: var(--orange-600); font-family: var(--font-brand)"
+                  >Feb</span
+                >
+              </div>
+              <div
+                style="
+                  flex: 1;
+                  display: flex;
+                  flex-direction: column;
+                  align-items: center;
+                  gap: 4px;
+                "
+              >
+                <div
+                  style="
+                    width: 100%;
+                    border-radius: 3px 3px 0 0;
+                    background: var(--teal);
+                    height: 90%;
+                  "
+                  title="Mar: BWP 42.1M (MTD)"
+                ></div>
+                <span
+                  style="
+                    font-size: 9px;
+                    color: var(--teal);
+                    font-weight: 600;
+                    font-family: var(--font-brand);
+                  "
+                  >Mar</span
+                >
+              </div>
+            </div>
+            <div style="border-top: 1px solid var(--sand-200); padding-top: 10px">
+              <div class="mini-row">
+                <span class="mini-k">January 2026</span><span class="mini-v">BWP 36.8M</span>
+              </div>
+              <div class="mini-row">
+                <span class="mini-k">February 2026</span><span class="mini-v">BWP 38.8M</span>
+              </div>
+              <div class="mini-row">
+                <span class="mini-k">March 2026 (MTD)</span
+                ><span class="mini-v" style="color: var(--teal)">BWP 42.1M</span>
+              </div>
+              <div class="mini-row">
+                <span class="mini-k">QTD Total</span
+                ><span class="mini-v" style="color: var(--orange-400)">BWP 118.4M</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><span class="card-title">Channel Mix — March 2026</span></div>
+            <div style="display: flex; flex-direction: column; gap: 0">
+              <div class="ch-recon-item">
+                <span class="cr-name">Orange Money</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 38%; background: var(--orange-400)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--orange-400)">38%</span>
+              </div>
+              <div class="ch-recon-item">
+                <span class="cr-name">MyZaka</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 25%; background: var(--teal)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--teal)">25%</span>
+              </div>
+              <div class="ch-recon-item">
+                <span class="cr-name">Bank EFT</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 22%; background: var(--blue)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--blue)">22%</span>
+              </div>
+              <div class="ch-recon-item">
+                <span class="cr-name">Cash</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 15%; background: var(--sand-200)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--orange-600)">15%</span>
+              </div>
+            </div>
+            <div style="margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--sand-200)">
+              <div class="mini-row">
+                <span class="mini-k">Mobile Money growth (YoY)</span
+                ><span class="mini-v" style="color: var(--teal)">+18.4%</span>
+              </div>
+              <div class="mini-row">
+                <span class="mini-k">Cash decline (YoY)</span
+                ><span class="mini-v" style="color: var(--red)">-6.2%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- /cap-content -->
+  </div>
+  <!-- /cap-layout -->
+</div>

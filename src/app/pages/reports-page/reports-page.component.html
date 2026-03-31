@@ -1,0 +1,1402 @@
+<div class="view active" id="view-reports">
+  <div class="page-header">
+    <div>
+      <div class="page-title">Reports &amp; Analytics Center</div>
+      <div class="page-sub">
+        28 March 2026 &nbsp;·&nbsp; 47 reports generated MTD &nbsp;·&nbsp; NBFIRA Q1 return due 31
+        March
+      </div>
+    </div>
+    <div class="header-btns">
+      <button class="btn btn-outline" (click)="switchRep('regulatory')">Regulatory</button>
+      <button
+        class="btn btn-primary"
+        (click)="showToast('Custom report builder opened', 'warning')"
+      >
+        + Custom Report
+      </button>
+    </div>
+  </div>
+
+  <div class="mon-layout">
+    <div class="mon-subnav">
+      <span class="mon-subnav-label">Reports</span>
+      <a class="msn-item active" id="rsn-overview" (click)="switchRep('overview')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <rect x=".5" y=".5" width="5" height="5" rx="1" fill="currentColor" />
+          <rect x="7.5" y=".5" width="5" height="5" rx="1" fill="currentColor" opacity=".5" />
+          <rect x=".5" y="7.5" width="5" height="5" rx="1" fill="currentColor" opacity=".5" />
+          <rect x="7.5" y="7.5" width="5" height="5" rx="1" fill="currentColor" opacity=".5" />
+        </svg>
+        Overview
+      </a>
+      <div class="msn-divider"></div>
+      <span class="mon-subnav-label">Collections</span>
+      <a class="msn-item" id="rsn-collections" (click)="switchRep('collections')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <path
+            d="M2 10L4.5 6.5l2.5 2 3-4"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        Collections
+      </a>
+      <a class="msn-item" id="rsn-channels" (click)="switchRep('channels')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <circle cx="3" cy="6.5" r="1.5" stroke="currentColor" stroke-width="1.1" />
+          <circle cx="10" cy="6.5" r="1.5" stroke="currentColor" stroke-width="1.1" />
+          <path d="M4.5 6.5h4" stroke="currentColor" stroke-width="1.1" />
+        </svg>
+        Channel Analytics
+      </a>
+      <a class="msn-item" id="rsn-merchants2" (click)="switchRep('merchants2')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <circle cx="6.5" cy="4.5" r="2.5" stroke="currentColor" stroke-width="1.2" />
+          <path
+            d="M1.5 11.5c0-2.485 2.239-4.5 5-4.5s5 2.015 5 4.5"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+        </svg>
+        Merchant Performance
+      </a>
+      <div class="msn-divider"></div>
+      <span class="mon-subnav-label">Finance</span>
+      <a class="msn-item" id="rsn-financial" (click)="switchRep('financial')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <rect
+            x="1"
+            y="3.5"
+            width="11"
+            height="7"
+            rx="1.2"
+            stroke="currentColor"
+            stroke-width="1.2"
+          />
+          <path d="M1 6.5h11" stroke="currentColor" stroke-width="1.2" />
+        </svg>
+        Financial
+      </a>
+      <a class="msn-item" id="rsn-commissions2" (click)="switchRep('commissions2')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <circle cx="6.5" cy="6.5" r="5.5" stroke="currentColor" stroke-width="1.2" />
+          <path
+            d="M6.5 4v1M6.5 8v1"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+        </svg>
+        Commissions
+      </a>
+      <div class="msn-divider"></div>
+      <span class="mon-subnav-label">Compliance</span>
+      <a class="msn-item" id="rsn-regulatory" (click)="switchRep('regulatory')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <rect
+            x="1"
+            y="2"
+            width="11"
+            height="10"
+            rx="1.2"
+            stroke="currentColor"
+            stroke-width="1.2"
+          />
+          <path
+            d="M1 5.5h11M4 2v3.5M9 2v3.5"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+        </svg>
+        Regulatory
+        <span class="msn-badge msn-warn">1 due</span>
+      </a>
+      <a class="msn-item" id="rsn-aml2" (click)="switchRep('aml2')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <path
+            d="M6.5 1.5L2 4v4c0 3 2.5 4.5 4.5 4.5S11 11 11 8V4L6.5 1.5z"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linejoin="round"
+          />
+        </svg>
+        AML &amp; Compliance
+      </a>
+      <div class="msn-divider"></div>
+      <a class="msn-item" id="rsn-saved" (click)="switchRep('saved')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <rect
+            x="1.5"
+            y="1"
+            width="10"
+            height="11"
+            rx="1.2"
+            stroke="currentColor"
+            stroke-width="1.2"
+          />
+          <path
+            d="M4 5h5M4 7h5M4 9h3"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+        </svg>
+        Saved Reports
+      </a>
+    </div>
+
+    <div class="mon-content">
+      <!-- REPORTS OVERVIEW -->
+      <div class="monsub active" id="repsub-overview">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+            "
+          >
+            Reports Overview — March 2026
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Quick access to all report categories and recent outputs
+          </div>
+        </div>
+        <div class="rmetric-strip">
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Reports Generated (MTD)</div>
+            <div class="rmetric-val" style="color: var(--teal)">47</div>
+            <div class="rmetric-sub">Auto + manual</div>
+          </div>
+          <div class="rmetric c-orange">
+            <div class="rmetric-lbl">MTD Collections</div>
+            <div class="rmetric-val" style="color: var(--orange-400)">BWP 42.1M</div>
+            <div class="rmetric-sub">↑ +8.4% vs Feb</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">NBFIRA Return Due</div>
+            <div class="rmetric-val" style="font-size: 13px; color: var(--amber)">31 March</div>
+            <div class="rmetric-sub warn">3 days · 65% prepared</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Last Auto-run</div>
+            <div class="rmetric-val" style="font-size: 12px; color: var(--teal)">06:00 today</div>
+            <div class="rmetric-sub">Daily collection summary</div>
+          </div>
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">Report Categories</div>
+            <div class="rmetric-val" style="color: var(--blue)">7</div>
+            <div class="rmetric-sub">Collections to AML</div>
+          </div>
+        </div>
+        <div class="two-col" style="margin-bottom: 14px">
+          <div class="card">
+            <div class="card-head"><span class="card-title">Quick Downloads</span></div>
+            <div style="display: flex; flex-direction: column; gap: 0">
+              <div
+                class="cap-feed-item"
+                (click)="showToast('March 2026 Collections Summary — PDF downloading…', 'success')"
+              >
+                <div class="cap-dot ok"></div>
+                <div class="cap-feed-info">
+                  <div class="cap-feed-name">March 2026 Collections Summary</div>
+                  <div class="cap-feed-meta">BWP 42.1M · All channels · Today 06:00</div>
+                </div>
+                <button
+                  class="btn btn-outline"
+                  style="font-size: 10px; padding: 3px 8px"
+                  (click)="$event.stopPropagation(); showToast('PDF downloading…', 'success')"
+                >
+                  ↓ PDF
+                </button>
+              </div>
+              <div
+                class="cap-feed-item"
+                (click)="showToast('Merchant performance report — XLSX downloading…', 'success')"
+              >
+                <div class="cap-dot ok"></div>
+                <div class="cap-feed-info">
+                  <div class="cap-feed-name">Merchant Performance — MTD</div>
+                  <div class="cap-feed-meta">1,284 merchants · Commission earned</div>
+                </div>
+                <button
+                  class="btn btn-outline"
+                  style="font-size: 10px; padding: 3px 8px"
+                  (click)="$event.stopPropagation(); showToast('XLSX downloading…', 'success')"
+                >
+                  ↓ XLSX
+                </button>
+              </div>
+              <div
+                class="cap-feed-item"
+                style="border-color: rgba(133, 79, 11, 0.2); background: var(--amber-bg)"
+                (click)="switchRep('regulatory')"
+              >
+                <div class="cap-dot warn"></div>
+                <div class="cap-feed-info">
+                  <div class="cap-feed-name" style="color: var(--amber)">
+                    NBFIRA Q1 2026 Return — Due 31 Mar
+                  </div>
+                  <div class="cap-feed-meta" style="color: var(--amber)">
+                    65% prepared · Action required
+                  </div>
+                </div>
+                <button
+                  class="btn btn-primary"
+                  style="font-size: 10px; padding: 3px 8px"
+                  (click)="$event.stopPropagation(); switchRep('regulatory')"
+                >
+                  Prepare
+                </button>
+              </div>
+              <div
+                class="cap-feed-item"
+                (click)="showToast('Commission payout report — XLSX downloading…', 'success')"
+              >
+                <div class="cap-dot ok"></div>
+                <div class="cap-feed-info">
+                  <div class="cap-feed-name">Commission Payout Report — March</div>
+                  <div class="cap-feed-meta">BWP 1.54M · 921 paid · 363 pending</div>
+                </div>
+                <button
+                  class="btn btn-outline"
+                  style="font-size: 10px; padding: 3px 8px"
+                  (click)="$event.stopPropagation(); showToast('XLSX downloading…', 'success')"
+                >
+                  ↓ XLSX
+                </button>
+              </div>
+              <div
+                class="cap-feed-item"
+                (click)="showToast('KYC compliance report — PDF downloading…', 'success')"
+              >
+                <div class="cap-dot ok"></div>
+                <div class="cap-feed-info">
+                  <div class="cap-feed-name">KYC Compliance Report — March</div>
+                  <div class="cap-feed-meta">94.7% compliant · 42 pending</div>
+                </div>
+                <button
+                  class="btn btn-outline"
+                  style="font-size: 10px; padding: 3px 8px"
+                  (click)="$event.stopPropagation(); showToast('PDF downloading…', 'success')"
+                >
+                  ↓ PDF
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><span class="card-title">Report Categories</span></div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px">
+              <div
+                style="
+                  padding: 12px;
+                  background: var(--orange-50);
+                  border-radius: 8px;
+                  border: 1px solid var(--orange-200);
+                  cursor: pointer;
+                "
+                (click)="switchRep('collections')"
+              >
+                <div style="font-size: 18px; margin-bottom: 6px">📈</div>
+                <div style="font-size: 12px; font-weight: 600; color: var(--orange-900)">
+                  Collections
+                </div>
+                <div style="font-size: 10.5px; color: var(--orange-600)">
+                  MTD, trends, channel split
+                </div>
+              </div>
+              <div
+                style="
+                  padding: 12px;
+                  background: var(--blue-bg);
+                  border-radius: 8px;
+                  border: 1px solid rgba(55, 138, 221, 0.2);
+                  cursor: pointer;
+                "
+                (click)="switchRep('merchants2')"
+              >
+                <div style="font-size: 18px; margin-bottom: 6px">🏪</div>
+                <div style="font-size: 12px; font-weight: 600; color: var(--orange-900)">
+                  Merchant
+                </div>
+                <div style="font-size: 10.5px; color: var(--orange-600)">
+                  Performance, tiers, activity
+                </div>
+              </div>
+              <div
+                style="
+                  padding: 12px;
+                  background: var(--teal-bg);
+                  border-radius: 8px;
+                  border: 1px solid rgba(29, 158, 117, 0.2);
+                  cursor: pointer;
+                "
+                (click)="switchRep('financial')"
+              >
+                <div style="font-size: 18px; margin-bottom: 6px">💰</div>
+                <div style="font-size: 12px; font-weight: 600; color: var(--orange-900)">
+                  Financial
+                </div>
+                <div style="font-size: 10.5px; color: var(--orange-600)">
+                  Settlements, commissions
+                </div>
+              </div>
+              <div
+                style="
+                  padding: 12px;
+                  background: var(--amber-bg);
+                  border-radius: 8px;
+                  border: 1px solid rgba(133, 79, 11, 0.15);
+                  cursor: pointer;
+                "
+                (click)="switchRep('regulatory')"
+              >
+                <div style="font-size: 18px; margin-bottom: 6px">⚖️</div>
+                <div style="font-size: 12px; font-weight: 600; color: var(--orange-900)">
+                  Regulatory
+                </div>
+                <div style="font-size: 10.5px; color: var(--amber)">NBFIRA · FIA · BURS · CIPA</div>
+              </div>
+              <div
+                style="
+                  padding: 12px;
+                  background: var(--red-bg);
+                  border-radius: 8px;
+                  border: 1px solid rgba(226, 75, 74, 0.2);
+                  cursor: pointer;
+                "
+                (click)="switchRep('aml2')"
+              >
+                <div style="font-size: 18px; margin-bottom: 6px">🛡️</div>
+                <div style="font-size: 12px; font-weight: 600; color: var(--orange-900)">
+                  AML / Compliance
+                </div>
+                <div style="font-size: 10.5px; color: var(--orange-600)">STRs, KYC, watchlist</div>
+              </div>
+              <div
+                style="
+                  padding: 12px;
+                  background: var(--sand-50);
+                  border-radius: 8px;
+                  border: 1px solid var(--sand-200);
+                  cursor: pointer;
+                "
+                (click)="switchRep('saved')"
+              >
+                <div style="font-size: 18px; margin-bottom: 6px">📁</div>
+                <div style="font-size: 12px; font-weight: 600; color: var(--orange-900)">
+                  Saved Reports
+                </div>
+                <div style="font-size: 10.5px; color: var(--orange-600)">47 reports this month</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COLLECTIONS REPORT -->
+      <div class="monsub" id="repsub-collections">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+            "
+          >
+            Collections Analytics — March 2026
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Volume, value, channel split and trend analysis
+          </div>
+        </div>
+        <div class="rmetric-strip">
+          <div class="rmetric c-orange">
+            <div class="rmetric-lbl">MTD Total</div>
+            <div class="rmetric-val" style="color: var(--orange-400)">BWP 42.1M</div>
+            <div class="rmetric-sub">↑ +8.4% vs Feb</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Q1 2026 Total</div>
+            <div class="rmetric-val" style="color: var(--teal)">BWP 113.8M</div>
+            <div class="rmetric-sub">Jan + Feb + Mar</div>
+          </div>
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">YoY Growth</div>
+            <div class="rmetric-val" style="color: var(--blue)">+18.2%</div>
+            <div class="rmetric-sub">vs Q1 2025</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Daily Average (MTD)</div>
+            <div class="rmetric-val" style="color: var(--teal)">BWP 1.50M</div>
+            <div class="rmetric-sub">28 collecting days</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">Collection Target</div>
+            <div class="rmetric-val" style="color: var(--teal)">93.6%</div>
+            <div class="rmetric-sub">of BWP 45M target</div>
+          </div>
+        </div>
+        <div class="two-col" style="margin-bottom: 14px">
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Monthly Trend — FY 2026</span
+              ><button
+                class="card-action"
+                (click)="showToast('Collections trend exported', 'success')"
+              >
+                Export →
+              </button>
+            </div>
+            <div
+              style="
+                display: flex;
+                align-items: flex-end;
+                gap: 5px;
+                height: 80px;
+                margin-bottom: 6px;
+              "
+            >
+              <div
+                style="
+                  flex: 1;
+                  display: flex;
+                  flex-direction: column;
+                  align-items: center;
+                  gap: 3px;
+                "
+              >
+                <div
+                  style="
+                    width: 100%;
+                    border-radius: 2px 2px 0 0;
+                    background: var(--orange-200);
+                    height: 78%;
+                  "
+                ></div>
+                <span
+                  style="font-size: 9px; color: var(--orange-600); font-family: var(--font-brand)"
+                  >Jan</span
+                >
+              </div>
+              <div
+                style="
+                  flex: 1;
+                  display: flex;
+                  flex-direction: column;
+                  align-items: center;
+                  gap: 3px;
+                "
+              >
+                <div
+                  style="
+                    width: 100%;
+                    border-radius: 2px 2px 0 0;
+                    background: var(--orange-200);
+                    height: 80%;
+                  "
+                ></div>
+                <span
+                  style="font-size: 9px; color: var(--orange-600); font-family: var(--font-brand)"
+                  >Feb</span
+                >
+              </div>
+              <div
+                style="
+                  flex: 1;
+                  display: flex;
+                  flex-direction: column;
+                  align-items: center;
+                  gap: 3px;
+                "
+              >
+                <div
+                  style="
+                    width: 100%;
+                    border-radius: 2px 2px 0 0;
+                    background: var(--teal);
+                    height: 100%;
+                  "
+                ></div>
+                <span
+                  style="
+                    font-size: 9px;
+                    color: var(--teal);
+                    font-weight: 600;
+                    font-family: var(--font-brand);
+                  "
+                  >Mar</span
+                >
+              </div>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px">
+              <div>
+                <div class="stat-label">January</div>
+                <div style="font-family: var(--font-brand); font-size: 13px; font-weight: 700">
+                  BWP 36.2M
+                </div>
+              </div>
+              <div>
+                <div class="stat-label">February</div>
+                <div style="font-family: var(--font-brand); font-size: 13px; font-weight: 700">
+                  BWP 35.5M
+                </div>
+              </div>
+              <div>
+                <div class="stat-label">March (MTD)</div>
+                <div
+                  style="
+                    font-family: var(--font-brand);
+                    font-size: 13px;
+                    font-weight: 700;
+                    color: var(--teal);
+                  "
+                >
+                  BWP 42.1M
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Channel Breakdown — MTD</span
+              ><button
+                class="card-action"
+                (click)="showToast('Channel report exported to XLSX', 'success')"
+              >
+                ↓ XLSX
+              </button>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 0">
+              <div class="ch-recon-item">
+                <span class="cr-name">Orange Money</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 38%; background: var(--orange-400)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--orange-400)">38% · BWP 16.0M</span>
+              </div>
+              <div class="ch-recon-item">
+                <span class="cr-name">MyZaka</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 25%; background: var(--teal)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--teal)">25% · BWP 10.5M</span>
+              </div>
+              <div class="ch-recon-item">
+                <span class="cr-name">Bank EFT</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 22%; background: var(--blue)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--blue)">22% · BWP 9.3M</span>
+              </div>
+              <div class="ch-recon-item">
+                <span class="cr-name">Cash</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 15%; background: var(--amber)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--amber)">15% · BWP 6.3M</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHANNEL ANALYTICS -->
+      <div class="monsub" id="repsub-channels">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+            "
+          >
+            Channel Analytics — March 2026
+          </div>
+        </div>
+        <div class="rmetric-strip">
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Overall Success Rate</div>
+            <div class="rmetric-val" style="color: var(--teal)">98.8%</div>
+            <div class="rmetric-sub">All channels combined</div>
+          </div>
+          <div class="rmetric c-orange">
+            <div class="rmetric-lbl">Highest Volume</div>
+            <div class="rmetric-val" style="color: var(--orange-400)">Orange Money</div>
+            <div class="rmetric-sub">38% · 14,281 txns</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Highest Value Avg</div>
+            <div class="rmetric-val" style="color: var(--teal)">Bank EFT</div>
+            <div class="rmetric-sub">BWP 2,268 avg txn</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">Degraded Today</div>
+            <div class="rmetric-val" style="color: var(--amber)">FNB EFT</div>
+            <div class="rmetric-sub warn">18.4s latency</div>
+          </div>
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">Failed Txns (MTD)</div>
+            <div class="rmetric-val" style="color: var(--blue)">1.2%</div>
+            <div class="rmetric-sub">448 today</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Channel Performance Summary</span
+            ><button class="card-action" (click)="navigate('channels')">
+              Full channel center →
+            </button>
+          </div>
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Channel</th>
+                <th>MTD Value</th>
+                <th>MTD Txns</th>
+                <th>Avg Txn</th>
+                <th>Success Rate</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr (click)="navigate('channels'); switchChn('orange')">
+                <td style="font-weight: 500">Orange Money</td>
+                <td><span class="amt">BWP 16.0M</span></td>
+                <td style="font-size: 12px; text-align: center">14,281</td>
+                <td style="font-size: 12px">BWP 1,120</td>
+                <td style="font-size: 12px; color: var(--teal)">99.1%</td>
+                <td>
+                  <span class="pill pill-active" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Live</span
+                  >
+                </td>
+              </tr>
+              <tr (click)="navigate('channels'); switchChn('myzaka')">
+                <td style="font-weight: 500">MyZaka</td>
+                <td><span class="amt">BWP 10.5M</span></td>
+                <td style="font-size: 12px; text-align: center">9,421</td>
+                <td style="font-size: 12px">BWP 1,114</td>
+                <td style="font-size: 12px; color: var(--teal)">98.7%</td>
+                <td>
+                  <span class="pill pill-active" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Live</span
+                  >
+                </td>
+              </tr>
+              <tr (click)="navigate('channels'); switchChn('eft')">
+                <td style="font-weight: 500">Bank EFT</td>
+                <td><span class="amt">BWP 9.3M</span></td>
+                <td style="font-size: 12px; text-align: center">4,102</td>
+                <td style="font-size: 12px">BWP 2,268</td>
+                <td style="font-size: 12px; color: var(--amber)">94.2%</td>
+                <td>
+                  <span class="pill pill-pending" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Degraded</span
+                  >
+                </td>
+              </tr>
+              <tr (click)="navigate('channels'); switchChn('cash')">
+                <td style="font-weight: 500">Cash</td>
+                <td><span class="amt">BWP 6.3M</span></td>
+                <td style="font-size: 12px; text-align: center">8,930</td>
+                <td style="font-size: 12px">BWP 705</td>
+                <td style="font-size: 12px; color: var(--orange-400)">93.2%</td>
+                <td>
+                  <span class="pill pill-active" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Active</span
+                  >
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- MERCHANT PERFORMANCE -->
+      <div class="monsub" id="repsub-merchants2">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+            "
+          >
+            Merchant Performance Report — March 2026
+          </div>
+        </div>
+        <div class="rmetric-strip">
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Collecting Today</div>
+            <div class="rmetric-val" style="color: var(--teal)">842</div>
+            <div class="rmetric-sub">65.6% of network</div>
+          </div>
+          <div class="rmetric c-orange">
+            <div class="rmetric-lbl">Avg Collections/Merchant</div>
+            <div class="rmetric-val" style="color: var(--orange-400)">BWP 32,790</div>
+            <div class="rmetric-sub">MTD per active merchant</div>
+          </div>
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">Top 10% Contribution</div>
+            <div class="rmetric-val" style="color: var(--blue)">61%</div>
+            <div class="rmetric-sub">128 merchants drive 61% of value</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">Inactive (no activity MTD)</div>
+            <div class="rmetric-val" style="color: var(--amber)">138</div>
+            <div class="rmetric-sub warn">10.7% of network</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Tier Upgrades Pending</div>
+            <div class="rmetric-val" style="color: var(--teal)">2</div>
+            <div class="rmetric-sub">1 Apr effective</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Top 5 Merchants — March 2026</span
+            ><button
+              class="card-action"
+              (click)="showToast('Merchant performance XLSX downloading…', 'success')"
+            >
+              ↓ Full XLSX
+            </button>
+          </div>
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Merchant</th>
+                <th>Tier</th>
+                <th>MTD Collections</th>
+                <th>Commission</th>
+                <th>vs Last Month</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr (click)="navigate('profiles'); switchProfile('kabo')">
+                <td style="font-size: 11px; text-align: center">1</td>
+                <td>
+                  <div class="merchant-cell">
+                    <div class="m-av" style="background: #fff5ec; color: #e07a0a">KM</div>
+                    <div><div class="m-name">Kabo Mosimanegape</div></div>
+                  </div>
+                </td>
+                <td><span class="tier-tag tier-broker">Broker</span></td>
+                <td><span class="amt">BWP 482,400</span></td>
+                <td style="font-size: 12px; color: var(--orange-400)">BWP 16,884</td>
+                <td style="font-size: 12px; color: var(--teal)">+12%</td>
+              </tr>
+              <tr (click)="navigate('profiles'); switchProfile('tshepho')">
+                <td style="font-size: 11px; text-align: center">2</td>
+                <td>
+                  <div class="merchant-cell">
+                    <div class="m-av" style="background: #e1f5ee; color: #0f6e56">TN</div>
+                    <div><div class="m-name">Tshepho Nkwe Funeral</div></div>
+                  </div>
+                </td>
+                <td><span class="tier-tag tier-agg">Aggregator</span></td>
+                <td><span class="amt">BWP 391,200</span></td>
+                <td style="font-size: 12px; color: var(--orange-400)">BWP 22,100</td>
+                <td style="font-size: 12px; color: var(--teal)">+8%</td>
+              </tr>
+              <tr (click)="navigate('profiles'); switchProfile('letlhogonolo')">
+                <td style="font-size: 11px; text-align: center">3</td>
+                <td>
+                  <div class="merchant-cell">
+                    <div class="m-av" style="background: #e6f1fb; color: #185fa5">LB</div>
+                    <div><div class="m-name">Letlhogonolo Baaitse</div></div>
+                  </div>
+                </td>
+                <td><span class="tier-tag tier-agent">Agent</span></td>
+                <td><span class="amt">BWP 274,800</span></td>
+                <td style="font-size: 12px; color: var(--orange-400)">BWP 7,557</td>
+                <td style="font-size: 12px; color: var(--teal)">+21%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- FINANCIAL REPORTS -->
+      <div class="monsub" id="repsub-financial">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+            "
+          >
+            Financial Reports — March 2026
+          </div>
+        </div>
+        <div class="rmetric-strip">
+          <div class="rmetric c-orange">
+            <div class="rmetric-lbl">Gross Collections</div>
+            <div class="rmetric-val" style="color: var(--orange-400)">BWP 42.1M</div>
+            <div class="rmetric-sub">MTD all channels</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">Total Deductions</div>
+            <div class="rmetric-val" style="color: var(--amber)">BWP 2.2M</div>
+            <div class="rmetric-sub">Commissions + fees</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Net to BotswanaLife</div>
+            <div class="rmetric-val" style="color: var(--teal)">BWP 39.9M</div>
+            <div class="rmetric-sub">After all deductions</div>
+          </div>
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">Commissions (MTD)</div>
+            <div class="rmetric-val" style="color: var(--blue)">BWP 1.54M</div>
+            <div class="rmetric-sub">3.6% of gross</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Channel Fees (MTD)</div>
+            <div class="rmetric-val" style="color: var(--teal)">BWP 660K</div>
+            <div class="rmetric-sub">1.6% blended rate</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Financial Summary Waterfall — MTD</span
+            ><button
+              class="card-action"
+              (click)="showToast('Financial summary PDF downloading…', 'success')"
+            >
+              ↓ PDF
+            </button>
+          </div>
+          <div class="waterfall-row">
+            <div class="wf-label">Gross collections (MTD)</div>
+            <div></div>
+            <div class="wf-credit">BWP 42,100,000</div>
+          </div>
+          <div class="waterfall-row">
+            <div class="wf-indent">Less: merchant commissions</div>
+            <div></div>
+            <div class="wf-debit">-BWP 1,540,000</div>
+          </div>
+          <div class="waterfall-row">
+            <div class="wf-indent">Less: channel processing fees</div>
+            <div></div>
+            <div class="wf-debit">-BWP 660,000</div>
+          </div>
+          <div class="waterfall-row wf-total-row">
+            <div class="wf-label" style="font-weight: 700">Net collections to BotswanaLife</div>
+            <div></div>
+            <div class="wf-net" style="color: var(--teal)">BWP 39,900,000</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COMMISSIONS REPORT -->
+      <div class="monsub" id="repsub-commissions2">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+            "
+          >
+            Commission Reports — March 2026
+          </div>
+        </div>
+        <div class="rmetric-strip">
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Total Commissions</div>
+            <div class="rmetric-val" style="color: var(--teal)">BWP 1.54M</div>
+            <div class="rmetric-sub">All tiers combined</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Paid</div>
+            <div class="rmetric-val" style="color: var(--teal)">BWP 980K</div>
+            <div class="rmetric-sub">921 merchants</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">Pending</div>
+            <div class="rmetric-val" style="color: var(--amber)">BWP 558K</div>
+            <div class="rmetric-sub warn">363 merchants · 31 Mar</div>
+          </div>
+          <div class="rmetric c-red">
+            <div class="rmetric-lbl">Disputed</div>
+            <div class="rmetric-val" style="color: var(--red)">4</div>
+            <div class="rmetric-sub neg">BWP 18,400 on hold</div>
+          </div>
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">Bonus Paid (MTD)</div>
+            <div class="rmetric-val" style="color: var(--blue)">BWP 210K</div>
+            <div class="rmetric-sub">13.6% of base</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Commission by Tier</span
+            ><button class="card-action" (click)="navigate('commissions')">
+              Full commissions center →
+            </button>
+          </div>
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Tier</th>
+                <th>Merchants</th>
+                <th>Collections</th>
+                <th>Avg Rate</th>
+                <th>Total Commission</th>
+                <th>% of Network</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr (click)="navigate('commissions')">
+                <td><span class="tier-tag tier-agg">Aggregator</span></td>
+                <td style="font-size: 12px; text-align: center">142</td>
+                <td><span class="amt">BWP 20.2M</span></td>
+                <td style="font-size: 12px">3.9%</td>
+                <td><span class="amt" style="color: var(--teal)">BWP 788K</span></td>
+                <td style="font-size: 12px; color: var(--teal)">51%</td>
+              </tr>
+              <tr (click)="navigate('commissions')">
+                <td><span class="tier-tag tier-broker">Broker</span></td>
+                <td style="font-size: 12px; text-align: center">312</td>
+                <td><span class="amt">BWP 12.5M</span></td>
+                <td style="font-size: 12px">3.1%</td>
+                <td><span class="amt" style="color: var(--teal)">BWP 388K</span></td>
+                <td style="font-size: 12px; color: var(--teal)">25%</td>
+              </tr>
+              <tr (click)="navigate('commissions')">
+                <td><span class="tier-tag tier-partner">Partner</span></td>
+                <td style="font-size: 12px; text-align: center">82</td>
+                <td><span class="amt">BWP 5.9M</span></td>
+                <td style="font-size: 12px">4.9%</td>
+                <td><span class="amt" style="color: var(--teal)">BWP 289K</span></td>
+                <td style="font-size: 12px; color: var(--teal)">19%</td>
+              </tr>
+              <tr (click)="navigate('commissions')">
+                <td><span class="tier-tag tier-agent">Agent</span></td>
+                <td style="font-size: 12px; text-align: center">748</td>
+                <td><span class="amt">BWP 3.5M</span></td>
+                <td style="font-size: 12px">2.1%</td>
+                <td><span class="amt" style="color: var(--orange-400)">BWP 72K</span></td>
+                <td style="font-size: 12px; color: var(--orange-400)">5%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- REGULATORY REPORTS -->
+      <div class="monsub" id="repsub-regulatory">
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+          "
+        >
+          <div>
+            <div
+              style="
+                font-family: var(--font-brand);
+                font-size: 14px;
+                font-weight: 600;
+                color: var(--orange-900);
+              "
+            >
+              Regulatory Reports &amp; Submissions
+            </div>
+            <div style="font-size: 11px; color: var(--orange-600)">
+              NBFIRA, FIA, BURS, CIPA filings and deadlines
+            </div>
+          </div>
+          <button
+            class="btn btn-primary"
+            (click)="showToast('NBFIRA Q1 submission package opened', 'success')"
+          >
+            Submit NBFIRA Q1 →
+          </button>
+        </div>
+        <div
+          class="case-banner"
+          style="background: var(--red-bg); border-color: rgba(226, 75, 74, 0.3)"
+          (click)="navigate('kyc'); switchKyc('submissions')"
+        >
+          <div class="cb-icon cbi-crit">!</div>
+          <div class="cb-body">
+            <div class="cb-title" style="color: var(--red-dark)">
+              ACTION — NBFIRA Q1 2026 STR Return · Due 31 March (3 days)
+            </div>
+            <div class="cb-detail" style="color: var(--red-dark)">
+              65% prepared · BWP 50,000/week penalty for late filing
+            </div>
+          </div>
+          <button
+            class="btn btn-danger"
+            style="font-size: 10px; padding: 4px 10px; flex-shrink: 0"
+            (click)="$event.stopPropagation(); navigate('kyc'); switchKyc('submissions')"
+          >
+            Prepare →
+          </button>
+        </div>
+        <div class="card" style="margin-top: 12px">
+          <div class="card-head"><span class="card-title">Submission Register — FY 2026</span></div>
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Body</th>
+                <th>Report</th>
+                <th>Deadline</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr
+                (click)="navigate('kyc'); switchKyc('submissions')"
+                style="background: rgba(252, 235, 235, 0.15)"
+              >
+                <td>
+                  <span
+                    class="rate-badge rb-base"
+                    style="background: var(--orange-50); color: var(--orange-500)"
+                    >NBFIRA</span
+                  >
+                </td>
+                <td style="font-size: 12px; font-weight: 500">STR Quarterly Return Q1 2026</td>
+                <td style="font-size: 11px; color: var(--red); font-weight: 600">31 Mar 2026</td>
+                <td>
+                  <span class="pill pill-pending" style="font-size: 9px"
+                    ><span class="pill-dot"></span>65% prepared</span
+                  >
+                </td>
+                <td>
+                  <button
+                    class="btn btn-danger"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="$event.stopPropagation(); navigate('kyc'); switchKyc('submissions')"
+                  >
+                    Finalise
+                  </button>
+                </td>
+              </tr>
+              <tr (click)="showToast('BURS PAYE detail opened', 'success')">
+                <td>
+                  <span
+                    class="rate-badge rb-escalator"
+                    style="background: var(--blue-bg); color: var(--blue-dark)"
+                    >BURS</span
+                  >
+                </td>
+                <td style="font-size: 12px; font-weight: 500">Quarterly PAYE Return Q1 2026</td>
+                <td style="font-size: 11px; color: var(--amber)">15 Apr 2026</td>
+                <td>
+                  <span class="pill pill-pending" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Not started</span
+                  >
+                </td>
+                <td>
+                  <button
+                    class="btn btn-outline"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="
+                      $event.stopPropagation(); showToast('BURS PAYE template opened', 'success')
+                    "
+                  >
+                    Start
+                  </button>
+                </td>
+              </tr>
+              <tr (click)="showToast('NBFIRA Q4 2025 filing opened', 'success')">
+                <td>
+                  <span
+                    class="rate-badge rb-base"
+                    style="background: var(--orange-50); color: var(--orange-500)"
+                    >NBFIRA</span
+                  >
+                </td>
+                <td style="font-size: 12px; font-weight: 500">STR Quarterly Return Q4 2025</td>
+                <td style="font-size: 11px">31 Jan 2026</td>
+                <td>
+                  <span class="pill pill-active" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Submitted on time</span
+                  >
+                </td>
+                <td>
+                  <button
+                    class="btn btn-outline"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="
+                      $event.stopPropagation();
+                      showToast('Q4 2025 submission record opened', 'success')
+                    "
+                  >
+                    View
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- AML COMPLIANCE REPORT -->
+      <div class="monsub" id="repsub-aml2">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+            "
+          >
+            AML &amp; Compliance Reports — March 2026
+          </div>
+        </div>
+        <div class="rmetric-strip">
+          <div class="rmetric c-red">
+            <div class="rmetric-lbl">STRs Filed (MTD)</div>
+            <div class="rmetric-val" style="color: var(--red)">2</div>
+            <div class="rmetric-sub neg">AML-046 + AML-047</div>
+          </div>
+          <div class="rmetric c-red">
+            <div class="rmetric-lbl">Accounts Suspended</div>
+            <div class="rmetric-val" style="color: var(--red)">2</div>
+            <div class="rmetric-sub neg">Dineo + Collector #4</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">KYC Compliance</div>
+            <div class="rmetric-val" style="color: var(--teal)">94.7%</div>
+            <div class="rmetric-sub">1,215 of 1,284</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">Incidents Open</div>
+            <div class="rmetric-val" style="color: var(--amber)">3</div>
+            <div class="rmetric-sub warn">2 critical</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">AML Screenings Today</div>
+            <div class="rmetric-val" style="color: var(--teal)">1,284</div>
+            <div class="rmetric-sub">Daily automated</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">AML Report Summary</span
+            ><button
+              class="card-action"
+              (click)="showToast('AML compliance report PDF downloading…', 'success')"
+            >
+              ↓ PDF
+            </button>
+          </div>
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Case</th>
+                <th>Type</th>
+                <th>Status</th>
+                <th>BWP Frozen</th>
+                <th>NBFIRA Notified</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr (click)="navigate('fraud'); switchFraud('dineo')">
+                <td style="font-size: 12px; font-weight: 500">AML-047 · Dineo Mabusa</td>
+                <td style="font-size: 11px; color: var(--red)">Structuring</td>
+                <td>
+                  <span class="pill pill-suspended" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Suspended</span
+                  >
+                </td>
+                <td><span class="amt" style="color: var(--red)">BWP 47,000</span></td>
+                <td style="font-size: 11px; color: var(--teal)">Yes · 28 Mar</td>
+              </tr>
+              <tr (click)="navigate('fraud'); switchFraud('cash4')">
+                <td style="font-size: 12px; font-weight: 500">AML-046 · Collector #4</td>
+                <td style="font-size: 11px; color: var(--amber)">Watchlist Hit</td>
+                <td>
+                  <span class="pill pill-suspended" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Suspended</span
+                  >
+                </td>
+                <td><span class="amt" style="color: var(--red)">BWP 84,000</span></td>
+                <td style="font-size: 11px; color: var(--teal)">Yes · 26 Mar</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SAVED REPORTS -->
+      <div class="monsub" id="repsub-saved">
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+          "
+        >
+          <div>
+            <div
+              style="
+                font-family: var(--font-brand);
+                font-size: 14px;
+                font-weight: 600;
+                color: var(--orange-900);
+              "
+            >
+              Saved Reports — Last 30 Days
+            </div>
+            <div style="font-size: 11px; color: var(--orange-600)">
+              47 reports generated this month
+            </div>
+          </div>
+          <div style="display: flex; gap: 8px">
+            <button
+              class="btn btn-outline"
+              (click)="showToast('All saved reports exported as ZIP', 'success')"
+            >
+              Export All</button
+            ><button
+              class="btn btn-primary"
+              (click)="showToast('Custom report builder opened', 'warning')"
+            >
+              + Custom Report
+            </button>
+          </div>
+        </div>
+        <div style="display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap">
+          <span class="tag active" (click)="filterTag($any($event.currentTarget))">All types</span>
+          <span class="tag" (click)="filterTag($any($event.currentTarget))">Collections</span>
+          <span class="tag" (click)="filterTag($any($event.currentTarget))">Merchant</span>
+          <span class="tag" (click)="filterTag($any($event.currentTarget))">Compliance</span>
+          <span class="tag" (click)="filterTag($any($event.currentTarget))">Financial</span>
+          <span class="tag" (click)="filterTag($any($event.currentTarget))">Regulatory</span>
+        </div>
+        <div class="card">
+          <div class="card-head"><span class="card-title">Report Archive</span></div>
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Report Name</th>
+                <th>Type</th>
+                <th>Period</th>
+                <th>Generated</th>
+                <th>By</th>
+                <th>Format</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr (click)="showToast('Downloading…', 'success')">
+                <td style="font-size: 12px; font-weight: 500">March 2026 Collections Summary</td>
+                <td style="font-size: 11px">Collections</td>
+                <td style="font-size: 11px">1–28 Mar</td>
+                <td style="font-size: 11px; color: var(--orange-600)">28 Mar 08:00</td>
+                <td style="font-size: 11px">Auto</td>
+                <td><span class="rate-badge rb-base" style="font-size: 9px">PDF</span></td>
+                <td>
+                  <button
+                    class="btn btn-outline"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="$event.stopPropagation(); showToast('Downloading…', 'success')"
+                  >
+                    ↓
+                  </button>
+                </td>
+              </tr>
+              <tr (click)="showToast('Downloading…', 'success')">
+                <td style="font-size: 12px; font-weight: 500">Merchant Performance — MTD</td>
+                <td style="font-size: 11px">Merchant</td>
+                <td style="font-size: 11px">Mar 2026</td>
+                <td style="font-size: 11px; color: var(--orange-600)">28 Mar 08:00</td>
+                <td style="font-size: 11px">A. Kgosi</td>
+                <td><span class="rate-badge rb-escalator" style="font-size: 9px">XLSX</span></td>
+                <td>
+                  <button
+                    class="btn btn-outline"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="$event.stopPropagation(); showToast('Downloading…', 'success')"
+                  >
+                    ↓
+                  </button>
+                </td>
+              </tr>
+              <tr (click)="showToast('Downloading…', 'success')">
+                <td style="font-size: 12px; font-weight: 500">NBFIRA Q4 2025 STR Filing</td>
+                <td style="font-size: 11px">Regulatory</td>
+                <td style="font-size: 11px">Q4 2025</td>
+                <td style="font-size: 11px; color: var(--orange-600)">10 Jan 2026</td>
+                <td style="font-size: 11px">A. Kgosi</td>
+                <td><span class="rate-badge rb-base" style="font-size: 9px">PDF</span></td>
+                <td>
+                  <button
+                    class="btn btn-outline"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="$event.stopPropagation(); showToast('Downloading…', 'success')"
+                  >
+                    ↓
+                  </button>
+                </td>
+              </tr>
+              <tr (click)="showToast('Downloading…', 'success')">
+                <td style="font-size: 12px; font-weight: 500">Q4 2025 Merchant Performance</td>
+                <td style="font-size: 11px">Merchant</td>
+                <td style="font-size: 11px">Oct–Dec 2025</td>
+                <td style="font-size: 11px; color: var(--orange-600)">15 Jan 2026</td>
+                <td style="font-size: 11px">System</td>
+                <td><span class="rate-badge rb-escalator" style="font-size: 9px">XLSX</span></td>
+                <td>
+                  <button
+                    class="btn btn-outline"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="$event.stopPropagation(); showToast('Downloading…', 'success')"
+                  >
+                    ↓
+                  </button>
+                </td>
+              </tr>
+              <tr (click)="showToast('Downloading…', 'success')">
+                <td style="font-size: 12px; font-weight: 500">AML Activity Report — Feb 2026</td>
+                <td style="font-size: 11px">Compliance</td>
+                <td style="font-size: 11px">Feb 2026</td>
+                <td style="font-size: 11px; color: var(--orange-600)">5 Mar 2026</td>
+                <td style="font-size: 11px">A. Kgosi</td>
+                <td><span class="rate-badge rb-base" style="font-size: 9px">PDF</span></td>
+                <td>
+                  <button
+                    class="btn btn-outline"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="$event.stopPropagation(); showToast('Downloading…', 'success')"
+                  >
+                    ↓
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <!-- /mon-content -->
+  </div>
+  <!-- /mon-layout -->
+</div>

@@ -1,0 +1,3221 @@
+<div class="view active" id="view-recon">
+  <div class="page-header">
+    <div>
+      <div class="page-title">Reconciliation &amp; Settlement Center</div>
+      <div class="page-sub">
+        28 March 2026 &nbsp;·&nbsp; Last run: 14:32:07 &nbsp;·&nbsp; Next scheduled: 16:00:00
+      </div>
+    </div>
+    <div class="header-btns">
+      <button
+        class="btn btn-outline"
+        (click)="showToast('Recon report exported to PDF', 'success')"
+      >
+        Export Report
+      </button>
+      <button
+        class="btn btn-primary"
+        (click)="showToast('Full recon run started — processing 36,874 transactions…', 'success')"
+      >
+        Run Full Recon
+      </button>
+    </div>
+  </div>
+
+  <div class="recon-layout">
+    <!-- ── Sub-navigation ── -->
+    <div class="recon-subnav">
+      <span class="recon-subnav-label">Recon Center</span>
+      <a class="rsn-item active" id="rsn-overview" (click)="switchRecon('overview')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <rect x=".5" y=".5" width="5" height="5" rx="1" fill="currentColor" />
+          <rect x="7.5" y=".5" width="5" height="5" rx="1" fill="currentColor" opacity=".5" />
+          <rect x=".5" y="7.5" width="5" height="5" rx="1" fill="currentColor" opacity=".5" />
+          <rect x="7.5" y="7.5" width="5" height="5" rx="1" fill="currentColor" opacity=".5" />
+        </svg>
+        Overview
+      </a>
+      <div class="rsn-divider"></div>
+      <span class="recon-subnav-label">Exceptions</span>
+      <a class="rsn-item" id="rsn-exceptions" (click)="switchRecon('exceptions')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <circle cx="6.5" cy="6.5" r="5.5" stroke="currentColor" stroke-width="1.2" />
+          <path
+            d="M6.5 4v3M6.5 9v.5"
+            stroke="currentColor"
+            stroke-width="1.4"
+            stroke-linecap="round"
+          />
+        </svg>
+        All Exceptions
+        <span class="rsn-badge">47</span>
+      </a>
+      <a class="rsn-item" id="rsn-suspense" (click)="switchRecon('suspense')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <rect
+            x="1"
+            y="3"
+            width="11"
+            height="8"
+            rx="1.2"
+            stroke="currentColor"
+            stroke-width="1.2"
+          />
+          <path d="M1 6h11" stroke="currentColor" stroke-width="1.2" />
+          <path d="M4 9h2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+        </svg>
+        Suspense Account
+        <span class="rsn-badge">12</span>
+      </a>
+      <a class="rsn-item" id="rsn-aging" (click)="switchRecon('aging')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <circle cx="6.5" cy="6.5" r="5.5" stroke="currentColor" stroke-width="1.2" />
+          <path
+            d="M6.5 3.5V7l2 2"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+        </svg>
+        Exception Aging
+      </a>
+      <div class="rsn-divider"></div>
+      <span class="recon-subnav-label">By Channel</span>
+      <a class="rsn-item" id="rsn-bank" (click)="switchRecon('bank')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <path d="M1 5L6.5 2 12 5v1H1V5z" stroke="currentColor" stroke-width="1.1" />
+          <path
+            d="M2 6v4M5 6v4M8 6v4M11 6v4M1 10h11"
+            stroke="currentColor"
+            stroke-width="1.1"
+            stroke-linecap="round"
+          />
+        </svg>
+        Bank &amp; EFT Recon
+      </a>
+      <a class="rsn-item" id="rsn-settlement" (click)="switchRecon('settlement')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <path
+            d="M2 9V5L6.5 2l4.5 3v4"
+            stroke="currentColor"
+            stroke-width="1.1"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <rect
+            x="4.5"
+            y="6.5"
+            width="4"
+            height="4.5"
+            rx=".4"
+            stroke="currentColor"
+            stroke-width="1.1"
+          />
+        </svg>
+        Settlement Recon
+      </a>
+      <div class="rsn-divider"></div>
+      <span class="recon-subnav-label">Mobile Money</span>
+      <a class="rsn-item" id="rsn-mobile" (click)="switchRecon('mobile')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <rect
+            x="3.5"
+            y="1"
+            width="6"
+            height="11"
+            rx="1.2"
+            stroke="currentColor"
+            stroke-width="1.1"
+          />
+          <circle cx="6.5" cy="9.5" r=".8" fill="currentColor" />
+        </svg>
+        MM Overview
+        <span class="rsn-badge rsn-warn">10</span>
+      </a>
+      <a class="rsn-item" id="rsn-orange" (click)="switchRecon('orange')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <circle cx="6.5" cy="6.5" r="5" stroke="currentColor" stroke-width="1.1" />
+          <path
+            d="M4.5 6.5h4M6.5 4.5v4"
+            stroke="currentColor"
+            stroke-width="1.1"
+            stroke-linecap="round"
+          />
+        </svg>
+        Orange Money
+        <span class="rsn-badge rsn-warn">6</span>
+      </a>
+      <a class="rsn-item" id="rsn-myzaka" (click)="switchRecon('myzaka')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <circle cx="6.5" cy="6.5" r="5" stroke="currentColor" stroke-width="1.1" />
+          <path
+            d="M5 5l1.5 1.5L5 8M8 5L6.5 6.5 8 8"
+            stroke="currentColor"
+            stroke-width="1.1"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        MyZaka
+        <span class="rsn-badge rsn-warn">4</span>
+      </a>
+      <a class="rsn-item" id="rsn-mm-exceptions" (click)="switchRecon('mm-exceptions')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <path
+            d="M6.5 1.5L1.5 10.5h10z"
+            stroke="currentColor"
+            stroke-width="1.1"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M6.5 5v2.5M6.5 9v.5"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+        </svg>
+        MM Exceptions
+      </a>
+      <a class="rsn-item" id="rsn-mm-reversals" (click)="switchRecon('mm-reversals')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <path
+            d="M10 4.5H5a2.5 2.5 0 000 5h5"
+            stroke="currentColor"
+            stroke-width="1.1"
+            stroke-linecap="round"
+          />
+          <path
+            d="M8 2.5l2 2-2 2"
+            stroke="currentColor"
+            stroke-width="1.1"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        MM Reversals
+      </a>
+      <a class="rsn-item" id="rsn-mm-log" (click)="switchRecon('mm-log')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <rect
+            x="1.5"
+            y="1.5"
+            width="10"
+            height="10"
+            rx="1.2"
+            stroke="currentColor"
+            stroke-width="1.1"
+          />
+          <path
+            d="M4 5h5M4 7h5M4 9h3"
+            stroke="currentColor"
+            stroke-width="1.1"
+            stroke-linecap="round"
+          />
+        </svg>
+        Recon Audit Log
+      </a>
+    </div>
+
+    <!-- ── Recon sub-pages ── -->
+    <div class="recon-content">
+      <!-- OVERVIEW -->
+      <div class="rsub active" id="rsub-overview">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Recon Overview — 28 March 2026
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Daily recon summary across all collection channels and merchant types
+          </div>
+        </div>
+        <div class="rmetric-strip">
+          <div class="rmetric c-teal" (click)="switchRecon('exceptions')">
+            <div class="rmetric-lbl">Overall Match Rate</div>
+            <div class="rmetric-val" style="color: var(--teal)">98.3%</div>
+            <div class="rmetric-sub">36,247 of 36,874 txns</div>
+          </div>
+          <div class="rmetric c-red" (click)="switchRecon('exceptions')">
+            <div class="rmetric-lbl">Open Exceptions</div>
+            <div class="rmetric-val" style="color: var(--red)">47</div>
+            <div class="rmetric-sub neg">+12 since 08:00</div>
+          </div>
+          <div class="rmetric c-amber" (click)="switchRecon('suspense')">
+            <div class="rmetric-lbl">Suspense Balance</div>
+            <div class="rmetric-val">BWP 82.4K</div>
+            <div class="rmetric-sub warn">12 items unresolved</div>
+          </div>
+          <div class="rmetric c-blue" (click)="switchRecon('bank')">
+            <div class="rmetric-lbl">Bank Matched</div>
+            <div class="rmetric-val" style="color: var(--blue)">97.4%</div>
+            <div class="rmetric-sub">4,011 / 4,119 EFT</div>
+          </div>
+          <div class="rmetric c-orange" (click)="switchRecon('mobile')">
+            <div class="rmetric-lbl">Mobile Matched</div>
+            <div class="rmetric-val" style="color: var(--orange-400)">99.1%</div>
+            <div class="rmetric-sub">23,496 / 23,702 txns</div>
+          </div>
+        </div>
+
+        <div class="two-col" style="margin-bottom: 16px">
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Recon Run History — Today</span
+              ><button class="card-action" (click)="switchRecon('exceptions')">
+                View exceptions →
+              </button>
+            </div>
+            <div class="run-timeline">
+              <div class="run-item">
+                <div class="run-dot run"></div>
+                <div class="run-info">
+                  <div class="run-name">Intraday Run #4 — In progress</div>
+                  <div class="run-meta">Started 14:32 · 36,874 transactions processing</div>
+                </div>
+                <div class="run-right">
+                  <div class="run-rate" style="color: var(--blue)">Running…</div>
+                </div>
+              </div>
+              <div class="run-item">
+                <div class="run-dot ok"></div>
+                <div class="run-info">
+                  <div class="run-name">Intraday Run #3</div>
+                  <div class="run-meta">Completed 12:00 · 28,412 transactions</div>
+                </div>
+                <div class="run-right">
+                  <div class="run-rate" style="color: var(--teal)">98.7%</div>
+                  <div style="font-size: 10px; color: var(--orange-600)">19 exceptions</div>
+                </div>
+              </div>
+              <div class="run-item">
+                <div class="run-dot warn"></div>
+                <div class="run-info">
+                  <div class="run-name">Intraday Run #2</div>
+                  <div class="run-meta">Completed 09:00 · 14,211 transactions</div>
+                </div>
+                <div class="run-right">
+                  <div class="run-rate" style="color: var(--amber)">96.1%</div>
+                  <div style="font-size: 10px; color: var(--orange-600)">32 exceptions</div>
+                </div>
+              </div>
+              <div class="run-item">
+                <div class="run-dot ok"></div>
+                <div class="run-info">
+                  <div class="run-name">Overnight Run (EOD 27 Mar)</div>
+                  <div class="run-meta">Completed 02:15 · 41,208 transactions</div>
+                </div>
+                <div class="run-right">
+                  <div class="run-rate" style="color: var(--teal)">99.1%</div>
+                  <div style="font-size: 10px; color: var(--orange-600)">7 exceptions</div>
+                </div>
+              </div>
+              <div class="run-item">
+                <div class="run-dot ok"></div>
+                <div class="run-info">
+                  <div class="run-name">EOD Run — 26 March</div>
+                  <div class="run-meta">Completed 01:58 · 38,901 transactions</div>
+                </div>
+                <div class="run-right">
+                  <div class="run-rate" style="color: var(--teal)">99.4%</div>
+                  <div style="font-size: 10px; color: var(--orange-600)">4 exceptions</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Channel Match Rates</span
+              ><button class="card-action" (click)="switchRecon('bank')">Details →</button>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 0">
+              <div class="ch-recon-item">
+                <span class="cr-name">Orange Money</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 99.1%; background: var(--orange-400)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--orange-400)">99.1%</span>
+                <span class="cr-status"
+                  ><span class="pill pill-active"><span class="pill-dot"></span>Healthy</span></span
+                >
+              </div>
+              <div class="ch-recon-item">
+                <span class="cr-name">MyZaka</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 98.7%; background: var(--teal)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--teal)">98.7%</span>
+                <span class="cr-status"
+                  ><span class="pill pill-active"><span class="pill-dot"></span>Healthy</span></span
+                >
+              </div>
+              <div class="ch-recon-item">
+                <span class="cr-name">Bank EFT</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 97.4%; background: var(--blue)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--blue)">97.4%</span>
+                <span class="cr-status"
+                  ><span class="pill pill-pending"><span class="pill-dot"></span>Review</span></span
+                >
+              </div>
+              <div class="ch-recon-item">
+                <span class="cr-name">Cash Collections</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 93.2%; background: var(--amber)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--amber)">93.2%</span>
+                <span class="cr-status"
+                  ><span class="pill pill-pending"
+                    ><span class="pill-dot"></span>Attention</span
+                  ></span
+                >
+              </div>
+              <div class="ch-recon-item">
+                <span class="cr-name">Debit Orders</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 94.8%; background: var(--blue-dark)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--blue-dark)">94.8%</span>
+                <span class="cr-status"
+                  ><span class="pill pill-pending"
+                    ><span class="pill-dot"></span>Attention</span
+                  ></span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">7-Day Match Rate Trend</span
+            ><button class="card-action" (click)="switchRecon('exceptions')">
+              All exceptions →
+            </button>
+          </div>
+          <div
+            style="display: flex; align-items: flex-end; gap: 6px; height: 72px; margin-bottom: 6px"
+          >
+            <div
+              style="
+                flex: 1;
+                border-radius: 3px 3px 0 0;
+                background: var(--orange-400);
+                opacity: 0.8;
+                height: 97%;
+              "
+            ></div>
+            <div
+              style="
+                flex: 1;
+                border-radius: 3px 3px 0 0;
+                background: var(--orange-400);
+                opacity: 0.8;
+                height: 99%;
+              "
+            ></div>
+            <div
+              style="
+                flex: 1;
+                border-radius: 3px 3px 0 0;
+                background: var(--orange-400);
+                opacity: 0.8;
+                height: 96%;
+              "
+            ></div>
+            <div
+              style="
+                flex: 1;
+                border-radius: 3px 3px 0 0;
+                background: var(--orange-400);
+                opacity: 0.8;
+                height: 100%;
+              "
+            ></div>
+            <div
+              style="
+                flex: 1;
+                border-radius: 3px 3px 0 0;
+                background: var(--orange-400);
+                opacity: 0.8;
+                height: 98%;
+              "
+            ></div>
+            <div
+              style="
+                flex: 1;
+                border-radius: 3px 3px 0 0;
+                background: var(--orange-400);
+                opacity: 0.9;
+                height: 99%;
+              "
+            ></div>
+            <div
+              style="flex: 1; border-radius: 3px 3px 0 0; background: var(--teal); height: 98.3%"
+            ></div>
+          </div>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 10px">
+            <span style="font-size: 9px; color: var(--orange-600); font-family: var(--font-brand)"
+              >22 Mar</span
+            >
+            <span style="font-size: 9px; color: var(--orange-600); font-family: var(--font-brand)"
+              >23</span
+            >
+            <span style="font-size: 9px; color: var(--orange-600); font-family: var(--font-brand)"
+              >24</span
+            >
+            <span style="font-size: 9px; color: var(--orange-600); font-family: var(--font-brand)"
+              >25</span
+            >
+            <span style="font-size: 9px; color: var(--orange-600); font-family: var(--font-brand)"
+              >26</span
+            >
+            <span style="font-size: 9px; color: var(--orange-600); font-family: var(--font-brand)"
+              >27</span
+            >
+            <span
+              style="
+                font-size: 9px;
+                color: var(--teal);
+                font-weight: 600;
+                font-family: var(--font-brand);
+              "
+              >Today</span
+            >
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px">
+            <div>
+              <div
+                style="
+                  font-size: 9.5px;
+                  color: var(--orange-600);
+                  text-transform: uppercase;
+                  letter-spacing: 0.5px;
+                  font-family: var(--font-brand);
+                  font-weight: 600;
+                  margin-bottom: 3px;
+                "
+              >
+                7d avg rate
+              </div>
+              <div
+                style="
+                  font-family: var(--font-brand);
+                  font-size: 15px;
+                  font-weight: 700;
+                  color: var(--teal);
+                "
+              >
+                98.5%
+              </div>
+            </div>
+            <div>
+              <div
+                style="
+                  font-size: 9.5px;
+                  color: var(--orange-600);
+                  text-transform: uppercase;
+                  letter-spacing: 0.5px;
+                  font-family: var(--font-brand);
+                  font-weight: 600;
+                  margin-bottom: 3px;
+                "
+              >
+                7d exceptions
+              </div>
+              <div
+                style="
+                  font-family: var(--font-brand);
+                  font-size: 15px;
+                  font-weight: 700;
+                  color: var(--orange-900);
+                "
+              >
+                218
+              </div>
+            </div>
+            <div>
+              <div
+                style="
+                  font-size: 9.5px;
+                  color: var(--orange-600);
+                  text-transform: uppercase;
+                  letter-spacing: 0.5px;
+                  font-family: var(--font-brand);
+                  font-weight: 600;
+                  margin-bottom: 3px;
+                "
+              >
+                Resolved
+              </div>
+              <div
+                style="
+                  font-family: var(--font-brand);
+                  font-size: 15px;
+                  font-weight: 700;
+                  color: var(--teal);
+                "
+              >
+                171
+              </div>
+            </div>
+            <div>
+              <div
+                style="
+                  font-size: 9.5px;
+                  color: var(--orange-600);
+                  text-transform: uppercase;
+                  letter-spacing: 0.5px;
+                  font-family: var(--font-brand);
+                  font-weight: 600;
+                  margin-bottom: 3px;
+                "
+              >
+                Suspense cleared
+              </div>
+              <div
+                style="
+                  font-family: var(--font-brand);
+                  font-size: 15px;
+                  font-weight: 700;
+                  color: var(--orange-400);
+                "
+              >
+                BWP 412K
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EXCEPTIONS -->
+      <div class="rsub" id="rsub-exceptions">
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+          "
+        >
+          <div>
+            <div
+              style="
+                font-family: var(--font-brand);
+                font-size: 14px;
+                font-weight: 600;
+                color: var(--orange-900);
+                margin-bottom: 2px;
+              "
+            >
+              All Exceptions — 47 open
+            </div>
+            <div style="font-size: 11px; color: var(--orange-600)">
+              Unmatched, short-paid, overpaid, duplicate and timing exceptions
+            </div>
+          </div>
+          <div style="display: flex; gap: 8px">
+            <button
+              class="btn btn-outline"
+              style="font-size: 11px; padding: 6px 12px"
+              (click)="showToast('Exceptions exported to CSV', 'success')"
+            >
+              Export CSV
+            </button>
+            <button
+              class="btn btn-danger"
+              style="font-size: 11px; padding: 6px 12px"
+              (click)="showToast('Bulk escalation sent to Compliance', 'error')"
+            >
+              Bulk Escalate
+            </button>
+          </div>
+        </div>
+
+        <div class="rmetric-strip" style="grid-template-columns: repeat(5, 1fr)">
+          <div class="rmetric c-red">
+            <div class="rmetric-lbl">Missing / Not Received</div>
+            <div class="rmetric-val" style="color: var(--red)">11</div>
+            <div class="rmetric-sub neg">BWP 41,200 at risk</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">Short Payments</div>
+            <div class="rmetric-val" style="color: var(--amber)">18</div>
+            <div class="rmetric-sub warn">BWP 7,840 variance</div>
+          </div>
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">Overpayments</div>
+            <div class="rmetric-val" style="color: var(--blue)">8</div>
+            <div class="rmetric-sub">BWP 18,300 to refund</div>
+          </div>
+          <div class="rmetric c-orange">
+            <div class="rmetric-lbl">Duplicates</div>
+            <div class="rmetric-val" style="color: var(--orange-400)">5</div>
+            <div class="rmetric-sub warn">BWP 6,450 held</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Unallocated / Timing</div>
+            <div class="rmetric-val">5</div>
+            <div class="rmetric-sub">Pending allocation</div>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap">
+          <span class="tag active" (click)="filterExc($any($event.currentTarget), 'all')"
+            >All (47)</span
+          >
+          <span class="tag" (click)="filterExc($any($event.currentTarget), 'missing')"
+            >Missing (11)</span
+          >
+          <span class="tag" (click)="filterExc($any($event.currentTarget), 'short')"
+            >Short (18)</span
+          >
+          <span class="tag" (click)="filterExc($any($event.currentTarget), 'over')"
+            >Overpaid (8)</span
+          >
+          <span class="tag" (click)="filterExc($any($event.currentTarget), 'dup')"
+            >Duplicates (5)</span
+          >
+          <span class="tag" (click)="filterExc($any($event.currentTarget), 'unalloc')"
+            >Unallocated (5)</span
+          >
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Open Exceptions</span>
+            <div style="display: flex; gap: 8px; align-items: center">
+              <input
+                class="form-input"
+                placeholder="Search ref, merchant…"
+                style="width: 180px; font-size: 11px; padding: 5px 10px"
+                (input)="showToast('Filtering exceptions…', 'warning')"
+              />
+            </div>
+          </div>
+          <div style="overflow-x: auto">
+            <table class="tbl" style="min-width: 760px">
+              <thead>
+                <tr>
+                  <th>Ref</th>
+                  <th>Merchant</th>
+                  <th>Channel</th>
+                  <th>Policy</th>
+                  <th>Expected</th>
+                  <th>Collected</th>
+                  <th>Variance</th>
+                  <th>Type</th>
+                  <th>Age</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr (click)="showToast('Exception #EX-047 detail opened', 'warning')">
+                  <td style="font-size: 11px; font-family: var(--font-brand)">#EX-047</td>
+                  <td style="font-size: 12px">Cash Collector — Serowe</td>
+                  <td style="font-size: 11px; color: var(--orange-600)">Cash</td>
+                  <td style="font-size: 11px">#BL-004412</td>
+                  <td style="font-size: 12px">BWP 3,200</td>
+                  <td style="font-size: 12px">BWP 0</td>
+                  <td style="font-size: 12px; color: var(--red); font-weight: 600">-BWP 3,200</td>
+                  <td><span class="exc-type-tag et-missing">Missing</span></td>
+                  <td style="font-size: 11px; color: var(--red)">2h</td>
+                  <td>
+                    <button
+                      class="btn btn-danger"
+                      style="font-size: 10px; padding: 4px 8px"
+                      (click)="
+                        $event.stopPropagation(); showToast('Escalated to Compliance', 'error')
+                      "
+                    >
+                      Escalate
+                    </button>
+                  </td>
+                </tr>
+                <tr (click)="showToast('Exception #EX-046 detail opened', 'warning')">
+                  <td style="font-size: 11px; font-family: var(--font-brand)">#EX-046</td>
+                  <td style="font-size: 12px">Segametsi Retail Hub</td>
+                  <td style="font-size: 11px; color: var(--orange-600)">Bank EFT</td>
+                  <td style="font-size: 11px">#BL-008920</td>
+                  <td style="font-size: 12px">BWP 12,000</td>
+                  <td style="font-size: 12px">BWP 11,800</td>
+                  <td style="font-size: 12px; color: var(--amber); font-weight: 600">-BWP 200</td>
+                  <td><span class="exc-type-tag et-short">Short</span></td>
+                  <td style="font-size: 11px; color: var(--amber)">3h</td>
+                  <td>
+                    <button
+                      class="btn btn-outline"
+                      style="font-size: 10px; padding: 4px 8px"
+                      (click)="
+                        $event.stopPropagation();
+                        showToast('Follow-up SMS sent to Segametsi', 'success')
+                      "
+                    >
+                      Follow up
+                    </button>
+                  </td>
+                </tr>
+                <tr (click)="showToast('Exception #EX-045 detail opened', 'warning')">
+                  <td style="font-size: 11px; font-family: var(--font-brand)">#EX-045</td>
+                  <td style="font-size: 12px">Tshepho Nkwe Funeral</td>
+                  <td style="font-size: 11px; color: var(--orange-600)">MyZaka</td>
+                  <td style="font-size: 11px">#BL-007712</td>
+                  <td style="font-size: 12px">BWP 8,000</td>
+                  <td style="font-size: 12px">BWP 16,000</td>
+                  <td style="font-size: 12px; color: var(--blue); font-weight: 600">+BWP 8,000</td>
+                  <td><span class="exc-type-tag et-over">Overpaid</span></td>
+                  <td style="font-size: 11px; color: var(--blue)">4h</td>
+                  <td>
+                    <button
+                      class="btn btn-outline"
+                      style="font-size: 10px; padding: 4px 8px"
+                      (click)="
+                        $event.stopPropagation(); showToast('Refund BWP 8,000 queued', 'success')
+                      "
+                    >
+                      Refund
+                    </button>
+                  </td>
+                </tr>
+                <tr (click)="showToast('Exception #EX-044 detail opened', 'warning')">
+                  <td style="font-size: 11px; font-family: var(--font-brand)">#EX-044</td>
+                  <td style="font-size: 12px">Letlhogonolo Baaitse</td>
+                  <td style="font-size: 11px; color: var(--orange-600)">Orange Money</td>
+                  <td style="font-size: 11px">#BL-003391</td>
+                  <td style="font-size: 12px">BWP 1,200</td>
+                  <td style="font-size: 12px">BWP 1,200</td>
+                  <td style="font-size: 12px; color: var(--orange-600); font-weight: 600">BWP 0</td>
+                  <td><span class="exc-type-tag et-dup">Duplicate</span></td>
+                  <td style="font-size: 11px; color: var(--orange-600)">1h</td>
+                  <td>
+                    <button
+                      class="btn btn-outline"
+                      style="font-size: 10px; padding: 4px 8px"
+                      (click)="$event.stopPropagation(); showToast('Duplicate voided', 'success')"
+                    >
+                      Void
+                    </button>
+                  </td>
+                </tr>
+                <tr (click)="showToast('Exception #EX-043 detail opened', 'warning')">
+                  <td style="font-size: 11px; font-family: var(--font-brand)">#EX-043</td>
+                  <td style="font-size: 12px">Kabo Mosimanegape</td>
+                  <td style="font-size: 11px; color: var(--orange-600)">Orange Money</td>
+                  <td style="font-size: 11px">#BL-009841</td>
+                  <td style="font-size: 12px">BWP 850</td>
+                  <td style="font-size: 12px">BWP 700</td>
+                  <td style="font-size: 12px; color: var(--amber); font-weight: 600">-BWP 150</td>
+                  <td><span class="exc-type-tag et-short">Short</span></td>
+                  <td style="font-size: 11px; color: var(--orange-600)">30m</td>
+                  <td>
+                    <button
+                      class="btn btn-outline"
+                      style="font-size: 10px; padding: 4px 8px"
+                      (click)="
+                        $event.stopPropagation();
+                        showToast('Short payment noted — dunning flagged', 'warning')
+                      "
+                    >
+                      Note
+                    </button>
+                  </td>
+                </tr>
+                <tr (click)="showToast('Exception #EX-042 detail opened', 'warning')">
+                  <td style="font-size: 11px; font-family: var(--font-brand)">#EX-042</td>
+                  <td style="font-size: 12px">Mpho Tlhagale Funeral</td>
+                  <td style="font-size: 11px; color: var(--orange-600)">Cash</td>
+                  <td style="font-size: 11px">Unknown</td>
+                  <td style="font-size: 12px">—</td>
+                  <td style="font-size: 12px">BWP 4,500</td>
+                  <td style="font-size: 12px; color: var(--orange-600); font-weight: 600">
+                    Unmatched
+                  </td>
+                  <td><span class="exc-type-tag et-unalloc">Unallocated</span></td>
+                  <td style="font-size: 11px; color: var(--amber)">6h</td>
+                  <td>
+                    <button
+                      class="btn btn-primary"
+                      style="font-size: 10px; padding: 4px 8px"
+                      (click)="$event.stopPropagation(); openModal('modal-allocate')"
+                    >
+                      Allocate
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUSPENSE -->
+      <div class="rsub" id="rsub-suspense">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Suspense Account Management
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Collections held in suspense pending policy identification or merchant confirmation
+          </div>
+        </div>
+        <div class="suspense-strip">
+          <div class="suspense-card">
+            <div class="sc-lbl">Total Suspense Balance</div>
+            <div class="sc-val">BWP 82,400</div>
+            <div class="sc-sub">12 unresolved items</div>
+          </div>
+          <div class="suspense-card">
+            <div class="sc-lbl">Oldest Item Age</div>
+            <div class="sc-val" style="color: var(--red)">6 days</div>
+            <div class="sc-sub">Threshold: 3 days</div>
+          </div>
+          <div class="suspense-card">
+            <div class="sc-lbl">Cleared This Month</div>
+            <div class="sc-val" style="color: var(--teal)">BWP 412,000</div>
+            <div class="sc-sub">94 items resolved</div>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Suspense Ledger</span
+              ><button
+                class="card-action"
+                (click)="showToast('Suspense report exported', 'success')"
+              >
+                Export →
+              </button>
+            </div>
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>Ref</th>
+                  <th>Amount</th>
+                  <th>Source</th>
+                  <th>Age</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="font-size: 11px; font-family: var(--font-brand)">#SUS-012</td>
+                  <td><span class="amt">BWP 4,500</span></td>
+                  <td style="font-size: 11px; color: var(--orange-600)">Cash — Mpho Tlhagale</td>
+                  <td style="font-size: 11px; color: var(--amber)">6 days</td>
+                  <td>
+                    <button
+                      class="btn btn-primary"
+                      style="font-size: 10px; padding: 4px 8px"
+                      (click)="openModal('modal-allocate')"
+                    >
+                      Allocate
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="font-size: 11px; font-family: var(--font-brand)">#SUS-011</td>
+                  <td><span class="amt">BWP 12,800</span></td>
+                  <td style="font-size: 11px; color: var(--orange-600)">Bank EFT — Unknown</td>
+                  <td style="font-size: 11px; color: var(--red)">4 days</td>
+                  <td>
+                    <button
+                      class="btn btn-primary"
+                      style="font-size: 10px; padding: 4px 8px"
+                      (click)="openModal('modal-allocate')"
+                    >
+                      Allocate
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="font-size: 11px; font-family: var(--font-brand)">#SUS-010</td>
+                  <td><span class="amt">BWP 3,200</span></td>
+                  <td style="font-size: 11px; color: var(--orange-600)">Cash — Serowe</td>
+                  <td style="font-size: 11px; color: var(--amber)">2 days</td>
+                  <td>
+                    <button
+                      class="btn btn-outline"
+                      style="font-size: 10px; padding: 4px 8px"
+                      (click)="showToast('Escalated to branch manager', 'warning')"
+                    >
+                      Escalate
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="font-size: 11px; font-family: var(--font-brand)">#SUS-009</td>
+                  <td><span class="amt">BWP 7,400</span></td>
+                  <td style="font-size: 11px; color: var(--orange-600)">MyZaka — Partial</td>
+                  <td style="font-size: 11px; color: var(--orange-600)">1 day</td>
+                  <td>
+                    <button
+                      class="btn btn-primary"
+                      style="font-size: 10px; padding: 4px 8px"
+                      (click)="openModal('modal-allocate')"
+                    >
+                      Allocate
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="font-size: 11px; font-family: var(--font-brand)">#SUS-008</td>
+                  <td><span class="amt">BWP 1,100</span></td>
+                  <td style="font-size: 11px; color: var(--orange-600)">
+                    Orange Money — Ref Error
+                  </td>
+                  <td style="font-size: 11px; color: var(--orange-600)">1 day</td>
+                  <td>
+                    <button
+                      class="btn btn-outline"
+                      style="font-size: 10px; padding: 4px 8px"
+                      (click)="showToast('System lookup run on ref', 'success')"
+                    >
+                      Lookup
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card">
+            <div class="card-head"><span class="card-title">Suspense by Source</span></div>
+            <div style="display: flex; flex-direction: column; gap: 0">
+              <div class="ch-recon-item">
+                <span class="cr-name">Bank EFT</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 62%; background: var(--blue)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--blue)">BWP 51K</span>
+              </div>
+              <div class="ch-recon-item">
+                <span class="cr-name">Cash</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 28%; background: var(--amber)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--amber)">BWP 23K</span>
+              </div>
+              <div class="ch-recon-item">
+                <span class="cr-name">MyZaka</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 10%; background: var(--teal)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--teal)">BWP 8K</span>
+              </div>
+              <div class="ch-recon-item">
+                <span class="cr-name">Orange Money</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 1%; background: var(--orange-400)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--orange-400)">BWP 400</span>
+              </div>
+            </div>
+            <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--sand-200)">
+              <div class="mini-row">
+                <span class="mini-k">Auto-allocatable (system match)</span
+                ><span class="mini-v" style="color: var(--teal)">4 items</span>
+              </div>
+              <div class="mini-row">
+                <span class="mini-k">Requires manual review</span
+                ><span class="mini-v" style="color: var(--amber)">6 items</span>
+              </div>
+              <div class="mini-row">
+                <span class="mini-k">Escalation required</span
+                ><span class="mini-v" style="color: var(--red)">2 items</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EXCEPTION AGING -->
+      <div class="rsub" id="rsub-aging">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Exception Aging Analysis
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Track how long exceptions remain unresolved — SLA threshold is 24h for critical, 72h for
+            standard
+          </div>
+        </div>
+        <div class="aging-grid">
+          <div
+            class="aging-bucket"
+            (click)="showToast('Filtering: exceptions under 4h', 'warning')"
+          >
+            <div class="ab-range">0 – 4 hours</div>
+            <div class="ab-count" style="color: var(--teal)">14</div>
+            <div class="ab-amt" style="color: var(--teal)">BWP 18,200</div>
+          </div>
+          <div class="aging-bucket" (click)="showToast('Filtering: 4–24h exceptions', 'warning')">
+            <div class="ab-range">4 – 24 hours</div>
+            <div class="ab-count" style="color: var(--orange-400)">21</div>
+            <div class="ab-amt" style="color: var(--orange-400)">BWP 38,700</div>
+          </div>
+          <div class="aging-bucket" (click)="showToast('Filtering: 1–3 day exceptions', 'warning')">
+            <div class="ab-range">1 – 3 days</div>
+            <div class="ab-count" style="color: var(--amber)">9</div>
+            <div class="ab-amt" style="color: var(--amber)">BWP 19,100</div>
+          </div>
+          <div
+            class="aging-bucket"
+            (click)="showToast('Filtering: overdue exceptions &gt;3 days', 'warning')"
+          >
+            <div class="ab-range">&gt; 3 days (overdue)</div>
+            <div class="ab-count" style="color: var(--red)">3</div>
+            <div class="ab-amt" style="color: var(--red)">BWP 6,400</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">SLA Breach Risk — Overdue Exceptions</span
+            ><button
+              class="card-action"
+              (click)="showToast('Breach report sent to Ops Manager', 'warning')"
+            >
+              Alert Ops Manager
+            </button>
+          </div>
+          <div class="info-box" style="margin-bottom: 12px">
+            3 exceptions have breached the 72h SLA. These require immediate escalation to the
+            Collections Operations Manager.
+          </div>
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Ref</th>
+                <th>Merchant</th>
+                <th>Type</th>
+                <th>Amount</th>
+                <th>Age</th>
+                <th>SLA Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="font-size: 11px; font-family: var(--font-brand)">#EX-038</td>
+                <td style="font-size: 12px">Cash Collector — Kanye</td>
+                <td><span class="exc-type-tag et-missing">Missing</span></td>
+                <td><span class="amt">BWP 2,800</span></td>
+                <td style="font-size: 11px; color: var(--red); font-weight: 600">6 days</td>
+                <td>
+                  <span class="pill pill-suspended"><span class="pill-dot"></span>Breached</span>
+                </td>
+                <td>
+                  <button
+                    class="btn btn-danger"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="showToast('Escalation initiated for #EX-038', 'error')"
+                  >
+                    Escalate
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td style="font-size: 11px; font-family: var(--font-brand)">#EX-031</td>
+                <td style="font-size: 12px">Unknown Agent — Palapye</td>
+                <td><span class="exc-type-tag et-unalloc">Unallocated</span></td>
+                <td><span class="amt">BWP 1,900</span></td>
+                <td style="font-size: 11px; color: var(--red); font-weight: 600">4 days</td>
+                <td>
+                  <span class="pill pill-suspended"><span class="pill-dot"></span>Breached</span>
+                </td>
+                <td>
+                  <button
+                    class="btn btn-danger"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="showToast('Escalation initiated for #EX-031', 'error')"
+                  >
+                    Escalate
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td style="font-size: 11px; font-family: var(--font-brand)">#EX-027</td>
+                <td style="font-size: 12px">Segametsi Retail Hub</td>
+                <td><span class="exc-type-tag et-short">Short</span></td>
+                <td><span class="amt">BWP 1,700</span></td>
+                <td style="font-size: 11px; color: var(--amber); font-weight: 600">3.5 days</td>
+                <td>
+                  <span class="pill pill-pending"><span class="pill-dot"></span>Near Breach</span>
+                </td>
+                <td>
+                  <button
+                    class="btn btn-outline"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="showToast('Follow-up initiated for #EX-027', 'warning')"
+                  >
+                    Follow up
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- BANK RECON -->
+      <div class="rsub" id="rsub-bank">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Bank &amp; EFT Reconciliation
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Match bank statements to collection records across ABSA, FNB, Stanbic and BancABC
+          </div>
+        </div>
+        <div class="rmetric-strip">
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Total Bank Receipts</div>
+            <div class="rmetric-val">BWP 9.3M</div>
+            <div class="rmetric-sub">4,102 transactions</div>
+          </div>
+          <div class="rmetric c-orange">
+            <div class="rmetric-lbl">Matched to Collections</div>
+            <div class="rmetric-val" style="color: var(--orange-400)">4,011</div>
+            <div class="rmetric-sub">97.4% match rate</div>
+          </div>
+          <div class="rmetric c-red">
+            <div class="rmetric-lbl">Unmatched Bank Credits</div>
+            <div class="rmetric-val" style="color: var(--red)">91</div>
+            <div class="rmetric-sub neg">BWP 218K variance</div>
+          </div>
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">Returns / Bounced</div>
+            <div class="rmetric-val" style="color: var(--blue)">14</div>
+            <div class="rmetric-sub">Debit order returns</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">Pending Cut-off</div>
+            <div class="rmetric-val" style="color: var(--amber)">28</div>
+            <div class="rmetric-sub warn">T+1 not yet settled</div>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Bank Statement Matching</span
+              ><button
+                class="card-action"
+                (click)="showToast('Bank recon report exported', 'success')"
+              >
+                Export →
+              </button>
+            </div>
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>Bank</th>
+                  <th>Statement Credits</th>
+                  <th>Matched</th>
+                  <th>Unmatched</th>
+                  <th>Rate</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="font-size: 12px; font-weight: 500">ABSA Botswana</td>
+                  <td><span class="amt">BWP 3.8M</span></td>
+                  <td style="font-size: 12px; color: var(--teal); font-weight: 600">1,641</td>
+                  <td style="font-size: 12px; color: var(--red); font-weight: 600">28</td>
+                  <td>
+                    <span class="pill pill-active"><span class="pill-dot"></span>98.3%</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="font-size: 12px; font-weight: 500">FNB Botswana</td>
+                  <td><span class="amt">BWP 2.9M</span></td>
+                  <td style="font-size: 12px; color: var(--teal); font-weight: 600">1,212</td>
+                  <td style="font-size: 12px; color: var(--amber); font-weight: 600">38</td>
+                  <td>
+                    <span class="pill pill-pending"><span class="pill-dot"></span>96.9%</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="font-size: 12px; font-weight: 500">Stanbic Bank</td>
+                  <td><span class="amt">BWP 1.6M</span></td>
+                  <td style="font-size: 12px; color: var(--teal); font-weight: 600">712</td>
+                  <td style="font-size: 12px; color: var(--amber); font-weight: 600">18</td>
+                  <td>
+                    <span class="pill pill-pending"><span class="pill-dot"></span>97.5%</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="font-size: 12px; font-weight: 500">BancABC</td>
+                  <td><span class="amt">BWP 1.0M</span></td>
+                  <td style="font-size: 12px; color: var(--teal); font-weight: 600">446</td>
+                  <td style="font-size: 12px; color: var(--red); font-weight: 600">7</td>
+                  <td>
+                    <span class="pill pill-active"><span class="pill-dot"></span>98.4%</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Debit Order Returns</span
+              ><button class="card-action" (click)="showToast('Returns list exported', 'success')">
+                Export →
+              </button>
+            </div>
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>Merchant</th>
+                  <th>Policy</th>
+                  <th>Amount</th>
+                  <th>Return Code</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="font-size: 12px">Segametsi Retail Hub</td>
+                  <td style="font-size: 11px">#BL-008920</td>
+                  <td><span class="amt">BWP 800</span></td>
+                  <td style="font-size: 11px; color: var(--red)">R03 — Insufficient</td>
+                </tr>
+                <tr>
+                  <td style="font-size: 12px">Dineo Mabusa Agency</td>
+                  <td style="font-size: 11px">#BL-002211</td>
+                  <td><span class="amt">BWP 1,200</span></td>
+                  <td style="font-size: 11px; color: var(--red)">R01 — Account closed</td>
+                </tr>
+                <tr>
+                  <td style="font-size: 12px">Unknown Payer</td>
+                  <td style="font-size: 11px">—</td>
+                  <td><span class="amt">BWP 4,200</span></td>
+                  <td style="font-size: 11px; color: var(--amber)">R06 — No authority</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- MOBILE MONEY RECON -->
+      <!-- MOBILE MONEY OVERVIEW -->
+      <div class="rsub" id="rsub-mobile">
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+          "
+        >
+          <div>
+            <div
+              style="
+                font-family: var(--font-brand);
+                font-size: 14px;
+                font-weight: 600;
+                color: var(--orange-900);
+                margin-bottom: 2px;
+              "
+            >
+              Mobile Money Reconciliation — 28 March 2026
+            </div>
+            <div style="font-size: 11px; color: var(--orange-600)">
+              Orange Money + MyZaka · 23,702 transactions · Last run: 13:45 today · Auto-match
+              engine active
+            </div>
+          </div>
+          <div style="display: flex; gap: 8px">
+            <button
+              class="btn btn-outline"
+              (click)="showToast('Mobile recon report exported', 'success')"
+            >
+              Export Report
+            </button>
+            <button
+              class="btn btn-primary"
+              (click)="showToast('Manual recon run triggered — results in ~3 min', 'success')"
+            >
+              Run Recon Now
+            </button>
+          </div>
+        </div>
+
+        <div class="rmetric-strip">
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Combined Match Rate</div>
+            <div class="rmetric-val" style="color: var(--teal)">99.1%</div>
+            <div class="rmetric-sub">23,496 / 23,702 txns</div>
+          </div>
+          <div class="rmetric c-orange">
+            <div class="rmetric-lbl">Orange Money</div>
+            <div class="rmetric-val" style="color: var(--orange-400)">14,281</div>
+            <div class="rmetric-sub">BWP 16.0M · 99.2% matched</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">MyZaka</div>
+            <div class="rmetric-val" style="color: var(--teal)">9,421</div>
+            <div class="rmetric-sub">BWP 10.5M · 99.0% matched</div>
+          </div>
+          <div class="rmetric c-red">
+            <div class="rmetric-lbl">Open Exceptions</div>
+            <div class="rmetric-val" style="color: var(--red)">10</div>
+            <div class="rmetric-sub neg">6 Orange · 4 MyZaka</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">In Suspense</div>
+            <div class="rmetric-val" style="color: var(--amber)">BWP 18,420</div>
+            <div class="rmetric-sub warn">Pending clearance</div>
+          </div>
+        </div>
+
+        <!-- Status banners -->
+        <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px">
+          <div class="case-banner cb-medium" (click)="switchRecon('orange')">
+            <div
+              class="cb-icon"
+              style="
+                background: var(--orange-50);
+                color: var(--orange-500);
+                font-weight: 700;
+                font-size: 11px;
+              "
+            >
+              OM
+            </div>
+            <div class="cb-body">
+              <div class="cb-title" style="color: var(--orange-900)">
+                Orange Money — BTLF_OM_20260328_13.csv received 13:45
+              </div>
+              <div class="cb-detail">
+                14,281 records processed · 14,275 matched · 6 exceptions (4 ref mismatches · 2
+                amount mismatches) · BWP 10,840 in suspense
+              </div>
+            </div>
+            <div
+              style="
+                display: flex;
+                flex-direction: column;
+                gap: 4px;
+                align-items: flex-end;
+                flex-shrink: 0;
+              "
+            >
+              <span class="sla-badge sla-ok">99.2%</span>
+              <button
+                class="btn btn-outline"
+                style="font-size: 10px; padding: 3px 8px"
+                (click)="$event.stopPropagation(); switchRecon('orange')"
+              >
+                Drill in →
+              </button>
+            </div>
+          </div>
+          <div class="case-banner cb-medium" (click)="switchRecon('myzaka')">
+            <div
+              class="cb-icon"
+              style="
+                background: var(--teal-bg);
+                color: var(--teal-dark);
+                font-weight: 700;
+                font-size: 11px;
+              "
+            >
+              MZ
+            </div>
+            <div class="cb-body">
+              <div class="cb-title" style="color: var(--orange-900)">
+                MyZaka — BTLF_MZ_20260328_12.csv received 12:30
+              </div>
+              <div class="cb-detail">
+                9,421 records processed · 9,417 matched · 4 exceptions (3 ref mismatches · 1 amount
+                mismatch) · BWP 7,580 in suspense · 3 batch delays
+              </div>
+            </div>
+            <div
+              style="
+                display: flex;
+                flex-direction: column;
+                gap: 4px;
+                align-items: flex-end;
+                flex-shrink: 0;
+              "
+            >
+              <span class="sla-badge sla-ok">99.0%</span>
+              <button
+                class="btn btn-outline"
+                style="font-size: 10px; padding: 3px 8px"
+                (click)="$event.stopPropagation(); switchRecon('myzaka')"
+              >
+                Drill in →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Match rate comparison + today's runs -->
+        <div class="two-col">
+          <div class="card">
+            <div class="card-head"><span class="card-title">Match Rate — Last 7 Days</span></div>
+            <div style="display: flex; flex-direction: column; gap: 6px">
+              <div style="display: flex; align-items: center; gap: 8px; font-size: 11px">
+                <span style="width: 60px; color: var(--orange-600); font-family: var(--font-brand)"
+                  >22 Mar</span
+                >
+                <div style="flex: 1; height: 6px; background: var(--sand-100); border-radius: 3px">
+                  <div
+                    style="width: 99.6%; height: 100%; background: var(--teal); border-radius: 3px"
+                  ></div>
+                </div>
+                <span style="width: 40px; text-align: right; color: var(--teal); font-weight: 600"
+                  >99.6%</span
+                >
+              </div>
+              <div style="display: flex; align-items: center; gap: 8px; font-size: 11px">
+                <span style="width: 60px; color: var(--orange-600); font-family: var(--font-brand)"
+                  >23 Mar</span
+                >
+                <div style="flex: 1; height: 6px; background: var(--sand-100); border-radius: 3px">
+                  <div
+                    style="width: 99.3%; height: 100%; background: var(--teal); border-radius: 3px"
+                  ></div>
+                </div>
+                <span style="width: 40px; text-align: right; color: var(--teal); font-weight: 600"
+                  >99.3%</span
+                >
+              </div>
+              <div style="display: flex; align-items: center; gap: 8px; font-size: 11px">
+                <span style="width: 60px; color: var(--orange-600); font-family: var(--font-brand)"
+                  >24 Mar</span
+                >
+                <div style="flex: 1; height: 6px; background: var(--sand-100); border-radius: 3px">
+                  <div
+                    style="width: 98.7%; height: 100%; background: var(--amber); border-radius: 3px"
+                  ></div>
+                </div>
+                <span style="width: 40px; text-align: right; color: var(--amber); font-weight: 600"
+                  >98.7%</span
+                >
+              </div>
+              <div style="display: flex; align-items: center; gap: 8px; font-size: 11px">
+                <span style="width: 60px; color: var(--orange-600); font-family: var(--font-brand)"
+                  >25 Mar</span
+                >
+                <div style="flex: 1; height: 6px; background: var(--sand-100); border-radius: 3px">
+                  <div
+                    style="width: 99.4%; height: 100%; background: var(--teal); border-radius: 3px"
+                  ></div>
+                </div>
+                <span style="width: 40px; text-align: right; color: var(--teal); font-weight: 600"
+                  >99.4%</span
+                >
+              </div>
+              <div style="display: flex; align-items: center; gap: 8px; font-size: 11px">
+                <span style="width: 60px; color: var(--orange-600); font-family: var(--font-brand)"
+                  >26 Mar</span
+                >
+                <div style="flex: 1; height: 6px; background: var(--sand-100); border-radius: 3px">
+                  <div
+                    style="width: 99.2%; height: 100%; background: var(--teal); border-radius: 3px"
+                  ></div>
+                </div>
+                <span style="width: 40px; text-align: right; color: var(--teal); font-weight: 600"
+                  >99.2%</span
+                >
+              </div>
+              <div style="display: flex; align-items: center; gap: 8px; font-size: 11px">
+                <span style="width: 60px; color: var(--orange-600); font-family: var(--font-brand)"
+                  >27 Mar</span
+                >
+                <div style="flex: 1; height: 6px; background: var(--sand-100); border-radius: 3px">
+                  <div
+                    style="width: 99.5%; height: 100%; background: var(--teal); border-radius: 3px"
+                  ></div>
+                </div>
+                <span style="width: 40px; text-align: right; color: var(--teal); font-weight: 600"
+                  >99.5%</span
+                >
+              </div>
+              <div
+                style="
+                  display: flex;
+                  align-items: center;
+                  gap: 8px;
+                  font-size: 11px;
+                  font-weight: 600;
+                "
+              >
+                <span style="width: 60px; color: var(--orange-900); font-family: var(--font-brand)"
+                  >Today</span
+                >
+                <div style="flex: 1; height: 6px; background: var(--sand-100); border-radius: 3px">
+                  <div
+                    style="width: 99.1%; height: 100%; background: var(--teal); border-radius: 3px"
+                  ></div>
+                </div>
+                <span style="width: 40px; text-align: right; color: var(--teal)">99.1%</span>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Today's Recon Runs</span
+              ><button class="card-action" (click)="switchRecon('mm-log')">Full log →</button>
+            </div>
+            <div class="run-timeline">
+              <div class="run-item">
+                <div class="run-dot ok"></div>
+                <div class="run-info">
+                  <div class="run-name">Orange Money batch #13 — 13:45</div>
+                  <div class="run-meta">
+                    14,281 records · 6 exceptions · BWP 10,840 suspense · 99.2%
+                  </div>
+                </div>
+                <div class="run-right" style="color: var(--teal); font-size: 10px">Complete</div>
+              </div>
+              <div class="run-item">
+                <div class="run-dot ok"></div>
+                <div class="run-info">
+                  <div class="run-name">MyZaka batch #12 — 12:30</div>
+                  <div class="run-meta">
+                    9,421 records · 4 exceptions · BWP 7,580 suspense · 99.0%
+                  </div>
+                </div>
+                <div class="run-right" style="color: var(--teal); font-size: 10px">Complete</div>
+              </div>
+              <div class="run-item">
+                <div class="run-dot ok"></div>
+                <div class="run-info">
+                  <div class="run-name">Orange Money batch #12 — 11:00</div>
+                  <div class="run-meta">
+                    Auto-recon pass · 0 new exceptions · 2 prior exceptions cleared
+                  </div>
+                </div>
+                <div class="run-right" style="color: var(--teal); font-size: 10px">Complete</div>
+              </div>
+              <div class="run-item">
+                <div class="run-dot ok"></div>
+                <div class="run-info">
+                  <div class="run-name">MyZaka batch #11 — 09:30</div>
+                  <div class="run-meta">7,840 records · 1 exception · 99.9%</div>
+                </div>
+                <div class="run-right" style="color: var(--teal); font-size: 10px">Complete</div>
+              </div>
+              <div class="run-item">
+                <div class="run-dot" style="background: var(--blue)"></div>
+                <div class="run-info">
+                  <div class="run-name">Orange Money batch #14 — expected 16:00</div>
+                  <div class="run-meta">Scheduled · Cutoff at settlement time</div>
+                </div>
+                <div class="run-right" style="color: var(--blue); font-size: 10px">Pending</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ORANGE MONEY DETAILED RECON -->
+      <div class="rsub" id="rsub-orange">
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+          "
+        >
+          <div>
+            <div
+              style="
+                font-family: var(--font-brand);
+                font-size: 14px;
+                font-weight: 600;
+                color: var(--orange-900);
+                margin-bottom: 2px;
+              "
+            >
+              Orange Money Reconciliation — 28 March 2026
+            </div>
+            <div style="font-size: 11px; color: var(--orange-600)">
+              File: BTLF_OM_20260328_13.csv · 14,281 records · BWP 16,042,200 · Received 13:45 ·
+              Auto-matched
+            </div>
+          </div>
+          <div style="display: flex; gap: 8px">
+            <button
+              class="btn btn-outline"
+              (click)="showToast('Orange Money recon file re-uploaded', 'success')"
+            >
+              Re-upload File
+            </button>
+            <button
+              class="btn btn-primary"
+              (click)="showToast('Orange Money recon re-run triggered', 'success')"
+            >
+              Re-run Match
+            </button>
+          </div>
+        </div>
+
+        <div class="rmetric-strip">
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Match Rate</div>
+            <div class="rmetric-val" style="color: var(--teal)">99.2%</div>
+            <div class="rmetric-sub">14,275 / 14,281</div>
+          </div>
+          <div class="rmetric c-orange">
+            <div class="rmetric-lbl">Total File Value</div>
+            <div class="rmetric-val" style="color: var(--orange-400)">BWP 16.04M</div>
+            <div class="rmetric-sub">Operator-reported</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Ledger Value</div>
+            <div class="rmetric-val" style="color: var(--teal)">BWP 16.04M</div>
+            <div class="rmetric-sub">System posted</div>
+          </div>
+          <div class="rmetric c-red">
+            <div class="rmetric-lbl">Exceptions</div>
+            <div class="rmetric-val" style="color: var(--red)">6</div>
+            <div class="rmetric-sub neg">4 ref · 2 amount</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">Suspense</div>
+            <div class="rmetric-val" style="color: var(--amber)">BWP 10,840</div>
+            <div class="rmetric-sub warn">Awaiting clearance</div>
+          </div>
+        </div>
+
+        <!-- File comparison summary -->
+        <div class="two-col" style="margin-bottom: 16px">
+          <div class="card">
+            <div class="card-head"><span class="card-title">File vs Ledger Summary</span></div>
+            <div class="progress-row">
+              <div class="progress-label">
+                <span>Perfectly matched (ref + amount + timing)</span
+                ><span style="color: var(--teal); font-weight: 600">14,269</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill teal" style="width: 99.5%"></div>
+              </div>
+            </div>
+            <div class="progress-row">
+              <div class="progress-label">
+                <span>Matched — ref variation only (auto-cleared)</span
+                ><span style="color: var(--blue); font-weight: 600">6</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill blue" style="width: 0.5%"></div>
+              </div>
+            </div>
+            <div class="progress-row">
+              <div class="progress-label">
+                <span>Reference mismatch (manual review)</span
+                ><span style="color: var(--amber); font-weight: 600">4</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width: 0.3%; background: var(--amber)"></div>
+              </div>
+            </div>
+            <div class="progress-row" style="margin-bottom: 0">
+              <div class="progress-label">
+                <span>Amount mismatch (posted to suspense)</span
+                ><span style="color: var(--red); font-weight: 600">2</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width: 0.1%; background: var(--red)"></div>
+              </div>
+            </div>
+            <div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--sand-200)">
+              <div class="mini-row">
+                <span class="mini-k">File total (Orange Money reported)</span
+                ><span class="mini-v">BWP 16,042,200.00</span>
+              </div>
+              <div class="mini-row">
+                <span class="mini-k">Ledger total (system posted)</span
+                ><span class="mini-v">BWP 16,042,200.00</span>
+              </div>
+              <div class="mini-row">
+                <span class="mini-k">Variance</span
+                ><span class="mini-v" style="color: var(--teal)">BWP 0.00 ✓</span>
+              </div>
+              <div class="mini-row">
+                <span class="mini-k">Suspense (pending resolution)</span
+                ><span class="mini-v" style="color: var(--amber)">BWP 10,840.00</span>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><span class="card-title">Exception Breakdown by Type</span></div>
+            <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px">
+              <div
+                style="
+                  padding: 10px;
+                  background: var(--amber-bg);
+                  border-radius: 8px;
+                  border: 1px solid rgba(133, 79, 11, 0.15);
+                "
+              >
+                <div
+                  style="font-size: 11px; font-weight: 600; color: var(--amber); margin-bottom: 6px"
+                >
+                  Reference Mismatches (4)
+                </div>
+                <div class="mini-row">
+                  <span class="mini-k">Cause</span
+                  ><span class="mini-v">OM ref format changed — leading zeros stripped</span>
+                </div>
+                <div class="mini-row">
+                  <span class="mini-k">Resolution</span
+                  ><span class="mini-v">Auto-match by amount + merchant + date</span>
+                </div>
+                <div class="mini-row">
+                  <span class="mini-k">Action</span
+                  ><span class="mini-v" style="color: var(--amber)"
+                    >Manual confirmation required</span
+                  >
+                </div>
+              </div>
+              <div
+                style="
+                  padding: 10px;
+                  background: var(--red-bg);
+                  border-radius: 8px;
+                  border: 1px solid rgba(226, 75, 74, 0.15);
+                "
+              >
+                <div
+                  style="font-size: 11px; font-weight: 600; color: var(--red); margin-bottom: 6px"
+                >
+                  Amount Mismatches (2) — BWP 10,840 in suspense
+                </div>
+                <div class="mini-row">
+                  <span class="mini-k">EXC-OM-2026-0328-001</span
+                  ><span class="mini-v" style="color: var(--red)"
+                    >OM: BWP 8,200 / Ledger: BWP 8,400 (–BWP 200)</span
+                  >
+                </div>
+                <div class="mini-row">
+                  <span class="mini-k">EXC-OM-2026-0328-002</span
+                  ><span class="mini-v" style="color: var(--red)"
+                    >OM: BWP 10,640 / Ledger: BWP 10,640 + BWP 10,640 (dup)</span
+                  >
+                </div>
+                <div class="mini-row">
+                  <span class="mini-k">Next action</span
+                  ><span class="mini-v" style="color: var(--amber)"
+                    >Query raised with Orange Money ops team</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Exception table -->
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Open Exceptions — Orange Money (6)</span
+            ><button class="card-action" (click)="switchRecon('mm-exceptions')">
+              All MM exceptions →
+            </button>
+          </div>
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Exception ID</th>
+                <th>OM Reference</th>
+                <th>Ledger Ref</th>
+                <th>Merchant</th>
+                <th>OM Amount</th>
+                <th>Ledger Amount</th>
+                <th>Type</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr
+                (click)="showToast('EXC-OM-001 detail opened', 'warning')"
+                style="background: rgba(252, 235, 235, 0.15)"
+              >
+                <td style="font-size: 11px; font-family: var(--font-brand)">EXC-OM-0328-001</td>
+                <td style="font-size: 11px">OM/2026/0328/08414</td>
+                <td style="font-size: 11px; color: var(--amber)">BL-T-08414A</td>
+                <td style="font-size: 12px">Kabo Mosimanegape</td>
+                <td style="font-size: 12px">BWP 8,200.00</td>
+                <td style="font-size: 12px; color: var(--red)">BWP 8,400.00</td>
+                <td>
+                  <span class="exc-type-tag et-missing" style="font-size: 9px">Amt Mismatch</span>
+                </td>
+                <td>
+                  <span class="pill pill-pending" style="font-size: 9px"
+                    ><span class="pill-dot"></span>In Suspense</span
+                  >
+                </td>
+                <td>
+                  <button
+                    class="btn btn-outline"
+                    style="font-size: 10px; padding: 3px 8px"
+                    (click)="
+                      $event.stopPropagation(); showToast('Query raised with OM ops', 'success')
+                    "
+                  >
+                    Query OM
+                  </button>
+                </td>
+              </tr>
+              <tr
+                (click)="showToast('EXC-OM-002 detail opened', 'warning')"
+                style="background: rgba(252, 235, 235, 0.15)"
+              >
+                <td style="font-size: 11px; font-family: var(--font-brand)">EXC-OM-0328-002</td>
+                <td style="font-size: 11px">OM/2026/0328/09122</td>
+                <td style="font-size: 11px; color: var(--red)">DUPLICATE</td>
+                <td style="font-size: 12px">Tshepho Nkwe Funeral</td>
+                <td style="font-size: 12px">BWP 10,640.00</td>
+                <td style="font-size: 12px; color: var(--red)">BWP 21,280.00 (dup)</td>
+                <td><span class="exc-type-tag et-dup" style="font-size: 9px">Duplicate</span></td>
+                <td>
+                  <span class="pill pill-pending" style="font-size: 9px"
+                    ><span class="pill-dot"></span>In Suspense</span
+                  >
+                </td>
+                <td>
+                  <button
+                    class="btn btn-danger"
+                    style="font-size: 10px; padding: 3px 8px"
+                    (click)="
+                      $event.stopPropagation(); showToast('Duplicate reversal initiated', 'error')
+                    "
+                  >
+                    Reverse Dup
+                  </button>
+                </td>
+              </tr>
+              <tr (click)="showToast('EXC-OM-003 detail opened', 'warning')">
+                <td style="font-size: 11px; font-family: var(--font-brand)">EXC-OM-0328-003</td>
+                <td style="font-size: 11px">OM/2026/0328/11740</td>
+                <td style="font-size: 11px; color: var(--amber)">BL-T-11740 (ref fmt)</td>
+                <td style="font-size: 12px">Letlhogonolo Baaitse</td>
+                <td style="font-size: 12px">BWP 4,500.00</td>
+                <td style="font-size: 12px; color: var(--teal)">BWP 4,500.00</td>
+                <td>
+                  <span class="exc-type-tag et-timing" style="font-size: 9px">Ref Mismatch</span>
+                </td>
+                <td>
+                  <span
+                    class="pill"
+                    style="background: var(--blue-bg); color: var(--blue-dark); font-size: 9px"
+                    >Auto-match ready</span
+                  >
+                </td>
+                <td>
+                  <button
+                    class="btn btn-primary"
+                    style="font-size: 10px; padding: 3px 8px"
+                    (click)="
+                      $event.stopPropagation();
+                      showToast('Auto-match confirmed for EXC-003', 'success')
+                    "
+                  >
+                    Confirm
+                  </button>
+                </td>
+              </tr>
+              <tr (click)="showToast('EXC-OM-004 detail opened', 'warning')">
+                <td style="font-size: 11px; font-family: var(--font-brand)">EXC-OM-0328-004</td>
+                <td style="font-size: 11px">OM/2026/0328/13201</td>
+                <td style="font-size: 11px; color: var(--amber)">BL-T-13201A</td>
+                <td style="font-size: 12px">Segametsi Retail Hub</td>
+                <td style="font-size: 12px">BWP 2,800.00</td>
+                <td style="font-size: 12px; color: var(--teal)">BWP 2,800.00</td>
+                <td>
+                  <span class="exc-type-tag et-timing" style="font-size: 9px">Ref Mismatch</span>
+                </td>
+                <td>
+                  <span
+                    class="pill"
+                    style="background: var(--blue-bg); color: var(--blue-dark); font-size: 9px"
+                    >Auto-match ready</span
+                  >
+                </td>
+                <td>
+                  <button
+                    class="btn btn-primary"
+                    style="font-size: 10px; padding: 3px 8px"
+                    (click)="$event.stopPropagation(); showToast('Confirmed EXC-004', 'success')"
+                  >
+                    Confirm
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- MYZAKA DETAILED RECON -->
+      <div class="rsub" id="rsub-myzaka">
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+          "
+        >
+          <div>
+            <div
+              style="
+                font-family: var(--font-brand);
+                font-size: 14px;
+                font-weight: 600;
+                color: var(--orange-900);
+                margin-bottom: 2px;
+              "
+            >
+              MyZaka Reconciliation — 28 March 2026
+            </div>
+            <div style="font-size: 11px; color: var(--orange-600)">
+              File: BTLF_MZ_20260328_12.csv · 9,421 records · BWP 10,502,840 · Received 12:30 · 3
+              batch delays flagged
+            </div>
+          </div>
+          <div style="display: flex; gap: 8px">
+            <button
+              class="btn btn-outline"
+              (click)="showToast('MyZaka recon file re-uploaded', 'success')"
+            >
+              Re-upload File
+            </button>
+            <button
+              class="btn btn-primary"
+              (click)="showToast('MyZaka recon re-run triggered', 'success')"
+            >
+              Re-run Match
+            </button>
+          </div>
+        </div>
+
+        <div class="rmetric-strip">
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Match Rate</div>
+            <div class="rmetric-val" style="color: var(--teal)">99.0%</div>
+            <div class="rmetric-sub">9,417 / 9,421</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">File Value</div>
+            <div class="rmetric-val" style="color: var(--teal)">BWP 10.50M</div>
+            <div class="rmetric-sub">FNB MyZaka reported</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Ledger Value</div>
+            <div class="rmetric-val" style="color: var(--teal)">BWP 10.50M</div>
+            <div class="rmetric-sub">System posted</div>
+          </div>
+          <div class="rmetric c-red">
+            <div class="rmetric-lbl">Exceptions</div>
+            <div class="rmetric-val" style="color: var(--red)">4</div>
+            <div class="rmetric-sub neg">3 ref · 1 amount</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">Batch Delays</div>
+            <div class="rmetric-val" style="color: var(--amber)">3</div>
+            <div class="rmetric-sub warn">T+2 vs expected T+1</div>
+          </div>
+        </div>
+
+        <!-- Batch delay alert -->
+        <div
+          class="case-banner cb-medium"
+          style="margin-bottom: 16px"
+          (click)="showToast('MyZaka batch delay detail opened', 'warning')"
+        >
+          <div class="cb-icon cbi-med">!</div>
+          <div class="cb-body">
+            <div class="cb-title" style="color: var(--amber)">
+              MyZaka Batch Delay — 3 transactions T+2 (expected T+1)
+            </div>
+            <div class="cb-detail" style="color: var(--amber)">
+              Transactions MZ-2026-0327-4412, MZ-2026-0327-4413, MZ-2026-0327-4414 posted one day
+              late. FNB MyZaka system maintenance window cited. BWP 7,580 affected. No financial
+              impact but creates timing exception.
+            </div>
+          </div>
+          <button
+            class="btn btn-outline"
+            style="font-size: 10px; padding: 4px 10px; flex-shrink: 0"
+            (click)="
+              $event.stopPropagation();
+              showToast('Timing exception acknowledged — FNB notified', 'success')
+            "
+          >
+            Acknowledge
+          </button>
+        </div>
+
+        <div class="two-col" style="margin-bottom: 16px">
+          <div class="card">
+            <div class="card-head"><span class="card-title">File vs Ledger Summary</span></div>
+            <div class="mini-row">
+              <span class="mini-k">File total (MyZaka / FNB reported)</span
+              ><span class="mini-v">BWP 10,502,840.00</span>
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">Ledger total (BotswanaLife posted)</span
+              ><span class="mini-v">BWP 10,502,840.00</span>
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">Variance</span
+              ><span class="mini-v" style="color: var(--teal)">BWP 0.00 ✓</span>
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">Matched records</span
+              ><span class="mini-v" style="color: var(--teal)">9,417 of 9,421 (99.0%)</span>
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">Reference mismatches</span
+              ><span class="mini-v" style="color: var(--amber)">3 (auto-match candidates)</span>
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">Amount mismatch</span
+              ><span class="mini-v" style="color: var(--red)">1 — BWP 7,580 in suspense</span>
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">Timing delays</span
+              ><span class="mini-v" style="color: var(--amber)"
+                >3 (T+2 settlement, no BWP impact)</span
+              >
+            </div>
+            <div
+              class="mini-row"
+              style="margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--sand-200)"
+            >
+              <span class="mini-k">Oldest unresolved exception</span
+              ><span class="mini-v" style="color: var(--amber)">MZ-0328-001 — 2 hours</span>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Open Exceptions (4)</span
+              ><button class="card-action" (click)="switchRecon('mm-exceptions')">
+                All MM exceptions →
+              </button>
+            </div>
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Merchant</th>
+                  <th>File Amt</th>
+                  <th>Ledger Amt</th>
+                  <th>Type</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr
+                  (click)="showToast('MZ exception 001 detail opened', 'warning')"
+                  style="background: rgba(252, 235, 235, 0.15)"
+                >
+                  <td style="font-size: 11px; font-family: var(--font-brand)">MZ-0328-001</td>
+                  <td style="font-size: 11px">Bonolo Kgari Insurance</td>
+                  <td style="font-size: 11px">BWP 7,580</td>
+                  <td style="font-size: 11px; color: var(--red)">BWP 8,100</td>
+                  <td><span class="exc-type-tag et-missing" style="font-size: 9px">Amt</span></td>
+                  <td>
+                    <button
+                      class="btn btn-outline"
+                      style="font-size: 10px; padding: 3px 8px"
+                      (click)="
+                        $event.stopPropagation(); showToast('Query sent to MyZaka', 'success')
+                      "
+                    >
+                      Query
+                    </button>
+                  </td>
+                </tr>
+                <tr (click)="showToast('MZ exception 002 detail opened', 'warning')">
+                  <td style="font-size: 11px; font-family: var(--font-brand)">MZ-0328-002</td>
+                  <td style="font-size: 11px">Mpho Tlhagale Funeral</td>
+                  <td style="font-size: 11px">BWP 3,200</td>
+                  <td style="font-size: 11px; color: var(--teal)">BWP 3,200</td>
+                  <td><span class="exc-type-tag et-timing" style="font-size: 9px">Ref</span></td>
+                  <td>
+                    <button
+                      class="btn btn-primary"
+                      style="font-size: 10px; padding: 3px 8px"
+                      (click)="
+                        $event.stopPropagation();
+                        showToast('MZ-002 auto-match confirmed', 'success')
+                      "
+                    >
+                      Confirm
+                    </button>
+                  </td>
+                </tr>
+                <tr (click)="showToast('MZ exception 003 detail opened', 'warning')">
+                  <td style="font-size: 11px; font-family: var(--font-brand)">MZ-0328-003</td>
+                  <td style="font-size: 11px">Thato Sebego Agency</td>
+                  <td style="font-size: 11px">BWP 1,900</td>
+                  <td style="font-size: 11px; color: var(--teal)">BWP 1,900</td>
+                  <td><span class="exc-type-tag et-timing" style="font-size: 9px">Ref</span></td>
+                  <td>
+                    <button
+                      class="btn btn-primary"
+                      style="font-size: 10px; padding: 3px 8px"
+                      (click)="
+                        $event.stopPropagation();
+                        showToast('MZ-003 auto-match confirmed', 'success')
+                      "
+                    >
+                      Confirm
+                    </button>
+                  </td>
+                </tr>
+                <tr (click)="showToast('MZ exception 004 detail opened', 'warning')">
+                  <td style="font-size: 11px; font-family: var(--font-brand)">MZ-0328-004</td>
+                  <td style="font-size: 11px">Neo Moyo Collections</td>
+                  <td style="font-size: 11px">BWP 2,100</td>
+                  <td style="font-size: 11px; color: var(--teal)">BWP 2,100</td>
+                  <td><span class="exc-type-tag et-timing" style="font-size: 9px">Ref</span></td>
+                  <td>
+                    <button
+                      class="btn btn-primary"
+                      style="font-size: 10px; padding: 3px 8px"
+                      (click)="
+                        $event.stopPropagation();
+                        showToast('MZ-004 auto-match confirmed', 'success')
+                      "
+                    >
+                      Confirm
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- MM EXCEPTIONS MANAGEMENT -->
+      <div class="rsub" id="rsub-mm-exceptions">
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+          "
+        >
+          <div>
+            <div
+              style="
+                font-family: var(--font-brand);
+                font-size: 14px;
+                font-weight: 600;
+                color: var(--orange-900);
+                margin-bottom: 2px;
+              "
+            >
+              Mobile Money Exceptions — 28 March 2026
+            </div>
+            <div style="font-size: 11px; color: var(--orange-600)">
+              All open and recent exceptions across Orange Money and MyZaka — manage, query,
+              escalate
+            </div>
+          </div>
+          <div style="display: flex; gap: 8px">
+            <button
+              class="btn btn-outline"
+              (click)="showToast('Exception register exported to XLSX', 'success')"
+            >
+              Export Register
+            </button>
+            <button
+              class="btn btn-primary"
+              (click)="showToast('Bulk auto-match initiated for ref mismatches', 'success')"
+            >
+              Bulk Auto-Match
+            </button>
+          </div>
+        </div>
+
+        <div class="rmetric-strip">
+          <div class="rmetric c-red">
+            <div class="rmetric-lbl">Open Exceptions</div>
+            <div class="rmetric-val" style="color: var(--red)">10</div>
+            <div class="rmetric-sub neg">6 OM · 4 MZ</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">Amount Mismatches</div>
+            <div class="rmetric-val" style="color: var(--amber)">3</div>
+            <div class="rmetric-sub warn">BWP 18,420 in suspense</div>
+          </div>
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">Ref Mismatches (Auto-match)</div>
+            <div class="rmetric-val" style="color: var(--blue)">7</div>
+            <div class="rmetric-sub">Confirmation needed</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Resolved Today</div>
+            <div class="rmetric-val" style="color: var(--teal)">14</div>
+            <div class="rmetric-sub">Avg 38 min to close</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">Oldest Open</div>
+            <div class="rmetric-val" style="font-size: 13px; color: var(--amber)">2.1 hrs</div>
+            <div class="rmetric-sub warn">EXC-OM-0328-001</div>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap">
+          <span class="tag active" (click)="filterTag($any($event.currentTarget))">All (10)</span>
+          <span class="tag" (click)="filterTag($any($event.currentTarget))"
+            >Amount mismatch (3)</span
+          >
+          <span class="tag" (click)="filterTag($any($event.currentTarget))">Ref mismatch (7)</span>
+          <span class="tag" (click)="filterTag($any($event.currentTarget))">Orange Money (6)</span>
+          <span class="tag" (click)="filterTag($any($event.currentTarget))">MyZaka (4)</span>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><span class="card-title">All Open Exceptions</span></div>
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Exception ID</th>
+                <th>Channel</th>
+                <th>Operator Ref</th>
+                <th>Merchant</th>
+                <th>Operator Amt</th>
+                <th>Ledger Amt</th>
+                <th>Variance</th>
+                <th>Type</th>
+                <th>Age</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr
+                (click)="showToast('EXC-OM-001 detail opened', 'warning')"
+                style="background: rgba(252, 235, 235, 0.15)"
+              >
+                <td style="font-size: 10px; font-family: var(--font-brand)">EXC-OM-0328-001</td>
+                <td>
+                  <span
+                    class="rate-badge rb-base"
+                    style="background: var(--orange-50); color: var(--orange-500); font-size: 9px"
+                    >OM</span
+                  >
+                </td>
+                <td style="font-size: 10px">OM/2026/0328/08414</td>
+                <td style="font-size: 11px">Kabo Mosimanegape</td>
+                <td style="font-size: 11px">BWP 8,200</td>
+                <td style="font-size: 11px; color: var(--red)">BWP 8,400</td>
+                <td style="font-size: 11px; color: var(--red)">–BWP 200</td>
+                <td><span class="exc-type-tag et-missing" style="font-size: 9px">Amt</span></td>
+                <td style="font-size: 10px; color: var(--amber)">2.1h</td>
+                <td>
+                  <span class="pill pill-pending" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Suspense</span
+                  >
+                </td>
+                <td>
+                  <button
+                    class="btn btn-outline"
+                    style="font-size: 10px; padding: 3px 7px"
+                    (click)="
+                      $event.stopPropagation();
+                      showToast('Query sent to Orange Money ops', 'success')
+                    "
+                  >
+                    Query OM
+                  </button>
+                </td>
+              </tr>
+              <tr
+                (click)="showToast('EXC-OM-002 detail opened', 'warning')"
+                style="background: rgba(252, 235, 235, 0.15)"
+              >
+                <td style="font-size: 10px; font-family: var(--font-brand)">EXC-OM-0328-002</td>
+                <td>
+                  <span
+                    class="rate-badge rb-base"
+                    style="background: var(--orange-50); color: var(--orange-500); font-size: 9px"
+                    >OM</span
+                  >
+                </td>
+                <td style="font-size: 10px">OM/2026/0328/09122</td>
+                <td style="font-size: 11px">Tshepho Nkwe Funeral</td>
+                <td style="font-size: 11px">BWP 10,640</td>
+                <td style="font-size: 11px; color: var(--red)">BWP 21,280</td>
+                <td style="font-size: 11px; color: var(--red)">+BWP 10,640 (dup)</td>
+                <td><span class="exc-type-tag et-dup" style="font-size: 9px">Dup</span></td>
+                <td style="font-size: 10px; color: var(--amber)">1.8h</td>
+                <td>
+                  <span class="pill pill-pending" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Suspense</span
+                  >
+                </td>
+                <td>
+                  <button
+                    class="btn btn-danger"
+                    style="font-size: 10px; padding: 3px 7px"
+                    (click)="
+                      $event.stopPropagation(); showToast('Duplicate reversal initiated', 'error')
+                    "
+                  >
+                    Reverse
+                  </button>
+                </td>
+              </tr>
+              <tr
+                (click)="showToast('MZ-001 detail opened', 'warning')"
+                style="background: rgba(252, 235, 235, 0.15)"
+              >
+                <td style="font-size: 10px; font-family: var(--font-brand)">EXC-MZ-0328-001</td>
+                <td>
+                  <span
+                    class="rate-badge rb-bonus"
+                    style="background: var(--teal-bg); color: var(--teal-dark); font-size: 9px"
+                    >MZ</span
+                  >
+                </td>
+                <td style="font-size: 10px">MZ/2026/0328/04892</td>
+                <td style="font-size: 11px">Bonolo Kgari Insurance</td>
+                <td style="font-size: 11px">BWP 7,580</td>
+                <td style="font-size: 11px; color: var(--red)">BWP 8,100</td>
+                <td style="font-size: 11px; color: var(--red)">–BWP 520</td>
+                <td><span class="exc-type-tag et-missing" style="font-size: 9px">Amt</span></td>
+                <td style="font-size: 10px; color: var(--amber)">1.4h</td>
+                <td>
+                  <span class="pill pill-pending" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Suspense</span
+                  >
+                </td>
+                <td>
+                  <button
+                    class="btn btn-outline"
+                    style="font-size: 10px; padding: 3px 7px"
+                    (click)="
+                      $event.stopPropagation(); showToast('Query sent to MyZaka ops', 'success')
+                    "
+                  >
+                    Query MZ
+                  </button>
+                </td>
+              </tr>
+              <tr (click)="showToast('OM-003 detail opened', 'warning')">
+                <td style="font-size: 10px; font-family: var(--font-brand)">EXC-OM-0328-003</td>
+                <td>
+                  <span
+                    class="rate-badge rb-base"
+                    style="background: var(--orange-50); color: var(--orange-500); font-size: 9px"
+                    >OM</span
+                  >
+                </td>
+                <td style="font-size: 10px">OM/2026/0328/11740</td>
+                <td style="font-size: 11px">Letlhogonolo Baaitse</td>
+                <td style="font-size: 11px">BWP 4,500</td>
+                <td style="font-size: 11px; color: var(--teal)">BWP 4,500</td>
+                <td style="font-size: 11px; color: var(--teal)">BWP 0</td>
+                <td><span class="exc-type-tag et-timing" style="font-size: 9px">Ref</span></td>
+                <td style="font-size: 10px; color: var(--teal)">0.8h</td>
+                <td>
+                  <span
+                    class="pill"
+                    style="background: var(--blue-bg); color: var(--blue-dark); font-size: 9px"
+                    >Auto-ready</span
+                  >
+                </td>
+                <td>
+                  <button
+                    class="btn btn-primary"
+                    style="font-size: 10px; padding: 3px 7px"
+                    (click)="$event.stopPropagation(); showToast('OM-003 confirmed', 'success')"
+                  >
+                    Confirm
+                  </button>
+                </td>
+              </tr>
+              <tr (click)="showToast('MZ-002 detail opened', 'warning')">
+                <td style="font-size: 10px; font-family: var(--font-brand)">EXC-MZ-0328-002</td>
+                <td>
+                  <span
+                    class="rate-badge rb-bonus"
+                    style="background: var(--teal-bg); color: var(--teal-dark); font-size: 9px"
+                    >MZ</span
+                  >
+                </td>
+                <td style="font-size: 10px">MZ/2026/0328/06201</td>
+                <td style="font-size: 11px">Mpho Tlhagale Funeral</td>
+                <td style="font-size: 11px">BWP 3,200</td>
+                <td style="font-size: 11px; color: var(--teal)">BWP 3,200</td>
+                <td style="font-size: 11px; color: var(--teal)">BWP 0</td>
+                <td><span class="exc-type-tag et-timing" style="font-size: 9px">Ref</span></td>
+                <td style="font-size: 10px; color: var(--teal)">0.6h</td>
+                <td>
+                  <span
+                    class="pill"
+                    style="background: var(--blue-bg); color: var(--blue-dark); font-size: 9px"
+                    >Auto-ready</span
+                  >
+                </td>
+                <td>
+                  <button
+                    class="btn btn-primary"
+                    style="font-size: 10px; padding: 3px 7px"
+                    (click)="$event.stopPropagation(); showToast('MZ-002 confirmed', 'success')"
+                  >
+                    Confirm
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- MM REVERSALS -->
+      <div class="rsub" id="rsub-mm-reversals">
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+          "
+        >
+          <div>
+            <div
+              style="
+                font-family: var(--font-brand);
+                font-size: 14px;
+                font-weight: 600;
+                color: var(--orange-900);
+                margin-bottom: 2px;
+              "
+            >
+              Mobile Money Reversals — March 2026
+            </div>
+            <div style="font-size: 11px; color: var(--orange-600)">
+              All reversal requests, operator-initiated refunds and duplicate clearances across
+              Orange Money and MyZaka
+            </div>
+          </div>
+          <button
+            class="btn btn-primary"
+            (click)="showToast('New reversal request form opened', 'success')"
+          >
+            + Request Reversal
+          </button>
+        </div>
+
+        <div class="rmetric-strip">
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Reversals Processed (MTD)</div>
+            <div class="rmetric-val" style="color: var(--teal)">23</div>
+            <div class="rmetric-sub">BWP 94,840 returned</div>
+          </div>
+          <div class="rmetric c-red">
+            <div class="rmetric-lbl">Pending Reversals</div>
+            <div class="rmetric-val" style="color: var(--red)">2</div>
+            <div class="rmetric-sub neg">Awaiting OM approval</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">Avg Processing Time</div>
+            <div class="rmetric-val" style="color: var(--amber)">4.2 hrs</div>
+            <div class="rmetric-sub warn">Target: 2 hrs</div>
+          </div>
+          <div class="rmetric c-orange">
+            <div class="rmetric-lbl">Duplicate Clearances</div>
+            <div class="rmetric-val" style="color: var(--orange-400)">8</div>
+            <div class="rmetric-sub">BWP 32,400 recovered</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Merchant-initiated</div>
+            <div class="rmetric-val" style="color: var(--teal)">3</div>
+            <div class="rmetric-sub">Policy disputes</div>
+          </div>
+        </div>
+
+        <div class="two-col" style="margin-bottom: 16px">
+          <div class="card">
+            <div class="card-head"><span class="card-title">Pending Reversals (2)</span></div>
+            <div style="display: flex; flex-direction: column; gap: 8px">
+              <div
+                class="app-card"
+                style="border-left: 3px solid var(--red)"
+                (click)="showToast('REV-OM-0328-001 detail opened', 'warning')"
+              >
+                <div class="app-card-header">
+                  <div
+                    class="m-av"
+                    style="
+                      background: var(--orange-50);
+                      color: var(--orange-500);
+                      width: 32px;
+                      height: 32px;
+                      font-size: 10px;
+                    "
+                  >
+                    OM
+                  </div>
+                  <div style="flex: 1">
+                    <div class="m-name">REV-OM-0328-001 — Duplicate payment</div>
+                    <div class="m-type">Tshepho Nkwe Funeral · BWP 10,640 · EXC-OM-0328-002</div>
+                  </div>
+                  <span class="sla-badge sla-warn">1.8h</span>
+                </div>
+                <div class="app-card-meta">
+                  <div class="acm-item">
+                    <div class="acm-lbl">Reason</div>
+                    <div class="acm-val">OM processed same ref twice</div>
+                  </div>
+                  <div class="acm-item">
+                    <div class="acm-lbl">Submitted to OM</div>
+                    <div class="acm-val" style="color: var(--amber)">Awaiting approval</div>
+                  </div>
+                </div>
+                <button
+                  class="btn btn-outline"
+                  style="font-size: 11px; margin-top: 6px"
+                  (click)="
+                    $event.stopPropagation();
+                    showToast('OM reversal escalated to account manager', 'success')
+                  "
+                >
+                  Escalate to OM →
+                </button>
+              </div>
+              <div
+                class="app-card"
+                style="border-left: 3px solid var(--amber)"
+                (click)="showToast('REV-MZ-0328-001 detail opened', 'warning')"
+              >
+                <div class="app-card-header">
+                  <div
+                    class="m-av"
+                    style="
+                      background: var(--teal-bg);
+                      color: var(--teal-dark);
+                      width: 32px;
+                      height: 32px;
+                      font-size: 10px;
+                    "
+                  >
+                    MZ
+                  </div>
+                  <div style="flex: 1">
+                    <div class="m-name">REV-MZ-0328-001 — Amount variance</div>
+                    <div class="m-type">Bonolo Kgari Insurance · BWP 520 · EXC-MZ-0328-001</div>
+                  </div>
+                  <span class="sla-badge sla-ok">1.4h</span>
+                </div>
+                <div class="app-card-meta">
+                  <div class="acm-item">
+                    <div class="acm-lbl">Reason</div>
+                    <div class="acm-val">MZ settled BWP 520 short</div>
+                  </div>
+                  <div class="acm-item">
+                    <div class="acm-lbl">Next action</div>
+                    <div class="acm-val" style="color: var(--amber)">
+                      Query sent to FNB MyZaka ops
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Recently Processed Reversals</span>
+            </div>
+            <div class="run-timeline">
+              <div class="run-item">
+                <div class="run-dot ok"></div>
+                <div class="run-info">
+                  <div class="run-name">REV-OM-0327-003 — BWP 4,200 returned</div>
+                  <div class="run-meta">
+                    Kabo Mosimanegape · Duplicate cleared · Yesterday 16:30
+                  </div>
+                </div>
+                <div class="run-right" style="font-size: 10px; color: var(--teal)">Done</div>
+              </div>
+              <div class="run-item">
+                <div class="run-dot ok"></div>
+                <div class="run-info">
+                  <div class="run-name">REV-MZ-0327-001 — BWP 7,800 returned</div>
+                  <div class="run-meta">
+                    Thato Sebego Agency · Policy cancellation · Yesterday 14:00
+                  </div>
+                </div>
+                <div class="run-right" style="font-size: 10px; color: var(--teal)">Done</div>
+              </div>
+              <div class="run-item">
+                <div class="run-dot ok"></div>
+                <div class="run-info">
+                  <div class="run-name">REV-OM-0326-002 — BWP 12,600 returned</div>
+                  <div class="run-meta">
+                    Neo Moyo Collections · Duplicate payment cleared · 26 Mar
+                  </div>
+                </div>
+                <div class="run-right" style="font-size: 10px; color: var(--teal)">Done</div>
+              </div>
+              <div class="run-item">
+                <div class="run-dot ok"></div>
+                <div class="run-info">
+                  <div class="run-name">REV-MZ-0325-004 — BWP 3,100 returned</div>
+                  <div class="run-meta">Mpho Tlhagale · Overpayment · 25 Mar</div>
+                </div>
+                <div class="run-right" style="font-size: 10px; color: var(--teal)">Done</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RECON AUDIT LOG -->
+      <div class="rsub" id="rsub-mm-log">
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+          "
+        >
+          <div>
+            <div
+              style="
+                font-family: var(--font-brand);
+                font-size: 14px;
+                font-weight: 600;
+                color: var(--orange-900);
+                margin-bottom: 2px;
+              "
+            >
+              Mobile Money Recon Audit Log
+            </div>
+            <div style="font-size: 11px; color: var(--orange-600)">
+              Immutable record of all recon runs, exception resolutions, reversals and file receipts
+              — Orange Money + MyZaka
+            </div>
+          </div>
+          <div style="display: flex; gap: 8px">
+            <button
+              class="btn btn-outline"
+              (click)="showToast('Recon audit log exported to PDF', 'success')"
+            >
+              Export Log
+            </button>
+          </div>
+        </div>
+
+        <div class="rmetric-strip" style="margin-bottom: 16px">
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Recon Runs Today</div>
+            <div class="rmetric-val" style="color: var(--teal)">8</div>
+            <div class="rmetric-sub">4 OM + 4 MZ batches</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Exceptions Resolved Today</div>
+            <div class="rmetric-val" style="color: var(--teal)">14</div>
+            <div class="rmetric-sub">Avg 38 min each</div>
+          </div>
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">Auto-matches Confirmed</div>
+            <div class="rmetric-val" style="color: var(--blue)">11</div>
+            <div class="rmetric-sub">Ref-only mismatches</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">Manual Interventions</div>
+            <div class="rmetric-val" style="color: var(--amber)">3</div>
+            <div class="rmetric-sub warn">Amount mismatches</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Reversals Processed</div>
+            <div class="rmetric-val" style="color: var(--teal)">2</div>
+            <div class="rmetric-sub">Today</div>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap">
+          <span class="tag active" (click)="filterTag($any($event.currentTarget))">All events</span>
+          <span class="tag" (click)="filterTag($any($event.currentTarget))">Recon runs</span>
+          <span class="tag" (click)="filterTag($any($event.currentTarget))">Exceptions</span>
+          <span class="tag" (click)="filterTag($any($event.currentTarget))">Reversals</span>
+          <span class="tag" (click)="filterTag($any($event.currentTarget))">File receipts</span>
+          <span class="tag" (click)="filterTag($any($event.currentTarget))">Orange Money</span>
+          <span class="tag" (click)="filterTag($any($event.currentTarget))">MyZaka</span>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><span class="card-title">Audit Log — Last 24 Hours</span></div>
+          <div style="overflow-x: auto">
+            <table class="tbl" style="min-width: 800px">
+              <thead>
+                <tr>
+                  <th>Timestamp</th>
+                  <th>Event Type</th>
+                  <th>Channel</th>
+                  <th>Reference</th>
+                  <th>Detail</th>
+                  <th>Officer</th>
+                  <th>Outcome</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr (click)="showToast('Audit entry detail opened', 'warning')">
+                  <td style="font-size: 11px; color: var(--orange-600)">28 Mar 13:45</td>
+                  <td>
+                    <span class="exc-type-tag et-timing" style="font-size: 9px">File Received</span>
+                  </td>
+                  <td>
+                    <span
+                      class="rate-badge rb-base"
+                      style="background: var(--orange-50); color: var(--orange-500); font-size: 9px"
+                      >OM</span
+                    >
+                  </td>
+                  <td style="font-size: 10px; font-family: var(--font-brand)">
+                    BTLF_OM_20260328_13
+                  </td>
+                  <td style="font-size: 11px">14,281 records · BWP 16.04M · Auto-match started</td>
+                  <td style="font-size: 11px">System</td>
+                  <td>
+                    <span class="pill pill-active" style="font-size: 9px"
+                      ><span class="pill-dot"></span>Processed</span
+                    >
+                  </td>
+                </tr>
+                <tr (click)="showToast('Audit entry detail opened', 'warning')">
+                  <td style="font-size: 11px; color: var(--orange-600)">28 Mar 13:47</td>
+                  <td>
+                    <span class="exc-type-tag et-missing" style="font-size: 9px">Exception</span>
+                  </td>
+                  <td>
+                    <span
+                      class="rate-badge rb-base"
+                      style="background: var(--orange-50); color: var(--orange-500); font-size: 9px"
+                      >OM</span
+                    >
+                  </td>
+                  <td style="font-size: 10px; font-family: var(--font-brand)">EXC-OM-0328-001</td>
+                  <td style="font-size: 11px">
+                    Amount mismatch — Kabo Mosimanegape · –BWP 200 · Posted to suspense
+                  </td>
+                  <td style="font-size: 11px">System</td>
+                  <td>
+                    <span class="pill pill-pending" style="font-size: 9px"
+                      ><span class="pill-dot"></span>Open</span
+                    >
+                  </td>
+                </tr>
+                <tr (click)="showToast('Audit entry detail opened', 'warning')">
+                  <td style="font-size: 11px; color: var(--orange-600)">28 Mar 13:47</td>
+                  <td><span class="exc-type-tag et-dup" style="font-size: 9px">Duplicate</span></td>
+                  <td>
+                    <span
+                      class="rate-badge rb-base"
+                      style="background: var(--orange-50); color: var(--orange-500); font-size: 9px"
+                      >OM</span
+                    >
+                  </td>
+                  <td style="font-size: 10px; font-family: var(--font-brand)">EXC-OM-0328-002</td>
+                  <td style="font-size: 11px">
+                    Duplicate ref OM/09122 — Tshepho Nkwe · BWP 10,640 in suspense · Reversal
+                    initiated
+                  </td>
+                  <td style="font-size: 11px">System</td>
+                  <td>
+                    <span class="pill pill-pending" style="font-size: 9px"
+                      ><span class="pill-dot"></span>Reversal pending</span
+                    >
+                  </td>
+                </tr>
+                <tr (click)="showToast('Audit entry detail opened', 'warning')">
+                  <td style="font-size: 11px; color: var(--orange-600)">28 Mar 12:30</td>
+                  <td>
+                    <span class="exc-type-tag et-timing" style="font-size: 9px">File Received</span>
+                  </td>
+                  <td>
+                    <span
+                      class="rate-badge rb-bonus"
+                      style="background: var(--teal-bg); color: var(--teal-dark); font-size: 9px"
+                      >MZ</span
+                    >
+                  </td>
+                  <td style="font-size: 10px; font-family: var(--font-brand)">
+                    BTLF_MZ_20260328_12
+                  </td>
+                  <td style="font-size: 11px">
+                    9,421 records · BWP 10.50M · 3 batch delays flagged
+                  </td>
+                  <td style="font-size: 11px">System</td>
+                  <td>
+                    <span class="pill pill-active" style="font-size: 9px"
+                      ><span class="pill-dot"></span>Processed</span
+                    >
+                  </td>
+                </tr>
+                <tr (click)="showToast('Audit entry detail opened', 'warning')">
+                  <td style="font-size: 11px; color: var(--orange-600)">28 Mar 12:32</td>
+                  <td>
+                    <span class="exc-type-tag et-missing" style="font-size: 9px">Exception</span>
+                  </td>
+                  <td>
+                    <span
+                      class="rate-badge rb-bonus"
+                      style="background: var(--teal-bg); color: var(--teal-dark); font-size: 9px"
+                      >MZ</span
+                    >
+                  </td>
+                  <td style="font-size: 10px; font-family: var(--font-brand)">EXC-MZ-0328-001</td>
+                  <td style="font-size: 11px">
+                    Amount mismatch — Bonolo Kgari · –BWP 520 · Suspense · Query to FNB MyZaka
+                  </td>
+                  <td style="font-size: 11px">System</td>
+                  <td>
+                    <span class="pill pill-pending" style="font-size: 9px"
+                      ><span class="pill-dot"></span>Open</span
+                    >
+                  </td>
+                </tr>
+                <tr (click)="showToast('Audit entry detail opened', 'warning')">
+                  <td style="font-size: 11px; color: var(--orange-600)">28 Mar 11:00</td>
+                  <td>
+                    <span class="exc-type-tag et-timing" style="font-size: 9px">Recon Run</span>
+                  </td>
+                  <td>
+                    <span
+                      class="rate-badge rb-base"
+                      style="background: var(--orange-50); color: var(--orange-500); font-size: 9px"
+                      >OM</span
+                    >
+                  </td>
+                  <td style="font-size: 10px; font-family: var(--font-brand)">
+                    BTLF_OM_20260328_12
+                  </td>
+                  <td style="font-size: 11px">
+                    Auto-recon pass · 0 new exceptions · 2 prior exceptions cleared via auto-match
+                  </td>
+                  <td style="font-size: 11px">System</td>
+                  <td>
+                    <span class="pill pill-active" style="font-size: 9px"
+                      ><span class="pill-dot"></span>Complete</span
+                    >
+                  </td>
+                </tr>
+                <tr (click)="showToast('Audit entry detail opened', 'warning')">
+                  <td style="font-size: 11px; color: var(--orange-600)">27 Mar 16:30</td>
+                  <td>
+                    <span class="exc-type-tag et-short" style="font-size: 9px">Reversal</span>
+                  </td>
+                  <td>
+                    <span
+                      class="rate-badge rb-base"
+                      style="background: var(--orange-50); color: var(--orange-500); font-size: 9px"
+                      >OM</span
+                    >
+                  </td>
+                  <td style="font-size: 10px; font-family: var(--font-brand)">REV-OM-0327-003</td>
+                  <td style="font-size: 11px">
+                    BWP 4,200 reversed — Kabo Mosimanegape · Duplicate cleared · Merchant credited
+                  </td>
+                  <td style="font-size: 11px">A. Kgosi</td>
+                  <td>
+                    <span class="pill pill-active" style="font-size: 9px"
+                      ><span class="pill-dot"></span>Complete</span
+                    >
+                  </td>
+                </tr>
+                <tr (click)="showToast('Audit entry detail opened', 'warning')">
+                  <td style="font-size: 11px; color: var(--orange-600)">27 Mar 09:30</td>
+                  <td>
+                    <span class="exc-type-tag et-timing" style="font-size: 9px">Recon Run</span>
+                  </td>
+                  <td>
+                    <span
+                      class="rate-badge rb-base"
+                      style="background: var(--orange-50); color: var(--orange-500); font-size: 9px"
+                      >OM</span
+                    >
+                  </td>
+                  <td style="font-size: 10px; font-family: var(--font-brand)">
+                    BTLF_OM_20260327_08
+                  </td>
+                  <td style="font-size: 11px">
+                    14,088 records · 99.5% matched · 2 exceptions resolved · 1 reversal initiated
+                  </td>
+                  <td style="font-size: 11px">System</td>
+                  <td>
+                    <span class="pill pill-active" style="font-size: 9px"
+                      ><span class="pill-dot"></span>Complete</span
+                    >
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- SETTLEMENT RECON -->
+      <div class="rsub" id="rsub-settlement">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Settlement Reconciliation
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Verify that settled merchant batches match confirmed bank credits — ensure zero leakage
+          </div>
+        </div>
+        <div class="rmetric-strip">
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Settlements Today</div>
+            <div class="rmetric-val" style="color: var(--teal)">BWP 38.9M</div>
+            <div class="rmetric-sub">924 merchants</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Confirmed by Bank</div>
+            <div class="rmetric-val" style="color: var(--teal)">BWP 38.7M</div>
+            <div class="rmetric-sub">99.5% confirmed</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">Pending Confirmation</div>
+            <div class="rmetric-val" style="color: var(--amber)">BWP 200K</div>
+            <div class="rmetric-sub warn">Awaiting bank ACK</div>
+          </div>
+          <div class="rmetric c-red">
+            <div class="rmetric-lbl">Failed Settlements</div>
+            <div class="rmetric-val" style="color: var(--red)">4</div>
+            <div class="rmetric-sub neg">Bank returns</div>
+          </div>
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">Commission Netting</div>
+            <div class="rmetric-val" style="color: var(--blue)">BWP 1.26M</div>
+            <div class="rmetric-sub">Deducted pre-settlement</div>
+          </div>
+        </div>
+        <div class="card" style="margin-bottom: 16px">
+          <div class="card-head">
+            <span class="card-title">Settlement Batch Reconciliation</span
+            ><button
+              class="card-action"
+              (click)="showToast('Settlement recon report exported', 'success')"
+            >
+              Export →
+            </button>
+          </div>
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Batch ID</th>
+                <th>Merchants</th>
+                <th>Instructed Amount</th>
+                <th>Bank Confirmed</th>
+                <th>Variance</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr (click)="showToast('Batch #STL-2026-0328-01 detail opened', 'warning')">
+                <td style="font-size: 11px; font-family: var(--font-brand)">#STL-0328-01</td>
+                <td style="font-size: 12px">312 brokers</td>
+                <td><span class="amt">BWP 18.2M</span></td>
+                <td style="font-size: 12px; font-weight: 600; color: var(--teal)">BWP 18.2M</td>
+                <td style="font-size: 12px; color: var(--teal); font-weight: 600">BWP 0</td>
+                <td>
+                  <span class="pill pill-active"><span class="pill-dot"></span>Confirmed</span>
+                </td>
+                <td>
+                  <button
+                    class="btn btn-outline"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="
+                      $event.stopPropagation();
+                      showToast('Confirmation receipt downloaded', 'success')
+                    "
+                  >
+                    Receipt
+                  </button>
+                </td>
+              </tr>
+              <tr (click)="showToast('Batch #STL-2026-0328-02 detail opened', 'warning')">
+                <td style="font-size: 11px; font-family: var(--font-brand)">#STL-0328-02</td>
+                <td style="font-size: 12px">748 agents</td>
+                <td><span class="amt">BWP 14.0M</span></td>
+                <td style="font-size: 12px; font-weight: 600; color: var(--amber)">BWP 13.8M</td>
+                <td style="font-size: 12px; color: var(--amber); font-weight: 600">-BWP 200K</td>
+                <td>
+                  <span class="pill pill-pending"><span class="pill-dot"></span>Partial</span>
+                </td>
+                <td>
+                  <button
+                    class="btn btn-outline"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="
+                      $event.stopPropagation();
+                      showToast('Variance investigation opened', 'warning')
+                    "
+                  >
+                    Investigate
+                  </button>
+                </td>
+              </tr>
+              <tr (click)="showToast('Batch #STL-2026-0328-03 detail opened', 'warning')">
+                <td style="font-size: 11px; font-family: var(--font-brand)">#STL-0328-03</td>
+                <td style="font-size: 12px">142 aggregators</td>
+                <td><span class="amt">BWP 4.9M</span></td>
+                <td style="font-size: 12px; font-weight: 600; color: var(--teal)">BWP 4.9M</td>
+                <td style="font-size: 12px; color: var(--teal); font-weight: 600">BWP 0</td>
+                <td>
+                  <span class="pill pill-active"><span class="pill-dot"></span>Confirmed</span>
+                </td>
+                <td>
+                  <button
+                    class="btn btn-outline"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="$event.stopPropagation(); showToast('Receipt downloaded', 'success')"
+                  >
+                    Receipt
+                  </button>
+                </td>
+              </tr>
+              <tr (click)="showToast('Failed batch detail opened', 'error')">
+                <td style="font-size: 11px; font-family: var(--font-brand)">#STL-0328-04</td>
+                <td style="font-size: 12px">4 agents (failed)</td>
+                <td><span class="amt">BWP 12,400</span></td>
+                <td style="font-size: 12px; font-weight: 600; color: var(--red)">BWP 0</td>
+                <td style="font-size: 12px; color: var(--red); font-weight: 600">-BWP 12,400</td>
+                <td>
+                  <span class="pill pill-suspended"><span class="pill-dot"></span>Failed</span>
+                </td>
+                <td>
+                  <button
+                    class="btn btn-danger"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="
+                      $event.stopPropagation();
+                      showToast('Failed batch resubmitted to bank', 'error')
+                    "
+                  >
+                    Resubmit
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="two-col">
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Commission Netting Reconciliation</span>
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">Gross collections settled</span
+              ><span class="mini-v">BWP 42.1M</span>
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">Less: commissions netted</span
+              ><span class="mini-v" style="color: var(--amber)">-BWP 1.26M</span>
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">Less: float top-ups netted</span
+              ><span class="mini-v" style="color: var(--amber)">-BWP 380K</span>
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">Less: suspense held</span
+              ><span class="mini-v" style="color: var(--amber)">-BWP 82.4K</span>
+            </div>
+            <div
+              class="mini-row"
+              style="border-top: 2px solid var(--orange-400); margin-top: 4px; padding-top: 8px"
+            >
+              <span class="mini-k" style="font-weight: 600; color: var(--orange-900)"
+                >Net settled to insurer</span
+              ><span class="mini-v" style="color: var(--teal); font-size: 14px">BWP 40.4M</span>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><span class="card-title">Settlement SLA Performance</span></div>
+            <div class="progress-row">
+              <div class="progress-label">
+                <span>T+0 same-day settlements</span><span>78%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill teal" style="width: 78%"></div>
+              </div>
+            </div>
+            <div class="progress-row">
+              <div class="progress-label">
+                <span>T+1 next-day settlements</span><span>19%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill blue" style="width: 19%"></div>
+              </div>
+            </div>
+            <div class="progress-row">
+              <div class="progress-label"><span>T+2 or later</span><span>3%</span></div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width: 3%; background: var(--amber)"></div>
+              </div>
+            </div>
+            <div style="margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--sand-200)">
+              <div class="mini-row">
+                <span class="mini-k">SLA target (same-day)</span><span class="mini-v">≥ 75%</span>
+              </div>
+              <div class="mini-row">
+                <span class="mini-k">Current performance</span
+                ><span class="mini-v" style="color: var(--teal)">78% ✓</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- /recon-content -->
+  </div>
+  <!-- /recon-layout -->
+</div>

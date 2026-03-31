@@ -1,0 +1,2368 @@
+<div class="view active" id="view-fraud">
+  <div class="page-header">
+    <div>
+      <div class="page-title">Fraud &amp; Risk Management Center</div>
+      <div class="page-sub">
+        28 March 2026 &nbsp;·&nbsp; 3 active alerts &nbsp;·&nbsp; 2 critical &nbsp;·&nbsp; BWP 240K
+        protected MTD
+      </div>
+    </div>
+    <div class="header-btns">
+      <button class="btn btn-outline" (click)="switchFraud('rules')">Detection Rules</button>
+      <button
+        class="btn btn-danger"
+        (click)="showToast('Full risk scan initiated — scanning 1,284 merchants…', 'error')"
+      >
+        Run Risk Scan
+      </button>
+    </div>
+  </div>
+
+  <div class="fraud-layout">
+    <!-- Sub-navigation -->
+    <div class="fraud-subnav">
+      <span class="fraud-subnav-label">Risk &amp; Fraud</span>
+      <a class="fsn-item active" id="fsn-overview" (click)="switchFraud('overview')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <rect x=".5" y=".5" width="5" height="5" rx="1" fill="currentColor" />
+          <rect x="7.5" y=".5" width="5" height="5" rx="1" fill="currentColor" opacity=".5" />
+          <rect x=".5" y="7.5" width="5" height="5" rx="1" fill="currentColor" opacity=".5" />
+          <rect x="7.5" y="7.5" width="5" height="5" rx="1" fill="currentColor" opacity=".5" />
+        </svg>
+        Overview
+      </a>
+      <div class="fsn-divider"></div>
+      <span class="fraud-subnav-label">Active Alerts</span>
+      <a class="fsn-item" id="fsn-alerts" (click)="switchFraud('alerts')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <path
+            d="M6.5 1.5L1.5 10.5h10L6.5 1.5z"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M6.5 5.5v2.5M6.5 9.5v.5"
+            stroke="currentColor"
+            stroke-width="1.3"
+            stroke-linecap="round"
+          />
+        </svg>
+        All Alerts
+        <span class="fsn-badge fsn-badge-red">3</span>
+      </a>
+      <a class="fsn-item" id="fsn-dineo" (click)="switchFraud('dineo')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <circle cx="6.5" cy="6.5" r="5.5" stroke="currentColor" stroke-width="1.2" />
+          <path
+            d="M6.5 4v2.5M6.5 8.5v.5"
+            stroke="currentColor"
+            stroke-width="1.3"
+            stroke-linecap="round"
+          />
+        </svg>
+        Dineo — Structuring
+        <span class="fsn-badge fsn-badge-red">Crit</span>
+      </a>
+      <a class="fsn-item" id="fsn-cash4" (click)="switchFraud('cash4')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <circle cx="6.5" cy="6.5" r="5.5" stroke="currentColor" stroke-width="1.2" />
+          <path
+            d="M6.5 4v2.5M6.5 8.5v.5"
+            stroke="currentColor"
+            stroke-width="1.3"
+            stroke-linecap="round"
+          />
+        </svg>
+        Collector #4 — Watchlist
+        <span class="fsn-badge fsn-badge-red">High</span>
+      </a>
+      <a class="fsn-item" id="fsn-segametsi-fr" (click)="switchFraud('segametsi-fr')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <circle cx="6.5" cy="6.5" r="5.5" stroke="currentColor" stroke-width="1.2" />
+          <path
+            d="M6.5 4v2.5M6.5 8.5v.5"
+            stroke="currentColor"
+            stroke-width="1.3"
+            stroke-linecap="round"
+          />
+        </svg>
+        Segametsi — After-hours
+        <span class="fsn-badge fsn-badge-amber">Med</span>
+      </a>
+      <div class="fsn-divider"></div>
+      <span class="fraud-subnav-label">Risk</span>
+      <a class="fsn-item" id="fsn-scoreboard" (click)="switchFraud('scoreboard')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <path
+            d="M2 10L4.5 6.5l2.5 2 3-4"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        Risk Scoreboard
+      </a>
+      <a class="fsn-item" id="fsn-aml" (click)="switchFraud('aml')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <rect
+            x="1.5"
+            y="1.5"
+            width="10"
+            height="10"
+            rx="1.2"
+            stroke="currentColor"
+            stroke-width="1.2"
+          />
+          <path
+            d="M4 6.5l1.8 1.8 3.2-3.2"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        AML Screening
+      </a>
+      <a class="fsn-item" id="fsn-watchlist" (click)="switchFraud('watchlist')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <circle cx="6.5" cy="5" r="3" stroke="currentColor" stroke-width="1.2" />
+          <path
+            d="M1.5 11.5c0-2.485 2.239-4.5 5-4.5s5 2.015 5 4.5"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+        </svg>
+        Watchlist Hits
+        <span class="fsn-badge fsn-badge-red">2</span>
+      </a>
+      <div class="fsn-divider"></div>
+      <span class="fraud-subnav-label">Tools</span>
+      <a class="fsn-item" id="fsn-rules" (click)="switchFraud('rules')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <path
+            d="M2 4h9M2 7h9M2 10h5"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+        </svg>
+        Detection Rules
+      </a>
+      <a class="fsn-item" id="fsn-transactions" (click)="switchFraud('transactions')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <rect
+            x="1"
+            y="3.5"
+            width="11"
+            height="7"
+            rx="1.2"
+            stroke="currentColor"
+            stroke-width="1.2"
+          />
+          <path d="M1 6.5h11" stroke="currentColor" stroke-width="1.2" />
+        </svg>
+        Transaction Monitor
+      </a>
+      <a class="fsn-item" id="fsn-auditlog" (click)="switchFraud('auditlog')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <rect
+            x="1.5"
+            y="1.5"
+            width="10"
+            height="10"
+            rx="1.2"
+            stroke="currentColor"
+            stroke-width="1.2"
+          />
+          <path
+            d="M4 5h5M4 7h5M4 9h3"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+        </svg>
+        Audit Log
+      </a>
+    </div>
+
+    <!-- Sub-pages -->
+    <div class="fraud-content">
+      <!-- OVERVIEW -->
+      <div class="frsub active" id="frsub-overview">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Fraud &amp; Risk Overview — 28 March 2026
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Real-time AML alerts, risk scoring and suspicious activity monitoring across 1,284
+            merchants
+          </div>
+        </div>
+
+        <div class="rmetric-strip">
+          <div class="rmetric c-red" (click)="switchFraud('alerts')">
+            <div class="rmetric-lbl">Active Alerts</div>
+            <div class="rmetric-val" style="color: var(--red)">3</div>
+            <div class="rmetric-sub neg">2 critical, 1 medium</div>
+          </div>
+          <div class="rmetric c-red" (click)="switchFraud('watchlist')">
+            <div class="rmetric-lbl">Watchlist Hits</div>
+            <div class="rmetric-val" style="color: var(--red)">2</div>
+            <div class="rmetric-sub neg">OFAC + FIA confirmed</div>
+          </div>
+          <div class="rmetric c-amber" (click)="switchFraud('scoreboard')">
+            <div class="rmetric-lbl">High-Risk Merchants</div>
+            <div class="rmetric-val" style="color: var(--amber)">4</div>
+            <div class="rmetric-sub warn">Score ≥ 60/100</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Revenue Protected (MTD)</div>
+            <div class="rmetric-val" style="color: var(--teal)">BWP 240K</div>
+            <div class="rmetric-sub">Via fraud prevention</div>
+          </div>
+          <div class="rmetric c-blue" (click)="switchFraud('aml')">
+            <div class="rmetric-lbl">STRs Filed (MTD)</div>
+            <div class="rmetric-val" style="color: var(--blue)">2</div>
+            <div class="rmetric-sub">Submitted to NBFIRA/FIA</div>
+          </div>
+        </div>
+
+        <!-- Live critical alerts -->
+        <div class="case-banner cb-critical" (click)="switchFraud('dineo')">
+          <div class="cb-icon cbi-crit">!</div>
+          <div class="cb-body">
+            <div class="cb-title">
+              CRITICAL — Dineo Mabusa Agency — Structuring (AML Case #AML-047)
+            </div>
+            <div class="cb-detail">
+              47 micro-transactions of BWP 950–1,050 between 07:22–09:18 today. Confirmed
+              structuring pattern to avoid BWP 10,000 AML reporting threshold. Account suspended.
+              STR filed with NBFIRA. BWP 47,000 frozen in suspense.
+            </div>
+            <div class="cb-time">
+              Detected 08:40 · Suspended 08:41 · NBFIRA notified 09:00 · Click to open case
+            </div>
+          </div>
+          <div style="flex-shrink: 0; display: flex; flex-direction: column; gap: 6px">
+            <span
+              class="risk-badge rb-high"
+              style="background: var(--red); color: #fff; font-size: 10px"
+              >AML-047</span
+            >
+            <button
+              class="btn btn-danger"
+              style="font-size: 10px; padding: 4px 10px"
+              (click)="$event.stopPropagation(); switchFraud('dineo')"
+            >
+              Open Case →
+            </button>
+          </div>
+        </div>
+
+        <div
+          class="case-banner"
+          style="background: #fff4e9; border-color: rgba(224, 122, 10, 0.25)"
+          (click)="switchFraud('cash4')"
+        >
+          <div class="cb-icon cbi-high">!</div>
+          <div class="cb-body">
+            <div class="cb-title" style="color: #854f0b">
+              HIGH — Unnamed Cash Collector #4 — Watchlist Hit
+            </div>
+            <div class="cb-detail" style="color: #854f0b">
+              Director name matched against INTERPOL Red Notice list during quarterly rescreening.
+              BWP 84,000 in collections frozen. Account suspended pending verification. NBFIRA
+              notified.
+            </div>
+            <div class="cb-time" style="color: #854f0b; opacity: 0.75">
+              Detected 26 Mar · Account suspended · Click to open case
+            </div>
+          </div>
+          <div style="flex-shrink: 0; display: flex; flex-direction: column; gap: 6px">
+            <span class="risk-badge rb-high" style="font-size: 10px">AML-046</span>
+            <button
+              class="btn btn-outline"
+              style="font-size: 10px; padding: 4px 10px"
+              (click)="$event.stopPropagation(); switchFraud('cash4')"
+            >
+              Open Case →
+            </button>
+          </div>
+        </div>
+
+        <div class="two-col" style="margin-top: 16px">
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Risk Score Distribution</span
+              ><button class="card-action" (click)="switchFraud('scoreboard')">
+                Full scoreboard →
+              </button>
+            </div>
+            <div class="progress-row">
+              <div class="progress-label">
+                <span style="color: var(--red)">Critical (≥ 80)</span
+                ><span style="color: var(--red); font-weight: 600">1 merchant</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width: 0.08%; background: var(--red)"></div>
+              </div>
+            </div>
+            <div class="progress-row">
+              <div class="progress-label">
+                <span style="color: #e07a0a">High (60–79)</span
+                ><span style="color: #e07a0a; font-weight: 600">3 merchants</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width: 0.2%; background: #e07a0a"></div>
+              </div>
+            </div>
+            <div class="progress-row">
+              <div class="progress-label">
+                <span style="color: var(--amber)">Medium (30–59)</span
+                ><span style="color: var(--amber); font-weight: 600">41 merchants</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width: 3.2%; background: var(--amber)"></div>
+              </div>
+            </div>
+            <div class="progress-row" style="margin-bottom: 0">
+              <div class="progress-label">
+                <span style="color: var(--teal)">Low (0–29)</span
+                ><span style="color: var(--teal); font-weight: 600">1,239 merchants</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill teal" style="width: 96.5%"></div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Alert Activity — Last 7 Days</span>
+            </div>
+            <div
+              style="
+                display: flex;
+                align-items: flex-end;
+                gap: 6px;
+                height: 64px;
+                margin-bottom: 6px;
+              "
+            >
+              <div
+                style="
+                  flex: 1;
+                  display: flex;
+                  flex-direction: column;
+                  gap: 2px;
+                  align-items: center;
+                "
+              >
+                <div
+                  style="
+                    width: 100%;
+                    border-radius: 2px 2px 0 0;
+                    background: var(--amber);
+                    height: 30%;
+                  "
+                ></div>
+                <div
+                  style="
+                    width: 100%;
+                    border-radius: 2px 2px 0 0;
+                    background: var(--red);
+                    height: 15%;
+                  "
+                ></div>
+                <span
+                  style="font-size: 9px; color: var(--orange-600); font-family: var(--font-brand)"
+                  >Tue</span
+                >
+              </div>
+              <div
+                style="
+                  flex: 1;
+                  display: flex;
+                  flex-direction: column;
+                  gap: 2px;
+                  align-items: center;
+                "
+              >
+                <div
+                  style="
+                    width: 100%;
+                    border-radius: 2px 2px 0 0;
+                    background: var(--amber);
+                    height: 20%;
+                  "
+                ></div>
+                <div
+                  style="
+                    width: 100%;
+                    border-radius: 2px 2px 0 0;
+                    background: var(--red);
+                    height: 0%;
+                  "
+                ></div>
+                <span
+                  style="font-size: 9px; color: var(--orange-600); font-family: var(--font-brand)"
+                  >Wed</span
+                >
+              </div>
+              <div
+                style="
+                  flex: 1;
+                  display: flex;
+                  flex-direction: column;
+                  gap: 2px;
+                  align-items: center;
+                "
+              >
+                <div
+                  style="
+                    width: 100%;
+                    border-radius: 2px 2px 0 0;
+                    background: var(--amber);
+                    height: 40%;
+                  "
+                ></div>
+                <div
+                  style="
+                    width: 100%;
+                    border-radius: 2px 2px 0 0;
+                    background: var(--red);
+                    height: 30%;
+                  "
+                ></div>
+                <span
+                  style="font-size: 9px; color: var(--orange-600); font-family: var(--font-brand)"
+                  >Thu</span
+                >
+              </div>
+              <div
+                style="
+                  flex: 1;
+                  display: flex;
+                  flex-direction: column;
+                  gap: 2px;
+                  align-items: center;
+                "
+              >
+                <div
+                  style="
+                    width: 100%;
+                    border-radius: 2px 2px 0 0;
+                    background: var(--amber);
+                    height: 25%;
+                  "
+                ></div>
+                <div
+                  style="
+                    width: 100%;
+                    border-radius: 2px 2px 0 0;
+                    background: var(--red);
+                    height: 0%;
+                  "
+                ></div>
+                <span
+                  style="font-size: 9px; color: var(--orange-600); font-family: var(--font-brand)"
+                  >Fri</span
+                >
+              </div>
+              <div
+                style="
+                  flex: 1;
+                  display: flex;
+                  flex-direction: column;
+                  gap: 2px;
+                  align-items: center;
+                "
+              >
+                <div
+                  style="
+                    width: 100%;
+                    border-radius: 2px 2px 0 0;
+                    background: var(--amber);
+                    height: 15%;
+                  "
+                ></div>
+                <div
+                  style="
+                    width: 100%;
+                    border-radius: 2px 2px 0 0;
+                    background: var(--red);
+                    height: 40%;
+                  "
+                ></div>
+                <span
+                  style="font-size: 9px; color: var(--orange-600); font-family: var(--font-brand)"
+                  >Sat</span
+                >
+              </div>
+              <div
+                style="
+                  flex: 1;
+                  display: flex;
+                  flex-direction: column;
+                  gap: 2px;
+                  align-items: center;
+                "
+              >
+                <div
+                  style="
+                    width: 100%;
+                    border-radius: 2px 2px 0 0;
+                    background: var(--amber);
+                    height: 20%;
+                  "
+                ></div>
+                <div
+                  style="
+                    width: 100%;
+                    border-radius: 2px 2px 0 0;
+                    background: var(--red);
+                    height: 0%;
+                  "
+                ></div>
+                <span
+                  style="font-size: 9px; color: var(--orange-600); font-family: var(--font-brand)"
+                  >Sun</span
+                >
+              </div>
+              <div
+                style="
+                  flex: 1;
+                  display: flex;
+                  flex-direction: column;
+                  gap: 2px;
+                  align-items: center;
+                "
+              >
+                <div
+                  style="
+                    width: 100%;
+                    border-radius: 2px 2px 0 0;
+                    background: var(--amber);
+                    height: 25%;
+                  "
+                ></div>
+                <div
+                  style="
+                    width: 100%;
+                    border-radius: 2px 2px 0 0;
+                    background: var(--red);
+                    height: 100%;
+                  "
+                ></div>
+                <span
+                  style="
+                    font-size: 9px;
+                    color: var(--teal);
+                    font-weight: 600;
+                    font-family: var(--font-brand);
+                  "
+                  >Today</span
+                >
+              </div>
+            </div>
+            <div style="display: flex; gap: 12px">
+              <div class="dl-item">
+                <div class="dl-dot" style="background: var(--red)"></div>
+                Critical
+              </div>
+              <div class="dl-item">
+                <div class="dl-dot" style="background: var(--amber)"></div>
+                Medium/Low
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ALL ALERTS -->
+      <div class="frsub" id="frsub-alerts">
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+          "
+        >
+          <div>
+            <div
+              style="
+                font-family: var(--font-brand);
+                font-size: 14px;
+                font-weight: 600;
+                color: var(--orange-900);
+                margin-bottom: 2px;
+              "
+            >
+              Active Alerts — 3 open
+            </div>
+            <div style="font-size: 11px; color: var(--orange-600)">
+              All unresolved fraud and risk alerts — prioritised by severity
+            </div>
+          </div>
+          <div style="display: flex; gap: 8px">
+            <button
+              class="btn btn-outline"
+              (click)="showToast('Alerts report exported', 'success')"
+            >
+              Export
+            </button>
+            <button
+              class="btn btn-danger"
+              (click)="showToast('All 3 alerts escalated to NBFIRA', 'error')"
+            >
+              Escalate All to NBFIRA
+            </button>
+          </div>
+        </div>
+        <div class="rmetric-strip">
+          <div class="rmetric c-red">
+            <div class="rmetric-lbl">Critical</div>
+            <div class="rmetric-val" style="color: var(--red)">1</div>
+            <div class="rmetric-sub neg">STR filed</div>
+          </div>
+          <div class="rmetric c-orange">
+            <div class="rmetric-lbl">High</div>
+            <div class="rmetric-val" style="color: #e07a0a">1</div>
+            <div class="rmetric-sub">NBFIRA notified</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">Medium</div>
+            <div class="rmetric-val" style="color: var(--amber)">1</div>
+            <div class="rmetric-sub warn">Monitoring</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Resolved MTD</div>
+            <div class="rmetric-val" style="color: var(--teal)">11</div>
+            <div class="rmetric-sub">False positives: 7</div>
+          </div>
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">Avg Resolution</div>
+            <div class="rmetric-val" style="color: var(--blue)">4.2 hrs</div>
+            <div class="rmetric-sub">For closed alerts</div>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 4px">
+          <div class="case-banner cb-critical" (click)="switchFraud('dineo')">
+            <div class="cb-icon cbi-crit">!</div>
+            <div class="cb-body">
+              <div class="cb-title" style="color: var(--red-dark)">
+                CRITICAL — AML-047 — Dineo Mabusa Agency — Structuring
+              </div>
+              <div class="cb-detail" style="color: var(--red-dark)">
+                47 micro-transactions BWP 950–1,050 in 116 min. Account suspended. BWP 47,000
+                frozen. STR filed.
+              </div>
+              <div class="cb-time" style="color: var(--red-dark)">
+                Today 08:40 · Assigned: A. Kgosi · Status: Account Suspended
+              </div>
+            </div>
+            <div
+              style="
+                flex-shrink: 0;
+                display: flex;
+                flex-direction: column;
+                gap: 6px;
+                align-items: flex-end;
+              "
+            >
+              <span class="risk-badge rb-high" style="background: var(--red); color: #fff"
+                >SUSPENDED</span
+              >
+              <button
+                class="btn btn-danger"
+                style="font-size: 10px; padding: 4px 10px"
+                (click)="$event.stopPropagation(); switchFraud('dineo')"
+              >
+                Case File →
+              </button>
+            </div>
+          </div>
+          <div
+            class="case-banner"
+            style="background: #fff4e9; border-color: rgba(224, 122, 10, 0.25)"
+            (click)="switchFraud('cash4')"
+          >
+            <div class="cb-icon cbi-high">!</div>
+            <div class="cb-body">
+              <div class="cb-title" style="color: #854f0b">
+                HIGH — AML-046 — Unnamed Cash Collector #4 — INTERPOL Watchlist Hit
+              </div>
+              <div class="cb-detail" style="color: #854f0b">
+                Director matched INTERPOL Red Notice during quarterly rescreening. Account
+                suspended. BWP 84K frozen. NBFIRA notified.
+              </div>
+              <div class="cb-time" style="color: #854f0b; opacity: 0.75">
+                26 Mar · Assigned: T. Molefe · Status: Under investigation
+              </div>
+            </div>
+            <div
+              style="
+                flex-shrink: 0;
+                display: flex;
+                flex-direction: column;
+                gap: 6px;
+                align-items: flex-end;
+              "
+            >
+              <span class="risk-badge rb-high">SUSPENDED</span>
+              <button
+                class="btn btn-outline"
+                style="font-size: 10px; padding: 4px 10px"
+                (click)="$event.stopPropagation(); switchFraud('cash4')"
+              >
+                Case File →
+              </button>
+            </div>
+          </div>
+          <div class="case-banner cb-medium" (click)="switchFraud('segametsi-fr')">
+            <div class="cb-icon cbi-med">!</div>
+            <div class="cb-body">
+              <div class="cb-title" style="color: var(--amber)">
+                MEDIUM — Segametsi Retail Hub — After-hours Collection Pattern
+              </div>
+              <div class="cb-detail" style="color: var(--amber)">
+                3 consecutive nights of BWP 9,800 cash collected at 02:14 AM. Below AML threshold.
+                Pattern flagged. Monitoring active. Not yet escalated.
+              </div>
+              <div class="cb-time" style="color: var(--amber); opacity: 0.75">
+                27 Mar · Assigned: A. Kgosi · Status: Monitoring
+              </div>
+            </div>
+            <div
+              style="
+                flex-shrink: 0;
+                display: flex;
+                flex-direction: column;
+                gap: 6px;
+                align-items: flex-end;
+              "
+            >
+              <span class="risk-badge rb-med">MONITORING</span>
+              <button
+                class="btn btn-outline"
+                style="font-size: 10px; padding: 4px 10px"
+                (click)="$event.stopPropagation(); switchFraud('segametsi-fr')"
+              >
+                Case File →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DINEO CASE FILE -->
+      <div class="frsub" id="frsub-dineo">
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+          "
+        >
+          <div>
+            <div
+              style="
+                font-family: var(--font-brand);
+                font-size: 14px;
+                font-weight: 600;
+                color: var(--orange-900);
+                margin-bottom: 2px;
+              "
+            >
+              AML Case #AML-047 — Dineo Mabusa Agency
+            </div>
+            <div style="font-size: 11px; color: var(--red)">
+              CRITICAL · Structuring · Account suspended 28 March 2026 · STR filed with NBFIRA
+            </div>
+          </div>
+          <div style="display: flex; gap: 8px">
+            <button class="btn btn-outline" (click)="switchFraud('alerts')">← All Alerts</button>
+            <button
+              class="btn btn-danger"
+              (click)="showToast('Blacklist initiated — requires board approval', 'error')"
+            >
+              Blacklist Merchant
+            </button>
+          </div>
+        </div>
+
+        <div class="rmetric-strip" style="grid-template-columns: repeat(5, 1fr)">
+          <div class="rmetric c-red">
+            <div class="rmetric-lbl">Risk Score</div>
+            <div class="rmetric-val" style="color: var(--red)">84/100</div>
+            <div class="rmetric-sub neg">Critical</div>
+          </div>
+          <div class="rmetric c-red">
+            <div class="rmetric-lbl">Frozen Collections</div>
+            <div class="rmetric-val" style="color: var(--red)">BWP 47,000</div>
+            <div class="rmetric-sub neg">In suspense account</div>
+          </div>
+          <div class="rmetric c-red">
+            <div class="rmetric-lbl">Suspicious Transactions</div>
+            <div class="rmetric-val" style="color: var(--red)">47</div>
+            <div class="rmetric-sub neg">In 116-minute window</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">STR Status</div>
+            <div class="rmetric-val" style="font-size: 12px; color: var(--amber)">
+              Filed #STR-047
+            </div>
+            <div class="rmetric-sub warn">NBFIRA acknowledged</div>
+          </div>
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">Policies Affected</div>
+            <div class="rmetric-val" style="color: var(--blue)">0 valid</div>
+            <div class="rmetric-sub">No legitimate policies found</div>
+          </div>
+        </div>
+
+        <div
+          class="info-box"
+          style="
+            background: var(--red-bg);
+            border-color: rgba(226, 75, 74, 0.3);
+            color: var(--red-dark);
+            margin-bottom: 16px;
+          "
+        >
+          <strong>Structuring confirmed:</strong> 47 transactions of BWP 950–1,050 in 116 minutes on
+          28 March 2026 — consistent with deliberate fragmentation to avoid the BWP 10,000 FIA
+          reporting threshold (Section 28 of the FATF-aligned FIA Act). Suspicious Transaction
+          Report #STR-047 submitted to NBFIRA. All collections are frozen pending outcome.
+        </div>
+
+        <div class="two-col" style="margin-bottom: 16px">
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Transaction Pattern — Today 07:22–09:18</span>
+            </div>
+            <div
+              style="
+                display: flex;
+                align-items: flex-end;
+                gap: 2px;
+                height: 60px;
+                margin-bottom: 6px;
+              "
+            >
+              <!-- Dense bars representing 47 micro-transactions -->
+              <div
+                style="
+                  flex: 1;
+                  border-radius: 2px 2px 0 0;
+                  background: var(--red);
+                  opacity: 0.85;
+                  height: 95%;
+                "
+              ></div>
+              <div
+                style="
+                  flex: 1;
+                  border-radius: 2px 2px 0 0;
+                  background: var(--red);
+                  opacity: 0.9;
+                  height: 100%;
+                "
+              ></div>
+              <div
+                style="
+                  flex: 1;
+                  border-radius: 2px 2px 0 0;
+                  background: var(--red);
+                  opacity: 0.8;
+                  height: 88%;
+                "
+              ></div>
+              <div
+                style="
+                  flex: 1;
+                  border-radius: 2px 2px 0 0;
+                  background: var(--red);
+                  opacity: 0.9;
+                  height: 97%;
+                "
+              ></div>
+              <div
+                style="
+                  flex: 1;
+                  border-radius: 2px 2px 0 0;
+                  background: var(--red);
+                  opacity: 0.85;
+                  height: 92%;
+                "
+              ></div>
+              <div
+                style="
+                  flex: 1;
+                  border-radius: 2px 2px 0 0;
+                  background: var(--red);
+                  opacity: 0.9;
+                  height: 100%;
+                "
+              ></div>
+              <div
+                style="
+                  flex: 1;
+                  border-radius: 2px 2px 0 0;
+                  background: var(--red);
+                  opacity: 0.8;
+                  height: 89%;
+                "
+              ></div>
+              <div
+                style="
+                  flex: 1;
+                  border-radius: 2px 2px 0 0;
+                  background: var(--red);
+                  opacity: 0.9;
+                  height: 94%;
+                "
+              ></div>
+              <div
+                style="
+                  flex: 1;
+                  border-radius: 2px 2px 0 0;
+                  background: var(--red);
+                  opacity: 0.85;
+                  height: 91%;
+                "
+              ></div>
+              <div
+                style="
+                  flex: 1;
+                  border-radius: 2px 2px 0 0;
+                  background: var(--red);
+                  opacity: 0.9;
+                  height: 98%;
+                "
+              ></div>
+              <div
+                style="
+                  flex: 1;
+                  border-radius: 2px 2px 0 0;
+                  background: var(--red);
+                  opacity: 0.8;
+                  height: 87%;
+                "
+              ></div>
+              <div
+                style="
+                  flex: 1;
+                  border-radius: 2px 2px 0 0;
+                  background: var(--red);
+                  opacity: 0.9;
+                  height: 93%;
+                "
+              ></div>
+            </div>
+            <div style="font-size: 9.5px; color: var(--red-dark); font-family: var(--font-brand)">
+              47 transactions · 07:22 ←116 min→ 09:18 · All BWP 950–1,050
+            </div>
+            <div style="margin-top: 12px">
+              <div class="mini-row">
+                <span class="mini-k">Min transaction amount</span
+                ><span class="mini-v" style="color: var(--red)">BWP 950</span>
+              </div>
+              <div class="mini-row">
+                <span class="mini-k">Max transaction amount</span
+                ><span class="mini-v" style="color: var(--red)">BWP 1,050</span>
+              </div>
+              <div class="mini-row">
+                <span class="mini-k">AML reporting threshold</span
+                ><span class="mini-v">BWP 10,000</span>
+              </div>
+              <div class="mini-row">
+                <span class="mini-k">Structuring intent</span
+                ><span class="mini-v" style="color: var(--red)"
+                  >Confirmed — all below threshold</span
+                >
+              </div>
+              <div class="mini-row">
+                <span class="mini-k">Total value across 47 txns</span
+                ><span class="mini-v" style="color: var(--red)">BWP 47,000</span>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><span class="card-title">Case Actions &amp; Timeline</span></div>
+            <div class="run-timeline">
+              <div class="run-item">
+                <div class="run-dot err"></div>
+                <div class="run-info">
+                  <div class="run-name">STR #STR-047 acknowledged by NBFIRA</div>
+                  <div class="run-meta">
+                    NBFIRA Reference: NBFIRA/STR/2026/0328/047 · Investigating officer assigned
+                  </div>
+                </div>
+                <div class="run-right" style="font-size: 10px; color: var(--orange-600)">
+                  09:44 today
+                </div>
+              </div>
+              <div class="run-item">
+                <div class="run-dot err"></div>
+                <div class="run-info">
+                  <div class="run-name">STR #STR-047 submitted to NBFIRA &amp; FIA</div>
+                  <div class="run-meta">
+                    Suspicious Transaction Report filed under FIA Act Section 28 · Dual channel
+                    submission
+                  </div>
+                </div>
+                <div class="run-right" style="font-size: 10px; color: var(--orange-600)">
+                  09:00 today
+                </div>
+              </div>
+              <div class="run-item">
+                <div class="run-dot err"></div>
+                <div class="run-info">
+                  <div class="run-name">Account suspended · Collections frozen</div>
+                  <div class="run-meta">
+                    BWP 47,000 moved to AML suspense account · Merchant notified
+                  </div>
+                </div>
+                <div class="run-right" style="font-size: 10px; color: var(--orange-600)">
+                  08:41 today
+                </div>
+              </div>
+              <div class="run-item">
+                <div class="run-dot err"></div>
+                <div class="run-info">
+                  <div class="run-name">Structuring pattern confirmed</div>
+                  <div class="run-meta">
+                    System rule RULE-AML-003 triggered · A. Kgosi alerted · 47 txns flagged
+                  </div>
+                </div>
+                <div class="run-right" style="font-size: 10px; color: var(--orange-600)">
+                  08:40 today
+                </div>
+              </div>
+              <div class="run-item">
+                <div class="run-dot warn"></div>
+                <div class="run-info">
+                  <div class="run-name">Velocity alert triggered</div>
+                  <div class="run-meta">
+                    38 txns in 45 min crossed velocity threshold (RULE-VELOCITY-01)
+                  </div>
+                </div>
+                <div class="run-right" style="font-size: 10px; color: var(--orange-600)">
+                  08:12 today
+                </div>
+              </div>
+            </div>
+            <div style="display: flex; gap: 8px; margin-top: 12px">
+              <button
+                class="btn btn-outline"
+                style="font-size: 11px"
+                (click)="showToast('Case notes opened', 'success')"
+              >
+                Add Case Note
+              </button>
+              <button
+                class="btn btn-outline"
+                style="font-size: 11px"
+                (click)="
+                  navigate('profiles'); showToast('Merchant profile opened for Dineo', 'warning')
+                "
+              >
+                Merchant Profile
+              </button>
+              <button
+                class="btn btn-danger"
+                style="font-size: 11px"
+                (click)="
+                  showToast('Permanent blacklist requires dual auth + board sign-off', 'error')
+                "
+              >
+                Blacklist
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CASH COLLECTOR #4 CASE FILE -->
+      <div class="frsub" id="frsub-cash4">
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+          "
+        >
+          <div>
+            <div
+              style="
+                font-family: var(--font-brand);
+                font-size: 14px;
+                font-weight: 600;
+                color: var(--orange-900);
+                margin-bottom: 2px;
+              "
+            >
+              AML Case #AML-046 — Unnamed Cash Collector #4
+            </div>
+            <div style="font-size: 11px; color: #e07a0a">
+              HIGH · INTERPOL Watchlist Hit · Account suspended 26 March 2026 · NBFIRA notified
+            </div>
+          </div>
+          <div style="display: flex; gap: 8px">
+            <button class="btn btn-outline" (click)="switchFraud('alerts')">← All Alerts</button>
+            <button
+              class="btn btn-danger"
+              (click)="showToast('Merchant permanently barred — NBFIRA notified', 'error')"
+            >
+              Bar Merchant
+            </button>
+          </div>
+        </div>
+
+        <div class="rmetric-strip" style="grid-template-columns: repeat(4, 1fr)">
+          <div class="rmetric c-red">
+            <div class="rmetric-lbl">Risk Score</div>
+            <div class="rmetric-val" style="color: var(--red)">79/100</div>
+            <div class="rmetric-sub neg">High</div>
+          </div>
+          <div class="rmetric c-red">
+            <div class="rmetric-lbl">Frozen Collections</div>
+            <div class="rmetric-val" style="color: var(--red)">BWP 84,000</div>
+            <div class="rmetric-sub neg">In suspense account</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">Watchlist</div>
+            <div class="rmetric-val" style="font-size: 12px; color: var(--amber)">INTERPOL Red</div>
+            <div class="rmetric-sub warn">Director match</div>
+          </div>
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">Case Status</div>
+            <div class="rmetric-val" style="font-size: 12px; color: var(--blue)">Investigating</div>
+            <div class="rmetric-sub">Awaiting NBFIRA response</div>
+          </div>
+        </div>
+
+        <div class="two-col" style="margin-bottom: 16px">
+          <div class="card">
+            <div class="card-head"><span class="card-title">Watchlist Match Detail</span></div>
+            <div class="mini-row">
+              <span class="mini-k">Merchant ID</span><span class="mini-v">BL-M-00499</span>
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">Match type</span
+              ><span class="mini-v" style="color: var(--red)"
+                >Director name — INTERPOL Red Notice</span
+              >
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">Screening date</span
+              ><span class="mini-v">26 March 2026 (quarterly rescreening)</span>
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">Match confidence</span
+              ><span class="mini-v" style="color: var(--red)">92% — pending manual review</span>
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">Watchlists checked</span
+              ><span class="mini-v">OFAC, UN Sanctions, INTERPOL, FIA, FATF</span>
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">MTD collections frozen</span
+              ><span class="mini-v" style="color: var(--red)">BWP 84,000</span>
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">Account suspended</span><span class="mini-v">26 Mar 09:12</span>
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">NBFIRA notified</span><span class="mini-v">26 Mar 09:30</span>
+            </div>
+            <div
+              style="
+                margin-top: 12px;
+                padding: 10px;
+                background: var(--amber-bg);
+                border-radius: 6px;
+                font-size: 11px;
+                color: var(--amber);
+              "
+            >
+              Awaiting NBFIRA formal determination before proceeding with permanent barring. Manual
+              identity verification in progress to confirm or dismiss match.
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><span class="card-title">Case Timeline</span></div>
+            <div class="run-timeline">
+              <div class="run-item">
+                <div class="run-dot warn"></div>
+                <div class="run-info">
+                  <div class="run-name">Manual identity verification in progress</div>
+                  <div class="run-meta">
+                    Passport vs INTERPOL notice cross-check · Expected result 30 Mar
+                  </div>
+                </div>
+                <div class="run-right" style="font-size: 10px; color: var(--orange-600)">
+                  27 Mar
+                </div>
+              </div>
+              <div class="run-item">
+                <div class="run-dot err"></div>
+                <div class="run-info">
+                  <div class="run-name">NBFIRA notified — case opened</div>
+                  <div class="run-meta">
+                    Formal notification sent · NBFIRA ref: NBFIRA/AML/2026/046
+                  </div>
+                </div>
+                <div class="run-right" style="font-size: 10px; color: var(--orange-600)">
+                  26 Mar 09:30
+                </div>
+              </div>
+              <div class="run-item">
+                <div class="run-dot err"></div>
+                <div class="run-info">
+                  <div class="run-name">Account suspended · BWP 84K frozen</div>
+                  <div class="run-meta">Collections frozen in AML suspense account</div>
+                </div>
+                <div class="run-right" style="font-size: 10px; color: var(--orange-600)">
+                  26 Mar 09:12
+                </div>
+              </div>
+              <div class="run-item">
+                <div class="run-dot err"></div>
+                <div class="run-info">
+                  <div class="run-name">INTERPOL Red Notice match detected</div>
+                  <div class="run-meta">
+                    Quarterly KYC rescreening · RULE-WATCHLIST-01 triggered · 92% match
+                  </div>
+                </div>
+                <div class="run-right" style="font-size: 10px; color: var(--orange-600)">
+                  26 Mar 08:44
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEGAMETSI CASE FILE -->
+      <div class="frsub" id="frsub-segametsi-fr">
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+          "
+        >
+          <div>
+            <div
+              style="
+                font-family: var(--font-brand);
+                font-size: 14px;
+                font-weight: 600;
+                color: var(--orange-900);
+                margin-bottom: 2px;
+              "
+            >
+              Risk Alert — Segametsi Retail Hub — After-hours Pattern
+            </div>
+            <div style="font-size: 11px; color: var(--amber)">
+              MEDIUM · Unusual collection timing · Monitoring active · Not yet escalated
+            </div>
+          </div>
+          <div style="display: flex; gap: 8px">
+            <button class="btn btn-outline" (click)="switchFraud('alerts')">← All Alerts</button>
+            <button
+              class="btn btn-outline"
+              (click)="showToast('Alert dismissed — pattern noted in file', 'success')"
+            >
+              Dismiss
+            </button>
+            <button
+              class="btn btn-danger"
+              (click)="showToast('Alert escalated to AML investigation', 'error')"
+            >
+              Escalate to AML
+            </button>
+          </div>
+        </div>
+
+        <div class="two-col" style="margin-bottom: 16px">
+          <div class="card">
+            <div class="card-head"><span class="card-title">Alert Details</span></div>
+            <div class="mini-row">
+              <span class="mini-k">Alert type</span
+              ><span class="mini-v" style="color: var(--amber)"
+                >After-hours pattern (02:14 AM)</span
+              >
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">Occurrences</span
+              ><span class="mini-v" style="color: var(--amber)"
+                >3 consecutive nights (25–27 Mar)</span
+              >
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">Amount per night</span><span class="mini-v">BWP 9,800 cash</span>
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">AML threshold</span
+              ><span class="mini-v">BWP 10,000 (not breached)</span>
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">Current risk score</span
+              ><span class="mini-v" style="color: var(--amber)">52/100 (Medium)</span>
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">Account status</span
+              ><span class="mini-v" style="color: var(--amber)">Active — KYC incomplete</span>
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">Prior AML flags</span
+              ><span class="mini-v">0 prior incidents</span>
+            </div>
+            <div
+              style="
+                margin-top: 12px;
+                padding: 10px;
+                background: var(--amber-bg);
+                border-radius: 6px;
+                font-size: 11px;
+                color: var(--amber);
+              "
+            >
+              <strong>Pattern context:</strong> BWP 9,800 is 2% below the AML reporting threshold on
+              each occurrence. Three consecutive nights at the same time and similar amount suggests
+              possible deliberate threshold avoidance. However, the merchant has a retail chain and
+              may have legitimate late-night operations.
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><span class="card-title">Recommended Actions</span></div>
+            <div style="display: flex; flex-direction: column; gap: 10px">
+              <div
+                style="
+                  padding: 12px;
+                  background: var(--teal-bg);
+                  border-radius: 8px;
+                  border: 1px solid rgba(29, 158, 117, 0.2);
+                "
+              >
+                <div
+                  style="
+                    font-size: 12px;
+                    font-weight: 600;
+                    color: var(--teal-dark);
+                    margin-bottom: 4px;
+                  "
+                >
+                  Option A — Continue monitoring (recommended)
+                </div>
+                <div style="font-size: 11px; color: var(--teal-dark)">
+                  Watch for a 4th occurrence. If the pattern repeats on night 4, auto-escalate to
+                  AML investigation. No immediate action required — amounts below threshold.
+                </div>
+                <button
+                  class="btn btn-outline"
+                  style="font-size: 11px; margin-top: 8px"
+                  (click)="
+                    showToast(
+                      '7-day monitoring extension set — auto-escalate if pattern continues',
+                      'success'
+                    )
+                  "
+                >
+                  Set Auto-Escalate
+                </button>
+              </div>
+              <div
+                style="
+                  padding: 12px;
+                  background: var(--amber-bg);
+                  border-radius: 8px;
+                  border: 1px solid rgba(133, 79, 11, 0.15);
+                "
+              >
+                <div
+                  style="font-size: 12px; font-weight: 600; color: var(--amber); margin-bottom: 4px"
+                >
+                  Option B — Request explanation from merchant
+                </div>
+                <div style="font-size: 11px; color: var(--amber)">
+                  Send Segametsi a formal request to explain the late-night collections and confirm
+                  business legitimacy for this operating hours pattern.
+                </div>
+                <button
+                  class="btn btn-outline"
+                  style="font-size: 11px; margin-top: 8px"
+                  (click)="showToast('Explanation request sent to Segametsi Retail Hub', 'success')"
+                >
+                  Request Explanation
+                </button>
+              </div>
+              <div
+                style="
+                  padding: 12px;
+                  background: var(--red-bg);
+                  border-radius: 8px;
+                  border: 1px solid rgba(226, 75, 74, 0.2);
+                "
+              >
+                <div
+                  style="
+                    font-size: 12px;
+                    font-weight: 600;
+                    color: var(--red-dark);
+                    margin-bottom: 4px;
+                  "
+                >
+                  Option C — Escalate to AML investigation
+                </div>
+                <div style="font-size: 11px; color: var(--red-dark)">
+                  Treat as suspected near-threshold structuring. Suspend account and file STR with
+                  NBFIRA. High-risk given KYC is also incomplete.
+                </div>
+                <button
+                  class="btn btn-danger"
+                  style="font-size: 11px; margin-top: 8px"
+                  (click)="showToast('AML investigation initiated for Segametsi', 'error')"
+                >
+                  Escalate to AML
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RISK SCOREBOARD -->
+      <div class="frsub" id="frsub-scoreboard">
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+          "
+        >
+          <div>
+            <div
+              style="
+                font-family: var(--font-brand);
+                font-size: 14px;
+                font-weight: 600;
+                color: var(--orange-900);
+                margin-bottom: 2px;
+              "
+            >
+              Merchant Risk Scoreboard
+            </div>
+            <div style="font-size: 11px; color: var(--orange-600)">
+              Dynamic risk scores across all 1,284 merchants — updated after every transaction and
+              KYC event
+            </div>
+          </div>
+          <div style="display: flex; gap: 8px">
+            <button
+              class="btn btn-outline"
+              (click)="showToast('Risk scoreboard exported', 'success')"
+            >
+              Export
+            </button>
+            <button
+              class="btn btn-danger"
+              (click)="showToast('Full risk scan initiated — re-scoring 1,284 merchants', 'error')"
+            >
+              Re-score All
+            </button>
+          </div>
+        </div>
+
+        <div class="rmetric-strip">
+          <div class="rmetric c-red">
+            <div class="rmetric-lbl">Critical (≥80)</div>
+            <div class="rmetric-val" style="color: var(--red)">1</div>
+            <div class="rmetric-sub neg">Dineo Mabusa — 84</div>
+          </div>
+          <div class="rmetric c-orange">
+            <div class="rmetric-lbl">High (60–79)</div>
+            <div class="rmetric-val" style="color: #e07a0a">3</div>
+            <div class="rmetric-sub">Suspended / Watchlist</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">Medium (30–59)</div>
+            <div class="rmetric-val" style="color: var(--amber)">41</div>
+            <div class="rmetric-sub warn">KYC gaps, patterns</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Low (0–29)</div>
+            <div class="rmetric-val" style="color: var(--teal)">1,239</div>
+            <div class="rmetric-sub">Fully compliant</div>
+          </div>
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">Last Full Rescore</div>
+            <div class="rmetric-val" style="font-size: 13px; color: var(--blue)">06:00 today</div>
+            <div class="rmetric-sub">Daily automated run</div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom: 16px">
+          <div class="card-head">
+            <span class="card-title">High &amp; Critical Risk Merchants</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 0">
+            <div class="risk-score-bar rsb-critical" (click)="switchFraud('dineo')">
+              <div
+                class="m-av"
+                style="
+                  background: var(--red-bg);
+                  color: var(--red-dark);
+                  width: 28px;
+                  height: 28px;
+                  font-size: 9px;
+                  flex-shrink: 0;
+                "
+              >
+                DM
+              </div>
+              <span class="rsb-name">Dineo Mabusa Agency</span>
+              <div class="rsb-track"><div class="rsb-fill" style="width: 84%"></div></div>
+              <span class="rsb-score">84/100</span>
+              <span
+                class="risk-badge rb-high"
+                style="background: var(--red); color: #fff; margin-left: 8px"
+                >Critical</span
+              >
+            </div>
+            <div class="risk-score-bar rsb-high" (click)="switchFraud('cash4')">
+              <div
+                class="m-av"
+                style="
+                  background: var(--red-bg);
+                  color: var(--red-dark);
+                  width: 28px;
+                  height: 28px;
+                  font-size: 9px;
+                  flex-shrink: 0;
+                "
+              >
+                CC
+              </div>
+              <span class="rsb-name">Unnamed Cash Collector #4</span>
+              <div class="rsb-track"><div class="rsb-fill" style="width: 79%"></div></div>
+              <span class="rsb-score">79/100</span>
+              <span class="risk-badge rb-high" style="margin-left: 8px">High</span>
+            </div>
+            <div class="risk-score-bar rsb-med" (click)="switchFraud('segametsi-fr')">
+              <div
+                class="m-av"
+                style="
+                  background: #faeeda;
+                  color: #854f0b;
+                  width: 28px;
+                  height: 28px;
+                  font-size: 9px;
+                  flex-shrink: 0;
+                "
+              >
+                SR
+              </div>
+              <span class="rsb-name">Segametsi Retail Hub</span>
+              <div class="rsb-track"><div class="rsb-fill" style="width: 52%"></div></div>
+              <span class="rsb-score">52/100</span>
+              <span class="risk-badge rb-med" style="margin-left: 8px">Medium</span>
+            </div>
+            <div
+              class="risk-score-bar rsb-med"
+              (click)="showToast('Thato Sebego risk profile opened', 'warning')"
+            >
+              <div
+                class="m-av"
+                style="
+                  background: #faeeda;
+                  color: #854f0b;
+                  width: 28px;
+                  height: 28px;
+                  font-size: 9px;
+                  flex-shrink: 0;
+                "
+              >
+                TS
+              </div>
+              <span class="rsb-name">Thato Sebego Agency</span>
+              <div class="rsb-track"><div class="rsb-fill" style="width: 41%"></div></div>
+              <span class="rsb-score">41/100</span>
+              <span class="risk-badge rb-med" style="margin-left: 8px">Medium</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><span class="card-title">Risk Score Factors</span></div>
+          <div class="criteria-row header">
+            <div class="cr-cell header-cell">Factor</div>
+            <div class="cr-cell header-cell">Weight</div>
+            <div class="cr-cell header-cell">Dineo (84)</div>
+            <div class="cr-cell header-cell">Segametsi (52)</div>
+            <div class="cr-cell header-cell">Kabo (12)</div>
+          </div>
+          <div class="criteria-row">
+            <div class="cr-cell" style="font-weight: 500">AML / Sanctions hit</div>
+            <div class="cr-cell">40 pts</div>
+            <div class="cr-cell" style="color: var(--red)">40 (confirmed)</div>
+            <div class="cr-cell">0</div>
+            <div class="cr-cell" style="color: var(--teal)">0</div>
+          </div>
+          <div class="criteria-row">
+            <div class="cr-cell" style="font-weight: 500">Transaction pattern anomaly</div>
+            <div class="cr-cell">20 pts</div>
+            <div class="cr-cell" style="color: var(--red)">20 (structuring)</div>
+            <div class="cr-cell" style="color: var(--amber)">12 (after-hours)</div>
+            <div class="cr-cell" style="color: var(--teal)">2</div>
+          </div>
+          <div class="criteria-row">
+            <div class="cr-cell" style="font-weight: 500">KYC completeness</div>
+            <div class="cr-cell">20 pts</div>
+            <div class="cr-cell" style="color: var(--red)">14 (AML flag)</div>
+            <div class="cr-cell" style="color: var(--amber)">18 (incomplete)</div>
+            <div class="cr-cell" style="color: var(--teal)">0</div>
+          </div>
+          <div class="criteria-row">
+            <div class="cr-cell" style="font-weight: 500">Collection velocity</div>
+            <div class="cr-cell">10 pts</div>
+            <div class="cr-cell" style="color: var(--red)">10 (spike)</div>
+            <div class="cr-cell">0</div>
+            <div class="cr-cell" style="color: var(--teal)">0</div>
+          </div>
+          <div class="criteria-row">
+            <div class="cr-cell" style="font-weight: 500">Dispute / suspension history</div>
+            <div class="cr-cell">10 pts</div>
+            <div class="cr-cell" style="color: var(--orange-400)">0</div>
+            <div class="cr-cell" style="color: var(--amber)">22 (dispute open)</div>
+            <div class="cr-cell" style="color: var(--teal)">10</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AML SCREENING -->
+      <div class="frsub" id="frsub-aml">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            AML Screening &amp; STR Management
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Suspicious Transaction Reports, FIA compliance and ongoing AML monitoring
+          </div>
+        </div>
+        <div class="rmetric-strip">
+          <div class="rmetric c-red">
+            <div class="rmetric-lbl">STRs Filed (MTD)</div>
+            <div class="rmetric-val" style="color: var(--red)">2</div>
+            <div class="rmetric-sub neg">NBFIRA + FIA</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">AML Monitoring</div>
+            <div class="rmetric-val" style="color: var(--amber)">41</div>
+            <div class="rmetric-sub warn">Enhanced monitoring</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Clear Rescreenings</div>
+            <div class="rmetric-val" style="color: var(--teal)">1,241</div>
+            <div class="rmetric-sub">Quarterly rescreening</div>
+          </div>
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">Screening Lists Active</div>
+            <div class="rmetric-val" style="color: var(--blue)">8</div>
+            <div class="rmetric-sub">OFAC, INTERPOL, FIA, UN…</div>
+          </div>
+          <div class="rmetric c-orange">
+            <div class="rmetric-lbl">Next Quarterly Rescreen</div>
+            <div class="rmetric-val" style="font-size: 13px; color: var(--orange-400)">
+              1 April 2026
+            </div>
+            <div class="rmetric-sub">All 1,284 merchants</div>
+          </div>
+        </div>
+
+        <div class="two-col" style="margin-bottom: 16px">
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">STR Log — March 2026</span
+              ><button class="card-action" (click)="showToast('STR log exported', 'success')">
+                Export →
+              </button>
+            </div>
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>STR Ref</th>
+                  <th>Merchant</th>
+                  <th>Filed</th>
+                  <th>Type</th>
+                  <th>Authority</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr (click)="switchFraud('dineo')">
+                  <td style="font-size: 11px; font-family: var(--font-brand)">#STR-047</td>
+                  <td style="font-size: 12px">Dineo Mabusa Agency</td>
+                  <td style="font-size: 11px; color: var(--orange-600)">28 Mar 09:00</td>
+                  <td style="font-size: 11px; color: var(--red)">Structuring</td>
+                  <td style="font-size: 11px">NBFIRA + FIA</td>
+                  <td>
+                    <span class="pill pill-pending" style="font-size: 9px"
+                      ><span class="pill-dot"></span>Acknowledged</span
+                    >
+                  </td>
+                </tr>
+                <tr (click)="switchFraud('cash4')">
+                  <td style="font-size: 11px; font-family: var(--font-brand)">#STR-046</td>
+                  <td style="font-size: 12px">Cash Collector #4</td>
+                  <td style="font-size: 11px; color: var(--orange-600)">26 Mar 09:30</td>
+                  <td style="font-size: 11px; color: var(--red)">Watchlist hit</td>
+                  <td style="font-size: 11px">NBFIRA</td>
+                  <td>
+                    <span class="pill pill-pending" style="font-size: 9px"
+                      ><span class="pill-dot"></span>Under review</span
+                    >
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card">
+            <div class="card-head"><span class="card-title">Active Screening Lists</span></div>
+            <div style="display: flex; flex-direction: column; gap: 0">
+              <div class="rule-row">
+                <div class="rule-name">OFAC SDN List</div>
+                <div class="rule-desc">US Treasury sanctions — global</div>
+                <div class="rule-thresh">Daily update</div>
+                <div class="rule-status">
+                  <span class="pill pill-active" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Active</span
+                  >
+                </div>
+              </div>
+              <div class="rule-row">
+                <div class="rule-name">INTERPOL Red Notices</div>
+                <div class="rule-desc">International arrest warrants</div>
+                <div class="rule-thresh">Weekly update</div>
+                <div class="rule-status">
+                  <span class="pill pill-active" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Active</span
+                  >
+                </div>
+              </div>
+              <div class="rule-row">
+                <div class="rule-name">UN Consolidated List</div>
+                <div class="rule-desc">UN Security Council sanctions</div>
+                <div class="rule-thresh">Weekly update</div>
+                <div class="rule-status">
+                  <span class="pill pill-active" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Active</span
+                  >
+                </div>
+              </div>
+              <div class="rule-row">
+                <div class="rule-name">FIA Botswana List</div>
+                <div class="rule-desc">Financial Intelligence Agency — local</div>
+                <div class="rule-thresh">Real-time</div>
+                <div class="rule-status">
+                  <span class="pill pill-active" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Active</span
+                  >
+                </div>
+              </div>
+              <div class="rule-row">
+                <div class="rule-name">FATF High-Risk Jurisdictions</div>
+                <div class="rule-desc">Countries on FATF grey/black list</div>
+                <div class="rule-thresh">Quarterly</div>
+                <div class="rule-status">
+                  <span class="pill pill-active" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Active</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WATCHLIST HITS -->
+      <div class="frsub" id="frsub-watchlist">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Watchlist Hits — 2 active
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Merchants or directors matched against AML sanctions and wanted-persons lists
+          </div>
+        </div>
+        <div class="rmetric-strip">
+          <div class="rmetric c-red">
+            <div class="rmetric-lbl">Active Hits</div>
+            <div class="rmetric-val" style="color: var(--red)">2</div>
+            <div class="rmetric-sub neg">Pending verification</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Cleared MTD</div>
+            <div class="rmetric-val" style="color: var(--teal)">3</div>
+            <div class="rmetric-sub">False positives confirmed</div>
+          </div>
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">Quarterly Rescreened</div>
+            <div class="rmetric-val" style="color: var(--blue)">1,284</div>
+            <div class="rmetric-sub">26 March 2026</div>
+          </div>
+          <div class="rmetric c-orange">
+            <div class="rmetric-lbl">Match Threshold</div>
+            <div class="rmetric-val" style="color: var(--orange-400)">85%</div>
+            <div class="rmetric-sub">Fuzzy-match confidence</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Next Rescreening</div>
+            <div class="rmetric-val" style="font-size: 13px; color: var(--teal)">1 April</div>
+            <div class="rmetric-sub">Quarterly cycle</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Active Watchlist Matches</span
+            ><button
+              class="card-action"
+              (click)="showToast('Watchlist report exported', 'success')"
+            >
+              Export →
+            </button>
+          </div>
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Merchant</th>
+                <th>Match Type</th>
+                <th>List</th>
+                <th>Confidence</th>
+                <th>Collections Frozen</th>
+                <th>NBFIRA Notified</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr (click)="switchFraud('dineo')">
+                <td>
+                  <div class="merchant-cell">
+                    <div class="m-av" style="background: var(--red-bg); color: var(--red-dark)">
+                      DM
+                    </div>
+                    <div>
+                      <div class="m-name">Dineo Mabusa Agency</div>
+                      <div class="m-type">BL-M-00156</div>
+                    </div>
+                  </div>
+                </td>
+                <td style="font-size: 11px; color: var(--red)">Merchant entity — OFAC</td>
+                <td style="font-size: 11px">OFAC SDN</td>
+                <td style="font-size: 12px; color: var(--red); font-weight: 600">97%</td>
+                <td><span class="amt" style="color: var(--red)">BWP 47,000</span></td>
+                <td style="font-size: 11px; color: var(--teal)">Yes — 28 Mar</td>
+                <td>
+                  <button
+                    class="btn btn-danger"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="$event.stopPropagation(); switchFraud('dineo')"
+                  >
+                    Case File
+                  </button>
+                </td>
+              </tr>
+              <tr (click)="switchFraud('cash4')">
+                <td>
+                  <div class="merchant-cell">
+                    <div class="m-av" style="background: var(--red-bg); color: var(--red-dark)">
+                      CC
+                    </div>
+                    <div>
+                      <div class="m-name">Cash Collector #4</div>
+                      <div class="m-type">BL-M-00499</div>
+                    </div>
+                  </div>
+                </td>
+                <td style="font-size: 11px; color: var(--amber)">Director name — INTERPOL</td>
+                <td style="font-size: 11px">INTERPOL Red</td>
+                <td style="font-size: 12px; color: var(--amber); font-weight: 600">92%</td>
+                <td><span class="amt" style="color: var(--red)">BWP 84,000</span></td>
+                <td style="font-size: 11px; color: var(--teal)">Yes — 26 Mar</td>
+                <td>
+                  <button
+                    class="btn btn-outline"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="$event.stopPropagation(); switchFraud('cash4')"
+                  >
+                    Case File
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- DETECTION RULES -->
+      <div class="frsub" id="frsub-rules">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Fraud Detection Rules
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Automated triggers for suspicious activity — configurable thresholds and actions
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Active Detection Rules</span
+            ><button class="card-action" (click)="showToast('Rule configuration saved', 'success')">
+              Save changes →
+            </button>
+          </div>
+          <div class="rule-row" style="background: var(--sand-50)">
+            <div
+              class="rule-name"
+              style="
+                color: var(--orange-600);
+                font-size: 10px;
+                font-family: var(--font-brand);
+                font-weight: 600;
+                text-transform: uppercase;
+              "
+            >
+              Rule
+            </div>
+            <div
+              class="rule-desc"
+              style="
+                color: var(--orange-600);
+                font-size: 10px;
+                font-family: var(--font-brand);
+                font-weight: 600;
+                text-transform: uppercase;
+              "
+            >
+              Description
+            </div>
+            <div
+              class="rule-thresh"
+              style="
+                color: var(--orange-600);
+                font-size: 10px;
+                font-family: var(--font-brand);
+                font-weight: 600;
+                text-transform: uppercase;
+              "
+            >
+              Threshold
+            </div>
+            <div
+              class="rule-status"
+              style="
+                color: var(--orange-600);
+                font-size: 10px;
+                font-family: var(--font-brand);
+                font-weight: 600;
+                text-transform: uppercase;
+                text-align: right;
+              "
+            >
+              Status
+            </div>
+          </div>
+          <div class="rule-row">
+            <div class="rule-name">RULE-AML-003</div>
+            <div class="rule-desc">
+              Structuring detection — N transactions below BWP 10,000 in T minutes from same
+              merchant
+            </div>
+            <div class="rule-thresh">10+ txns / 60 min</div>
+            <div class="rule-status">
+              <span class="pill pill-active" style="font-size: 9px"
+                ><span class="pill-dot"></span>On</span
+              >
+            </div>
+          </div>
+          <div class="rule-row">
+            <div class="rule-name">RULE-VELOCITY-01</div>
+            <div class="rule-desc">
+              Velocity spike — unusual number of collections in a short window vs 30-day baseline
+            </div>
+            <div class="rule-thresh">&gt; 3× 30d avg/hr</div>
+            <div class="rule-status">
+              <span class="pill pill-active" style="font-size: 9px"
+                ><span class="pill-dot"></span>On</span
+              >
+            </div>
+          </div>
+          <div class="rule-row">
+            <div class="rule-name">RULE-WATCHLIST-01</div>
+            <div class="rule-desc">
+              Real-time name screening on new onboarding; quarterly rescreening of all active
+              merchants
+            </div>
+            <div class="rule-thresh">≥ 85% match</div>
+            <div class="rule-status">
+              <span class="pill pill-active" style="font-size: 9px"
+                ><span class="pill-dot"></span>On</span
+              >
+            </div>
+          </div>
+          <div class="rule-row">
+            <div class="rule-name">RULE-HOURS-01</div>
+            <div class="rule-desc">
+              After-hours collections — flags cash collections outside 06:00–22:00 window
+            </div>
+            <div class="rule-thresh">Outside 06:00–22:00</div>
+            <div class="rule-status">
+              <span class="pill pill-active" style="font-size: 9px"
+                ><span class="pill-dot"></span>On</span
+              >
+            </div>
+          </div>
+          <div class="rule-row">
+            <div class="rule-name">RULE-UNMATCHED-01</div>
+            <div class="rule-desc">Collection with no matching active policy in the system</div>
+            <div class="rule-thresh">0 policy match</div>
+            <div class="rule-status">
+              <span class="pill pill-active" style="font-size: 9px"
+                ><span class="pill-dot"></span>On</span
+              >
+            </div>
+          </div>
+          <div class="rule-row">
+            <div class="rule-name">RULE-RAPID-REPEAT</div>
+            <div class="rule-desc">
+              Same merchant, same amount, within 2 minutes — duplicate or replay attack detection
+            </div>
+            <div class="rule-thresh">Identical in &lt; 2 min</div>
+            <div class="rule-status">
+              <span class="pill pill-active" style="font-size: 9px"
+                ><span class="pill-dot"></span>On</span
+              >
+            </div>
+          </div>
+          <div class="rule-row">
+            <div class="rule-name">RULE-BLACKLIST-01</div>
+            <div class="rule-desc">
+              Collection from a merchant or director on the internal blacklist — auto-block
+            </div>
+            <div class="rule-thresh">Any match</div>
+            <div class="rule-status">
+              <span class="pill pill-active" style="font-size: 9px"
+                ><span class="pill-dot"></span>On</span
+              >
+            </div>
+          </div>
+          <div class="rule-row">
+            <div class="rule-name">RULE-GEO-01</div>
+            <div class="rule-desc">Collections from outside Botswana via USSD or mobile API</div>
+            <div class="rule-thresh">Non-BW IP / SIM</div>
+            <div class="rule-status">
+              <span class="pill pill-pending" style="font-size: 9px"
+                ><span class="pill-dot"></span>Draft</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TRANSACTION MONITOR -->
+      <div class="frsub" id="frsub-transactions">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Suspicious Transaction Monitor
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Real-time flagged transactions requiring review — anomaly feed updated continuously
+          </div>
+        </div>
+        <div class="rmetric-strip">
+          <div class="rmetric c-red">
+            <div class="rmetric-lbl">Flagged Today</div>
+            <div class="rmetric-val" style="color: var(--red)">52</div>
+            <div class="rmetric-sub neg">47 from Dineo case</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">Under Review</div>
+            <div class="rmetric-val" style="color: var(--amber)">8</div>
+            <div class="rmetric-sub warn">Awaiting officer decision</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Cleared Today</div>
+            <div class="rmetric-val" style="color: var(--teal)">31</div>
+            <div class="rmetric-sub">False positives dismissed</div>
+          </div>
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">Frozen in Suspense</div>
+            <div class="rmetric-val" style="color: var(--blue)">BWP 131K</div>
+            <div class="rmetric-sub">Pending investigation</div>
+          </div>
+          <div class="rmetric c-orange">
+            <div class="rmetric-lbl">Rules Triggered Today</div>
+            <div class="rmetric-val" style="color: var(--orange-400)">4</div>
+            <div class="rmetric-sub">AML-003, VELOCITY, WATCHLIST, HOURS</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Flagged Transaction Feed</span
+            ><button
+              class="card-action"
+              (click)="showToast('Flagged transactions exported', 'success')"
+            >
+              Export →
+            </button>
+          </div>
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Merchant</th>
+                <th>Amount</th>
+                <th>Rule Triggered</th>
+                <th>Risk</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr (click)="switchFraud('dineo')">
+                <td style="font-size: 11px; color: var(--orange-600)">08:40</td>
+                <td style="font-size: 12px">Dineo Mabusa Agency</td>
+                <td><span class="amt" style="color: var(--red)">BWP 1,020</span></td>
+                <td style="font-size: 11px; font-family: var(--font-brand)">RULE-AML-003</td>
+                <td>
+                  <span
+                    class="risk-badge rb-high"
+                    style="background: var(--red); color: #fff; font-size: 9px"
+                    >Critical</span
+                  >
+                </td>
+                <td>
+                  <span class="pill pill-suspended" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Frozen</span
+                  >
+                </td>
+                <td>
+                  <button
+                    class="btn btn-danger"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="$event.stopPropagation(); switchFraud('dineo')"
+                  >
+                    Case
+                  </button>
+                </td>
+              </tr>
+              <tr (click)="showToast('Unmatched policy transaction opened', 'warning')">
+                <td style="font-size: 11px; color: var(--orange-600)">14:19</td>
+                <td style="font-size: 12px">Rural Agent — Kanye</td>
+                <td><span class="amt" style="color: var(--amber)">BWP 1,100</span></td>
+                <td style="font-size: 11px; font-family: var(--font-brand)">RULE-UNMATCHED-01</td>
+                <td><span class="risk-badge rb-med">Medium</span></td>
+                <td>
+                  <span class="pill pill-pending" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Review</span
+                  >
+                </td>
+                <td>
+                  <button
+                    class="btn btn-outline"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="
+                      $event.stopPropagation();
+                      showToast(
+                        'Transaction reviewed — policy match found (offline sync lag)',
+                        'success'
+                      )
+                    "
+                  >
+                    Clear
+                  </button>
+                </td>
+              </tr>
+              <tr (click)="switchFraud('segametsi-fr')">
+                <td style="font-size: 11px; color: var(--orange-600)">02:14 yest</td>
+                <td style="font-size: 12px">Segametsi Retail Hub</td>
+                <td><span class="amt" style="color: var(--amber)">BWP 9,800</span></td>
+                <td style="font-size: 11px; font-family: var(--font-brand)">RULE-HOURS-01</td>
+                <td><span class="risk-badge rb-med">Medium</span></td>
+                <td>
+                  <span class="pill pill-pending" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Monitoring</span
+                  >
+                </td>
+                <td>
+                  <button
+                    class="btn btn-outline"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="$event.stopPropagation(); switchFraud('segametsi-fr')"
+                  >
+                    Alert
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- AUDIT LOG -->
+      <div class="frsub" id="frsub-auditlog">
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+          "
+        >
+          <div>
+            <div
+              style="
+                font-family: var(--font-brand);
+                font-size: 14px;
+                font-weight: 600;
+                color: var(--orange-900);
+                margin-bottom: 2px;
+              "
+            >
+              Fraud &amp; Risk Audit Log
+            </div>
+            <div style="font-size: 11px; color: var(--orange-600)">
+              Immutable audit trail of all fraud alerts, AML actions and officer decisions
+            </div>
+          </div>
+          <button
+            class="btn btn-outline"
+            (click)="showToast('Audit log exported — immutable PDF generated', 'success')"
+          >
+            Export Immutable Log
+          </button>
+        </div>
+        <div class="card">
+          <div class="card-head"><span class="card-title">Audit Events — Today</span></div>
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Timestamp</th>
+                <th>Event</th>
+                <th>Merchant</th>
+                <th>Officer</th>
+                <th>Rule / Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr (click)="showToast('Audit event detail opened', 'warning')">
+                <td style="font-size: 11px; color: var(--orange-600)">09:44:18</td>
+                <td style="font-size: 11px; color: var(--teal)">STR acknowledged by NBFIRA</td>
+                <td style="font-size: 12px">Dineo Mabusa</td>
+                <td style="font-size: 11px">System</td>
+                <td style="font-size: 11px; font-family: var(--font-brand)">
+                  STR-047 / NBFIRA ref received
+                </td>
+              </tr>
+              <tr (click)="showToast('Audit event detail opened', 'warning')">
+                <td style="font-size: 11px; color: var(--orange-600)">09:00:04</td>
+                <td style="font-size: 11px; color: var(--red)">STR filed — NBFIRA &amp; FIA</td>
+                <td style="font-size: 12px">Dineo Mabusa</td>
+                <td style="font-size: 11px">A. Kgosi</td>
+                <td style="font-size: 11px; font-family: var(--font-brand)">
+                  STR-047 / FIA Section 28
+                </td>
+              </tr>
+              <tr (click)="showToast('Audit event detail opened', 'warning')">
+                <td style="font-size: 11px; color: var(--orange-600)">08:41:02</td>
+                <td style="font-size: 11px; color: var(--red)">
+                  Account suspended · Collections frozen
+                </td>
+                <td style="font-size: 12px">Dineo Mabusa</td>
+                <td style="font-size: 11px">A. Kgosi</td>
+                <td style="font-size: 11px; font-family: var(--font-brand)">
+                  RULE-AML-003 / Manual confirm
+                </td>
+              </tr>
+              <tr (click)="showToast('Audit event detail opened', 'warning')">
+                <td style="font-size: 11px; color: var(--orange-600)">08:40:11</td>
+                <td style="font-size: 11px; color: var(--red)">Structuring alert confirmed</td>
+                <td style="font-size: 12px">Dineo Mabusa</td>
+                <td style="font-size: 11px">System</td>
+                <td style="font-size: 11px; font-family: var(--font-brand)">
+                  RULE-AML-003 triggered
+                </td>
+              </tr>
+              <tr (click)="showToast('Audit event detail opened', 'warning')">
+                <td style="font-size: 11px; color: var(--orange-600)">08:12:44</td>
+                <td style="font-size: 11px; color: var(--amber)">Velocity alert triggered</td>
+                <td style="font-size: 12px">Dineo Mabusa</td>
+                <td style="font-size: 11px">System</td>
+                <td style="font-size: 11px; font-family: var(--font-brand)">RULE-VELOCITY-01</td>
+              </tr>
+              <tr (click)="showToast('Audit event detail opened', 'warning')">
+                <td style="font-size: 11px; color: var(--orange-600)">06:00:00</td>
+                <td style="font-size: 11px; color: var(--blue)">Daily risk rescore completed</td>
+                <td style="font-size: 12px">All 1,284</td>
+                <td style="font-size: 11px">System</td>
+                <td style="font-size: 11px; font-family: var(--font-brand)">RESCORE-DAILY-01</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <!-- /fraud-content -->
+  </div>
+  <!-- /fraud-layout -->
+</div>

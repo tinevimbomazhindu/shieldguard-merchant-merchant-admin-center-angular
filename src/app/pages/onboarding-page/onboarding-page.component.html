@@ -1,0 +1,2664 @@
+<div class="view active" id="view-onboarding">
+  <div class="page-header">
+    <div>
+      <div class="page-title">Merchant Onboarding Center</div>
+      <div class="page-sub">
+        28 March 2026 &nbsp;·&nbsp; 12 applications in pipeline &nbsp;·&nbsp; Avg processing: 2.8
+        days
+      </div>
+    </div>
+    <div class="header-btns">
+      <button class="btn btn-outline" (click)="switchOnb('analytics')">Analytics</button>
+      <button class="btn btn-primary" (click)="switchOnb('register')">+ Register Merchant</button>
+    </div>
+  </div>
+
+  <div class="onb-layout">
+    <!-- Sub-navigation -->
+    <div class="onb-subnav">
+      <span class="onb-subnav-label">Onboarding</span>
+      <a class="osn-item active" id="osn-overview" (click)="switchOnb('overview')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <rect x=".5" y=".5" width="5" height="5" rx="1" fill="currentColor" />
+          <rect x="7.5" y=".5" width="5" height="5" rx="1" fill="currentColor" opacity=".5" />
+          <rect x=".5" y="7.5" width="5" height="5" rx="1" fill="currentColor" opacity=".5" />
+          <rect x="7.5" y="7.5" width="5" height="5" rx="1" fill="currentColor" opacity=".5" />
+        </svg>
+        Overview
+      </a>
+      <a class="osn-item" id="osn-pipeline" (click)="switchOnb('pipeline')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <rect x="1" y="2" width="2.5" height="9" rx="1" fill="currentColor" opacity=".4" />
+          <rect x="5.25" y="2" width="2.5" height="9" rx="1" fill="currentColor" opacity=".7" />
+          <rect x="9.5" y="2" width="2.5" height="9" rx="1" fill="currentColor" />
+        </svg>
+        Pipeline Board
+        <span class="osn-badge">12</span>
+      </a>
+      <div class="osn-divider"></div>
+      <span class="onb-subnav-label">Registration</span>
+      <a class="osn-item" id="osn-register" (click)="switchOnb('register')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <rect
+            x="1.5"
+            y="1.5"
+            width="10"
+            height="10"
+            rx="1.2"
+            stroke="currentColor"
+            stroke-width="1.2"
+          />
+          <path
+            d="M6.5 4.5v4M4.5 6.5h4"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+        </svg>
+        New Application
+      </a>
+      <a class="osn-item" id="osn-individual" (click)="switchOnb('individual')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <circle cx="6.5" cy="4.5" r="2.5" stroke="currentColor" stroke-width="1.2" />
+          <path
+            d="M1.5 11.5c0-2.485 2.239-4.5 5-4.5s5 2.015 5 4.5"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+        </svg>
+        Individual Agent
+      </a>
+      <a class="osn-item" id="osn-corporate" (click)="switchOnb('corporate')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <path
+            d="M2 11V5.5L6.5 3 11 5.5V11"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <rect x="5" y="7" width="3" height="4" rx=".4" stroke="currentColor" stroke-width="1.2" />
+        </svg>
+        Corporate / Company
+      </a>
+      <div class="osn-divider"></div>
+      <span class="onb-subnav-label">Review Queue</span>
+      <a class="osn-item" id="osn-pending" (click)="switchOnb('pending')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <circle cx="6.5" cy="6.5" r="5.5" stroke="currentColor" stroke-width="1.2" />
+          <path
+            d="M6.5 4v2.5L8 8"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+        </svg>
+        Pending Review
+        <span class="osn-badge">12</span>
+      </a>
+      <a class="osn-item" id="osn-overdue" (click)="switchOnb('overdue')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <circle cx="6.5" cy="6.5" r="5.5" stroke="currentColor" stroke-width="1.2" />
+          <path
+            d="M6.5 4v2.5M6.5 8.5v.5"
+            stroke="currentColor"
+            stroke-width="1.3"
+            stroke-linecap="round"
+          />
+        </svg>
+        Overdue (SLA)
+        <span class="osn-badge">3</span>
+      </a>
+      <a class="osn-item" id="osn-approved" (click)="switchOnb('approved')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <circle cx="6.5" cy="6.5" r="5.5" stroke="currentColor" stroke-width="1.2" />
+          <path
+            d="M4 6.5l1.8 1.8 3.2-3.2"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        Approved (MTD)
+        <span class="osn-badge">47</span>
+      </a>
+      <a class="osn-item" id="osn-rejected" (click)="switchOnb('rejected')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <circle cx="6.5" cy="6.5" r="5.5" stroke="currentColor" stroke-width="1.2" />
+          <path
+            d="M4.5 4.5l4 4M8.5 4.5l-4 4"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+        </svg>
+        Rejected (MTD)
+        <span class="osn-badge">5</span>
+      </a>
+      <div class="osn-divider"></div>
+      <span class="onb-subnav-label">Tools</span>
+      <a class="osn-item" id="osn-checklist" (click)="switchOnb('checklist')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <rect
+            x="1.5"
+            y="1.5"
+            width="10"
+            height="10"
+            rx="1.2"
+            stroke="currentColor"
+            stroke-width="1.2"
+          />
+          <path
+            d="M4 6.5l1.5 1.5 3.5-3"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        Onboarding Checklist
+      </a>
+      <a class="osn-item" id="osn-sla" (click)="switchOnb('sla')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <circle cx="6.5" cy="6.5" r="5.5" stroke="currentColor" stroke-width="1.2" />
+          <path
+            d="M6.5 3.5V6.5l2 2"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+        </svg>
+        SLA Tracker
+      </a>
+      <a class="osn-item" id="osn-analytics" (click)="switchOnb('analytics')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <path
+            d="M2 10L4.5 6.5l2.5 2 3-4"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        Analytics
+      </a>
+    </div>
+
+    <!-- Sub-pages -->
+    <div class="onb-content">
+      <!-- OVERVIEW -->
+      <div class="osub active" id="osub-overview">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Onboarding Overview — March 2026
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            End-to-end onboarding funnel from application to activation
+          </div>
+        </div>
+
+        <div class="rmetric-strip">
+          <div class="rmetric c-blue" (click)="switchOnb('pending')">
+            <div class="rmetric-lbl">In Pipeline</div>
+            <div class="rmetric-val" style="color: var(--blue)">12</div>
+            <div class="rmetric-sub">Across 5 stages</div>
+          </div>
+          <div class="rmetric c-teal" (click)="switchOnb('approved')">
+            <div class="rmetric-lbl">Approved (MTD)</div>
+            <div class="rmetric-val" style="color: var(--teal)">47</div>
+            <div class="rmetric-sub">↑ +18% vs Feb</div>
+          </div>
+          <div class="rmetric c-red" (click)="switchOnb('rejected')">
+            <div class="rmetric-lbl">Rejected (MTD)</div>
+            <div class="rmetric-val" style="color: var(--red)">5</div>
+            <div class="rmetric-sub neg">4 KYC failures, 1 AML</div>
+          </div>
+          <div class="rmetric c-amber" (click)="switchOnb('overdue')">
+            <div class="rmetric-lbl">Overdue SLA</div>
+            <div class="rmetric-val" style="color: var(--amber)">3</div>
+            <div class="rmetric-sub warn">Breach &gt; 5 days</div>
+          </div>
+          <div class="rmetric c-orange">
+            <div class="rmetric-lbl">Avg Processing</div>
+            <div class="rmetric-val" style="color: var(--orange-400)">2.8 days</div>
+            <div class="rmetric-sub">Target: &lt; 3 days</div>
+          </div>
+        </div>
+
+        <!-- Pipeline funnel -->
+        <div class="card" style="margin-bottom: 16px">
+          <div class="card-head">
+            <span class="card-title">Onboarding Funnel — March 2026</span
+            ><button class="card-action" (click)="switchOnb('pipeline')">View kanban →</button>
+          </div>
+          <div
+            style="
+              display: grid;
+              grid-template-columns: repeat(5, 1fr);
+              gap: 0;
+              border: 1px solid var(--sand-200);
+              border-radius: var(--radius-md);
+              overflow: hidden;
+            "
+          >
+            <div
+              style="
+                padding: 14px 16px;
+                background: var(--blue-bg);
+                border-right: 1px solid var(--sand-200);
+                cursor: pointer;
+              "
+              (click)="switchOnb('pending')"
+            >
+              <div
+                style="
+                  font-size: 9.5px;
+                  font-weight: 600;
+                  color: var(--blue-dark);
+                  font-family: var(--font-brand);
+                  letter-spacing: 0.5px;
+                  text-transform: uppercase;
+                  margin-bottom: 4px;
+                "
+              >
+                Applications
+              </div>
+              <div
+                style="
+                  font-family: var(--font-brand);
+                  font-size: 24px;
+                  font-weight: 700;
+                  color: var(--blue-dark);
+                "
+              >
+                52
+              </div>
+              <div style="font-size: 10px; color: var(--blue-dark); margin-top: 2px">
+                This month
+              </div>
+            </div>
+            <div
+              style="
+                padding: 14px 16px;
+                background: var(--amber-bg);
+                border-right: 1px solid var(--sand-200);
+                cursor: pointer;
+              "
+              (click)="switchOnb('pending')"
+            >
+              <div
+                style="
+                  font-size: 9.5px;
+                  font-weight: 600;
+                  color: var(--amber);
+                  font-family: var(--font-brand);
+                  letter-spacing: 0.5px;
+                  text-transform: uppercase;
+                  margin-bottom: 4px;
+                "
+              >
+                Docs Review
+              </div>
+              <div
+                style="
+                  font-family: var(--font-brand);
+                  font-size: 24px;
+                  font-weight: 700;
+                  color: var(--amber);
+                "
+              >
+                38
+              </div>
+              <div style="font-size: 10px; color: var(--amber); margin-top: 2px">
+                Docs submitted
+              </div>
+            </div>
+            <div
+              style="
+                padding: 14px 16px;
+                background: var(--orange-50);
+                border-right: 1px solid var(--sand-200);
+                cursor: pointer;
+              "
+              (click)="switchOnb('pending')"
+            >
+              <div
+                style="
+                  font-size: 9.5px;
+                  font-weight: 600;
+                  color: var(--orange-600);
+                  font-family: var(--font-brand);
+                  letter-spacing: 0.5px;
+                  text-transform: uppercase;
+                  margin-bottom: 4px;
+                "
+              >
+                KYC Check
+              </div>
+              <div
+                style="
+                  font-family: var(--font-brand);
+                  font-size: 24px;
+                  font-weight: 700;
+                  color: var(--orange-500);
+                "
+              >
+                31
+              </div>
+              <div style="font-size: 10px; color: var(--orange-600); margin-top: 2px">
+                Under review
+              </div>
+            </div>
+            <div
+              style="
+                padding: 14px 16px;
+                background: var(--green-bg);
+                border-right: 1px solid var(--sand-200);
+                cursor: pointer;
+              "
+              (click)="switchOnb('approved')"
+            >
+              <div
+                style="
+                  font-size: 9.5px;
+                  font-weight: 600;
+                  color: var(--green);
+                  font-family: var(--font-brand);
+                  letter-spacing: 0.5px;
+                  text-transform: uppercase;
+                  margin-bottom: 4px;
+                "
+              >
+                Approved
+              </div>
+              <div
+                style="
+                  font-family: var(--font-brand);
+                  font-size: 24px;
+                  font-weight: 700;
+                  color: var(--green);
+                "
+              >
+                47
+              </div>
+              <div style="font-size: 10px; color: var(--teal-dark); margin-top: 2px">
+                90.4% approval rate
+              </div>
+            </div>
+            <div
+              style="padding: 14px 16px; background: var(--red-bg); cursor: pointer"
+              (click)="switchOnb('rejected')"
+            >
+              <div
+                style="
+                  font-size: 9.5px;
+                  font-weight: 600;
+                  color: var(--red-dark);
+                  font-family: var(--font-brand);
+                  letter-spacing: 0.5px;
+                  text-transform: uppercase;
+                  margin-bottom: 4px;
+                "
+              >
+                Rejected
+              </div>
+              <div
+                style="
+                  font-family: var(--font-brand);
+                  font-size: 24px;
+                  font-weight: 700;
+                  color: var(--red);
+                "
+              >
+                5
+              </div>
+              <div style="font-size: 10px; color: var(--red-dark); margin-top: 2px">
+                9.6% rejection rate
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="two-col" style="margin-bottom: 16px">
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Recent Applications</span
+              ><button class="card-action" (click)="switchOnb('pending')">All pending →</button>
+            </div>
+            <div class="cap-feed">
+              <div class="cap-feed-item" (click)="switchOnb('pending')">
+                <div class="cap-dot live"></div>
+                <div class="cap-feed-info">
+                  <div class="cap-feed-name">Mpho Tlhagale Funeral Services</div>
+                  <div class="cap-feed-meta">Aggregator · Palapye · 3 of 6 docs submitted</div>
+                </div>
+                <div class="cap-feed-right">
+                  <div class="cap-feed-ch">38 min ago</div>
+                  <span class="sla-badge sla-ok">On track</span>
+                </div>
+              </div>
+              <div class="cap-feed-item" (click)="switchOnb('pending')">
+                <div class="cap-dot warn"></div>
+                <div class="cap-feed-info">
+                  <div class="cap-feed-name">Bonolo Kgari Insurance</div>
+                  <div class="cap-feed-meta">Broker · Gaborone · Docs outstanding</div>
+                </div>
+                <div class="cap-feed-right">
+                  <div class="cap-feed-ch">2 hours ago</div>
+                  <span class="sla-badge sla-warn">Day 1</span>
+                </div>
+              </div>
+              <div class="cap-feed-item" (click)="switchOnb('pending')">
+                <div class="cap-dot warn"></div>
+                <div class="cap-feed-info">
+                  <div class="cap-feed-name">Thato Sebego Agency</div>
+                  <div class="cap-feed-meta">Agent · Kanye · Under KYC review</div>
+                </div>
+                <div class="cap-feed-right">
+                  <div class="cap-feed-ch">Yesterday</div>
+                  <span class="sla-badge sla-warn">Day 2</span>
+                </div>
+              </div>
+              <div class="cap-feed-item" (click)="switchOnb('overdue')">
+                <div class="cap-dot err"></div>
+                <div class="cap-feed-info">
+                  <div class="cap-feed-name">Neo Moyo Collections</div>
+                  <div class="cap-feed-meta">
+                    Agent · Francistown · Overdue — docs not submitted
+                  </div>
+                </div>
+                <div class="cap-feed-right">
+                  <div class="cap-feed-ch">6 days ago</div>
+                  <span class="sla-badge sla-breach">OVERDUE</span>
+                </div>
+              </div>
+              <div class="cap-feed-item" (click)="switchOnb('approved')">
+                <div class="cap-dot ok"></div>
+                <div class="cap-feed-info">
+                  <div class="cap-feed-name">Bonolo Kgari Insurance — Approved</div>
+                  <div class="cap-feed-meta">
+                    Activated as Broker · Commission 3.0% · Effective 1 Apr
+                  </div>
+                </div>
+                <div class="cap-feed-right">
+                  <div class="cap-feed-ch">27 Mar</div>
+                  <span class="sla-badge sla-ok">✓ Done</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Approvals by Merchant Type — MTD</span>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 0">
+              <div class="ch-recon-item">
+                <span class="cr-name">Individual Agents</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 62%; background: var(--orange-400)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--orange-400)">29</span>
+              </div>
+              <div class="ch-recon-item">
+                <span class="cr-name">Brokers (Licensed)</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 26%; background: var(--blue)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--blue)">12</span>
+              </div>
+              <div class="ch-recon-item">
+                <span class="cr-name">Funeral Parlours</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 13%; background: var(--teal)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--teal)">6</span>
+              </div>
+            </div>
+            <div style="margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--sand-200)">
+              <div class="mini-row">
+                <span class="mini-k">Approval rate (MTD)</span
+                ><span class="mini-v" style="color: var(--teal)">90.4%</span>
+              </div>
+              <div class="mini-row">
+                <span class="mini-k">Top onboarding region</span
+                ><span class="mini-v">Gaborone (18)</span>
+              </div>
+              <div class="mini-row">
+                <span class="mini-k">Avg KYC processing time</span
+                ><span class="mini-v">2.8 days</span>
+              </div>
+              <div class="mini-row">
+                <span class="mini-k">SLA target (&lt; 3 days)</span
+                ><span class="mini-v" style="color: var(--teal)">On track ✓</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PIPELINE BOARD -->
+      <div class="osub" id="osub-pipeline">
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+          "
+        >
+          <div>
+            <div
+              style="
+                font-family: var(--font-brand);
+                font-size: 14px;
+                font-weight: 600;
+                color: var(--orange-900);
+                margin-bottom: 2px;
+              "
+            >
+              Pipeline Kanban Board
+            </div>
+            <div style="font-size: 11px; color: var(--orange-600)">
+              Drag-and-drop view of all active applications across onboarding stages
+            </div>
+          </div>
+          <button class="btn btn-primary" (click)="switchOnb('register')">+ New Application</button>
+        </div>
+
+        <div class="kanban-board">
+          <!-- New / Submitted -->
+          <div class="kanban-col">
+            <div class="kanban-col-header">
+              <span class="kanban-col-title kct-new">New</span>
+              <span class="kanban-count kc-new-bg">3</span>
+            </div>
+            <div
+              class="kanban-card"
+              (click)="
+                switchOnb('individual'); showToast('Mpho Tlhagale application opened', 'success')
+              "
+            >
+              <div class="kc-name">Mpho Tlhagale Funeral</div>
+              <div class="kc-sub">Aggregator · Palapye</div>
+              <div class="kc-meta">
+                <span>38 min ago</span><span class="sla-badge sla-ok">Day 0</span>
+              </div>
+              <div class="kc-progress">
+                <div class="kcp-fill" style="width: 10%; background: var(--blue)"></div>
+              </div>
+            </div>
+            <div
+              class="kanban-card"
+              (click)="
+                switchOnb('individual'); showToast('Naledi Phiri application opened', 'success')
+              "
+            >
+              <div class="kc-name">Naledi Phiri Agency</div>
+              <div class="kc-sub">Agent · Jwaneng</div>
+              <div class="kc-meta">
+                <span>3 hours ago</span><span class="sla-badge sla-ok">Day 0</span>
+              </div>
+              <div class="kc-progress">
+                <div class="kcp-fill" style="width: 5%; background: var(--blue)"></div>
+              </div>
+            </div>
+            <div
+              class="kanban-card"
+              (click)="
+                switchOnb('corporate');
+                showToast('Botswana Health Traders application opened', 'success')
+              "
+            >
+              <div class="kc-name">Botswana Health Traders</div>
+              <div class="kc-sub">Partner · Gaborone</div>
+              <div class="kc-meta">
+                <span>Yesterday</span><span class="sla-badge sla-warn">Day 1</span>
+              </div>
+              <div class="kc-progress">
+                <div class="kcp-fill" style="width: 12%; background: var(--amber)"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Docs Submitted -->
+          <div class="kanban-col">
+            <div class="kanban-col-header">
+              <span class="kanban-col-title kct-docs">Docs In</span>
+              <span class="kanban-count kc-docs-bg">4</span>
+            </div>
+            <div
+              class="kanban-card"
+              (click)="switchOnb('checklist'); showToast('Bonolo Kgari docs opened', 'success')"
+            >
+              <div class="kc-name">Bonolo Kgari Insurance</div>
+              <div class="kc-sub">Broker · Gaborone · 5/6 docs</div>
+              <div class="kc-meta">
+                <span>2 hours ago</span><span class="sla-badge sla-warn">Day 1</span>
+              </div>
+              <div class="kc-progress">
+                <div class="kcp-fill" style="width: 35%; background: var(--amber)"></div>
+              </div>
+            </div>
+            <div
+              class="kanban-card"
+              (click)="switchOnb('checklist'); showToast('Thato Sebego docs opened', 'success')"
+            >
+              <div class="kc-name">Thato Sebego Agency</div>
+              <div class="kc-sub">Agent · Kanye · 4/6 docs</div>
+              <div class="kc-meta">
+                <span>Yesterday</span><span class="sla-badge sla-warn">Day 2</span>
+              </div>
+              <div class="kc-progress">
+                <div class="kcp-fill" style="width: 40%; background: var(--amber)"></div>
+              </div>
+            </div>
+            <div
+              class="kanban-card"
+              (click)="switchOnb('checklist'); showToast('Goitsemang docs opened', 'success')"
+            >
+              <div class="kc-name">Goitsemang Moagi</div>
+              <div class="kc-sub">Agent · Serowe · 6/6 docs</div>
+              <div class="kc-meta">
+                <span>2 days ago</span><span class="sla-badge sla-warn">Day 2</span>
+              </div>
+              <div class="kc-progress">
+                <div class="kcp-fill" style="width: 55%; background: var(--orange-400)"></div>
+              </div>
+            </div>
+            <div
+              class="kanban-card"
+              (click)="switchOnb('checklist'); showToast('Selebi docs opened', 'success')"
+            >
+              <div class="kc-name">Selebi Investments</div>
+              <div class="kc-sub">Aggregator · Lobatse · 4/7 docs</div>
+              <div class="kc-meta">
+                <span>3 days ago</span><span class="sla-badge sla-warn">Day 3</span>
+              </div>
+              <div class="kc-progress">
+                <div class="kcp-fill" style="width: 45%; background: var(--orange-400)"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- KYC Review -->
+          <div class="kanban-col">
+            <div class="kanban-col-header">
+              <span class="kanban-col-title kct-review">KYC Review</span>
+              <span class="kanban-count kc-review-bg">2</span>
+            </div>
+            <div
+              class="kanban-card"
+              (click)="navigate('kyc'); showToast('KYC review opened for Goitsemang', 'success')"
+            >
+              <div class="kc-name">Goitsemang Moagi</div>
+              <div class="kc-sub">Agent · Identity check in progress</div>
+              <div class="kc-meta">
+                <span>Assigned: T. Molefe</span><span class="sla-badge sla-warn">Day 2</span>
+              </div>
+              <div class="kc-progress">
+                <div class="kcp-fill" style="width: 70%; background: var(--orange-400)"></div>
+              </div>
+            </div>
+            <div
+              class="kanban-card"
+              (click)="navigate('kyc'); showToast('KYC review opened for Selebi', 'success')"
+            >
+              <div class="kc-name">Selebi Investments</div>
+              <div class="kc-sub">Aggregator · CIPA check pending</div>
+              <div class="kc-meta">
+                <span>Assigned: A. Kgosi</span><span class="sla-badge sla-warn">Day 3</span>
+              </div>
+              <div class="kc-progress">
+                <div class="kcp-fill" style="width: 65%; background: var(--orange-400)"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Approved -->
+          <div class="kanban-col">
+            <div class="kanban-col-header">
+              <span class="kanban-col-title kct-approved">Approved</span>
+              <span class="kanban-count kc-approved-bg">3</span>
+            </div>
+            <div
+              class="kanban-card"
+              (click)="
+                switchOnb('approved'); showToast('Approval record opened for Bonolo', 'success')
+              "
+            >
+              <div class="kc-name">Bonolo Kgari Insurance</div>
+              <div class="kc-sub">Broker · Effective 1 April</div>
+              <div class="kc-meta">
+                <span>27 Mar · A. Kgosi</span><span class="sla-badge sla-ok">✓ 1.8 days</span>
+              </div>
+              <div class="kc-progress">
+                <div class="kcp-fill" style="width: 100%; background: var(--teal)"></div>
+              </div>
+            </div>
+            <div
+              class="kanban-card"
+              (click)="switchOnb('approved'); showToast('Approval record opened', 'success')"
+            >
+              <div class="kc-name">Naledi Matshediso</div>
+              <div class="kc-sub">Agent · Gaborone · Active</div>
+              <div class="kc-meta">
+                <span>25 Mar · T. Molefe</span><span class="sla-badge sla-ok">✓ 2.1 days</span>
+              </div>
+              <div class="kc-progress">
+                <div class="kcp-fill" style="width: 100%; background: var(--teal)"></div>
+              </div>
+            </div>
+            <div
+              class="kanban-card"
+              (click)="switchOnb('approved'); showToast('Approval record opened', 'success')"
+            >
+              <div class="kc-name">Oratile Modise</div>
+              <div class="kc-sub">Agent · Lobatse · Active</div>
+              <div class="kc-meta">
+                <span>24 Mar · System</span><span class="sla-badge sla-ok">✓ 2.8 days</span>
+              </div>
+              <div class="kc-progress">
+                <div class="kcp-fill" style="width: 100%; background: var(--teal)"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Rejected / Overdue -->
+          <div class="kanban-col">
+            <div class="kanban-col-header">
+              <span class="kanban-col-title kct-rejected">Issues</span>
+              <span class="kanban-count kc-rejected-bg">3</span>
+            </div>
+            <div
+              class="kanban-card"
+              style="border-color: rgba(226, 75, 74, 0.3); background: var(--red-bg)"
+              (click)="switchOnb('overdue')"
+            >
+              <div class="kc-name" style="color: var(--red-dark)">Neo Moyo Collections</div>
+              <div class="kc-sub" style="color: var(--red-dark)">Agent · Docs not submitted</div>
+              <div class="kc-meta">
+                <span style="color: var(--red-dark)">6 days ago</span
+                ><span class="sla-badge sla-breach">OVERDUE</span>
+              </div>
+              <div class="kc-progress">
+                <div class="kcp-fill" style="width: 15%; background: var(--red)"></div>
+              </div>
+            </div>
+            <div
+              class="kanban-card"
+              style="border-color: rgba(226, 75, 74, 0.3)"
+              (click)="switchOnb('rejected')"
+            >
+              <div class="kc-name">Kago Sithole</div>
+              <div class="kc-sub">Rejected — AML watchlist hit</div>
+              <div class="kc-meta">
+                <span style="color: var(--red)">26 Mar</span
+                ><span class="sla-badge sla-breach">Rejected</span>
+              </div>
+              <div class="kc-progress">
+                <div class="kcp-fill" style="width: 100%; background: var(--red)"></div>
+              </div>
+            </div>
+            <div
+              class="kanban-card"
+              style="border-color: rgba(133, 79, 11, 0.3)"
+              (click)="switchOnb('overdue')"
+            >
+              <div class="kc-name">Unknown Applicant #2</div>
+              <div class="kc-sub">Incomplete application — expired</div>
+              <div class="kc-meta">
+                <span style="color: var(--amber)">8 days ago</span
+                ><span class="sla-badge sla-breach">Expired</span>
+              </div>
+              <div class="kc-progress">
+                <div class="kcp-fill" style="width: 10%; background: var(--amber)"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NEW APPLICATION (Wizard) -->
+      <div class="osub" id="osub-register">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            New Merchant Application
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Choose the merchant type to begin the correct onboarding flow
+          </div>
+        </div>
+        <div
+          style="
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
+            margin-bottom: 16px;
+          "
+        >
+          <div
+            class="tier-band tb-agent"
+            style="cursor: pointer; transition: box-shadow 0.15s"
+            (click)="switchOnb('individual'); showToast('Individual agent form opened', 'success')"
+            onmouseover="this.style.boxShadow = '0 4px 18px rgba(200,100,0,.12)'"
+            onmouseout="this.style.boxShadow = 'none'"
+          >
+            <div style="font-size: 24px; margin-bottom: 8px">👤</div>
+            <div class="tb-label">Individual Agent</div>
+            <div style="font-size: 12px; color: var(--orange-800); margin-top: 4px">
+              Person collecting as an agent under a licensed broker. Omang + bank account required.
+            </div>
+            <div class="tb-bar" style="margin-top: 12px; width: 100%"></div>
+          </div>
+          <div
+            class="tier-band tb-broker"
+            style="cursor: pointer; transition: box-shadow 0.15s"
+            (click)="switchOnb('corporate'); showToast('Broker/company form opened', 'success')"
+            onmouseover="this.style.boxShadow = '0 4px 18px rgba(55,138,221,.15)'"
+            onmouseout="this.style.boxShadow = 'none'"
+          >
+            <div style="font-size: 24px; margin-bottom: 8px">🏢</div>
+            <div class="tb-label">Licensed Broker</div>
+            <div style="font-size: 12px; color: var(--blue-dark); margin-top: 4px">
+              NBFIRA-licensed intermediary managing agent networks. CIPA + Category II licence
+              required.
+            </div>
+            <div class="tb-bar" style="margin-top: 12px; width: 100%"></div>
+          </div>
+          <div
+            class="tier-band tb-aggregator"
+            style="cursor: pointer; transition: box-shadow 0.15s"
+            (click)="switchOnb('corporate'); showToast('Aggregator form opened', 'success')"
+            onmouseover="this.style.boxShadow = '0 4px 18px rgba(29,158,117,.15)'"
+            onmouseout="this.style.boxShadow = 'none'"
+          >
+            <div style="font-size: 24px; margin-bottom: 8px">🏛️</div>
+            <div class="tb-label">Aggregator</div>
+            <div style="font-size: 12px; color: var(--teal-dark); margin-top: 4px">
+              Funeral parlour, retail chain or employer collecting group premiums. Category III
+              licence required.
+            </div>
+            <div class="tb-bar" style="margin-top: 12px; width: 100%"></div>
+          </div>
+          <div
+            class="tier-band tb-partner"
+            style="cursor: pointer; transition: box-shadow 0.15s"
+            (click)="
+              switchOnb('corporate'); showToast('Partner application form opened', 'success')
+            "
+            onmouseover="this.style.boxShadow = '0 4px 18px rgba(133,79,11,.12)'"
+            onmouseout="this.style.boxShadow = 'none'"
+          >
+            <div style="font-size: 24px; margin-bottom: 8px">🤝</div>
+            <div class="tb-label">Strategic Partner</div>
+            <div style="font-size: 12px; color: var(--amber); margin-top: 4px">
+              Bank, telecom or employer with payroll deduction integration. Full due diligence + SLA
+              required.
+            </div>
+            <div class="tb-bar" style="margin-top: 12px; width: 100%"></div>
+          </div>
+        </div>
+        <div class="info-box">
+          Select a merchant type above to open the appropriate onboarding form, or continue below to
+          register an <strong>individual agent</strong> (most common).
+        </div>
+        <button class="btn btn-primary" (click)="switchOnb('individual')">
+          Start Individual Agent Registration →
+        </button>
+      </div>
+
+      <!-- INDIVIDUAL AGENT FORM -->
+      <div class="osub" id="osub-individual">
+        <div style="margin-bottom: 16px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Individual Agent Registration
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Register a new individual agent — Step 1 of 4
+          </div>
+        </div>
+
+        <!-- Wizard progress -->
+        <div class="wizard-steps" style="margin-bottom: 20px">
+          <div class="wizard-step ws-active" (click)="switchOnb('individual')">
+            <span class="ws-num">1</span><span class="ws-label">Personal Details</span>
+          </div>
+          <div class="wizard-step ws-todo" (click)="showToast('Complete step 1 first', 'warning')">
+            <span class="ws-num">2</span><span class="ws-label">Documents</span>
+          </div>
+          <div class="wizard-step ws-todo" (click)="showToast('Complete step 1 first', 'warning')">
+            <span class="ws-num">3</span><span class="ws-label">KYC Check</span>
+          </div>
+          <div class="wizard-step ws-todo" (click)="showToast('Complete step 1 first', 'warning')">
+            <span class="ws-num">4</span><span class="ws-label">Activate</span>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <div class="card-head"><span class="card-title">Step 1 — Personal Details</span></div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">Full Name (as per Omang)</label
+                ><input class="form-input" placeholder="e.g. Kabo Mosimanegape" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Omang / Passport Number</label
+                ><input class="form-input" placeholder="548211XXXX" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Date of Birth</label
+                ><input class="form-input" type="date" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Gender</label
+                ><select class="form-select">
+                  <option>Select…</option>
+                  <option>Male</option>
+                  <option>Female</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Mobile Number</label
+                ><input class="form-input" placeholder="+267 7X XXX XXX" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Email Address</label
+                ><input class="form-input" type="email" placeholder="agent@example.co.bw" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Physical Address</label
+                ><input class="form-input" placeholder="Plot no., Street, Village" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">District / Region</label
+                ><select class="form-select">
+                  <option>Select district…</option>
+                  <option>Gaborone</option>
+                  <option>Francistown</option>
+                  <option>Maun</option>
+                  <option>Lobatse</option>
+                  <option>Serowe</option>
+                  <option>Palapye</option>
+                  <option>Kanye</option>
+                  <option>Ghanzi</option>
+                  <option>Kasane</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Supervising Broker</label
+                ><select class="form-select">
+                  <option>Select broker…</option>
+                  <option>Kabo Mosimanegape (BL-M-00124)</option>
+                  <option>Bonolo Kgari Insurance</option>
+                  <option>Moabi &amp; Associates</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Preferred Collection Channel</label
+                ><select class="form-select">
+                  <option>Orange Money</option>
+                  <option>MyZaka</option>
+                  <option>Cash</option>
+                  <option>Bank EFT</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Bank Name</label
+                ><select class="form-select">
+                  <option>ABSA Botswana</option>
+                  <option>FNB Botswana</option>
+                  <option>Stanbic Bank</option>
+                  <option>BancABC</option>
+                  <option>Bank of Baroda</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Bank Account Number</label
+                ><input class="form-input" placeholder="Account number" />
+              </div>
+            </div>
+            <div style="display: flex; gap: 8px; margin-top: 4px">
+              <button
+                class="btn btn-outline"
+                (click)="showToast('Application draft saved', 'success')"
+              >
+                Save Draft
+              </button>
+              <button
+                class="btn btn-primary"
+                (click)="
+                  showToast('Step 1 complete — proceeding to document upload', 'success');
+                  switchOnb('checklist')
+                "
+              >
+                Next: Upload Documents →
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><span class="card-title">Required Documents — Agent</span></div>
+            <div class="onb-checklist">
+              <div class="onb-check-item">
+                <div class="oci-icon oci-wait">1</div>
+                <div>
+                  <div class="oci-label">National ID (Omang) or Passport</div>
+                  <div class="oci-sub">Clear photo — both sides</div>
+                </div>
+                <button
+                  class="btn btn-outline"
+                  style="font-size: 10px; padding: 4px 8px; margin-left: auto"
+                  (click)="showToast('Upload dialog opened', 'warning')"
+                >
+                  Upload
+                </button>
+              </div>
+              <div class="onb-check-item">
+                <div class="oci-icon oci-wait">2</div>
+                <div>
+                  <div class="oci-label">Proof of Residence</div>
+                  <div class="oci-sub">
+                    Utility bill or bank statement — not older than 3 months
+                  </div>
+                </div>
+                <button
+                  class="btn btn-outline"
+                  style="font-size: 10px; padding: 4px 8px; margin-left: auto"
+                  (click)="showToast('Upload dialog opened', 'warning')"
+                >
+                  Upload
+                </button>
+              </div>
+              <div class="onb-check-item">
+                <div class="oci-icon oci-wait">3</div>
+                <div>
+                  <div class="oci-label">Bank Account Proof</div>
+                  <div class="oci-sub">Bank-stamped letter or cancelled cheque</div>
+                </div>
+                <button
+                  class="btn btn-outline"
+                  style="font-size: 10px; padding: 4px 8px; margin-left: auto"
+                  (click)="showToast('Upload dialog opened', 'warning')"
+                >
+                  Upload
+                </button>
+              </div>
+              <div class="onb-check-item">
+                <div class="oci-icon oci-wait">4</div>
+                <div>
+                  <div class="oci-label">Biometric Photo</div>
+                  <div class="oci-sub">PIMS-standard passport photo</div>
+                </div>
+                <button
+                  class="btn btn-outline"
+                  style="font-size: 10px; padding: 4px 8px; margin-left: auto"
+                  (click)="showToast('Biometric capture opened', 'warning')"
+                >
+                  Capture
+                </button>
+              </div>
+              <div class="onb-check-item">
+                <div class="oci-icon oci-wait">5</div>
+                <div>
+                  <div class="oci-label">Tax Clearance Certificate (BURS)</div>
+                  <div class="oci-sub">Valid within 12 months</div>
+                </div>
+                <button
+                  class="btn btn-outline"
+                  style="font-size: 10px; padding: 4px 8px; margin-left: auto"
+                  (click)="showToast('Upload dialog opened', 'warning')"
+                >
+                  Upload
+                </button>
+              </div>
+              <div class="onb-check-item">
+                <div class="oci-icon oci-wait">6</div>
+                <div>
+                  <div class="oci-label">Signed Agent Agreement</div>
+                  <div class="oci-sub">BotswanaLife standard agreement</div>
+                </div>
+                <button
+                  class="btn btn-primary"
+                  style="font-size: 10px; padding: 4px 8px; margin-left: auto"
+                  (click)="showToast('Agreement sent to agent for e-signature', 'success')"
+                >
+                  Send for Signature
+                </button>
+              </div>
+            </div>
+            <div
+              style="
+                margin-top: 12px;
+                padding: 10px 12px;
+                background: var(--sand-50);
+                border-radius: var(--radius-md);
+                font-size: 11px;
+                color: var(--orange-700);
+              "
+            >
+              All documents will be stored securely and checked against BDC/PIMS, CIPA and BURS
+              databases during KYC review.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CORPORATE FORM -->
+      <div class="osub" id="osub-corporate">
+        <div style="margin-bottom: 16px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Corporate / Company Registration
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Register a broker, aggregator or partner entity — Step 1 of 5
+          </div>
+        </div>
+
+        <div class="wizard-steps" style="margin-bottom: 20px">
+          <div class="wizard-step ws-active">
+            <span class="ws-num">1</span><span class="ws-label">Company Details</span>
+          </div>
+          <div class="wizard-step ws-todo" (click)="showToast('Complete step 1 first', 'warning')">
+            <span class="ws-num">2</span><span class="ws-label">Directors</span>
+          </div>
+          <div class="wizard-step ws-todo" (click)="showToast('Complete step 1 first', 'warning')">
+            <span class="ws-num">3</span><span class="ws-label">Documents</span>
+          </div>
+          <div class="wizard-step ws-todo" (click)="showToast('Complete step 1 first', 'warning')">
+            <span class="ws-num">4</span><span class="ws-label">KYC / AML</span>
+          </div>
+          <div class="wizard-step ws-todo" (click)="showToast('Complete step 1 first', 'warning')">
+            <span class="ws-num">5</span><span class="ws-label">Activate</span>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <div class="card-head"><span class="card-title">Step 1 — Company Details</span></div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">Registered Company Name</label
+                ><input class="form-input" placeholder="Legal name as per CIPA" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Trading Name (if different)</label
+                ><input class="form-input" placeholder="Trade name" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">CIPA Registration No.</label
+                ><input class="form-input" placeholder="BW/YYYY/XXXXXX" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Registration Date</label
+                ><input class="form-input" type="date" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Business Type</label
+                ><select class="form-select">
+                  <option>Select…</option>
+                  <option>Licensed Broker</option>
+                  <option>Funeral Parlour (Aggregator)</option>
+                  <option>Retail Chain (Aggregator)</option>
+                  <option>Employer / Payroll Partner</option>
+                  <option>Telecom Partner</option>
+                  <option>Bank Partner</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">NBFIRA Licence Category</label
+                ><select class="form-select">
+                  <option>Category II — Broker</option>
+                  <option>Category III — Aggregator</option>
+                  <option>Category III+ — Partner</option>
+                  <option>Not yet licensed</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">NBFIRA Licence Number</label
+                ><input class="form-input" placeholder="CAT-XX-XXXXX (if held)" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">VAT Registration No.</label
+                ><input class="form-input" placeholder="BURS VAT number (if applicable)" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Business Phone</label
+                ><input class="form-input" placeholder="+267 3XX XXXX" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Business Email</label
+                ><input class="form-input" type="email" placeholder="info@company.co.bw" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Registered Address</label
+                ><input class="form-input" placeholder="Plot, Street, City" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">District / Region</label
+                ><select class="form-select">
+                  <option>Select district…</option>
+                  <option>Gaborone</option>
+                  <option>Francistown</option>
+                  <option>Maun</option>
+                  <option>Lobatse</option>
+                  <option>Serowe</option>
+                  <option>National (multiple)</option>
+                </select>
+              </div>
+            </div>
+            <div style="display: flex; gap: 8px; margin-top: 4px">
+              <button
+                class="btn btn-outline"
+                (click)="showToast('Corporate application draft saved', 'success')"
+              >
+                Save Draft
+              </button>
+              <button
+                class="btn btn-primary"
+                (click)="showToast('Step 1 complete — proceed to director details', 'success')"
+              >
+                Next: Director Details →
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Required Documents — Corporate</span>
+            </div>
+            <div class="onb-checklist">
+              <div class="onb-check-item">
+                <div class="oci-icon oci-wait">1</div>
+                <div>
+                  <div class="oci-label">Certificate of Incorporation (CIPA)</div>
+                  <div class="oci-sub">Original or certified copy</div>
+                </div>
+                <button
+                  class="btn btn-outline"
+                  style="font-size: 10px; padding: 4px 8px; margin-left: auto"
+                  (click)="showToast('Upload opened', 'warning')"
+                >
+                  Upload
+                </button>
+              </div>
+              <div class="onb-check-item">
+                <div class="oci-icon oci-wait">2</div>
+                <div>
+                  <div class="oci-label">Company Registration Certificate</div>
+                  <div class="oci-sub">Annual return confirmation from CIPA</div>
+                </div>
+                <button
+                  class="btn btn-outline"
+                  style="font-size: 10px; padding: 4px 8px; margin-left: auto"
+                  (click)="showToast('Upload opened', 'warning')"
+                >
+                  Upload
+                </button>
+              </div>
+              <div class="onb-check-item">
+                <div class="oci-icon oci-wait">3</div>
+                <div>
+                  <div class="oci-label">All Directors' National IDs</div>
+                  <div class="oci-sub">Omang or passport for each director</div>
+                </div>
+                <button
+                  class="btn btn-outline"
+                  style="font-size: 10px; padding: 4px 8px; margin-left: auto"
+                  (click)="showToast('Upload opened', 'warning')"
+                >
+                  Upload
+                </button>
+              </div>
+              <div class="onb-check-item">
+                <div class="oci-icon oci-wait">4</div>
+                <div>
+                  <div class="oci-label">Business Bank Account Proof</div>
+                  <div class="oci-sub">Bank confirmation letter (company account)</div>
+                </div>
+                <button
+                  class="btn btn-outline"
+                  style="font-size: 10px; padding: 4px 8px; margin-left: auto"
+                  (click)="showToast('Upload opened', 'warning')"
+                >
+                  Upload
+                </button>
+              </div>
+              <div class="onb-check-item">
+                <div class="oci-icon oci-wait">5</div>
+                <div>
+                  <div class="oci-label">BURS Tax Clearance</div>
+                  <div class="oci-sub">Valid certificate, not older than 12 months</div>
+                </div>
+                <button
+                  class="btn btn-outline"
+                  style="font-size: 10px; padding: 4px 8px; margin-left: auto"
+                  (click)="showToast('Upload opened', 'warning')"
+                >
+                  Upload
+                </button>
+              </div>
+              <div class="onb-check-item">
+                <div class="oci-icon oci-wait">6</div>
+                <div>
+                  <div class="oci-label">NBFIRA Licence (if held)</div>
+                  <div class="oci-sub">Required before activation as Broker/Aggregator</div>
+                </div>
+                <button
+                  class="btn btn-outline"
+                  style="font-size: 10px; padding: 4px 8px; margin-left: auto"
+                  (click)="showToast('Upload opened', 'warning')"
+                >
+                  Upload
+                </button>
+              </div>
+              <div class="onb-check-item">
+                <div class="oci-icon oci-wait">7</div>
+                <div>
+                  <div class="oci-label">Beneficial Ownership Declaration</div>
+                  <div class="oci-sub">FIA-required form — all 25%+ shareholders</div>
+                </div>
+                <button
+                  class="btn btn-primary"
+                  style="font-size: 10px; padding: 4px 8px; margin-left: auto"
+                  (click)="showToast('Declaration form sent', 'success')"
+                >
+                  Send Form
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PENDING REVIEW -->
+      <div class="osub" id="osub-pending">
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+          "
+        >
+          <div>
+            <div
+              style="
+                font-family: var(--font-brand);
+                font-size: 14px;
+                font-weight: 600;
+                color: var(--orange-900);
+                margin-bottom: 2px;
+              "
+            >
+              Pending Review Queue — 12 applications
+            </div>
+            <div style="font-size: 11px; color: var(--orange-600)">
+              All applications awaiting officer review, document checks or KYC clearance
+            </div>
+          </div>
+          <div style="display: flex; gap: 8px">
+            <button class="btn btn-outline" (click)="showToast('Pending list exported', 'success')">
+              Export
+            </button>
+            <button
+              class="btn btn-primary"
+              (click)="showToast('Bulk KYC run initiated on all pending', 'success')"
+            >
+              Bulk KYC Check
+            </button>
+          </div>
+        </div>
+
+        <div class="rmetric-strip">
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">New Applications</div>
+            <div class="rmetric-val" style="color: var(--blue)">3</div>
+            <div class="rmetric-sub">Just submitted</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">Docs In Review</div>
+            <div class="rmetric-val" style="color: var(--amber)">4</div>
+            <div class="rmetric-sub warn">Officer assigned</div>
+          </div>
+          <div class="rmetric c-orange">
+            <div class="rmetric-lbl">KYC Checks</div>
+            <div class="rmetric-val" style="color: var(--orange-400)">2</div>
+            <div class="rmetric-sub">Running now</div>
+          </div>
+          <div class="rmetric c-red">
+            <div class="rmetric-lbl">Overdue SLA</div>
+            <div class="rmetric-val" style="color: var(--red)">3</div>
+            <div class="rmetric-sub neg">Breach &gt; 5 days</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Avg Wait (days)</div>
+            <div class="rmetric-val" style="color: var(--teal)">2.8</div>
+            <div class="rmetric-sub">Target: &lt; 3 days</div>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap">
+          <span class="tag active" (click)="filterTag($any($event.currentTarget))">All (12)</span>
+          <span class="tag" (click)="filterTag($any($event.currentTarget))">Agents (6)</span>
+          <span class="tag" (click)="filterTag($any($event.currentTarget))">Brokers (3)</span>
+          <span class="tag" (click)="filterTag($any($event.currentTarget))">Aggregators (2)</span>
+          <span class="tag" (click)="filterTag($any($event.currentTarget))">Partners (1)</span>
+        </div>
+
+        <div
+          class="app-card"
+          (click)="navigate('kyc'); showToast('Full review opened for Mpho Tlhagale', 'success')"
+        >
+          <div class="app-card-header">
+            <div
+              class="m-av"
+              style="
+                background: #e1f5ee;
+                color: #0f6e56;
+                width: 36px;
+                height: 36px;
+                font-size: 11px;
+              "
+            >
+              MT
+            </div>
+            <div style="flex: 1">
+              <div class="m-name">Mpho Tlhagale Funeral Services</div>
+              <div class="m-type">Aggregator · Funeral Parlour · Palapye</div>
+            </div>
+            <span class="sla-badge sla-ok">Day 0 — On track</span>
+            <span class="tier-tag tier-agg">Aggregator</span>
+          </div>
+          <div class="app-card-meta">
+            <div class="acm-item">
+              <div class="acm-lbl">Submitted</div>
+              <div class="acm-val">Today 08:12</div>
+            </div>
+            <div class="acm-item">
+              <div class="acm-lbl">Docs</div>
+              <div class="acm-val">3 / 7</div>
+            </div>
+            <div class="acm-item">
+              <div class="acm-lbl">KYC Stage</div>
+              <div class="acm-val">Docs submitted</div>
+            </div>
+            <div class="acm-item">
+              <div class="acm-lbl">Assigned to</div>
+              <div class="acm-val">Unassigned</div>
+            </div>
+          </div>
+          <div style="display: flex; gap: 8px; margin-top: 10px">
+            <button
+              class="btn btn-outline"
+              style="font-size: 10px; padding: 4px 10px"
+              (click)="
+                $event.stopPropagation(); showToast('Application assigned to T. Molefe', 'success')
+              "
+            >
+              Assign
+            </button>
+            <button
+              class="btn btn-outline"
+              style="font-size: 10px; padding: 4px 10px"
+              (click)="
+                $event.stopPropagation(); showToast('Reminder sent to Mpho Tlhagale', 'success')
+              "
+            >
+              Request Docs
+            </button>
+            <button
+              class="btn btn-primary"
+              style="font-size: 10px; padding: 4px 10px"
+              (click)="
+                $event.stopPropagation(); navigate('kyc'); showToast('KYC review opened', 'success')
+              "
+            >
+              Begin KYC Review
+            </button>
+          </div>
+        </div>
+
+        <div
+          class="app-card"
+          (click)="navigate('kyc'); showToast('Full review opened for Bonolo Kgari', 'success')"
+        >
+          <div class="app-card-header">
+            <div
+              class="m-av"
+              style="
+                background: #e6f1fb;
+                color: #185fa5;
+                width: 36px;
+                height: 36px;
+                font-size: 11px;
+              "
+            >
+              BK
+            </div>
+            <div style="flex: 1">
+              <div class="m-name">Bonolo Kgari Insurance</div>
+              <div class="m-type">Broker · Licensed Intermediary · Gaborone</div>
+            </div>
+            <span class="sla-badge sla-warn">Day 1 — Watch</span>
+            <span class="tier-tag tier-broker">Broker</span>
+          </div>
+          <div class="app-card-meta">
+            <div class="acm-item">
+              <div class="acm-lbl">Submitted</div>
+              <div class="acm-val">Today 06:30</div>
+            </div>
+            <div class="acm-item">
+              <div class="acm-lbl">Docs</div>
+              <div class="acm-val">5 / 7</div>
+            </div>
+            <div class="acm-item">
+              <div class="acm-lbl">KYC Stage</div>
+              <div class="acm-val">Under review</div>
+            </div>
+            <div class="acm-item">
+              <div class="acm-lbl">Assigned to</div>
+              <div class="acm-val">T. Molefe</div>
+            </div>
+          </div>
+          <div style="display: flex; gap: 8px; margin-top: 10px">
+            <button
+              class="btn btn-outline"
+              style="font-size: 10px; padding: 4px 10px"
+              (click)="$event.stopPropagation(); showToast('Missing docs requested', 'success')"
+            >
+              Request Docs
+            </button>
+            <button
+              class="btn btn-primary"
+              style="font-size: 10px; padding: 4px 10px"
+              (click)="
+                $event.stopPropagation(); navigate('kyc'); showToast('KYC review opened', 'success')
+              "
+            >
+              Continue Review
+            </button>
+          </div>
+        </div>
+
+        <div
+          class="app-card"
+          style="border-color: rgba(133, 79, 11, 0.25)"
+          (click)="switchOnb('overdue')"
+        >
+          <div class="app-card-header">
+            <div
+              class="m-av"
+              style="
+                background: #fcebeb;
+                color: #a32d2d;
+                width: 36px;
+                height: 36px;
+                font-size: 11px;
+              "
+            >
+              NM
+            </div>
+            <div style="flex: 1">
+              <div class="m-name">Neo Moyo Collections</div>
+              <div class="m-type">Agent · Francistown</div>
+            </div>
+            <span class="sla-badge sla-breach">OVERDUE — Day 6</span>
+            <span class="tier-tag tier-agent">Agent</span>
+          </div>
+          <div class="app-card-meta">
+            <div class="acm-item">
+              <div class="acm-lbl">Submitted</div>
+              <div class="acm-val">22 Mar</div>
+            </div>
+            <div class="acm-item">
+              <div class="acm-lbl">Docs</div>
+              <div class="acm-val" style="color: var(--red)">1 / 6</div>
+            </div>
+            <div class="acm-item">
+              <div class="acm-lbl">KYC Stage</div>
+              <div class="acm-val" style="color: var(--red)">Stalled</div>
+            </div>
+            <div class="acm-item">
+              <div class="acm-lbl">Assigned to</div>
+              <div class="acm-val">A. Kgosi</div>
+            </div>
+          </div>
+          <div style="display: flex; gap: 8px; margin-top: 10px">
+            <button
+              class="btn btn-outline"
+              style="font-size: 10px; padding: 4px 10px"
+              (click)="
+                $event.stopPropagation(); showToast('Final reminder sent to Neo Moyo', 'warning')
+              "
+            >
+              Final Reminder
+            </button>
+            <button
+              class="btn btn-danger"
+              style="font-size: 10px; padding: 4px 10px"
+              (click)="
+                $event.stopPropagation();
+                showToast('Application rejected — applicant notified', 'error')
+              "
+            >
+              Reject Application
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- OVERDUE SLA -->
+      <div class="osub" id="osub-overdue">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            SLA Breach — 3 overdue applications
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Applications exceeding the 5-day processing SLA — immediate action required
+          </div>
+        </div>
+        <div
+          class="info-box"
+          style="
+            background: var(--red-bg);
+            border-color: rgba(226, 75, 74, 0.25);
+            color: var(--red-dark);
+          "
+        >
+          <strong>3 applications have exceeded the 5-day SLA.</strong> Each day of delay increases
+          rejection risk and impacts the merchant activation target. Please review immediately.
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Overdue Applications</span
+            ><button
+              class="card-action"
+              (click)="showToast('Overdue report emailed to Onboarding Manager', 'warning')"
+            >
+              Alert Manager
+            </button>
+          </div>
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Applicant</th>
+                <th>Type</th>
+                <th>Submitted</th>
+                <th>Days Overdue</th>
+                <th>Docs</th>
+                <th>Last Contact</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr
+                (click)="switchOnb('pending'); showToast('Neo Moyo application opened', 'warning')"
+              >
+                <td>
+                  <div class="merchant-cell">
+                    <div class="m-av" style="background: #fcebeb; color: #a32d2d">NM</div>
+                    <div>
+                      <div class="m-name">Neo Moyo Collections</div>
+                      <div class="m-type">Agent · Francistown</div>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="tier-tag tier-agent">Agent</span></td>
+                <td style="font-size: 11px; color: var(--orange-600)">22 Mar</td>
+                <td style="font-family: var(--font-brand); font-weight: 700; color: var(--red)">
+                  6 days
+                </td>
+                <td style="font-size: 12px; color: var(--red); text-align: center">1 / 6</td>
+                <td style="font-size: 11px; color: var(--orange-600)">25 Mar</td>
+                <td>
+                  <button
+                    class="btn btn-danger"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="
+                      $event.stopPropagation();
+                      showToast('Application closed — Neo Moyo notified', 'error')
+                    "
+                  >
+                    Close
+                  </button>
+                </td>
+              </tr>
+              <tr
+                (click)="switchOnb('pending'); showToast('Unknown applicant #2 opened', 'warning')"
+              >
+                <td>
+                  <div class="merchant-cell">
+                    <div class="m-av" style="background: #faeeda; color: #854f0b">UA</div>
+                    <div>
+                      <div class="m-name">Unknown Applicant #2</div>
+                      <div class="m-type">Incomplete registration</div>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="tier-tag tier-agent">Agent</span></td>
+                <td style="font-size: 11px; color: var(--orange-600)">20 Mar</td>
+                <td style="font-family: var(--font-brand); font-weight: 700; color: var(--red)">
+                  8 days
+                </td>
+                <td style="font-size: 12px; color: var(--red); text-align: center">0 / 6</td>
+                <td style="font-size: 11px; color: var(--orange-600)">No contact</td>
+                <td>
+                  <button
+                    class="btn btn-danger"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="
+                      $event.stopPropagation(); showToast('Incomplete application expired', 'error')
+                    "
+                  >
+                    Expire
+                  </button>
+                </td>
+              </tr>
+              <tr
+                (click)="
+                  switchOnb('pending'); showToast('Selemo Motlhabane application opened', 'warning')
+                "
+              >
+                <td>
+                  <div class="merchant-cell">
+                    <div class="m-av" style="background: #faeeda; color: #854f0b">SM</div>
+                    <div>
+                      <div class="m-name">Selemo Motlhabane</div>
+                      <div class="m-type">Agent · Mahalapye</div>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="tier-tag tier-agent">Agent</span></td>
+                <td style="font-size: 11px; color: var(--orange-600)">21 Mar</td>
+                <td style="font-family: var(--font-brand); font-weight: 700; color: var(--amber)">
+                  5 days
+                </td>
+                <td style="font-size: 12px; color: var(--amber); text-align: center">3 / 6</td>
+                <td style="font-size: 11px; color: var(--orange-600)">27 Mar</td>
+                <td>
+                  <button
+                    class="btn btn-outline"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="
+                      $event.stopPropagation();
+                      showToast('Final reminder sent to Selemo', 'warning')
+                    "
+                  >
+                    Final Remind
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- APPROVED -->
+      <div class="osub" id="osub-approved">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Approved Applications — March 2026
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            47 merchants approved and activated this month — 90.4% approval rate
+          </div>
+        </div>
+        <div class="rmetric-strip">
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Approved MTD</div>
+            <div class="rmetric-val" style="color: var(--teal)">47</div>
+            <div class="rmetric-sub">↑ +18% vs Feb</div>
+          </div>
+          <div class="rmetric c-orange">
+            <div class="rmetric-lbl">Agents</div>
+            <div class="rmetric-val">29</div>
+            <div class="rmetric-sub">61.7% of approvals</div>
+          </div>
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">Brokers</div>
+            <div class="rmetric-val" style="color: var(--blue)">12</div>
+            <div class="rmetric-sub">25.5% of approvals</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Aggregators</div>
+            <div class="rmetric-val" style="color: var(--teal)">6</div>
+            <div class="rmetric-sub">12.8% of approvals</div>
+          </div>
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">Avg Processing</div>
+            <div class="rmetric-val" style="color: var(--blue)">2.4 days</div>
+            <div class="rmetric-sub">Best: 0.8 days</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Recently Approved</span
+            ><button class="card-action" (click)="showToast('Approvals list exported', 'success')">
+              Export →
+            </button>
+          </div>
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Merchant</th>
+                <th>Type</th>
+                <th>Region</th>
+                <th>Approved</th>
+                <th>By</th>
+                <th>Processing Time</th>
+                <th>Effective Date</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr (click)="navigate('profiles'); showToast('Merchant profile opened', 'success')">
+                <td>
+                  <div class="merchant-cell">
+                    <div class="m-av" style="background: #e6f1fb; color: #185fa5">BK</div>
+                    <div>
+                      <div class="m-name">Bonolo Kgari Insurance</div>
+                      <div class="m-type">BL-M-00501</div>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="tier-tag tier-broker">Broker</span></td>
+                <td style="font-size: 11px">Gaborone</td>
+                <td style="font-size: 11px; color: var(--orange-600)">27 Mar 14:22</td>
+                <td style="font-size: 11px">T. Molefe</td>
+                <td style="font-size: 12px; color: var(--teal); font-weight: 600">1.8 days</td>
+                <td style="font-size: 11px">1 Apr 2026</td>
+              </tr>
+              <tr (click)="navigate('profiles'); showToast('Merchant profile opened', 'success')">
+                <td>
+                  <div class="merchant-cell">
+                    <div
+                      class="m-av"
+                      style="background: var(--orange-50); color: var(--orange-500)"
+                    >
+                      NM
+                    </div>
+                    <div>
+                      <div class="m-name">Naledi Matshediso</div>
+                      <div class="m-type">BL-M-00441</div>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="tier-tag tier-agent">Agent</span></td>
+                <td style="font-size: 11px">Gaborone</td>
+                <td style="font-size: 11px; color: var(--orange-600)">25 Mar 11:00</td>
+                <td style="font-size: 11px">A. Kgosi</td>
+                <td style="font-size: 12px; color: var(--teal); font-weight: 600">2.1 days</td>
+                <td style="font-size: 11px">25 Mar 2026</td>
+              </tr>
+              <tr (click)="navigate('profiles'); showToast('Merchant profile opened', 'success')">
+                <td>
+                  <div class="merchant-cell">
+                    <div class="m-av" style="background: var(--teal-bg); color: var(--teal-dark)">
+                      OM
+                    </div>
+                    <div>
+                      <div class="m-name">Oratile Modise</div>
+                      <div class="m-type">BL-M-00512</div>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="tier-tag tier-agent">Agent</span></td>
+                <td style="font-size: 11px">Lobatse</td>
+                <td style="font-size: 11px; color: var(--orange-600)">24 Mar 09:30</td>
+                <td style="font-size: 11px">System</td>
+                <td style="font-size: 12px; color: var(--teal); font-weight: 600">2.8 days</td>
+                <td style="font-size: 11px">24 Mar 2026</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- REJECTED -->
+      <div class="osub" id="osub-rejected">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Rejected Applications — March 2026
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            5 applications rejected — review reasons and reapplication eligibility
+          </div>
+        </div>
+        <div class="rmetric-strip">
+          <div class="rmetric c-red">
+            <div class="rmetric-lbl">Rejected MTD</div>
+            <div class="rmetric-val" style="color: var(--red)">5</div>
+            <div class="rmetric-sub neg">9.6% rejection rate</div>
+          </div>
+          <div class="rmetric c-red">
+            <div class="rmetric-lbl">KYC Failure</div>
+            <div class="rmetric-val" style="color: var(--red)">4</div>
+            <div class="rmetric-sub neg">Docs / identity issues</div>
+          </div>
+          <div class="rmetric c-red">
+            <div class="rmetric-lbl">AML Rejection</div>
+            <div class="rmetric-val" style="color: var(--red)">1</div>
+            <div class="rmetric-sub neg">Watchlist hit</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">Eligible to Reapply</div>
+            <div class="rmetric-val" style="color: var(--amber)">4</div>
+            <div class="rmetric-sub warn">After 90 days</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Avg Time to Reject</div>
+            <div class="rmetric-val" style="color: var(--teal)">3.2 days</div>
+            <div class="rmetric-sub">Within SLA</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Rejection Log — March 2026</span
+            ><button class="card-action" (click)="showToast('Rejection log exported', 'success')">
+              Export →
+            </button>
+          </div>
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Applicant</th>
+                <th>Type</th>
+                <th>Rejected</th>
+                <th>Reason</th>
+                <th>By</th>
+                <th>Reapply Eligible</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr (click)="showToast('Rejection record opened for Kago Sithole', 'warning')">
+                <td>
+                  <div class="merchant-cell">
+                    <div class="m-av" style="background: var(--red-bg); color: var(--red-dark)">
+                      KS
+                    </div>
+                    <div>
+                      <div class="m-name">Kago Sithole</div>
+                      <div class="m-type">Agent</div>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="tier-tag tier-agent">Agent</span></td>
+                <td style="font-size: 11px; color: var(--orange-600)">26 Mar</td>
+                <td style="font-size: 11px; color: var(--red)">AML watchlist match</td>
+                <td style="font-size: 11px">A. Kgosi</td>
+                <td style="font-size: 11px; color: var(--red)">Permanently barred</td>
+                <td>
+                  <button
+                    class="btn btn-outline"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="
+                      $event.stopPropagation(); showToast('Blacklist record opened', 'error')
+                    "
+                  >
+                    Blacklist
+                  </button>
+                </td>
+              </tr>
+              <tr (click)="showToast('Rejection record opened for Tiro Tau', 'warning')">
+                <td>
+                  <div class="merchant-cell">
+                    <div class="m-av" style="background: var(--amber-bg); color: var(--amber)">
+                      TT
+                    </div>
+                    <div>
+                      <div class="m-name">Tiro Tau Agency</div>
+                      <div class="m-type">Agent</div>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="tier-tag tier-agent">Agent</span></td>
+                <td style="font-size: 11px; color: var(--orange-600)">24 Mar</td>
+                <td style="font-size: 11px; color: var(--amber)">Expired identity document</td>
+                <td style="font-size: 11px">T. Molefe</td>
+                <td style="font-size: 11px; color: var(--orange-600)">After doc renewal</td>
+                <td>
+                  <button
+                    class="btn btn-outline"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="
+                      $event.stopPropagation();
+                      showToast('Reapplication link sent to Tiro Tau', 'success')
+                    "
+                  >
+                    Invite Reapply
+                  </button>
+                </td>
+              </tr>
+              <tr (click)="showToast('Rejection record opened for Unregistered Hawker', 'warning')">
+                <td>
+                  <div class="merchant-cell">
+                    <div class="m-av" style="background: var(--sand-100); color: var(--orange-700)">
+                      UH
+                    </div>
+                    <div>
+                      <div class="m-name">Unregistered Hawker (Kanye)</div>
+                      <div class="m-type">Informal — ineligible</div>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <span
+                    class="tier-tag"
+                    style="background: var(--sand-100); color: var(--orange-700)"
+                    >N/A</span
+                  >
+                </td>
+                <td style="font-size: 11px; color: var(--orange-600)">21 Mar</td>
+                <td style="font-size: 11px; color: var(--amber)">No valid ID / no fixed address</td>
+                <td style="font-size: 11px">System</td>
+                <td style="font-size: 11px; color: var(--orange-600)">After ID registration</td>
+                <td>
+                  <button
+                    class="btn btn-outline"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="
+                      $event.stopPropagation();
+                      showToast('Referral letter sent for Omang registration', 'success')
+                    "
+                  >
+                    Refer to BDC
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ONBOARDING CHECKLIST -->
+      <div class="osub" id="osub-checklist">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Onboarding Checklist
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Standard verification steps applied to every new merchant application
+          </div>
+        </div>
+        <div class="two-col" style="margin-bottom: 16px">
+          <div class="card">
+            <div class="card-head"><span class="card-title">Individual Agent Checklist</span></div>
+            <div class="onb-checklist">
+              <div class="onb-check-item">
+                <div class="oci-icon oci-done">✓</div>
+                <div>
+                  <div class="oci-label">Application form completed</div>
+                  <div class="oci-sub">All required fields filled</div>
+                </div>
+              </div>
+              <div class="onb-check-item">
+                <div class="oci-icon oci-done">✓</div>
+                <div>
+                  <div class="oci-label">Omang / passport uploaded</div>
+                  <div class="oci-sub">Valid, not expired</div>
+                </div>
+              </div>
+              <div class="onb-check-item">
+                <div class="oci-icon oci-done">✓</div>
+                <div>
+                  <div class="oci-label">Proof of address confirmed</div>
+                  <div class="oci-sub">Within 3 months</div>
+                </div>
+              </div>
+              <div class="onb-check-item">
+                <div class="oci-icon oci-active">→</div>
+                <div>
+                  <div class="oci-label">BDC identity verification</div>
+                  <div class="oci-sub">Checking national register now…</div>
+                </div>
+              </div>
+              <div class="onb-check-item">
+                <div class="oci-icon oci-wait">5</div>
+                <div>
+                  <div class="oci-label">AML / sanctions screening</div>
+                  <div class="oci-sub">OFAC, UN, FIA, INTERPOL lists</div>
+                </div>
+              </div>
+              <div class="onb-check-item">
+                <div class="oci-icon oci-wait">6</div>
+                <div>
+                  <div class="oci-label">Bank account verification</div>
+                  <div class="oci-sub">Account validity and ownership check</div>
+                </div>
+              </div>
+              <div class="onb-check-item">
+                <div class="oci-icon oci-wait">7</div>
+                <div>
+                  <div class="oci-label">Tax clearance (BURS) verified</div>
+                  <div class="oci-sub">Certificate validated online</div>
+                </div>
+              </div>
+              <div class="onb-check-item">
+                <div class="oci-icon oci-wait">8</div>
+                <div>
+                  <div class="oci-label">Agent agreement signed</div>
+                  <div class="oci-sub">e-signature received</div>
+                </div>
+              </div>
+              <div class="onb-check-item">
+                <div class="oci-icon oci-wait">9</div>
+                <div>
+                  <div class="oci-label">Officer final approval</div>
+                  <div class="oci-sub">Compliance officer sign-off</div>
+                </div>
+              </div>
+              <div class="onb-check-item">
+                <div class="oci-icon oci-wait">10</div>
+                <div>
+                  <div class="oci-label">Merchant ID assigned &amp; activated</div>
+                  <div class="oci-sub">BL-M-XXXXX generated, SMS sent</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Corporate / Aggregator Checklist</span>
+            </div>
+            <div class="onb-checklist">
+              <div class="onb-check-item">
+                <div class="oci-icon oci-done">✓</div>
+                <div>
+                  <div class="oci-label">Corporate application completed</div>
+                  <div class="oci-sub">Company &amp; director details</div>
+                </div>
+              </div>
+              <div class="onb-check-item">
+                <div class="oci-icon oci-done">✓</div>
+                <div>
+                  <div class="oci-label">CIPA certificate uploaded</div>
+                  <div class="oci-sub">Current registration confirmed</div>
+                </div>
+              </div>
+              <div class="onb-check-item">
+                <div class="oci-icon oci-done">✓</div>
+                <div>
+                  <div class="oci-label">All director IDs verified</div>
+                  <div class="oci-sub">Each director checked against BDC</div>
+                </div>
+              </div>
+              <div class="onb-check-item">
+                <div class="oci-icon oci-active">→</div>
+                <div>
+                  <div class="oci-label">CIPA company status check</div>
+                  <div class="oci-sub">Active registration confirmed</div>
+                </div>
+              </div>
+              <div class="onb-check-item">
+                <div class="oci-icon oci-wait">5</div>
+                <div>
+                  <div class="oci-label">NBFIRA licence verification</div>
+                  <div class="oci-sub">Category II/III licence confirmed active</div>
+                </div>
+              </div>
+              <div class="onb-check-item">
+                <div class="oci-icon oci-wait">6</div>
+                <div>
+                  <div class="oci-label">AML / PEP / sanctions check</div>
+                  <div class="oci-sub">All directors and beneficial owners screened</div>
+                </div>
+              </div>
+              <div class="onb-check-item">
+                <div class="oci-icon oci-wait">7</div>
+                <div>
+                  <div class="oci-label">BURS tax clearance verified</div>
+                  <div class="oci-sub">Company tax certificate validated</div>
+                </div>
+              </div>
+              <div class="onb-check-item">
+                <div class="oci-icon oci-wait">8</div>
+                <div>
+                  <div class="oci-label">Beneficial ownership declaration</div>
+                  <div class="oci-sub">FIA form submitted &amp; confirmed</div>
+                </div>
+              </div>
+              <div class="onb-check-item">
+                <div class="oci-icon oci-wait">9</div>
+                <div>
+                  <div class="oci-label">Business bank account verified</div>
+                  <div class="oci-sub">Company account, not personal</div>
+                </div>
+              </div>
+              <div class="onb-check-item">
+                <div class="oci-icon oci-wait">10</div>
+                <div>
+                  <div class="oci-label">Agreement signed &amp; activated</div>
+                  <div class="oci-sub">Director e-sign on merchant agreement</div>
+                </div>
+              </div>
+              <div class="onb-check-item">
+                <div class="oci-icon oci-wait">11</div>
+                <div>
+                  <div class="oci-label">RM assigned (Aggregator / Partner)</div>
+                  <div class="oci-sub">Relationship Manager notified</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLA TRACKER -->
+      <div class="osub" id="osub-sla">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            SLA Tracker
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Processing time performance against 3-day and 5-day SLA targets
+          </div>
+        </div>
+
+        <div class="rmetric-strip">
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Within 3-day target</div>
+            <div class="rmetric-val" style="color: var(--teal)">78%</div>
+            <div class="rmetric-sub">37 of 47 approvals</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">3–5 days</div>
+            <div class="rmetric-val" style="color: var(--amber)">14%</div>
+            <div class="rmetric-sub warn">7 of 47 approvals</div>
+          </div>
+          <div class="rmetric c-red">
+            <div class="rmetric-lbl">Breached (&gt; 5 days)</div>
+            <div class="rmetric-val" style="color: var(--red)">3</div>
+            <div class="rmetric-sub neg">Active SLA breaches</div>
+          </div>
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">Fastest this month</div>
+            <div class="rmetric-val" style="color: var(--blue)">0.8 days</div>
+            <div class="rmetric-sub">Naledi Matshediso</div>
+          </div>
+          <div class="rmetric c-orange">
+            <div class="rmetric-lbl">Slowest (approved)</div>
+            <div class="rmetric-val" style="color: var(--orange-400)">4.8 days</div>
+            <div class="rmetric-sub">Selebi Investments</div>
+          </div>
+        </div>
+
+        <div class="two-col" style="margin-bottom: 16px">
+          <div class="card">
+            <div class="card-head"><span class="card-title">Processing Time Breakdown</span></div>
+            <div class="progress-row">
+              <div class="progress-label">
+                <span>Day 0–1 (same/next day)</span
+                ><span style="color: var(--teal); font-weight: 600">34%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill teal" style="width: 34%"></div>
+              </div>
+            </div>
+            <div class="progress-row">
+              <div class="progress-label">
+                <span>Day 1–2</span><span style="color: var(--teal); font-weight: 600">29%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill teal" style="width: 29%"></div>
+              </div>
+            </div>
+            <div class="progress-row">
+              <div class="progress-label">
+                <span>Day 2–3 (target limit)</span
+                ><span style="color: var(--orange-400); font-weight: 600">15%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width: 15%; background: var(--orange-400)"></div>
+              </div>
+            </div>
+            <div class="progress-row">
+              <div class="progress-label">
+                <span>Day 3–5 (warning zone)</span
+                ><span style="color: var(--amber); font-weight: 600">14%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width: 14%; background: var(--amber)"></div>
+              </div>
+            </div>
+            <div class="progress-row" style="margin-bottom: 0">
+              <div class="progress-label">
+                <span>Day 5+ (breach)</span
+                ><span style="color: var(--red); font-weight: 600">8%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width: 8%; background: var(--red)"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><span class="card-title">SLA Performance by Officer</span></div>
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>Officer</th>
+                  <th>Assigned</th>
+                  <th>Approved</th>
+                  <th>Avg Days</th>
+                  <th>SLA %</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="font-size: 12px; font-weight: 500">T. Molefe</td>
+                  <td style="font-size: 12px; text-align: center">18</td>
+                  <td style="font-size: 12px; text-align: center; color: var(--teal)">17</td>
+                  <td style="font-size: 12px; color: var(--teal); font-weight: 600">2.1 days</td>
+                  <td style="font-size: 12px; color: var(--teal); font-weight: 600">94%</td>
+                </tr>
+                <tr>
+                  <td style="font-size: 12px; font-weight: 500">A. Kgosi</td>
+                  <td style="font-size: 12px; text-align: center">21</td>
+                  <td style="font-size: 12px; text-align: center; color: var(--teal)">19</td>
+                  <td style="font-size: 12px; color: var(--orange-400); font-weight: 600">
+                    3.1 days
+                  </td>
+                  <td style="font-size: 12px; color: var(--orange-400); font-weight: 600">81%</td>
+                </tr>
+                <tr>
+                  <td style="font-size: 12px; font-weight: 500">System (Auto)</td>
+                  <td style="font-size: 12px; text-align: center">13</td>
+                  <td style="font-size: 12px; text-align: center; color: var(--teal)">11</td>
+                  <td style="font-size: 12px; color: var(--teal); font-weight: 600">1.4 days</td>
+                  <td style="font-size: 12px; color: var(--teal); font-weight: 600">97%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ANALYTICS -->
+      <div class="osub" id="osub-analytics">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Onboarding Analytics — 2026
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Approval trends, regional breakdown and conversion metrics
+          </div>
+        </div>
+
+        <div class="rmetric-strip">
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">YTD Applications</div>
+            <div class="rmetric-val" style="color: var(--teal)">142</div>
+            <div class="rmetric-sub">Q1 2026</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">YTD Approved</div>
+            <div class="rmetric-val" style="color: var(--teal)">127</div>
+            <div class="rmetric-sub">89.4% approval rate</div>
+          </div>
+          <div class="rmetric c-red">
+            <div class="rmetric-lbl">YTD Rejected</div>
+            <div class="rmetric-val" style="color: var(--red)">15</div>
+            <div class="rmetric-sub neg">10.6% rejection rate</div>
+          </div>
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">Avg Processing (YTD)</div>
+            <div class="rmetric-val" style="color: var(--blue)">2.8 days</div>
+            <div class="rmetric-sub">Target: &lt; 3 days ✓</div>
+          </div>
+          <div class="rmetric c-orange">
+            <div class="rmetric-lbl">Net New Merchants</div>
+            <div class="rmetric-val" style="color: var(--orange-400)">+112</div>
+            <div class="rmetric-sub">After churn</div>
+          </div>
+        </div>
+
+        <div class="two-col" style="margin-bottom: 16px">
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Monthly Approval Trend — 2026</span>
+            </div>
+            <div
+              style="
+                display: flex;
+                align-items: flex-end;
+                gap: 6px;
+                height: 80px;
+                margin-bottom: 6px;
+              "
+            >
+              <div
+                style="
+                  flex: 1;
+                  display: flex;
+                  flex-direction: column;
+                  gap: 1px;
+                  align-items: center;
+                "
+              >
+                <div
+                  style="
+                    flex: 1;
+                    width: 100%;
+                    border-radius: 3px 3px 0 0;
+                    background: var(--orange-200);
+                    height: 74%;
+                  "
+                ></div>
+                <span
+                  style="font-size: 9px; color: var(--orange-600); font-family: var(--font-brand)"
+                  >Jan</span
+                >
+              </div>
+              <div
+                style="
+                  flex: 1;
+                  display: flex;
+                  flex-direction: column;
+                  gap: 1px;
+                  align-items: center;
+                "
+              >
+                <div
+                  style="
+                    width: 100%;
+                    border-radius: 3px 3px 0 0;
+                    background: var(--orange-400);
+                    opacity: 0.8;
+                    height: 81%;
+                  "
+                ></div>
+                <span
+                  style="font-size: 9px; color: var(--orange-600); font-family: var(--font-brand)"
+                  >Feb</span
+                >
+              </div>
+              <div
+                style="
+                  flex: 1;
+                  display: flex;
+                  flex-direction: column;
+                  gap: 1px;
+                  align-items: center;
+                "
+              >
+                <div
+                  style="
+                    width: 100%;
+                    border-radius: 3px 3px 0 0;
+                    background: var(--teal);
+                    height: 100%;
+                  "
+                ></div>
+                <span
+                  style="
+                    font-size: 9px;
+                    color: var(--teal);
+                    font-weight: 600;
+                    font-family: var(--font-brand);
+                  "
+                  >Mar</span
+                >
+              </div>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px">
+              <div>
+                <div class="stat-label">Jan approvals</div>
+                <div style="font-family: var(--font-brand); font-size: 14px; font-weight: 700">
+                  34
+                </div>
+              </div>
+              <div>
+                <div class="stat-label">Feb approvals</div>
+                <div style="font-family: var(--font-brand); font-size: 14px; font-weight: 700">
+                  40
+                </div>
+              </div>
+              <div>
+                <div class="stat-label">Mar approvals</div>
+                <div
+                  style="
+                    font-family: var(--font-brand);
+                    font-size: 14px;
+                    font-weight: 700;
+                    color: var(--teal);
+                  "
+                >
+                  47
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><span class="card-title">Approvals by District — MTD</span></div>
+            <div style="display: flex; flex-direction: column; gap: 0">
+              <div class="ch-recon-item">
+                <span class="cr-name">Gaborone</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 100%; background: var(--orange-400)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--orange-400)">18</span>
+              </div>
+              <div class="ch-recon-item">
+                <span class="cr-name">Francistown</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 44%; background: var(--blue)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--blue)">8</span>
+              </div>
+              <div class="ch-recon-item">
+                <span class="cr-name">Lobatse</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 33%; background: var(--teal)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--teal)">6</span>
+              </div>
+              <div class="ch-recon-item">
+                <span class="cr-name">Serowe</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 28%; background: var(--amber)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--amber)">5</span>
+              </div>
+              <div class="ch-recon-item">
+                <span class="cr-name">Maun &amp; other</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 55%; background: var(--sand-200)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--orange-600)">10</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- /onb-content -->
+  </div>
+  <!-- /onb-layout -->
+</div>

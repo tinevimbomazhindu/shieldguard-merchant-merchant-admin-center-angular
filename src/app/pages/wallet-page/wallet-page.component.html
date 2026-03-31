@@ -1,0 +1,2151 @@
+<div class="view active" id="view-wallet">
+  <div class="page-header">
+    <div>
+      <div class="page-title">Wallet &amp; Float Management Center</div>
+      <div class="page-sub">
+        28 March 2026 &nbsp;·&nbsp; BWP 8.4M total float across 1,284 wallets &nbsp;·&nbsp; 23
+        low-balance alerts
+      </div>
+    </div>
+    <div class="header-btns">
+      <button class="btn btn-outline" (click)="switchWlt('analytics')">Analytics</button>
+      <button class="btn btn-primary" (click)="openModal('modal-float')">+ Fund Float</button>
+    </div>
+  </div>
+
+  <div class="wlt-layout">
+    <!-- Sub-navigation -->
+    <div class="wlt-subnav">
+      <span class="wlt-subnav-label">Float Center</span>
+      <a class="wsn-item active" id="wsn-overview" (click)="switchWlt('overview')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <rect x=".5" y=".5" width="5" height="5" rx="1" fill="currentColor" />
+          <rect x="7.5" y=".5" width="5" height="5" rx="1" fill="currentColor" opacity=".5" />
+          <rect x=".5" y="7.5" width="5" height="5" rx="1" fill="currentColor" opacity=".5" />
+          <rect x="7.5" y="7.5" width="5" height="5" rx="1" fill="currentColor" opacity=".5" />
+        </svg>
+        Overview
+      </a>
+      <div class="wsn-divider"></div>
+      <span class="wlt-subnav-label">Wallets</span>
+      <a class="wsn-item" id="wsn-all" (click)="switchWlt('all')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <rect
+            x="1"
+            y="3"
+            width="11"
+            height="8"
+            rx="1.2"
+            stroke="currentColor"
+            stroke-width="1.2"
+          />
+          <path d="M1 6h11" stroke="currentColor" stroke-width="1.2" />
+          <circle cx="9.5" cy="8" r="1" fill="currentColor" />
+        </svg>
+        All Wallets
+        <span class="wsn-badge">1,284</span>
+      </a>
+      <a class="wsn-item" id="wsn-low" (click)="switchWlt('low')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <circle cx="6.5" cy="6.5" r="5.5" stroke="currentColor" stroke-width="1.2" />
+          <path
+            d="M6.5 4v2.5M6.5 8.5v.5"
+            stroke="currentColor"
+            stroke-width="1.3"
+            stroke-linecap="round"
+          />
+        </svg>
+        Low Balance
+        <span class="wsn-badge">23</span>
+      </a>
+      <a class="wsn-item" id="wsn-zero" (click)="switchWlt('zero')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <circle cx="6.5" cy="6.5" r="5.5" stroke="currentColor" stroke-width="1.2" />
+          <path
+            d="M4.5 4.5l4 4M8.5 4.5l-4 4"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+        </svg>
+        Zero Balance
+        <span class="wsn-badge">6</span>
+      </a>
+      <div class="wsn-divider"></div>
+      <span class="wlt-subnav-label">Funding</span>
+      <a class="wsn-item" id="wsn-fund" (click)="switchWlt('fund')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <path
+            d="M6.5 10V4M4 6.5l2.5-2.5 2.5 2.5"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path d="M2 11h9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+        </svg>
+        Fund Float
+      </a>
+      <a class="wsn-item" id="wsn-bulk-fund" (click)="switchWlt('bulk-fund')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <path
+            d="M2 4h9M2 7h9M2 10h6"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+        </svg>
+        Bulk Funding
+      </a>
+      <a class="wsn-item" id="wsn-auto" (click)="switchWlt('auto')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <path
+            d="M2.5 6.5A4 4 0 0110.5 6.5"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+          <path
+            d="M10.5 6.5l-1.5-2M10.5 6.5l-2-1"
+            stroke="currentColor"
+            stroke-width="1.1"
+            stroke-linecap="round"
+          />
+        </svg>
+        Auto-topup Rules
+      </a>
+      <div class="wsn-divider"></div>
+      <span class="wlt-subnav-label">Merchant Ledgers</span>
+      <a class="wsn-item" id="wsn-kabo-wlt" (click)="switchWlt('kabo-wlt')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <circle cx="6.5" cy="4.5" r="2.5" stroke="currentColor" stroke-width="1.2" />
+          <path
+            d="M1.5 11.5c0-2.485 2.239-4.5 5-4.5s5 2.015 5 4.5"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+        </svg>
+        Kabo Mosimanegape
+      </a>
+      <a class="wsn-item" id="wsn-tshepho-wlt" (click)="switchWlt('tshepho-wlt')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <circle cx="6.5" cy="4.5" r="2.5" stroke="currentColor" stroke-width="1.2" />
+          <path
+            d="M1.5 11.5c0-2.485 2.239-4.5 5-4.5s5 2.015 5 4.5"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+        </svg>
+        Tshepho Nkwe Funeral
+      </a>
+      <div class="wsn-divider"></div>
+      <span class="wlt-subnav-label">Reports</span>
+      <a class="wsn-item" id="wsn-analytics" (click)="switchWlt('analytics')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <path
+            d="M2 10L4.5 6.5l2.5 2 3-4"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        Analytics
+      </a>
+      <a class="wsn-item" id="wsn-history" (click)="switchWlt('history')">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <rect
+            x="1.5"
+            y="1.5"
+            width="10"
+            height="10"
+            rx="1.2"
+            stroke="currentColor"
+            stroke-width="1.2"
+          />
+          <path d="M4 6h5M4 4h3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+        </svg>
+        Funding History
+      </a>
+    </div>
+
+    <!-- Sub-pages -->
+    <div class="wlt-content">
+      <!-- OVERVIEW -->
+      <div class="wsub active" id="wsub-overview">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Float Overview — 28 March 2026
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Merchant prepaid wallet balances, utilisation and funding activity across all tiers
+          </div>
+        </div>
+
+        <div class="rmetric-strip">
+          <div class="rmetric c-teal" (click)="switchWlt('all')">
+            <div class="rmetric-lbl">Total Float Balance</div>
+            <div class="rmetric-val" style="color: var(--teal)">BWP 8.4M</div>
+            <div class="rmetric-sub">1,284 active wallets</div>
+          </div>
+          <div class="rmetric c-orange">
+            <div class="rmetric-lbl">Float Utilisation</div>
+            <div class="rmetric-val" style="color: var(--orange-400)">76%</div>
+            <div class="rmetric-sub">28-day rolling avg</div>
+          </div>
+          <div class="rmetric c-red" (click)="switchWlt('low')">
+            <div class="rmetric-lbl">Low Balance Alerts</div>
+            <div class="rmetric-val" style="color: var(--red)">23</div>
+            <div class="rmetric-sub neg">Below BWP 500</div>
+          </div>
+          <div class="rmetric c-red" (click)="switchWlt('zero')">
+            <div class="rmetric-lbl">Zero Balance</div>
+            <div class="rmetric-val" style="color: var(--red)">6</div>
+            <div class="rmetric-sub neg">Cannot collect</div>
+          </div>
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">Funded Today</div>
+            <div class="rmetric-val" style="color: var(--blue)">BWP 142K</div>
+            <div class="rmetric-sub">18 wallets topped up</div>
+          </div>
+        </div>
+
+        <div class="two-col" style="margin-bottom: 16px">
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Float Distribution by Tier</span
+              ><button class="card-action" (click)="switchWlt('all')">All wallets →</button>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 0">
+              <div class="ch-recon-item">
+                <span class="cr-name" style="color: var(--amber)">Partners (82)</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 48%; background: var(--amber)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--amber)">BWP 4.0M</span>
+                <span
+                  style="
+                    font-size: 10px;
+                    color: var(--orange-600);
+                    min-width: 42px;
+                    text-align: right;
+                  "
+                  >48%</span
+                >
+              </div>
+              <div class="ch-recon-item">
+                <span class="cr-name" style="color: var(--teal-dark)">Aggregators (142)</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 29%; background: var(--teal)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--teal)">BWP 2.4M</span>
+                <span
+                  style="
+                    font-size: 10px;
+                    color: var(--orange-600);
+                    min-width: 42px;
+                    text-align: right;
+                  "
+                  >29%</span
+                >
+              </div>
+              <div class="ch-recon-item">
+                <span class="cr-name" style="color: var(--blue-dark)">Brokers (312)</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 15%; background: var(--blue)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--blue)">BWP 1.3M</span>
+                <span
+                  style="
+                    font-size: 10px;
+                    color: var(--orange-600);
+                    min-width: 42px;
+                    text-align: right;
+                  "
+                  >15%</span
+                >
+              </div>
+              <div class="ch-recon-item">
+                <span class="cr-name" style="color: var(--orange-600)">Agents (748)</span>
+                <div class="cr-bar-wrap">
+                  <div class="cr-bar" style="width: 8%; background: var(--orange-400)"></div>
+                </div>
+                <span class="cr-pct" style="color: var(--orange-400)">BWP 700K</span>
+                <span
+                  style="
+                    font-size: 10px;
+                    color: var(--orange-600);
+                    min-width: 42px;
+                    text-align: right;
+                  "
+                  >8%</span
+                >
+              </div>
+            </div>
+            <div style="margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--sand-200)">
+              <div class="mini-row">
+                <span class="mini-k">Avg float per partner</span
+                ><span class="mini-v" style="color: var(--amber)">BWP 48,780</span>
+              </div>
+              <div class="mini-row">
+                <span class="mini-k">Avg float per agent</span><span class="mini-v">BWP 936</span>
+              </div>
+              <div class="mini-row">
+                <span class="mini-k">Lowest wallet balance</span
+                ><span class="mini-v" style="color: var(--red)">BWP 0 (6 wallets)</span>
+              </div>
+              <div class="mini-row">
+                <span class="mini-k">Highest wallet balance</span
+                ><span class="mini-v" style="color: var(--teal)">BWP 284,400</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Float Utilisation — 7 Day Trend</span>
+            </div>
+            <div
+              style="
+                display: flex;
+                align-items: flex-end;
+                gap: 6px;
+                height: 80px;
+                margin-bottom: 6px;
+              "
+            >
+              <div
+                style="
+                  flex: 1;
+                  border-radius: 3px 3px 0 0;
+                  background: var(--orange-200);
+                  height: 71%;
+                "
+              ></div>
+              <div
+                style="
+                  flex: 1;
+                  border-radius: 3px 3px 0 0;
+                  background: var(--orange-400);
+                  opacity: 0.7;
+                  height: 78%;
+                "
+              ></div>
+              <div
+                style="
+                  flex: 1;
+                  border-radius: 3px 3px 0 0;
+                  background: var(--orange-200);
+                  height: 68%;
+                "
+              ></div>
+              <div
+                style="
+                  flex: 1;
+                  border-radius: 3px 3px 0 0;
+                  background: var(--orange-400);
+                  opacity: 0.8;
+                  height: 82%;
+                "
+              ></div>
+              <div
+                style="
+                  flex: 1;
+                  border-radius: 3px 3px 0 0;
+                  background: var(--orange-400);
+                  opacity: 0.75;
+                  height: 74%;
+                "
+              ></div>
+              <div
+                style="
+                  flex: 1;
+                  border-radius: 3px 3px 0 0;
+                  background: var(--orange-400);
+                  opacity: 0.85;
+                  height: 79%;
+                "
+              ></div>
+              <div
+                style="flex: 1; border-radius: 3px 3px 0 0; background: var(--teal); height: 76%"
+              ></div>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 10px">
+              <span style="font-size: 9px; color: var(--orange-600); font-family: var(--font-brand)"
+                >Mon</span
+              ><span
+                style="font-size: 9px; color: var(--orange-600); font-family: var(--font-brand)"
+                >Tue</span
+              ><span
+                style="font-size: 9px; color: var(--orange-600); font-family: var(--font-brand)"
+                >Wed</span
+              ><span
+                style="font-size: 9px; color: var(--orange-600); font-family: var(--font-brand)"
+                >Thu</span
+              ><span
+                style="font-size: 9px; color: var(--orange-600); font-family: var(--font-brand)"
+                >Fri</span
+              ><span
+                style="font-size: 9px; color: var(--orange-600); font-family: var(--font-brand)"
+                >Sat</span
+              ><span
+                style="
+                  font-size: 9px;
+                  color: var(--teal);
+                  font-weight: 600;
+                  font-family: var(--font-brand);
+                "
+                >Today</span
+              >
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">7-day avg utilisation</span
+              ><span class="mini-v" style="color: var(--orange-400)">75.4%</span>
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">Float consumed today</span><span class="mini-v">BWP 4.2M</span>
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">Float funded today</span
+              ><span class="mini-v" style="color: var(--teal)">BWP 142K</span>
+            </div>
+            <div class="mini-row">
+              <span class="mini-k">Net float change today</span
+              ><span class="mini-v" style="color: var(--red)">-BWP 4.06M</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Critical Alerts — Immediate Action Required</span
+            ><button class="card-action" (click)="switchWlt('low')">View all 23 →</button>
+          </div>
+          <div class="cap-feed">
+            <div class="cap-feed-item" (click)="switchWlt('zero')">
+              <div class="cap-dot err"></div>
+              <div class="cap-feed-info">
+                <div class="cap-feed-name">6 wallets at BWP 0 — collections blocked</div>
+                <div class="cap-feed-meta">
+                  Dineo Mabusa Agency, Unknown Collector #4, and 4 others
+                </div>
+              </div>
+              <div class="cap-feed-right">
+                <div class="cap-feed-ch" style="color: var(--red)">Zero balance</div>
+                <button
+                  class="btn btn-primary"
+                  style="font-size: 10px; padding: 3px 8px; margin-top: 2px"
+                  (click)="
+                    $event.stopPropagation();
+                    openModal('modal-float');
+                    showToast('Bulk funding for zero-balance wallets opened', 'success')
+                  "
+                >
+                  Fund All
+                </button>
+              </div>
+            </div>
+            <div class="cap-feed-item" (click)="switchWlt('low')">
+              <div class="cap-dot warn"></div>
+              <div class="cap-feed-info">
+                <div class="cap-feed-name">17 wallets below BWP 500 threshold</div>
+                <div class="cap-feed-meta">Risk of collection interruption within 24–48 hours</div>
+              </div>
+              <div class="cap-feed-right">
+                <div class="cap-feed-ch" style="color: var(--amber)">Low balance</div>
+                <button
+                  class="btn btn-outline"
+                  style="font-size: 10px; padding: 3px 8px; margin-top: 2px"
+                  (click)="
+                    $event.stopPropagation();
+                    showToast('Reminders sent to all 17 low-balance merchants', 'success')
+                  "
+                >
+                  Remind All
+                </button>
+              </div>
+            </div>
+            <div class="cap-feed-item" (click)="switchWlt('auto')">
+              <div class="cap-dot ok"></div>
+              <div class="cap-feed-info">
+                <div class="cap-feed-name">Auto-topup triggered for 4 wallets</div>
+                <div class="cap-feed-meta">
+                  Kabo Mosimanegape, Tshepho Nkwe, and 2 others — topup processed at 06:00
+                </div>
+              </div>
+              <div class="cap-feed-right">
+                <div class="cap-feed-ch" style="color: var(--teal)">Auto-funded</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ALL WALLETS -->
+      <div class="wsub" id="wsub-all">
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+          "
+        >
+          <div>
+            <div
+              style="
+                font-family: var(--font-brand);
+                font-size: 14px;
+                font-weight: 600;
+                color: var(--orange-900);
+                margin-bottom: 2px;
+              "
+            >
+              All Merchant Wallets — 1,284
+            </div>
+            <div style="font-size: 11px; color: var(--orange-600)">
+              Complete float balance directory — click any wallet to view ledger
+            </div>
+          </div>
+          <div style="display: flex; gap: 8px; align-items: center">
+            <input
+              class="form-input"
+              placeholder="Search merchant…"
+              style="width: 180px; font-size: 11px; padding: 6px 10px"
+              (input)="showToast('Filtering: ' + $any($event.target).value, 'warning')"
+            />
+            <button
+              class="btn btn-outline"
+              (click)="showToast('Wallet directory exported', 'success')"
+            >
+              Export
+            </button>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap">
+          <span class="tag active" (click)="filterTag($any($event.currentTarget))"
+            >All (1,284)</span
+          >
+          <span class="tag" (click)="filterTag($any($event.currentTarget))">Healthy (1,255)</span>
+          <span class="tag" (click)="filterTag($any($event.currentTarget))"
+            >Low (&lt;BWP 500) (23)</span
+          >
+          <span class="tag" (click)="filterTag($any($event.currentTarget))">Zero (6)</span>
+        </div>
+
+        <div class="wallet-card-grid">
+          <div class="wallet-card wc-green" (click)="switchWlt('kabo-wlt')">
+            <div class="wc-header">
+              <div class="wc-av" style="background: #fff5ec; color: #e07a0a">KM</div>
+              <div>
+                <div class="wc-name">Kabo Mosimanegape</div>
+                <div class="wc-tier">Broker · BL-M-00124</div>
+              </div>
+              <span class="pill pill-active" style="font-size: 9px; margin-left: auto"
+                ><span class="pill-dot"></span>Healthy</span
+              >
+            </div>
+            <div class="wc-balance-row">
+              <div class="wc-balance" style="color: var(--teal)">BWP 8,400</div>
+              <div class="wc-balance-lbl">available</div>
+            </div>
+            <div class="wc-bar-wrap">
+              <div class="wc-bar-fill" style="width: 84%; background: var(--teal)"></div>
+            </div>
+            <div class="wc-footer">
+              <span class="wc-threshold">Min: BWP 1,000</span
+              ><span class="wc-last">Last funded: Today 06:00</span>
+            </div>
+          </div>
+          <div class="wallet-card wc-green" (click)="switchWlt('tshepho-wlt')">
+            <div class="wc-header">
+              <div class="wc-av" style="background: #e1f5ee; color: #0f6e56">TN</div>
+              <div>
+                <div class="wc-name">Tshepho Nkwe Funeral</div>
+                <div class="wc-tier">Aggregator · BL-M-00089</div>
+              </div>
+              <span class="pill pill-active" style="font-size: 9px; margin-left: auto"
+                ><span class="pill-dot"></span>Healthy</span
+              >
+            </div>
+            <div class="wc-balance-row">
+              <div class="wc-balance" style="color: var(--teal)">BWP 22,100</div>
+              <div class="wc-balance-lbl">available</div>
+            </div>
+            <div class="wc-bar-wrap">
+              <div class="wc-bar-fill" style="width: 88%; background: var(--teal)"></div>
+            </div>
+            <div class="wc-footer">
+              <span class="wc-threshold">Min: BWP 2,000</span
+              ><span class="wc-last">Last funded: Today 06:00</span>
+            </div>
+          </div>
+          <div
+            class="wallet-card wc-blue"
+            (click)="showToast('Letlhogonolo wallet ledger opened', 'success')"
+          >
+            <div class="wc-header">
+              <div class="wc-av" style="background: #e6f1fb; color: #185fa5">LB</div>
+              <div>
+                <div class="wc-name">Letlhogonolo Baaitse</div>
+                <div class="wc-tier">Agent · BL-M-00201</div>
+              </div>
+              <span class="pill pill-active" style="font-size: 9px; margin-left: auto"
+                ><span class="pill-dot"></span>Healthy</span
+              >
+            </div>
+            <div class="wc-balance-row">
+              <div class="wc-balance" style="color: var(--blue)">BWP 3,200</div>
+              <div class="wc-balance-lbl">available</div>
+            </div>
+            <div class="wc-bar-wrap">
+              <div class="wc-bar-fill" style="width: 64%; background: var(--blue)"></div>
+            </div>
+            <div class="wc-footer">
+              <span class="wc-threshold">Min: BWP 500</span
+              ><span class="wc-last">Last funded: 25 Mar</span>
+            </div>
+          </div>
+          <div
+            class="wallet-card wc-amber"
+            (click)="showToast('Segametsi wallet ledger opened', 'success')"
+          >
+            <div class="wc-header">
+              <div class="wc-av" style="background: #faeeda; color: #854f0b">SR</div>
+              <div>
+                <div class="wc-name">Segametsi Retail Hub</div>
+                <div class="wc-tier">Partner · BL-M-00318</div>
+              </div>
+              <span class="pill pill-pending" style="font-size: 9px; margin-left: auto"
+                ><span class="pill-dot"></span>Low</span
+              >
+            </div>
+            <div class="wc-balance-row">
+              <div class="wc-balance" style="color: var(--amber)">BWP 380</div>
+              <div class="wc-balance-lbl">available</div>
+            </div>
+            <div class="wc-bar-wrap">
+              <div class="wc-bar-fill" style="width: 8%; background: var(--amber)"></div>
+            </div>
+            <div class="wc-footer">
+              <span class="wc-threshold">Min: BWP 500 ⚠</span
+              ><span class="wc-last">Last funded: 8 days ago</span>
+            </div>
+          </div>
+          <div
+            class="wallet-card wc-red"
+            (click)="showToast('Thato Sebego wallet ledger opened', 'success')"
+          >
+            <div class="wc-header">
+              <div class="wc-av" style="background: #faeeda; color: #854f0b">TS</div>
+              <div>
+                <div class="wc-name">Thato Sebego Agency</div>
+                <div class="wc-tier">Agent · BL-M-00419</div>
+              </div>
+              <span class="pill pill-pending" style="font-size: 9px; margin-left: auto"
+                ><span class="pill-dot"></span>Low</span
+              >
+            </div>
+            <div class="wc-balance-row">
+              <div class="wc-balance" style="color: var(--amber)">BWP 120</div>
+              <div class="wc-balance-lbl">available</div>
+            </div>
+            <div class="wc-bar-wrap">
+              <div class="wc-bar-fill" style="width: 2%; background: var(--red)"></div>
+            </div>
+            <div class="wc-footer">
+              <span class="wc-threshold">Min: BWP 500 ⚠</span
+              ><span class="wc-last">Last funded: 12 days ago</span>
+            </div>
+          </div>
+          <div
+            class="wallet-card wc-red"
+            (click)="showToast('Dineo Mabusa wallet ledger opened', 'success')"
+          >
+            <div class="wc-header">
+              <div class="wc-av" style="background: #fcebeb; color: #a32d2d">DM</div>
+              <div>
+                <div class="wc-name">Dineo Mabusa Agency</div>
+                <div class="wc-tier">Agent · BL-M-00156 · SUSPENDED</div>
+              </div>
+              <span class="pill pill-suspended" style="font-size: 9px; margin-left: auto"
+                ><span class="pill-dot"></span>Zero</span
+              >
+            </div>
+            <div class="wc-balance-row">
+              <div class="wc-balance" style="color: var(--red)">BWP 0</div>
+              <div class="wc-balance-lbl">frozen</div>
+            </div>
+            <div class="wc-bar-wrap">
+              <div class="wc-bar-fill" style="width: 0%; background: var(--red)"></div>
+            </div>
+            <div class="wc-footer">
+              <span class="wc-threshold" style="color: var(--red)">Collections blocked</span
+              ><span class="wc-last">AML freeze 28 Mar</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Wallet Register — All Merchants</span>
+          </div>
+          <div style="overflow-x: auto">
+            <table class="tbl" style="min-width: 680px">
+              <thead>
+                <tr>
+                  <th>Merchant</th>
+                  <th>Tier</th>
+                  <th>Balance</th>
+                  <th>Min Threshold</th>
+                  <th>Utilisation (28d)</th>
+                  <th>Last Funded</th>
+                  <th>Auto-topup</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr (click)="switchWlt('kabo-wlt')">
+                  <td>
+                    <div class="merchant-cell">
+                      <div class="m-av" style="background: #fff5ec; color: #e07a0a">KM</div>
+                      <div>
+                        <div class="m-name">Kabo Mosimanegape</div>
+                        <div class="m-type">BL-M-00124</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="tier-tag tier-broker">Broker</span></td>
+                  <td><span class="amt" style="color: var(--teal)">BWP 8,400</span></td>
+                  <td style="font-size: 11px">BWP 1,000</td>
+                  <td>
+                    <div class="vol-bar-wrap">
+                      <div class="vol-bar-bg">
+                        <div class="vol-bar-fill" style="width: 82%; background: var(--teal)"></div>
+                      </div>
+                      <span style="font-size: 10px; color: var(--teal); font-weight: 600">82%</span>
+                    </div>
+                  </td>
+                  <td style="font-size: 11px; color: var(--orange-600)">Today 06:00</td>
+                  <td style="font-size: 11px; text-align: center">
+                    <span class="pill pill-active" style="font-size: 9px"
+                      ><span class="pill-dot"></span>On</span
+                    >
+                  </td>
+                  <td>
+                    <span class="pill pill-active" style="font-size: 9px"
+                      ><span class="pill-dot"></span>Healthy</span
+                    >
+                  </td>
+                </tr>
+                <tr (click)="switchWlt('tshepho-wlt')">
+                  <td>
+                    <div class="merchant-cell">
+                      <div class="m-av" style="background: #e1f5ee; color: #0f6e56">TN</div>
+                      <div>
+                        <div class="m-name">Tshepho Nkwe Funeral</div>
+                        <div class="m-type">BL-M-00089</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="tier-tag tier-agg">Aggregator</span></td>
+                  <td><span class="amt" style="color: var(--teal)">BWP 22,100</span></td>
+                  <td style="font-size: 11px">BWP 2,000</td>
+                  <td>
+                    <div class="vol-bar-wrap">
+                      <div class="vol-bar-bg">
+                        <div class="vol-bar-fill" style="width: 88%; background: var(--teal)"></div>
+                      </div>
+                      <span style="font-size: 10px; color: var(--teal); font-weight: 600">88%</span>
+                    </div>
+                  </td>
+                  <td style="font-size: 11px; color: var(--orange-600)">Today 06:00</td>
+                  <td style="font-size: 11px; text-align: center">
+                    <span class="pill pill-active" style="font-size: 9px"
+                      ><span class="pill-dot"></span>On</span
+                    >
+                  </td>
+                  <td>
+                    <span class="pill pill-active" style="font-size: 9px"
+                      ><span class="pill-dot"></span>Healthy</span
+                    >
+                  </td>
+                </tr>
+                <tr (click)="showToast('Ledger opened for Segametsi', 'success')">
+                  <td>
+                    <div class="merchant-cell">
+                      <div class="m-av" style="background: #faeeda; color: #854f0b">SR</div>
+                      <div>
+                        <div class="m-name">Segametsi Retail Hub</div>
+                        <div class="m-type">BL-M-00318</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="tier-tag tier-partner">Partner</span></td>
+                  <td><span class="amt" style="color: var(--amber)">BWP 380</span></td>
+                  <td style="font-size: 11px">BWP 500</td>
+                  <td>
+                    <div class="vol-bar-wrap">
+                      <div class="vol-bar-bg">
+                        <div
+                          class="vol-bar-fill"
+                          style="width: 38%; background: var(--amber)"
+                        ></div>
+                      </div>
+                      <span style="font-size: 10px; color: var(--amber); font-weight: 600"
+                        >38%</span
+                      >
+                    </div>
+                  </td>
+                  <td style="font-size: 11px; color: var(--orange-600)">8 days ago</td>
+                  <td style="font-size: 11px; text-align: center">
+                    <span class="pill pill-suspended" style="font-size: 9px"
+                      ><span class="pill-dot"></span>Off</span
+                    >
+                  </td>
+                  <td>
+                    <span class="pill pill-pending" style="font-size: 9px"
+                      ><span class="pill-dot"></span>Low</span
+                    >
+                  </td>
+                </tr>
+                <tr (click)="showToast('Ledger opened for Dineo', 'success')">
+                  <td>
+                    <div class="merchant-cell">
+                      <div class="m-av" style="background: #fcebeb; color: #a32d2d">DM</div>
+                      <div>
+                        <div class="m-name">Dineo Mabusa Agency</div>
+                        <div class="m-type">BL-M-00156</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="tier-tag tier-agent">Agent</span></td>
+                  <td><span class="amt" style="color: var(--red)">BWP 0</span></td>
+                  <td style="font-size: 11px">BWP 500</td>
+                  <td>
+                    <div class="vol-bar-wrap">
+                      <div class="vol-bar-bg">
+                        <div class="vol-bar-fill" style="width: 0%; background: var(--red)"></div>
+                      </div>
+                      <span style="font-size: 10px; color: var(--red); font-weight: 600">0%</span>
+                    </div>
+                  </td>
+                  <td style="font-size: 11px; color: var(--orange-600)">Never</td>
+                  <td style="font-size: 11px; text-align: center">
+                    <span class="pill pill-suspended" style="font-size: 9px"
+                      ><span class="pill-dot"></span>N/A</span
+                    >
+                  </td>
+                  <td>
+                    <span class="pill pill-suspended" style="font-size: 9px"
+                      ><span class="pill-dot"></span>Frozen</span
+                    >
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- LOW BALANCE -->
+      <div class="wsub" id="wsub-low">
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+          "
+        >
+          <div>
+            <div
+              style="
+                font-family: var(--font-brand);
+                font-size: 14px;
+                font-weight: 600;
+                color: var(--orange-900);
+                margin-bottom: 2px;
+              "
+            >
+              Low Balance Wallets — 23 merchants
+            </div>
+            <div style="font-size: 11px; color: var(--orange-600)">
+              Merchants below the BWP 500 minimum float threshold — collection risk if not topped up
+            </div>
+          </div>
+          <div style="display: flex; gap: 8px">
+            <button
+              class="btn btn-outline"
+              (click)="showToast('Reminders sent to all 23 merchants', 'success')"
+            >
+              Remind All
+            </button>
+            <button
+              class="btn btn-primary"
+              (click)="
+                switchWlt('bulk-fund');
+                showToast('Bulk funding form pre-loaded with 23 merchants', 'success')
+              "
+            >
+              Fund All
+            </button>
+          </div>
+        </div>
+        <div
+          class="info-box"
+          style="
+            background: var(--amber-bg);
+            border-color: rgba(133, 79, 11, 0.2);
+            color: var(--amber);
+          "
+        >
+          <strong>23 wallets are below the BWP 500 threshold.</strong> Merchants cannot initiate
+          collections once their float balance reaches zero. Immediate funding or auto-topup
+          activation is recommended.
+        </div>
+        <div class="rmetric-strip">
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">Low balance total</div>
+            <div class="rmetric-val" style="color: var(--amber)">23</div>
+            <div class="rmetric-sub warn">Below BWP 500</div>
+          </div>
+          <div class="rmetric c-red">
+            <div class="rmetric-lbl">Zero balance</div>
+            <div class="rmetric-val" style="color: var(--red)">6</div>
+            <div class="rmetric-sub neg">Blocked now</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">At risk today</div>
+            <div class="rmetric-val" style="color: var(--amber)">8</div>
+            <div class="rmetric-sub warn">May hit zero by EOD</div>
+          </div>
+          <div class="rmetric c-orange">
+            <div class="rmetric-lbl">No auto-topup</div>
+            <div class="rmetric-val" style="color: var(--orange-400)">17</div>
+            <div class="rmetric-sub">Manual funding only</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Total to top up</div>
+            <div class="rmetric-val" style="color: var(--teal)">BWP 42,800</div>
+            <div class="rmetric-sub">To bring all to BWP 2K</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Low Balance Queue</span
+            ><button
+              class="card-action"
+              (click)="showToast('Low balance report exported', 'success')"
+            >
+              Export →
+            </button>
+          </div>
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Merchant</th>
+                <th>Tier</th>
+                <th>Balance</th>
+                <th>Threshold</th>
+                <th>Shortfall</th>
+                <th>Days Since Funded</th>
+                <th>Auto-topup</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr (click)="showToast('Funding form opened for Thato Sebego', 'success')">
+                <td>
+                  <div class="merchant-cell">
+                    <div class="m-av" style="background: #faeeda; color: #854f0b">TS</div>
+                    <div>
+                      <div class="m-name">Thato Sebego Agency</div>
+                      <div class="m-type">BL-M-00419 · Kanye</div>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="tier-tag tier-agent">Agent</span></td>
+                <td><span class="amt" style="color: var(--red)">BWP 120</span></td>
+                <td style="font-size: 11px">BWP 500</td>
+                <td style="font-size: 12px; color: var(--red); font-weight: 600">-BWP 380</td>
+                <td style="font-size: 12px; text-align: center; color: var(--red)">12 days</td>
+                <td>
+                  <span class="pill pill-suspended" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Off</span
+                  >
+                </td>
+                <td>
+                  <button
+                    class="btn btn-primary"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="
+                      $event.stopPropagation();
+                      showToast('Thato Sebego funded BWP 2,000', 'success')
+                    "
+                  >
+                    Fund BWP 2K
+                  </button>
+                </td>
+              </tr>
+              <tr (click)="showToast('Funding form opened for Segametsi', 'success')">
+                <td>
+                  <div class="merchant-cell">
+                    <div class="m-av" style="background: #faeeda; color: #854f0b">SR</div>
+                    <div>
+                      <div class="m-name">Segametsi Retail Hub</div>
+                      <div class="m-type">BL-M-00318 · Lobatse</div>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="tier-tag tier-partner">Partner</span></td>
+                <td><span class="amt" style="color: var(--amber)">BWP 380</span></td>
+                <td style="font-size: 11px">BWP 500</td>
+                <td style="font-size: 12px; color: var(--amber); font-weight: 600">-BWP 120</td>
+                <td style="font-size: 12px; text-align: center; color: var(--amber)">8 days</td>
+                <td>
+                  <span class="pill pill-suspended" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Off</span
+                  >
+                </td>
+                <td>
+                  <button
+                    class="btn btn-primary"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="
+                      $event.stopPropagation(); showToast('Segametsi funded BWP 5,000', 'success')
+                    "
+                  >
+                    Fund BWP 5K
+                  </button>
+                </td>
+              </tr>
+              <tr (click)="showToast('Funding form opened for Selemo', 'success')">
+                <td>
+                  <div class="merchant-cell">
+                    <div class="m-av" style="background: var(--sand-100); color: var(--orange-700)">
+                      SL
+                    </div>
+                    <div>
+                      <div class="m-name">Selemo Life Agency</div>
+                      <div class="m-type">BL-M-00412 · Jwaneng</div>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="tier-tag tier-broker">Broker</span></td>
+                <td><span class="amt" style="color: var(--amber)">BWP 210</span></td>
+                <td style="font-size: 11px">BWP 500</td>
+                <td style="font-size: 12px; color: var(--amber); font-weight: 600">-BWP 290</td>
+                <td style="font-size: 12px; text-align: center; color: var(--amber)">5 days</td>
+                <td>
+                  <span class="pill pill-suspended" style="font-size: 9px"
+                    ><span class="pill-dot"></span>Off</span
+                  >
+                </td>
+                <td>
+                  <button
+                    class="btn btn-outline"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="
+                      $event.stopPropagation(); showToast('SMS reminder sent to Selemo', 'success')
+                    "
+                  >
+                    Remind
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ZERO BALANCE -->
+      <div class="wsub" id="wsub-zero">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Zero Balance Wallets — 6 merchants
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Collections are blocked for these merchants until their wallets are funded
+          </div>
+        </div>
+        <div
+          class="info-box"
+          style="
+            background: var(--red-bg);
+            border-color: rgba(226, 75, 74, 0.25);
+            color: var(--red-dark);
+          "
+        >
+          <strong>6 merchants cannot collect premiums.</strong> Their float is at BWP 0.
+          Policyholders will be unable to pay until these wallets are funded. Immediate action
+          required.
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Zero Balance — Blocked Wallets</span>
+            <button
+              class="btn btn-primary"
+              style="font-size: 11px"
+              (click)="
+                showToast('Bulk funding initiated for all 6 zero-balance wallets', 'success')
+              "
+            >
+              Fund All 6 Wallets
+            </button>
+          </div>
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Merchant</th>
+                <th>Reason</th>
+                <th>Policies Affected</th>
+                <th>Revenue at Risk/day</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr (click)="showToast('Wallet detail opened', 'warning')">
+                <td>
+                  <div class="merchant-cell">
+                    <div class="m-av" style="background: #fcebeb; color: #a32d2d">DM</div>
+                    <div>
+                      <div class="m-name">Dineo Mabusa Agency</div>
+                      <div class="m-type">BL-M-00156 · Suspended</div>
+                    </div>
+                  </div>
+                </td>
+                <td style="font-size: 11px; color: var(--red)">
+                  AML freeze — collections suspended
+                </td>
+                <td style="font-size: 12px; text-align: center; color: var(--red)">0 (blocked)</td>
+                <td style="font-size: 12px; color: var(--red); font-weight: 600">BWP 2,900</td>
+                <td>
+                  <button
+                    class="btn btn-danger"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="
+                      $event.stopPropagation();
+                      navigate('fraud');
+                      showToast('AML case opened', 'error')
+                    "
+                  >
+                    AML Review
+                  </button>
+                </td>
+              </tr>
+              <tr (click)="showToast('Wallet detail opened', 'warning')">
+                <td>
+                  <div class="merchant-cell">
+                    <div class="m-av" style="background: #fcebeb; color: #a32d2d">CC</div>
+                    <div>
+                      <div class="m-name">Unnamed Cash Collector #4</div>
+                      <div class="m-type">BL-M-00499 · Frozen</div>
+                    </div>
+                  </div>
+                </td>
+                <td style="font-size: 11px; color: var(--red)">Watchlist hit — account frozen</td>
+                <td style="font-size: 12px; text-align: center; color: var(--red)">0 (blocked)</td>
+                <td style="font-size: 12px; color: var(--red); font-weight: 600">BWP 2,100</td>
+                <td>
+                  <button
+                    class="btn btn-danger"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="
+                      $event.stopPropagation();
+                      navigate('fraud');
+                      showToast('AML case opened', 'error')
+                    "
+                  >
+                    AML Review
+                  </button>
+                </td>
+              </tr>
+              <tr (click)="openModal('modal-float')">
+                <td>
+                  <div class="merchant-cell">
+                    <div class="m-av" style="background: #faeeda; color: #854f0b">NM</div>
+                    <div>
+                      <div class="m-name">Neo Moyo Collections</div>
+                      <div class="m-type">BL-M-PENDING · Onboarding</div>
+                    </div>
+                  </div>
+                </td>
+                <td style="font-size: 11px; color: var(--amber)">
+                  Never funded — awaiting onboarding
+                </td>
+                <td style="font-size: 12px; text-align: center">0 (new)</td>
+                <td style="font-size: 12px; color: var(--amber)">BWP 0</td>
+                <td>
+                  <button
+                    class="btn btn-primary"
+                    style="font-size: 10px; padding: 4px 8px"
+                    (click)="
+                      $event.stopPropagation();
+                      openModal('modal-float');
+                      showToast('Initial float funding opened', 'success')
+                    "
+                  >
+                    Fund Now
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- FUND FLOAT -->
+      <div class="wsub" id="wsub-fund">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Fund Merchant Float
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Manually top up a merchant wallet — requires dual approval for amounts above BWP 50,000
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="card">
+            <div class="card-head"><span class="card-title">Float Funding Form</span></div>
+            <div class="form-group" style="margin-bottom: 12px">
+              <label class="form-label">Merchant</label>
+              <select class="form-select" (change)="showToast('Wallet balance loaded', 'success')">
+                <option>Select merchant…</option>
+                <option>Kabo Mosimanegape — BWP 8,400</option>
+                <option>Tshepho Nkwe Funeral — BWP 22,100</option>
+                <option>Segametsi Retail Hub — BWP 380 ⚠</option>
+                <option>Thato Sebego Agency — BWP 120 ⚠</option>
+                <option>Dineo Mabusa Agency — BWP 0 🔒</option>
+              </select>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">Funding Amount (BWP)</label
+                ><input class="form-input" type="number" placeholder="0.00" id="fund-amount" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Funding Source</label>
+                <select class="form-select">
+                  <option>BotswanaLife Main Account</option>
+                  <option>Commission Netting</option>
+                  <option>Advance Payment</option>
+                  <option>Manual Transfer</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Effective Date</label
+                ><input class="form-input" type="date" value="2026-03-28" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Reference</label
+                ><input class="form-input" placeholder="Optional payment reference" />
+              </div>
+            </div>
+            <div class="form-group" style="margin-bottom: 14px">
+              <label class="form-label">Reason / Notes</label
+              ><textarea
+                class="form-input"
+                rows="2"
+                placeholder="Reason for manual funding…"
+                style="resize: none"
+              ></textarea>
+            </div>
+            <div style="display: flex; gap: 8px">
+              <button
+                class="btn btn-outline"
+                (click)="showToast('Funding request saved as draft', 'success')"
+              >
+                Save Draft
+              </button>
+              <button
+                class="btn btn-primary"
+                (click)="showToast('Float funded — merchant notified via SMS', 'success')"
+              >
+                Fund &amp; Notify Merchant
+              </button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><span class="card-title">Funding Guidelines</span></div>
+            <div class="onb-checklist">
+              <div class="onb-check-item">
+                <div class="oci-icon oci-done">✓</div>
+                <div>
+                  <div class="oci-label">Amounts ≤ BWP 50,000 — single approver</div>
+                  <div class="oci-sub">Standard funding — auto-approved on submission</div>
+                </div>
+              </div>
+              <div class="onb-check-item">
+                <div class="oci-icon oci-wait">2</div>
+                <div>
+                  <div class="oci-label">Amounts BWP 50,001–200,000 — dual approval</div>
+                  <div class="oci-sub">Requires second compliance officer sign-off</div>
+                </div>
+              </div>
+              <div class="onb-check-item">
+                <div class="oci-icon oci-wait">3</div>
+                <div>
+                  <div class="oci-label">Amounts above BWP 200,000 — board approval</div>
+                  <div class="oci-sub">MD sign-off required — 24h processing time</div>
+                </div>
+              </div>
+              <div class="onb-check-item">
+                <div class="oci-icon oci-fail">✕</div>
+                <div>
+                  <div class="oci-label">Suspended / AML-frozen wallets</div>
+                  <div class="oci-sub">Cannot fund — must resolve AML/compliance first</div>
+                </div>
+              </div>
+            </div>
+            <div
+              style="
+                margin-top: 14px;
+                padding: 10px 12px;
+                background: var(--sand-50);
+                border-radius: var(--radius-md);
+                font-size: 11px;
+                color: var(--orange-700);
+              "
+            >
+              All float funding transactions are logged in the audit trail and generate an SMS
+              notification to the merchant.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BULK FUNDING -->
+      <div class="wsub" id="wsub-bulk-fund">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Bulk Float Funding
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Top up multiple merchant wallets in a single batch — ideal for monthly float maintenance
+          </div>
+        </div>
+        <div class="two-col" style="margin-bottom: 16px">
+          <div class="card">
+            <div class="card-head"><span class="card-title">Bulk Funding Setup</span></div>
+            <div class="form-group" style="margin-bottom: 12px">
+              <label class="form-label">Batch Name</label
+              ><input class="form-input" placeholder="e.g. Monthly Topup — March 2026" />
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">Funding Source</label>
+                <select class="form-select">
+                  <option>BotswanaLife Main Account</option>
+                  <option>Commission Netting</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Effective Date</label
+                ><input class="form-input" type="date" value="2026-03-28" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Fund All Below</label>
+                <select class="form-select">
+                  <option>BWP 500 (threshold)</option>
+                  <option>BWP 1,000</option>
+                  <option>BWP 2,000</option>
+                  <option>Custom</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Top Up To</label>
+                <select class="form-select">
+                  <option>BWP 2,000 (standard)</option>
+                  <option>BWP 5,000</option>
+                  <option>BWP 10,000</option>
+                  <option>Custom</option>
+                </select>
+              </div>
+            </div>
+            <div class="info-box">
+              Selecting "Fund All Below BWP 500 → Top Up to BWP 2,000" will fund
+              <strong>23 merchants</strong> requiring a total of approximately
+              <strong>BWP 42,800</strong>.
+            </div>
+            <div style="display: flex; gap: 8px; margin-top: 4px">
+              <button
+                class="btn btn-outline"
+                (click)="showToast('Bulk funding preview generated', 'success')"
+              >
+                Preview Batch
+              </button>
+              <button
+                class="btn btn-primary"
+                (click)="
+                  showToast('Bulk funding batch submitted — 23 merchants will be funded', 'success')
+                "
+              >
+                Submit Batch
+              </button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><span class="card-title">Recent Bulk Funding Runs</span></div>
+            <div class="run-timeline">
+              <div class="run-item">
+                <div class="run-dot ok"></div>
+                <div class="run-info">
+                  <div class="run-name">Monthly Topup — March 2026</div>
+                  <div class="run-meta">18 wallets · BWP 36,400 disbursed · Today 06:00</div>
+                </div>
+                <div class="run-right">
+                  <div class="run-rate" style="color: var(--teal)">Complete</div>
+                </div>
+              </div>
+              <div class="run-item">
+                <div class="run-dot ok"></div>
+                <div class="run-info">
+                  <div class="run-name">Low Balance Emergency — Feb 2026</div>
+                  <div class="run-meta">12 wallets · BWP 24,000 disbursed · 22 Feb</div>
+                </div>
+                <div class="run-right">
+                  <div class="run-rate" style="color: var(--teal)">Complete</div>
+                </div>
+              </div>
+              <div class="run-item">
+                <div class="run-dot ok"></div>
+                <div class="run-info">
+                  <div class="run-name">Monthly Topup — February 2026</div>
+                  <div class="run-meta">21 wallets · BWP 42,100 disbursed · 1 Feb</div>
+                </div>
+                <div class="run-right">
+                  <div class="run-rate" style="color: var(--teal)">Complete</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AUTO-TOPUP RULES -->
+      <div class="wsub" id="wsub-auto">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Auto-Topup Rules
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Configure automatic float replenishment triggers for each merchant — prevents collection
+            interruption
+          </div>
+        </div>
+        <div class="rmetric-strip">
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Auto-topup Enabled</div>
+            <div class="rmetric-val" style="color: var(--teal)">847</div>
+            <div class="rmetric-sub">66.0% of merchants</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">Not Enabled</div>
+            <div class="rmetric-val" style="color: var(--amber)">437</div>
+            <div class="rmetric-sub warn">Manual funding only</div>
+          </div>
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">Triggered Today</div>
+            <div class="rmetric-val" style="color: var(--blue)">4</div>
+            <div class="rmetric-sub">BWP 12,800 disbursed</div>
+          </div>
+          <div class="rmetric c-orange">
+            <div class="rmetric-lbl">Total Auto-funded (MTD)</div>
+            <div class="rmetric-val" style="color: var(--orange-400)">BWP 184K</div>
+            <div class="rmetric-sub">112 auto-topups</div>
+          </div>
+          <div class="rmetric c-red">
+            <div class="rmetric-lbl">Failed Auto-topups</div>
+            <div class="rmetric-val" style="color: var(--red)">2</div>
+            <div class="rmetric-sub neg">Insufficient source funds</div>
+          </div>
+        </div>
+        <div class="two-col" style="margin-bottom: 16px">
+          <div class="card">
+            <div class="card-head"><span class="card-title">Configure Auto-Topup Rule</span></div>
+            <div class="form-group" style="margin-bottom: 12px">
+              <label class="form-label">Merchant</label>
+              <select class="form-select">
+                <option>Select merchant…</option>
+                <option>Kabo Mosimanegape</option>
+                <option>Segametsi Retail Hub</option>
+                <option>Thato Sebego Agency</option>
+              </select>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">Trigger Threshold</label
+                ><input class="form-input" type="number" placeholder="e.g. 500" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Top Up To Amount</label
+                ><input class="form-input" type="number" placeholder="e.g. 2000" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Max Daily Auto-fund</label
+                ><input class="form-input" type="number" placeholder="e.g. 10000" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Funding Source</label>
+                <select class="form-select">
+                  <option>Commission Netting</option>
+                  <option>BotswanaLife Main</option>
+                </select>
+              </div>
+            </div>
+            <div style="display: flex; gap: 8px">
+              <button
+                class="btn btn-outline"
+                (click)="showToast('Auto-topup rule disabled for merchant', 'error')"
+              >
+                Disable Rule
+              </button>
+              <button
+                class="btn btn-primary"
+                (click)="showToast('Auto-topup rule saved and activated', 'success')"
+              >
+                Save Rule
+              </button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><span class="card-title">Auto-topup Activity — Today</span></div>
+            <div class="fund-item">
+              <div class="fund-dot fd-auto"></div>
+              <div class="fund-body">
+                <div class="fund-desc">Kabo Mosimanegape — auto-topup triggered</div>
+                <div class="fund-meta">
+                  Balance was BWP 420 → topped to BWP 5,000 · Commission netting
+                </div>
+              </div>
+              <div class="fund-amt">+BWP 4,580</div>
+            </div>
+            <div class="fund-item">
+              <div class="fund-dot fd-auto"></div>
+              <div class="fund-body">
+                <div class="fund-desc">Tshepho Nkwe Funeral — auto-topup triggered</div>
+                <div class="fund-meta">
+                  Balance was BWP 1,200 → topped to BWP 25,000 · Commission netting
+                </div>
+              </div>
+              <div class="fund-amt">+BWP 23,800</div>
+            </div>
+            <div class="fund-item">
+              <div class="fund-dot fd-auto"></div>
+              <div class="fund-body">
+                <div class="fund-desc">Naledi Matshediso — auto-topup triggered</div>
+                <div class="fund-meta">
+                  Balance was BWP 180 → topped to BWP 2,000 · BotswanaLife Main
+                </div>
+              </div>
+              <div class="fund-amt">+BWP 1,820</div>
+            </div>
+            <div class="fund-item">
+              <div class="fund-dot fd-auto"></div>
+              <div class="fund-body">
+                <div class="fund-desc">Oratile Modise — auto-topup triggered</div>
+                <div class="fund-meta">
+                  Balance was BWP 60 → topped to BWP 2,000 · BotswanaLife Main
+                </div>
+              </div>
+              <div class="fund-amt">+BWP 1,940</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KABO WALLET LEDGER -->
+      <div class="wsub" id="wsub-kabo-wlt">
+        <div
+          style="
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+          "
+        >
+          <div>
+            <div
+              style="
+                font-family: var(--font-brand);
+                font-size: 14px;
+                font-weight: 600;
+                color: var(--orange-900);
+                margin-bottom: 2px;
+              "
+            >
+              Wallet Ledger — Kabo Mosimanegape
+            </div>
+            <div style="font-size: 11px; color: var(--orange-600)">
+              BL-M-00124 · Broker · Current balance: BWP 8,400
+            </div>
+          </div>
+          <button class="btn btn-primary" (click)="openModal('modal-float')">+ Fund Float</button>
+        </div>
+        <div class="rmetric-strip" style="grid-template-columns: repeat(4, 1fr)">
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Current Balance</div>
+            <div class="rmetric-val" style="color: var(--teal)">BWP 8,400</div>
+            <div class="rmetric-sub">Healthy</div>
+          </div>
+          <div class="rmetric c-orange">
+            <div class="rmetric-lbl">MTD Float Used</div>
+            <div class="rmetric-val" style="color: var(--orange-400)">BWP 482K</div>
+            <div class="rmetric-sub">Collections posted</div>
+          </div>
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">MTD Funded</div>
+            <div class="rmetric-val" style="color: var(--blue)">BWP 12,000</div>
+            <div class="rmetric-sub">3 top-ups this month</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">Min Threshold</div>
+            <div class="rmetric-val" style="color: var(--amber)">BWP 1,000</div>
+            <div class="rmetric-sub">Auto-topup active</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Transaction Ledger — Last 30 Days</span
+            ><button class="card-action" (click)="showToast('Ledger exported', 'success')">
+              Export →
+            </button>
+          </div>
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Date &amp; Time</th>
+                <th>Type</th>
+                <th>Description</th>
+                <th>Debit</th>
+                <th>Credit</th>
+                <th>Balance</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr (click)="showToast('Transaction detail opened', 'warning')">
+                <td style="font-size: 11px; color: var(--orange-600)">28 Mar 14:32</td>
+                <td><span class="pt-tag pt-full" style="font-size: 9px">Collect</span></td>
+                <td style="font-size: 11px">Premium — Policy #BL-009841</td>
+                <td style="font-size: 12px; color: var(--red)">-BWP 1,250</td>
+                <td style="font-size: 12px">—</td>
+                <td style="font-family: var(--font-brand); font-size: 12px; font-weight: 600">
+                  BWP 8,400
+                </td>
+              </tr>
+              <tr (click)="showToast('Transaction detail opened', 'warning')">
+                <td style="font-size: 11px; color: var(--orange-600)">28 Mar 13:18</td>
+                <td><span class="pt-tag pt-full" style="font-size: 9px">Collect</span></td>
+                <td style="font-size: 11px">Premium — Policy #BL-009612</td>
+                <td style="font-size: 12px; color: var(--red)">-BWP 800</td>
+                <td style="font-size: 12px">—</td>
+                <td style="font-family: var(--font-brand); font-size: 12px; font-weight: 600">
+                  BWP 9,650
+                </td>
+              </tr>
+              <tr (click)="showToast('Transaction detail opened', 'warning')">
+                <td style="font-size: 11px; color: var(--orange-600)">28 Mar 06:00</td>
+                <td><span class="pt-tag pt-advance" style="font-size: 9px">Topup</span></td>
+                <td style="font-size: 11px">Auto-topup — commission netting</td>
+                <td style="font-size: 12px">—</td>
+                <td style="font-size: 12px; color: var(--teal)">+BWP 4,580</td>
+                <td style="font-family: var(--font-brand); font-size: 12px; font-weight: 600">
+                  BWP 10,450
+                </td>
+              </tr>
+              <tr (click)="showToast('Transaction detail opened', 'warning')">
+                <td style="font-size: 11px; color: var(--orange-600)">27 Mar 11:42</td>
+                <td><span class="pt-tag pt-full" style="font-size: 9px">Collect</span></td>
+                <td style="font-size: 11px">Premium — Policy #BL-008744</td>
+                <td style="font-size: 12px; color: var(--red)">-BWP 2,100</td>
+                <td style="font-size: 12px">—</td>
+                <td style="font-family: var(--font-brand); font-size: 12px; font-weight: 600">
+                  BWP 5,870
+                </td>
+              </tr>
+              <tr (click)="showToast('Transaction detail opened', 'warning')">
+                <td style="font-size: 11px; color: var(--orange-600)">25 Mar 09:00</td>
+                <td><span class="pt-tag pt-advance" style="font-size: 9px">Topup</span></td>
+                <td style="font-size: 11px">Manual funding — commission netting</td>
+                <td style="font-size: 12px">—</td>
+                <td style="font-size: 12px; color: var(--teal)">+BWP 5,000</td>
+                <td style="font-family: var(--font-brand); font-size: 12px; font-weight: 600">
+                  BWP 7,970
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TSHEPHO WALLET LEDGER -->
+      <div class="wsub" id="wsub-tshepho-wlt">
+        <div
+          style="
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+          "
+        >
+          <div>
+            <div
+              style="
+                font-family: var(--font-brand);
+                font-size: 14px;
+                font-weight: 600;
+                color: var(--orange-900);
+                margin-bottom: 2px;
+              "
+            >
+              Wallet Ledger — Tshepho Nkwe Funeral Services
+            </div>
+            <div style="font-size: 11px; color: var(--orange-600)">
+              BL-M-00089 · Aggregator · Current balance: BWP 22,100
+            </div>
+          </div>
+          <button class="btn btn-primary" (click)="openModal('modal-float')">+ Fund Float</button>
+        </div>
+        <div class="rmetric-strip" style="grid-template-columns: repeat(4, 1fr)">
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Current Balance</div>
+            <div class="rmetric-val" style="color: var(--teal)">BWP 22,100</div>
+            <div class="rmetric-sub">Healthy</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">MTD Float Used</div>
+            <div class="rmetric-val" style="color: var(--teal)">BWP 391K</div>
+            <div class="rmetric-sub">Collections posted</div>
+          </div>
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">MTD Funded</div>
+            <div class="rmetric-val" style="color: var(--blue)">BWP 48,000</div>
+            <div class="rmetric-sub">4 top-ups this month</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">Min Threshold</div>
+            <div class="rmetric-val" style="color: var(--amber)">BWP 2,000</div>
+            <div class="rmetric-sub">Auto-topup active</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Transaction Ledger — Last 7 Days</span
+            ><button class="card-action" (click)="showToast('Ledger exported', 'success')">
+              Export →
+            </button>
+          </div>
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Date &amp; Time</th>
+                <th>Type</th>
+                <th>Description</th>
+                <th>Debit</th>
+                <th>Credit</th>
+                <th>Balance</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="font-size: 11px; color: var(--orange-600)">28 Mar 14:28</td>
+                <td><span class="pt-tag pt-full" style="font-size: 9px">Collect</span></td>
+                <td style="font-size: 11px">Premium — Policy #BL-007712</td>
+                <td style="font-size: 12px; color: var(--red)">-BWP 800</td>
+                <td style="font-size: 12px">—</td>
+                <td style="font-family: var(--font-brand); font-size: 12px; font-weight: 600">
+                  BWP 22,100
+                </td>
+              </tr>
+              <tr>
+                <td style="font-size: 11px; color: var(--orange-600)">28 Mar 06:00</td>
+                <td><span class="pt-tag pt-advance" style="font-size: 9px">Topup</span></td>
+                <td style="font-size: 11px">Auto-topup — commission netting</td>
+                <td style="font-size: 12px">—</td>
+                <td style="font-size: 12px; color: var(--teal)">+BWP 23,800</td>
+                <td style="font-family: var(--font-brand); font-size: 12px; font-weight: 600">
+                  BWP 22,900
+                </td>
+              </tr>
+              <tr>
+                <td style="font-size: 11px; color: var(--orange-600)">27 Mar 12:11</td>
+                <td><span class="pt-tag pt-full" style="font-size: 9px">Collect</span></td>
+                <td style="font-size: 11px">Premium — Policy #BL-007401</td>
+                <td style="font-size: 12px; color: var(--red)">-BWP 1,400</td>
+                <td style="font-size: 12px">—</td>
+                <td style="font-family: var(--font-brand); font-size: 12px; font-weight: 600">
+                  BWP -900
+                </td>
+              </tr>
+              <tr>
+                <td style="font-size: 11px; color: var(--orange-600)">26 Mar 14:00</td>
+                <td><span class="pt-tag pt-advance" style="font-size: 9px">Topup</span></td>
+                <td style="font-size: 11px">Manual funding — BotswanaLife Main</td>
+                <td style="font-size: 12px">—</td>
+                <td style="font-size: 12px; color: var(--teal)">+BWP 12,000</td>
+                <td style="font-family: var(--font-brand); font-size: 12px; font-weight: 600">
+                  BWP 500
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ANALYTICS -->
+      <div class="wsub" id="wsub-analytics">
+        <div style="margin-bottom: 14px">
+          <div
+            style="
+              font-family: var(--font-brand);
+              font-size: 14px;
+              font-weight: 600;
+              color: var(--orange-900);
+              margin-bottom: 2px;
+            "
+          >
+            Float Analytics — 2026
+          </div>
+          <div style="font-size: 11px; color: var(--orange-600)">
+            Float consumption, funding velocity and utilisation trends across the merchant network
+          </div>
+        </div>
+        <div class="rmetric-strip">
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">YTD Float Disbursed</div>
+            <div class="rmetric-val" style="color: var(--teal)">BWP 2.4M</div>
+            <div class="rmetric-sub">Across all merchants</div>
+          </div>
+          <div class="rmetric c-orange">
+            <div class="rmetric-lbl">Avg Monthly Float</div>
+            <div class="rmetric-val" style="color: var(--orange-400)">BWP 800K</div>
+            <div class="rmetric-sub">Per month Q1 2026</div>
+          </div>
+          <div class="rmetric c-blue">
+            <div class="rmetric-lbl">Funding Events (MTD)</div>
+            <div class="rmetric-val" style="color: var(--blue)">112</div>
+            <div class="rmetric-sub">Manual + auto combined</div>
+          </div>
+          <div class="rmetric c-amber">
+            <div class="rmetric-lbl">Avg Float Velocity</div>
+            <div class="rmetric-val" style="color: var(--amber)">4.2x</div>
+            <div class="rmetric-sub warn">Turnover per month</div>
+          </div>
+          <div class="rmetric c-teal">
+            <div class="rmetric-lbl">Collection-to-Float Ratio</div>
+            <div class="rmetric-val" style="color: var(--teal)">5.0x</div>
+            <div class="rmetric-sub">BWP 42.1M on BWP 8.4M</div>
+          </div>
+        </div>
+        <div class="two-col" style="margin-bottom: 16px">
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Float Balance Trend — Q1 2026</span>
+            </div>
+            <div
+              style="
+                display: flex;
+                align-items: flex-end;
+                gap: 8px;
+                height: 80px;
+                margin-bottom: 6px;
+              "
+            >
+              <div
+                style="
+                  flex: 1;
+                  display: flex;
+                  flex-direction: column;
+                  align-items: center;
+                  gap: 4px;
+                "
+              >
+                <div
+                  style="
+                    width: 100%;
+                    border-radius: 3px 3px 0 0;
+                    background: var(--orange-200);
+                    height: 72%;
+                  "
+                ></div>
+                <span
+                  style="font-size: 9px; color: var(--orange-600); font-family: var(--font-brand)"
+                  >Jan</span
+                >
+              </div>
+              <div
+                style="
+                  flex: 1;
+                  display: flex;
+                  flex-direction: column;
+                  align-items: center;
+                  gap: 4px;
+                "
+              >
+                <div
+                  style="
+                    width: 100%;
+                    border-radius: 3px 3px 0 0;
+                    background: var(--orange-400);
+                    opacity: 0.8;
+                    height: 81%;
+                  "
+                ></div>
+                <span
+                  style="font-size: 9px; color: var(--orange-600); font-family: var(--font-brand)"
+                  >Feb</span
+                >
+              </div>
+              <div
+                style="
+                  flex: 1;
+                  display: flex;
+                  flex-direction: column;
+                  align-items: center;
+                  gap: 4px;
+                "
+              >
+                <div
+                  style="
+                    width: 100%;
+                    border-radius: 3px 3px 0 0;
+                    background: var(--teal);
+                    height: 100%;
+                  "
+                ></div>
+                <span
+                  style="
+                    font-size: 9px;
+                    color: var(--teal);
+                    font-weight: 600;
+                    font-family: var(--font-brand);
+                  "
+                  >Mar</span
+                >
+              </div>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px">
+              <div>
+                <div class="stat-label">Jan avg balance</div>
+                <div style="font-family: var(--font-brand); font-size: 14px; font-weight: 700">
+                  BWP 6.0M
+                </div>
+              </div>
+              <div>
+                <div class="stat-label">Feb avg balance</div>
+                <div style="font-family: var(--font-brand); font-size: 14px; font-weight: 700">
+                  BWP 6.8M
+                </div>
+              </div>
+              <div>
+                <div class="stat-label">Mar avg balance</div>
+                <div
+                  style="
+                    font-family: var(--font-brand);
+                    font-size: 14px;
+                    font-weight: 700;
+                    color: var(--teal);
+                  "
+                >
+                  BWP 8.4M
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><span class="card-title">Float Utilisation by Tier</span></div>
+            <div class="progress-row">
+              <div class="progress-label">
+                <span>Partners</span><span style="color: var(--amber); font-weight: 600">91%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width: 91%; background: var(--amber)"></div>
+              </div>
+            </div>
+            <div class="progress-row">
+              <div class="progress-label">
+                <span>Aggregators</span
+                ><span style="color: var(--teal); font-weight: 600">84%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill teal" style="width: 84%"></div>
+              </div>
+            </div>
+            <div class="progress-row">
+              <div class="progress-label">
+                <span>Brokers</span><span style="color: var(--blue); font-weight: 600">76%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill blue" style="width: 76%"></div>
+              </div>
+            </div>
+            <div class="progress-row" style="margin-bottom: 0">
+              <div class="progress-label">
+                <span>Agents</span
+                ><span style="color: var(--orange-400); font-weight: 600">58%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width: 58%; background: var(--orange-400)"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FUNDING HISTORY -->
+      <div class="wsub" id="wsub-history">
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+          "
+        >
+          <div>
+            <div
+              style="
+                font-family: var(--font-brand);
+                font-size: 14px;
+                font-weight: 600;
+                color: var(--orange-900);
+                margin-bottom: 2px;
+              "
+            >
+              Funding History — Last 30 Days
+            </div>
+            <div style="font-size: 11px; color: var(--orange-600)">
+              Complete audit log of all float funding transactions — manual, auto and commission
+              netting
+            </div>
+          </div>
+          <button
+            class="btn btn-outline"
+            (click)="showToast('Funding history exported', 'success')"
+          >
+            Export History
+          </button>
+        </div>
+        <div style="display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap">
+          <span class="tag active" (click)="filterTag($any($event.currentTarget))"
+            >All funding</span
+          >
+          <span class="tag" (click)="filterTag($any($event.currentTarget))">Auto-topup</span>
+          <span class="tag" (click)="filterTag($any($event.currentTarget))">Manual</span>
+          <span class="tag" (click)="filterTag($any($event.currentTarget))"
+            >Commission netting</span
+          >
+        </div>
+        <div class="card">
+          <div class="card-head"><span class="card-title">Float Funding Log</span></div>
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Merchant</th>
+                <th>Amount</th>
+                <th>Source</th>
+                <th>Type</th>
+                <th>Funded By</th>
+                <th>Balance After</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr (click)="showToast('Funding record opened', 'warning')">
+                <td style="font-size: 11px; color: var(--orange-600)">28 Mar 06:00</td>
+                <td style="font-size: 12px">Kabo Mosimanegape</td>
+                <td><span class="amt" style="color: var(--teal)">+BWP 4,580</span></td>
+                <td style="font-size: 11px">Commission netting</td>
+                <td><span class="pt-tag pt-advance" style="font-size: 9px">Auto</span></td>
+                <td style="font-size: 11px">System</td>
+                <td style="font-family: var(--font-brand); font-size: 12px">BWP 5,000</td>
+              </tr>
+              <tr (click)="showToast('Funding record opened', 'warning')">
+                <td style="font-size: 11px; color: var(--orange-600)">28 Mar 06:00</td>
+                <td style="font-size: 12px">Tshepho Nkwe Funeral</td>
+                <td><span class="amt" style="color: var(--teal)">+BWP 23,800</span></td>
+                <td style="font-size: 11px">Commission netting</td>
+                <td><span class="pt-tag pt-advance" style="font-size: 9px">Auto</span></td>
+                <td style="font-size: 11px">System</td>
+                <td style="font-family: var(--font-brand); font-size: 12px">BWP 25,000</td>
+              </tr>
+              <tr (click)="showToast('Funding record opened', 'warning')">
+                <td style="font-size: 11px; color: var(--orange-600)">27 Mar 14:00</td>
+                <td style="font-size: 12px">Segametsi Retail Hub</td>
+                <td><span class="amt" style="color: var(--teal)">+BWP 5,000</span></td>
+                <td style="font-size: 11px">BotswanaLife Main</td>
+                <td><span class="pt-tag pt-full" style="font-size: 9px">Manual</span></td>
+                <td style="font-size: 11px">A. Kgosi</td>
+                <td style="font-family: var(--font-brand); font-size: 12px">BWP 5,380</td>
+              </tr>
+              <tr (click)="showToast('Funding record opened', 'warning')">
+                <td style="font-size: 11px; color: var(--orange-600)">25 Mar 09:00</td>
+                <td style="font-size: 12px">Kabo Mosimanegape</td>
+                <td><span class="amt" style="color: var(--teal)">+BWP 5,000</span></td>
+                <td style="font-size: 11px">Commission netting</td>
+                <td><span class="pt-tag pt-full" style="font-size: 9px">Manual</span></td>
+                <td style="font-size: 11px">T. Molefe</td>
+                <td style="font-family: var(--font-brand); font-size: 12px">BWP 7,970</td>
+              </tr>
+              <tr (click)="showToast('Funding record opened', 'warning')">
+                <td style="font-size: 11px; color: var(--orange-600)">22 Mar 08:00</td>
+                <td style="font-size: 12px">Naledi Matshediso</td>
+                <td><span class="amt" style="color: var(--teal)">+BWP 1,820</span></td>
+                <td style="font-size: 11px">BotswanaLife Main</td>
+                <td><span class="pt-tag pt-advance" style="font-size: 9px">Auto</span></td>
+                <td style="font-size: 11px">System</td>
+                <td style="font-family: var(--font-brand); font-size: 12px">BWP 2,000</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <!-- /wlt-content -->
+  </div>
+  <!-- /wlt-layout -->
+</div>
